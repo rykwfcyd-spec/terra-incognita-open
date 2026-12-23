@@ -1,0 +1,116 @@
+"""Tests of PREDICTIONS.md: which window shapes let the longer memory win? Needs numpy."""
+import sys
+
+import numpy as np
+
+
+
+def setup(scale):
+    global Z, W1, W2, P, D, H, C, OFF, PAY
+    Z, W1, W2 = scale, 111 * scale, 43 * scale
+    P, D, H, C = W1 + W2 + 2, (W2 + 1) // 2, (W1 + W2 + 2) // 4, W1 // 2
+    OFF, PAY = np.arange(W1) - C, (4 * (W2 + 1) - P) / P
+
+
+
+def run(k1, k2, u0, v0, steps, rng=None, eps=0.0):
+    """k1, k2: (trials, window), column j weights the move j+1 steps ago. Returns both move histories."""
+    n, trials = u0.shape[1], len(u0)
+    u, v = (np.concatenate([x, np.zeros((trials, steps))], 1).astype(np.float32) for x in (u0, v0))
+    a1, a2 = (np.asarray(k, np.float32)[:, ::-1] for k in (k1, k2))
+    for t in range(n, n + steps):
+        x = np.einsum("ij,ij->i", v[:, t - a1.shape[1]:t], a1)
+        y = np.einsum("ij,ij->i", u[:, t - a2.shape[1]:t], a2)
+        a = np.where(x > 1e-3, 1, np.where(x < -1e-3, -1, u[:, t - 1]))
+        b = np.where(y > 1e-3, -1, np.where(y < -1e-3, 1, v[:, t - 1]))
+        if eps:
+            a = np.where(rng.random(trials) < eps, rng.choice([-1, 1], trials), a)
+            b = np.where(rng.random(trials) < eps, rng.choice([-1, 1], trials), b)
+        u[:, t], v[:, t] = a, b
+    return u, v
+
+
+def exists(k):
+    """Does the regular wave (runs of length H) reproduce itself under each window?"""
+    u = np.where(np.arange(P) // H % 2, -1, 1)
+    x = np.stack([(k * np.roll(u, -t)[(-D - 1 - np.arange(W1)) % P]).sum(1) for t in range(P)], 1)
+    return (np.sign(-x) == u).all(1)
+
+
+def survives(k, rng, periods=150):
+    """Start from the wave with every sign change moved by up to +-2 (times the scale); is it still there at the end?"""
+    trials, blocks, shift = len(k), 12, 2 * Z
+    u = np.empty((trials, H * blocks), int)
+    for i in range(trials):
+        cut = np.arange(1, blocks) * H + rng.integers(-shift, shift + 1, blocks - 1)
+        u[i] = np.where(np.searchsorted(cut, np.arange(H * blocks), side="right") % 2, -1, 1)
+    v = -u[:, :-D]
+    u, v = run(k, np.ones((trials, W2)), u[:, D:], v, periods * P, rng)
+    u, v = u[:, -20 * P:], v[:, -20 * P:]
+    changes = (u[:, 1:] != u[:, :-1]).sum(1)
+    return (abs((u * v).mean(1) - PAY) < .02) & (abs(changes - 80) <= 2)
+
+
+def flat(trials):
+    return np.ones((trials, W1))
+
+
+def bumps(rng):
+    out = {}
+    for name, c in (("flat", None), ("centre", 0), ("quarter period", H), ("in between", 19 * Z)):
+        k = flat(100)
+        if c is not None:
+            k[:, abs(abs(OFF) - c) <= 6 * Z + Z // 2] *= 1.3
+        out[name] = survives(k, rng).mean()
+        print(f"  bump {name:15s} wave survives {out[name]:.0%}", flush=True)
+    return out
+
+
+def random_windows(rng, n=1500):
+    s, q = rng.choice([4, 8, 16], n) * Z, 60 * Z
+    z = np.array([np.convolve(rng.normal(size=W1 + 2 * q), np.exp(-(np.arange(-q, q + 1) / w) ** 2 / 2), "same")[q:-q] for w in s])
+    z = z + z[:, ::-1]
+    k = np.exp(rng.uniform(.1, .6, (n, 1)) * z / z.std(1, keepdims=True))
+    r = k[:, C + H] / k[:, C]
+    k, r = k[abs(r - 1) > .1], r[abs(r - 1) > .1]
+    e, s = exists(k), survives(k, rng)
+    print(f"  {n} windows drawn, {len(r)} outside the excluded band")
+    for name, m in (("wave exists, k(h) > k(0)", e & (r > 1)), ("wave exists, k(h) < k(0)", e & (r < 1)), ("wave does not exist", ~e)):
+        print(f"  {name:26s} n={m.sum():4d}  survives {s[m].mean() if m.any() else float('nan'):.1%}", flush=True)
+    rule = e & (r > 1)
+    return s[rule].mean(), 1 - s[~rule].mean()
+
+
+def trapezoids(rng):
+    bs = np.arange(1, 41)
+    k = np.array([np.convolve(np.ones(W1 + 1 - b), np.ones(b)) for b in bs])
+    e = exists(k)
+    s = survives(np.repeat(k, 20, 0), rng).reshape(-1, 20).mean(1)
+    print("  edge: exists / survives", " ".join(f"{b}:{'y' if x else 'n'}/{y:.0%}" for b, x, y in zip(bs, e, s)), flush=True)
+    return bs[e].max(), bs[s >= .5].max()
+
+
+def games(rng):
+    out, n = {}, 300
+    shapes = {"flat": flat(n), "rising": np.tile(1 + abs(OFF) / C, (n, 1)), "falling": np.tile(2 - abs(OFF) / C, (n, 1))}
+    for eps in (0, .01):
+        for name, k in shapes.items():
+            g = []
+            for seat in (0, 1):
+                u0, v0 = rng.choice([-1, 1], (2, n, W1))
+                pair = (k, np.ones((n, W2)))
+                u, v = run(*(pair[::-1] if seat else pair), u0, v0, 40 * P, rng, eps)
+                g.append((u[:, -20 * P:] * v[:, -20 * P:]).mean(1) * (-1 if seat else 1))
+            g = np.concatenate(g)
+            out[name, eps] = (g > 0).mean(), g.mean()
+            print(f"  {name:8s} noise {eps}: 111 beats 43 in {(g > 0).mean():.1%}, mean {g.mean():+.4f} (s.e. {g.std(ddof=1) / len(g) ** .5:.4f})", flush=True)
+    return out
+
+
+if __name__ == "__main__":
+    rng = np.random.default_rng(20261223)
+    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows}
+    for p in sys.argv[1:] or parts:
+        setup(3 if "x3" in p else 1)
+        print("part", p, flush=True)
+        print("  ->", parts[p](rng), flush=True)

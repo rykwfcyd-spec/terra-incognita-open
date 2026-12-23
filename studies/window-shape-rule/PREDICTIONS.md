@@ -25,3 +25,9 @@ Only the weights at the centre and at distance h matter near the wave.
 5. **Noise.** With 1% random moves, the rising window keeps a mean payoff above +0.05.
 
 Any failure is reported as such.
+
+# Addendum, written after the first run and before the second (2026-12-23)
+
+First run: predictions 3, 4 and 5 held. In 1, the centre bump lost the wave in 85% of trials, not 90%. In 2, the stable class was 100% correct (685 windows), the other class 86.4%, not 90%. **Predictions 1 and 2 therefore failed as written.**
+
+New explanation, formed after seeing this: moves happen at whole time steps, so small shifts can be rounded away before they grow. If so, windows three times longer (W1 = 333, W2 = 129, h = 116, shapes and shifts stretched by three) must do better with nothing else changed. Prediction: at least 95% of centre bumps lose the wave, the class "not stable" is at least 93% correct, and the stable class stays at 90% or more. If the errors stay near 14%, the explanation is wrong.
