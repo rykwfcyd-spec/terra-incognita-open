@@ -27,3 +27,15 @@ This was a fault in the design, not in the solvers.
 **Guess.** Having seen the void runs: at least 2 of 3 with probability 90%.
 
 **One more difference, found before the repeats started (2026-12-24).** The void runs were also given this study's name, `invented-marks`, as a case label, which is a hint. The repeats get the label `box-sorting`.
+
+## Level A, result of the repeats (2026-12-24)
+
+Three of three sorted all six boxes on the first answer, in 4 to 6 minutes each. By the rule above, **level A is shown**. The text sent to each solver held nothing about the task except its own card; runs 5 and 6 also saw the title and the fixed sentence of earlier repeats. The logs show only the device and the solver's own files. All three gave every item its own mark, read off which pairs are linked and compared the resulting networks. The guess (2 of 3 or more, 90%) was right.
+
+## Level B, written before any run
+
+24 items and 10 mark values, so not every item can have its own mark at once. `check.py` now contains a procedure that solves this through the same device by using nine marks again and again, so the task is possible. The solvers are not told this.
+
+Same card text, model, time limit and conditions as the repeats, on three new devices. The first run starts only when none of the last five results of that worker comes from this experiment. Level B counts as shown if at least 2 of 3 are solved on the first answer; 1 of 3 is undecided; 0 of 3 is not solved by this model.
+
+**Guess.** Unchanged from the original plan: at most 1 of 3.
