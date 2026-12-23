@@ -139,27 +139,47 @@ def games(rng):
     return out
 
 
-def circle(rng, n=200):
-    out = {}
-    shapes = {"flat": lambda w: np.ones(w), "rising": lambda w: 1 + abs(np.arange(w) - w // 2) / (w // 2),
-              "falling": lambda w: 2 - abs(np.arange(w) - w // 2) / (w // 2)}
-    for name, f in shapes.items():
-        for a, b in ((41, 65), (65, 111), (41, 111)):
-            g = []
-            for x, y, sign in ((a, b, 1), (b, a, -1)):
-                u0, v0 = rng.choice([-1, 1], (2, n, b))
-                u, v = run(np.tile(f(x), (n, 1)), np.tile(f(y), (n, 1)), u0, v0, 40 * (a + b))
-                h = 20 * (a + b)
-                g.append(sign * (u[:, -h:] * v[:, -h:]).mean(1))
-            g = np.concatenate(g)
-            out[name, a, b] = g.mean()
-            print(f"  {name:8s} {a} vs {b}: shorter memory wins {(g > 0).mean():.1%}, mean {g.mean():+.3f} (s.e. {g.std(ddof=1) / len(g) ** .5:.3f})", flush=True)
+def shape(name, w):
+    edge = abs(np.arange(w) - w // 2) / (w // 2)
+    return {"flat": 1 + 0 * edge, "rising": 1 + edge, "falling": 2 - edge}[name]
+
+
+def duel(name, a, b, n, rng):
+    """Shorter memory a against longer b: mean payoff to a, and the share of games with K = 0..5 cycles per P."""
+    g, waves, half = [], [], 20 * (a + b)
+    for x, y, sign in ((a, b, 1), (b, a, -1)):
+        u0, v0 = rng.choice([-1, 1], (2, n, b))
+        u, v = run(np.tile(shape(name, x), (n, 1)), np.tile(shape(name, y), (n, 1)), u0, v0, 2 * half)
+        u, v = u[:, -half:], v[:, -half:]
+        g.append(sign * (u * v).mean(1))
+        waves.append((u[:, 1:] != u[:, :-1]).sum(1) / half * (a + b + 2) / 2)
+    g, waves = np.concatenate(g), np.rint(np.concatenate(waves)).astype(int)
+    share = " ".join(f"{x:.0%}" for x in np.bincount(waves, minlength=4)[1:4] / len(waves))
+    print(f"  {name:8s} {a} vs {b} (ratio {(b + 1) / (a + 1):.2f}): shorter memory wins {(g > 0).mean():.1%}, mean {g.mean():+.3f} "
+          f"(s.e. {g.std(ddof=1) / len(g) ** .5:.3f}), games with 1, 2, 3 cycles: {share}", flush=True)
+    return g.mean()
+
+
+def circle(rng):
+    return {s: [duel(s, a, b, 200, rng) for a, b in ((41, 65), (65, 111), (41, 111))] for s in ("flat", "rising", "falling")}
+
+
+def scan(rng):
+    return [duel("flat", 41, b, 100, rng) for b in (49, 61, 71, 79, 87, 91, 95, 105, 121, 129, 137, 151, 167)]
+
+
+def triples(rng):
+    out = []
+    for a, b, c in ((101, 165, 271), (101, 145, 209), (101, 183, 331), (151, 251, 401)):
+        m = [duel("flat", x, y, 150, rng) for x, y in ((a, b), (b, c), (a, c))]
+        out.append(m[0] > 0 and m[1] > 0 and m[2] < 0)
+        print(f"  {a}, {b}, {c}: {'circle' if out[-1] else 'no circle'}", flush=True)
     return out
 
 
 if __name__ == "__main__":
     rng = np.random.default_rng(20261223)
-    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows, "5": fresh, "5x3": fresh_long, "6": circle}
+    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows, "5": fresh, "5x3": fresh_long, "6": circle, "7": scan, "8": triples}
     for p in sys.argv[1:] or parts:
         setup(3 if "x3" in p else 1)
         if p[0] == "5":

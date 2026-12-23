@@ -52,3 +52,16 @@ Last test of the rounding explanation: the same sizes times three (645 and 285, 
 Last run: 2.9% (138 windows), the stable class 99.6%. **Held.**
 
 A different question, written before its run. Give *both* players a rising window (weight 1 at the centre, 2 at the ends), or both a falling one (2 at the centre, 1 at the ends). Flat windows sit exactly on the border k(h) = k(0). Off the border the circle 41 > 65 > 111 > 41 should break: with rising windows the longer memory wins all three matches on average, with falling windows the shorter one does.
+
+# Fifth addendum: which triples form a circle (2026-12-23)
+
+Result of the fourth: with falling windows the circle broke as predicted. With rising windows it did **not** break (**failed**); it became clearer. Being on the border is not the cause.
+
+An exploratory scan (memory 41 against 18 longer ones, 200 games each) then showed: with flat windows the longer memory wins on average only when the ratio (W1+1)/(W2+1) is between about 2.25 and 3. The upper end is exact for the wave with two cycles, whose payoff to the longer memory is (3 − ratio)/(1 + ratio). The lower end is measured: below it most random starts fall into the wave with one cycle, which favours the shorter memory.
+
+So a < b < c should form a circle when b/a and c/b are below 2.25 and c/a is between 2.25 and 3. Prediction for flat windows of lengths not used before, by the sign of the mean payoff:
+
+- 101, 165, 271 (ratios 1.63, 1.64, 2.67): circle.
+- 101, 145, 209 (1.43, 1.44, 2.06): no circle, the shorter memory wins all three.
+- 101, 183, 331 (1.80, 1.80, 3.25): no circle, the shorter memory wins all three.
+- 151, 251, 401 (1.66, 1.60, 2.64): circle.
