@@ -9,3 +9,5 @@ The [window-memory study](../window-memory/) shows a longer memory beating a sho
 **Result.** Exact orbits exist up to b = 23. None of the tested form exists for any b from 24 to 40, although the response is still negative (−0.10).
 
 A negative response is not enough. The simple rule treats the wave as a sine; the actual moves form a square wave, and its higher harmonics matter. This does not show that existing theory fails, only that its simplest version does.
+
+**Later finding.** [window-shape-rule](../window-shape-rule/) explains the gap. P = 154 is not divisible by 4, so this wave cannot be evenly spaced. For 111 and 43, where it can, the wave exists up to edge 33, close to the sign rule. But it withstands small shifts only up to about edge 18. The sign rule describes existence at best, not survival.

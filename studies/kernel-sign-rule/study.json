@@ -18,6 +18,6 @@
     "Claude (prediction and test)"
   ],
   "needs": [
-    "A rule that predicts the boundary between 23 and 24"
+    "Nothing planned; window-shape-rule replaces it"
   ]
 }

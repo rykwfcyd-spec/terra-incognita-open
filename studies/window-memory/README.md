@@ -42,7 +42,7 @@ For K = 1 the shorter window wins. For 111 against 41, K = 2 gives +14/154 ≈ +
 ## What the statement does not say
 
 - Other orbits exist. For small windows an audit found reversed orbits with other periods.
-- It does not explain why random starts mostly reach the K = 2 orbit for 111 against 41. That part is numerical.
+- It does not explain why random starts mostly reach the K = 2 orbit for 111 against 41. That part is numerical. [window-shape-rule](../window-shape-rule/) explains when the wave is stable and which lengths form a circle.
 - The circle is about averages over random starts, not about every game.
 
 ## Prior work

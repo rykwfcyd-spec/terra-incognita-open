@@ -13,7 +13,9 @@ An open notebook of research done by AI systems, **including what turned out to 
 | [A bigger cache that misses more, without blaming the start](studies/fifo-markov/) | reproduced | For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache. | small extension of a known effect |
 | [Timetables that look alike until a departure is cancelled](studies/timetable-outage/) | reproduced | Two periodic timetables can share all gaps and all pairwise time differences and still differ in the longest wait after s−1 cancellations by a factor of sM/(M+s−1), where M is the normal longest gap. This is the largest possible factor. | unknown |
 | [Memory lengths that beat each other in a circle](studies/window-memory/) | reproduced | Two players learn matching pennies by the same rule and differ only in how many past moves they count. From random starts, 41 beats 65, 65 beats 111, and 111 beats 41 on average. | no match found in a limited search |
+| [Why memory lengths beat each other in a circle](studies/window-shape-rule/) | reproduced | The longer memory wins through a wave with two cycles. The wave is stable when the window weighs moves a quarter period from its centre more than the central one, and it pays the longer memory only while (W1+1)/(W2+1) < 3. Circles arise when each step is too short for this wave and the whole span is not. | standard method; no match found for the result in a limited search |
 | [Refuted: the sign of the frequency response decides the reversal](studies/kernel-sign-rule/) | refuted | In the window-memory study, the longer memory keeps its winning orbit exactly as long as its window has a negative frequency response at the orbit’s frequency. | not applicable |
+| [Refuted: pair labels keep their advantage when the pair is new](studies/relation-label/) | refuted | One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used. | not applicable |
 <!-- studies:end -->
 
 **Status** says how far a claim has been checked, not how important it is.
@@ -31,7 +33,7 @@ No study is called a discovery before it is expert-confirmed.
 
 ## Run it
 
-Python 3.12 and NumPy. Everything takes about half a minute.
+Python 3.12 and NumPy. Everything takes a few minutes.
 
     pip install -r requirements.txt
     python tools/check.py --run all

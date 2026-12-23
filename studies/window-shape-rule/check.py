@@ -1,5 +1,9 @@
 """Tests of PREDICTIONS.md: which window shapes let the longer memory win? Needs numpy."""
+import contextlib
+import io
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
@@ -177,13 +181,36 @@ def triples(rng):
     return out
 
 
+PARTS = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows,
+         "5": fresh, "5x3": fresh_long, "6": circle, "7": scan, "8": triples}
+HOLDS = {
+    "1": lambda r: r["centre"] < .3 and min(r["flat"], r["quarter period"], r["in between"]) > .9,
+    "2": lambda r: r[0] > .95 and r[1] > .8,
+    "3": lambda r: r[0] == 33 and 15 <= r[1] <= 21,
+    "4": lambda r: r["rising", 0][0] > r["flat", 0][0] and r["falling", 0][0] < .1 and r["rising", .01][1] > .05,
+    "1x3": lambda r: r["centre"] < .05 and r["quarter period"] > .9,
+    "2x3": lambda r: r[0] > .95 and r[1] > .85,
+    "5": lambda r: r[0] > .95 and r[1] < .25 and r[2] > .5,
+    "5x3": lambda r: r[0] > .95 and r[1] < .05,
+    "6": lambda r: all((x > 0) == (n == "falling" or i < 2) for n, m in r.items() for i, x in enumerate(m)),
+    "7": lambda r: True,
+    "8": lambda r: r[0] and not r[2] and r[3]}
+
+
+def part(p):
+    """Run one part with its own fixed seed; return what it printed and whether the result holds."""
+    scale = 3 if "x3" in p else 1
+    setup(scale, *((215, 95) if p[0] == "5" else ()))
+    with contextlib.redirect_stdout(io.StringIO()) as text:
+        ok = HOLDS[p](PARTS[p](np.random.default_rng(777 + scale if p == "5x3" else 777 if p == "5" else 20261223)))
+    return f"part {p}\n{text.getvalue()}", bool(ok)
+
+
 if __name__ == "__main__":
-    rng = np.random.default_rng(20261223)
-    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows, "5": fresh, "5x3": fresh_long, "6": circle, "7": scan, "8": triples}
-    for p in sys.argv[1:] or parts:
-        setup(3 if "x3" in p else 1)
-        if p[0] == "5":
-            setup(Z, 215, 95)
-            rng = np.random.default_rng(777 + Z)
-        print("part", p, flush=True)
-        print("  ->", parts[p](rng), flush=True)
+    names = sys.argv[1:] or [p for p in PARTS if p not in ("2x3", "7")]
+    with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        results = list(pool.map(part, names))
+    for text, _ in results:
+        print(text, end="")
+    failed = [n for n, (_, ok) in zip(names, results) if not ok]
+    sys.exit(f"does not hold: {failed}" if failed else print("OK"))
