@@ -25,3 +25,5 @@ This was a fault in the design, not in the solvers.
 **Decision.** The rule above is applied to the three new runs alone. The first three are reported as void, with their results. Level B follows only under the same conditions.
 
 **Guess.** Having seen the void runs: at least 2 of 3 with probability 90%.
+
+**One more difference, found before the repeats started (2026-12-24).** The void runs were also given this study's name, `invented-marks`, as a case label, which is a hint. The repeats get the label `box-sorting`.
