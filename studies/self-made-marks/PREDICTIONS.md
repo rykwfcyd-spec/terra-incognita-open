@@ -35,3 +35,7 @@ New question: these 8-vertex pairs are hidden from blind marks with 2 values for
 
 Prediction: 6. Looking separates every such pair on 8 vertices.
 Decision by exact linear algebra on all possible histories, not by simulation.
+
+# Closing note (2026-12-23)
+
+Prediction 6 was not tested. The study ends without it.

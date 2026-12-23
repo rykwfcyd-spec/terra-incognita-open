@@ -1,0 +1,26 @@
+{
+  "title_en": "Marks made while looking see what blind marks cannot",
+  "title_ja": "見ながら付けた印は、見ずに付けた印では分からない違いを見分ける",
+  "status": "reproduced",
+  "novelty": "probably close to known work on exploring nameless graphs",
+  "claim_en": "To tell a ladder of m rungs from its twisted version, random marks chosen without looking need about m values or exponentially many markings. Ten mark values, placed while looking, were enough for every tested length.",
+  "claim_ja": "はしご型の配線とねじった配線を見分けるには、見ずに付ける印だと、長さに応じた種類か急増する回数が要る。見ながら付ければ、試した全ての長さで10種類で足りた。",
+  "refuted_if": "An enumeration gives a distance above (1 − 1/c)^m for uniform blind marks, or the walking procedure fails in more than 5% of trials for some tested length.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1401.6335",
+    "https://arxiv.org/abs/1609.00284"
+  ],
+  "weaknesses": [
+    "The procedure was designed by an AI that knew the structure; nothing was invented by the observer.",
+    "Tested for one pair of networks, up to 48 rungs.",
+    "Point 5 of the predictions is not reproducible here and point 6 was not tested.",
+    "The literature on exploring graphs with pebbles was not read closely."
+  ],
+  "ai": [
+    "Claude (question, derivation, code)"
+  ],
+  "needs": [
+    "Whether an agent that is not told the structure can find a useful way to mark",
+    "A comparison with known results on pebbles in nameless graphs"
+  ]
+}
