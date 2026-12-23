@@ -20,7 +20,7 @@ All three runs sorted the six boxes correctly on the first answer. **They do not
 
 This was a fault in the design, not in the solvers.
 
-**Repeat.** Three new runs of level A on fresh devices, with the same text, model and time limit. Two differences: the first line of the report must be a fixed sentence that says nothing about the task, with the details below it, and the runs start only when none of the last five results of that worker comes from this experiment or from this project. The text actually sent to each solver is checked afterwards; a run that was shown anything about the task is void.
+**Repeat.** Three new runs of level A on fresh devices, with the same text, model and time limit. Two differences: the first line of the report must be a fixed sentence that says nothing about the task, with the details below it, and the first of them starts only when none of the last five results of that worker comes from this experiment or from this project. Later ones may see the title and the fixed sentence of an earlier repeat, nothing else. The text actually sent to each solver is checked afterwards; a run that was shown anything about the task is void.
 
 **Decision.** The rule above is applied to the three new runs alone. The first three are reported as void, with their results. Level B follows only under the same conditions.
 
