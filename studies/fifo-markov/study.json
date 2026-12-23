@@ -12,12 +12,12 @@
   "weaknesses": [
     "The effect itself is known since 1969 (Belady’s anomaly).",
     "The chain was found by search and says nothing about how common the effect is.",
-    "1% uniform noise removes it.",
-    "The script starts from an empty cache; independence of the start was checked separately."
+    "1% uniform noise removes it."
   ],
   "ai": [
     "Claude (question, search, code)",
-    "Gemini and a local model via Hermes (independent recomputation)"
+    "Gemini and a local model via Hermes (independent recomputation)",
+    "local model via Hermes (second chain)"
   ],
   "needs": [
     "Whether the ratio is unbounded when the start does not matter",
