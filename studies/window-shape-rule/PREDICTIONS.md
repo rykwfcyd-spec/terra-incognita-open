@@ -1,0 +1,27 @@
+# Predictions, written before any of these runs (2026-12-23)
+
+Setting as in `window-memory`, but player 1 weights the last W1 moves with a symmetric window k (offset 0 is its centre). Player 2 keeps a flat window W2. P = W1 + W2 + 2, h = P/4.
+
+## Derivation
+
+The winning wave of the longer window has four sign changes per P, spaced h apart. Shift the n-th sign change by a small time d(n). Player 2 passes the shift on unchanged, because no second sign change lies in its half-window. Player 1's weighted sum crosses zero with slope proportional to a = 2k(h) − k(0), and the shift it returns gives
+
+    a·d(n) = k(h)·[d(n−1) + d(n−3)] − k(0)·d(n−2).
+
+The characteristic polynomial is (z − 1)·(a z² + (a − k(h)) z + k(h)). The product of the last two roots is k(h)/a. So, given a > 0:
+
+- k(h) > k(0): shifts die out. The wave is stable.
+- k(h) = k(0): shifts neither grow nor die (a flat window).
+- k(h) < k(0): shifts grow. The wave is unstable although it exists while 2k(h) > k(0).
+
+Only the weights at the centre and at distance h matter near the wave.
+
+## Predictions
+
+1. **Local bumps.** W1 = 111, W2 = 43, h = 39. Raise 13 weights by 30%: (a) around the centre, (b) around both ±39, (c) around both ±19. After small shifts of the sign changes, (a) loses the wave in at least 90% of trials, (b) and (c) keep it in at least 90%.
+2. **Random windows.** For random smooth symmetric positive windows with |k(h)/k(0) − 1| > 0.1 the rule "the filtered wave keeps one sign per half-wave, and k(h) > k(0)" predicts whether the wave survives, with at least 90% correct in each of the two classes.
+3. **Trapezoids.** Survival after shifts ends near edge b = (W1+1)/2 − h = 17, while the undisturbed wave exists up to b = 33 when P is divisible by 4. The boundary 23 reported in `kernel-sign-rule` is then an effect of P = 154 not being divisible by 4.
+4. **Random starts.** With a window rising linearly from 1 at the centre to 2 at the ends, 111 beats 43 from random starts more often than with a flat window. With the reverse (2 at the centre, 1 at the ends) it wins in less than 10% of games.
+5. **Noise.** With 1% random moves, the rising window keeps a mean payoff above +0.05.
+
+Any failure is reported as such.
