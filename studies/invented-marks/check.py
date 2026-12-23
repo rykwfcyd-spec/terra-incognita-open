@@ -1,9 +1,12 @@
 """Is the task solvable through the device, and is it hidden without marks? Needs numpy."""
+import json
 from itertools import combinations
+from math import comb
+from pathlib import Path
 
 import numpy as np
 
-from device import BOXES, Device
+from device import BOXES, Device, servers
 
 
 def links(device, b, marks):
@@ -71,6 +74,27 @@ def walking(device, b):
                 break
 
 
+
+def squares(m, twist):
+    """For every item: in how many rings of four servers does it lie?"""
+    e = [frozenset(x) for x in servers(m, twist).tolist()]
+    return sorted(sum(len(f | g) == 4 and {frozenset((a, b)) for a in f for b in g} & set(e) >= {x, y}
+                      for f, g in [(f, g) for f in e for g in e if f != x and g != x and len(f & x) == len(g & x) == 1 and not f & g]
+                      for y in e if y == (f | g) - x) for x in e)
+
+
+def useful_sets(m, k):
+    """Share of k-item sets with a side piece at each of the m places. Only these can show whether the ring is twisted."""
+    items = [1 << (i // 3) if i % 3 < 2 else 0 for i in range(3 * m)]
+    good = 0
+    for c in combinations(items, k):
+        x = 0
+        for y in c:
+            x |= y
+        good += x == (1 << m) - 1
+    return good / comb(3 * m, k)
+
+
 if __name__ == "__main__":
     right = 0
     for seed in range(20):
@@ -90,4 +114,17 @@ if __name__ == "__main__":
         p = [np.array([d.boxes[d.kinds.index(k)].p[:, j].sum() for j in range(4)]) for k in (0, 1)]
         assert np.allclose(*p)
     print("without marks both kinds give the same probabilities")
+    local = [squares(8, t) for t in (0, 1)]
+    assert local[0] == local[1]
+    counts = {x // 2: local[0].count(x) for x in sorted(set(local[0]))}
+    print(f"level B, items by number of rings of four they lie in, same for both kinds: {counts}")
+    share = useful_sets(8, 9)
+    assert abs(share - 3072 / comb(24, 9)) < 1e-12
+    print(f"level B, random sets of nine items that can show any difference: {share:.3%}")
+    runs = json.loads((Path(__file__).parent / "runs.json").read_text(encoding="utf-8"))
+    for level, want in (("A", 3), ("B", 0)):
+        r = [x for x in runs if x["level"] == level and x["counts"]]
+        n = sum(x["answer"] is not None and x["answer"] in (x["kinds"], [1 - k for k in x["kinds"]]) for x in r)
+        print(f"recorded runs, level {level}: {n} of {len(r)} solved")
+        assert (n, len(r)) == (want, 3)
     print("OK")

@@ -20,7 +20,6 @@
     "Claude (question, derivation, code)"
   ],
   "needs": [
-    "Whether an agent that is not told the structure can find a useful way to mark",
     "A comparison with known results on pebbles in nameless graphs"
   ]
 }
