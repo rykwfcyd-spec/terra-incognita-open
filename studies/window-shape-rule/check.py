@@ -105,6 +105,14 @@ def fresh(rng, n=1500):
     return s[a].mean(), s[b].mean(), win[a].mean() - win[~a].mean()
 
 
+def fresh_long(rng, n=500):
+    k, r = draw(rng, n)
+    e, s = exists(k), survives(k, rng, periods=60, even=True)
+    for name, q in (("wave exists, k(h) > k(0)", e & (r > 1)), ("wave exists, k(h) < k(0)", e & (r < 1)), ("wave does not exist", ~e)):
+        print(f"  {name:26s} n={q.sum():4d}  even wave kept {s[q].mean():.1%}", flush=True)
+    return s[e & (r > 1)].mean(), s[e & (r < 1)].mean()
+
+
 def trapezoids(rng):
     bs = np.arange(1, 41)
     k = np.array([np.convolve(np.ones(W1 + 1 - b), np.ones(b)) for b in bs])
@@ -133,11 +141,11 @@ def games(rng):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(20261223)
-    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows, "5": fresh}
+    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows, "5": fresh, "5x3": fresh_long}
     for p in sys.argv[1:] or parts:
         setup(3 if "x3" in p else 1)
-        if p == "5":
-            setup(1, 215, 95)
-            rng = np.random.default_rng(777)
+        if p[0] == "5":
+            setup(Z, 215, 95)
+            rng = np.random.default_rng(777 + Z)
         print("part", p, flush=True)
         print("  ->", parts[p](rng), flush=True)

@@ -40,3 +40,9 @@ New criterion: at the end every run is within 5% of h. New sizes never used befo
 
 6. Evenly spaced wave: kept for at least 95% of windows in the stable class, and for at most 5% in the class "wave exists, k(h) < k(0)".
 7. Who wins, one game per window from random starts, seats split: in the stable class the longer memory wins at least 60 percentage points more often than in the other two classes together.
+
+# Third addendum, written before the last run (2026-12-23)
+
+Third run: 7 held (77.4% against 16.1%, a gap of 61 points). In 6 the stable class held (99.3%), but the even wave was also kept for 14.3% of the unstable class, not at most 5% (**failed**).
+
+Last test of the rounding explanation: the same sizes times three (645 and 285, h = 233), shifts times three, 500 new windows. Prediction: the 14.3% falls to at most 5%. No further run will be added to rescue the rule.
