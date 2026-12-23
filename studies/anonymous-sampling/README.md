@@ -22,4 +22,4 @@ If some rung has both servers up or both down, the crossing can be moved to that
 
 The model reduces to a two-state Potts model on strips with ordinary and twisted ends, which is known ([Chang and Shrock](https://arxiv.org/abs/0907.0925)). [Spinoza and West](https://arxiv.org/abs/1609.00284) treat reconstruction from small subgraphs, which keep more information. Nothing here claims a new physical principle.
 
-The open question we find most interesting: a label placed on two services makes the networks distinguishable from samples of two services, but it was designed by someone who knew the answer. Can an agent invent such a label without knowing it?
+The open question we find most interesting: a label placed on two services makes the networks distinguishable from samples of two services, but it was designed by someone who knew the answer. Can an agent invent such a label without knowing it? [self-made-marks](../self-made-marks/) takes a first step but does not answer this.
