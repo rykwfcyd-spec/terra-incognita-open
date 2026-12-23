@@ -12,7 +12,7 @@
     "https://arxiv.org/abs/2207.13615"
   ],
   "weaknesses": [
-    "Four of the recorded thresholds or predictions failed; see the table.",
+    "Six of the 16 recorded predictions missed, one of them only partly; see the table.",
     "Which wave a random start reaches is measured, not derived; the lower limit of the ratio (about 2.1 to 2.25) drifts with length.",
     "The stability rule is about small shifts of an evenly spaced wave. Unevenly spaced waves can survive where it does not.",
     "Linearising switching times is a standard method. Experts may find the result routine.",
