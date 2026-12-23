@@ -13,3 +13,15 @@
 **Guess.** Level A: 2 of 3 or more with probability 40%. Level B, if reached: at most 1 of 3.
 
 **What it cannot show.** Giving things names is an old idea that any language model has read about. Success at level A means the model saw by itself that marks could be used this way, not that it invented the idea. Failure would say something about this model only. The word "mark" in the interface is itself a hint.
+
+## Change after the first three runs, written before any repeat (2026-12-23)
+
+All three runs sorted the six boxes correctly on the first answer. **They do not count.** The installation adds the opening 200 characters of the last five results of the same worker to every new job. Runs 2 and 3 were therefore shown the answer format and part of the method of the earlier runs, including the use of marks to tell items apart. In its reasoning, run 2 notes the earlier answer and decides to ignore it; whether it was influenced cannot be known. Run 1 saw no earlier run, but it did see one line from another study here that speaks of labels, relations and graphs. The logs show no other shortcut: the solvers used only the device and their own files.
+
+This was a fault in the design, not in the solvers.
+
+**Repeat.** Three new runs of level A on fresh devices, with the same text, model and time limit. Two differences: the first line of the report must be a fixed sentence that says nothing about the task, with the details below it, and the runs start only when none of the last five results of that worker comes from this experiment or from this project. The text actually sent to each solver is checked afterwards; a run that was shown anything about the task is void.
+
+**Decision.** The rule above is applied to the three new runs alone. The first three are reported as void, with their results. Level B follows only under the same conditions.
+
+**Guess.** Having seen the void runs: at least 2 of 3 with probability 90%.
