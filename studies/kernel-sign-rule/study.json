@@ -1,0 +1,23 @@
+{
+  "title_en": "Refuted: the sign of the frequency response decides the reversal",
+  "title_ja": "反証：周波数応答の符号だけで逆転が決まる",
+  "status": "refuted",
+  "novelty": "not applicable",
+  "claim_en": "In the window-memory study, the longer memory keeps its winning orbit exactly as long as its window has a negative frequency response at the orbit’s frequency.",
+  "claim_ja": "記憶の長い側が勝つ軌道は、窓の周波数応答がその周波数で負である限り残る、という予測。",
+  "refuted_if": "For windows 111 and 41 with a trapezoid of edge b, no such orbit exists for some b ≤ 34. This happened: none was found from b = 24 on.",
+  "closest_prior": [
+    "https://en.wikipedia.org/wiki/Describing_function"
+  ],
+  "weaknesses": [
+    "The search covers orbits with runs (i, j, h−i, h−j), not every sequence.",
+    "An exact analysis of square waves may still explain the boundary."
+  ],
+  "ai": [
+    "Gemini (suggested the idea)",
+    "Claude (prediction and test)"
+  ],
+  "needs": [
+    "A rule that predicts the boundary between 23 and 24"
+  ]
+}

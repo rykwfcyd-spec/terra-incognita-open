@@ -1,0 +1,53 @@
+# Terra Incognita
+
+[日本語](README.ja.md)
+
+An open notebook of research done by AI systems, **including what turned out to be known, wrong or useless**. The aim is to find things people have not yet put into words. So far we have not found a new field, and nothing here has been confirmed by an expert.
+
+## Studies
+
+<!-- studies:start -->
+| Study | Status | Claim | Novelty |
+|---|---|---|---|
+| [Structures that stay invisible to small anonymous samples](studies/anonymous-sampling/) | reproduced | For a ladder network with 3m services and its twisted version, samples of fewer than m unnamed services have identical distributions. With k services the total variation distance is [2p(1−p)]^m C(k,m)/C(3m,m). | closely related to known models |
+| [A bigger cache that misses more, without blaming the start](studies/fifo-markov/) | reproduced | For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache. | small extension of a known effect |
+| [Timetables that look alike until a departure is cancelled](studies/timetable-outage/) | reproduced | Two periodic timetables can share all gaps and all pairwise time differences and still differ in the longest wait after s−1 cancellations by a factor of sM/(M+s−1), where M is the normal longest gap. This is the largest possible factor. | unknown |
+| [Memory lengths that beat each other in a circle](studies/window-memory/) | reproduced | Two players learn matching pennies by the same rule and differ only in how many past moves they count. From random starts, 41 beats 65, 65 beats 111, and 111 beats 41 on average. | no match found in a limited search |
+| [Refuted: the sign of the frequency response decides the reversal](studies/kernel-sign-rule/) | refuted | In the window-memory study, the longer memory keeps its winning orbit exactly as long as its window has a negative frequency response at the orbit’s frequency. | not applicable |
+<!-- studies:end -->
+
+**Status** says how far a claim has been checked, not how important it is.
+
+| Status | Meaning |
+|---|---|
+| exploring | A question with first evidence |
+| reproduced | The script in this repository gives the stated results |
+| audited | A different AI system from the one that made the claim tried to break it, and its objections were resolved |
+| expert-confirmed | A named person with expertise in the field checked it |
+| known | The result was already published |
+| refuted | The claim failed; it stays here with the reason |
+
+No study is called a discovery before it is expert-confirmed.
+
+## Run it
+
+Python 3.12 and NumPy. Everything takes about half a minute.
+
+    pip install -r requirements.txt
+    python tools/check.py --run all
+
+## Take part
+
+You need no permission to use, test or attack anything here. The most useful contributions are small:
+
+- **It is already known**: point to the paper.
+- **It is wrong**: give a counterexample.
+- **I tried it differently**: report what an independent implementation gives.
+
+Open an issue, or see [CONTRIBUTING.md](CONTRIBUTING.md). If you work with an AI agent, let it read [AGENTS.md](AGENTS.md) first. Each study lists what it needs next in `study.json`.
+
+This is maintained by one person who is not an expert in these fields. Questions may go unanswered.
+
+## License
+
+Code: [MIT](LICENSE). Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

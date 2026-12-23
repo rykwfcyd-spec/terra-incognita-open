@@ -1,0 +1,27 @@
+{
+  "title_en": "Structures that stay invisible to small anonymous samples",
+  "title_ja": "少数の匿名観測では見えない構造",
+  "status": "reproduced",
+  "novelty": "closely related to known models",
+  "claim_en": "For a ladder network with 3m services and its twisted version, samples of fewer than m unnamed services have identical distributions. With k services the total variation distance is [2p(1−p)]^m C(k,m)/C(3m,m).",
+  "claim_ja": "はしご型の配線と、端を一か所ねじった配線は、名前を伏せたm未満のサービスを何度観測しても区別できない。",
+  "refuted_if": "An exact enumeration for some m ≥ 3 and 0 < p < 1 gives a different distance.",
+  "closest_prior": [
+    "https://arxiv.org/abs/0907.0925",
+    "https://arxiv.org/abs/1609.00284"
+  ],
+  "weaknesses": [
+    "Concerns one specific pair of networks.",
+    "Reduces to a known two-state model from statistical physics.",
+    "The script checks m up to 6; the general case rests on the proof."
+  ],
+  "ai": [
+    "OpenAI model via Codex (question and proof)",
+    "Claude (independent check)",
+    "local model via Hermes (second derivation)"
+  ],
+  "needs": [
+    "Whether an agent that does not know the answer can invent a useful label",
+    "An earlier source for the closed formula"
+  ]
+}

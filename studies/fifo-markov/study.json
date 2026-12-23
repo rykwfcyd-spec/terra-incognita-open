@@ -1,0 +1,26 @@
+{
+  "title_en": "A bigger cache that misses more, without blaming the start",
+  "title_ja": "大きくすると失敗が増えるキャッシュ",
+  "status": "reproduced",
+  "novelty": "small extension of a known effect",
+  "claim_en": "For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache.",
+  "claim_ja": "直前の要求だけで次が決まる要求列でも、FIFOキャッシュを4から5に増やすと、長期の失敗率が41.19%から46.23%に増える例がある。",
+  "refuted_if": "The exact stationary miss rates of the listed chain differ from the stated fractions.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1003.1336"
+  ],
+  "weaknesses": [
+    "The effect itself is known since 1969 (Belady’s anomaly).",
+    "The chain was found by search and says nothing about how common the effect is.",
+    "1% uniform noise removes it.",
+    "The script starts from an empty cache; independence of the start was checked separately."
+  ],
+  "ai": [
+    "Claude (question, search, code)",
+    "Gemini and a local model via Hermes (independent recomputation)"
+  ],
+  "needs": [
+    "Whether the ratio is unbounded when the start does not matter",
+    "Earlier work on Markov request streams"
+  ]
+}
