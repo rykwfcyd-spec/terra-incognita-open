@@ -5,9 +5,9 @@ import numpy as np
 
 
 
-def setup(scale):
+def setup(scale, w1=111, w2=43):
     global Z, W1, W2, P, D, H, C, OFF, PAY
-    Z, W1, W2 = scale, 111 * scale, 43 * scale
+    Z, W1, W2 = scale, w1 * scale, w2 * scale
     P, D, H, C = W1 + W2 + 2, (W2 + 1) // 2, (W1 + W2 + 2) // 4, W1 // 2
     OFF, PAY = np.arange(W1) - C, (4 * (W2 + 1) - P) / P
 
@@ -37,7 +37,7 @@ def exists(k):
     return (np.sign(-x) == u).all(1)
 
 
-def survives(k, rng, periods=150):
+def survives(k, rng, periods=150, even=False):
     """Start from the wave with every sign change moved by up to +-2 (times the scale); is it still there at the end?"""
     trials, blocks, shift = len(k), 12, 2 * Z
     u = np.empty((trials, H * blocks), int)
@@ -48,7 +48,11 @@ def survives(k, rng, periods=150):
     u, v = run(k, np.ones((trials, W2)), u[:, D:], v, periods * P, rng)
     u, v = u[:, -20 * P:], v[:, -20 * P:]
     changes = (u[:, 1:] != u[:, :-1]).sum(1)
-    return (abs((u * v).mean(1) - PAY) < .02) & (abs(changes - 80) <= 2)
+    kept = (abs((u * v).mean(1) - PAY) < .02) & (abs(changes - 80) <= 2)
+    if not even:
+        return kept
+    runs = [np.diff(np.flatnonzero(np.diff(x))) for x in u]
+    return kept & np.array([len(r) > 0 and abs(r - H).max() <= .05 * H for r in runs])
 
 
 def flat(trials):
@@ -66,19 +70,39 @@ def bumps(rng):
     return out
 
 
-def random_windows(rng, n=1500):
+def draw(rng, n):
     s, q = rng.choice([4, 8, 16], n) * Z, 60 * Z
     z = np.array([np.convolve(rng.normal(size=W1 + 2 * q), np.exp(-(np.arange(-q, q + 1) / w) ** 2 / 2), "same")[q:-q] for w in s])
     z = z + z[:, ::-1]
     k = np.exp(rng.uniform(.1, .6, (n, 1)) * z / z.std(1, keepdims=True))
     r = k[:, C + H] / k[:, C]
-    k, r = k[abs(r - 1) > .1], r[abs(r - 1) > .1]
+    return k[abs(r - 1) > .1], r[abs(r - 1) > .1]
+
+
+def random_windows(rng, n=1500):
+    k, r = draw(rng, n)
     e, s = exists(k), survives(k, rng)
     print(f"  {n} windows drawn, {len(r)} outside the excluded band")
     for name, m in (("wave exists, k(h) > k(0)", e & (r > 1)), ("wave exists, k(h) < k(0)", e & (r < 1)), ("wave does not exist", ~e)):
         print(f"  {name:26s} n={m.sum():4d}  survives {s[m].mean() if m.any() else float('nan'):.1%}", flush=True)
     rule = e & (r > 1)
     return s[rule].mean(), 1 - s[~rule].mean()
+
+
+def fresh(rng, n=1500):
+    k, r = draw(rng, n)
+    e, s = exists(k), survives(k, rng, even=True)
+    m, half = len(k), len(k) // 2
+    win = []
+    for q, seat in ((k[:half], 0), (k[half:], 1)):
+        pair, (u0, v0) = (q, np.ones((len(q), W2))), rng.choice([-1, 1], (2, len(q), W1))
+        u, v = run(*(pair[::-1] if seat else pair), u0, v0, 40 * P)
+        win.append(((u[:, -20 * P:] * v[:, -20 * P:]).mean(1) * (-1 if seat else 1)) > 0)
+    win = np.concatenate(win)
+    a, b, c = e & (r > 1), e & (r < 1), ~e
+    for name, q in (("wave exists, k(h) > k(0)", a), ("wave exists, k(h) < k(0)", b), ("wave does not exist", c)):
+        print(f"  {name:26s} n={q.sum():4d}  even wave kept {s[q].mean():.1%}  longer memory wins from random starts {win[q].mean():.1%}", flush=True)
+    return s[a].mean(), s[b].mean(), win[a].mean() - win[~a].mean()
 
 
 def trapezoids(rng):
@@ -109,8 +133,11 @@ def games(rng):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(20261223)
-    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows}
+    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows, "5": fresh}
     for p in sys.argv[1:] or parts:
         setup(3 if "x3" in p else 1)
+        if p == "5":
+            setup(1, 215, 95)
+            rng = np.random.default_rng(777)
         print("part", p, flush=True)
         print("  ->", parts[p](rng), flush=True)

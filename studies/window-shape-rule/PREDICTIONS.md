@@ -31,3 +31,12 @@ Any failure is reported as such.
 First run: predictions 3, 4 and 5 held. In 1, the centre bump lost the wave in 85% of trials, not 90%. In 2, the stable class was 100% correct (685 windows), the other class 86.4%, not 90%. **Predictions 1 and 2 therefore failed as written.**
 
 New explanation, formed after seeing this: moves happen at whole time steps, so small shifts can be rounded away before they grow. If so, windows three times longer (W1 = 333, W2 = 129, h = 116, shapes and shifts stretched by three) must do better with nothing else changed. Prediction: at least 95% of centre bumps lose the wave, the class "not stable" is at least 93% correct, and the stable class stays at 90% or more. If the errors stay near 14%, the explanation is wrong.
+
+# Second addendum, written before the third run (2026-12-23)
+
+Second run: centre bumps lost the wave in 99% of trials (held), the stable class was 99.6% correct (held), the class "not stable" 91.1%, not 93% (**failed**). Looking at the survivors: 52 of 54 no longer had equal spacing. They had settled into other waves with four sign changes per period and the same payoff. The derivation is only about the evenly spaced wave, and the first criterion could not tell the two apart.
+
+New criterion: at the end every run is within 5% of h. New sizes never used before: W1 = 215, W2 = 95 (P = 312, h = 78), new random windows, new seed.
+
+6. Evenly spaced wave: kept for at least 95% of windows in the stable class, and for at most 5% in the class "wave exists, k(h) < k(0)".
+7. Who wins, one game per window from random starts, seats split: in the stable class the longer memory wins at least 60 percentage points more often than in the other two classes together.
