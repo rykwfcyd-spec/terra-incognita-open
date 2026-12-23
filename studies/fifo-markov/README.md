@@ -11,7 +11,9 @@ Pages 0–6, with these transitions: 0→1→2→3; 3→0 (3/5) or 4 (2/5); 4→
 | 4 | 41.19% (exact fraction in `check.py`) |
 | 5 | 440699/953250 = 46.23% |
 
-For both sizes the full set of cache states has a single closed class, so the long-run rate does not depend on the initial cache. The script verifies the exact rates and that only one closed class is reachable from an empty cache.
+For both sizes the full set of cache states has a single closed class, so the long-run rate does not depend on the initial cache. The script verifies the exact rates and the independence of the start.
+
+A second chain widens the gap: 40.11% for size 4 and 48.85% for size 5, a ratio of 1.218 instead of 1.122. It uses 3→0 (23/40) or 4 (17/40); 4→5 (9999/10000) or 6 (1/10000); 5→0 (293/400), 1 (1/100) or 2 (103/400). We do not know the largest possible ratio.
 
 ## Where it cannot happen
 

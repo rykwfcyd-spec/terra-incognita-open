@@ -1,9 +1,30 @@
 """FIFO caches: more room, more misses, for a one-step Markov request stream. Exact fractions, standard library only."""
 from fractions import Fraction as F
+from itertools import permutations
 
 ONE = F(1)
 B = {0: {1: ONE}, 1: {2: ONE}, 2: {3: ONE}, 3: {0: F(3, 5), 4: F(2, 5)}, 4: {5: F(99, 100), 6: F(1, 100)},
      5: {0: F(7, 10), 1: F(1, 30), 2: F(4, 15)}, 6: {0: ONE}}
+
+C = {**B, 3: {0: F(23, 40), 4: F(17, 40)}, 4: {5: F(9999, 10000), 6: F(1, 10000)}, 5: {0: F(293, 400), 1: F(1, 100), 2: F(103, 400)}}
+
+
+def one_class(chain, k):
+    """Can every full cache, whatever its content, get into one common set of states? Then the start does not matter."""
+    back, states = {}, [(q, c) for q in permutations(chain, k) for c in q]
+    for q, c in states:
+        for p in chain[c]:
+            back.setdefault((q if p in q else q[1:] + (p,), p), []).append((q, c))
+    s = states[0]
+    for _ in range(10**4):                   # follow one path for long, then see who can reach its end
+        s = min(((s[0] if p in s[0] else s[0][1:] + (p,), p) for p in chain[s[1]]), key=lambda x: hash((x, _)))
+    seen, todo = {s}, [s]
+    while todo:
+        for x in back.get(todo.pop(), ()):
+            if x not in seen:
+                seen.add(x)
+                todo.append(x)
+    return len(seen) == len(states)
 
 
 def miss_rate(chain, k):
@@ -89,5 +110,10 @@ if __name__ == "__main__":
     assert r4 == F(164546237666924713925854136055518144, 399495206337120258105464554826607375)
     assert r5 == F(440699, 953250)
     print(f"room 4: {float(r4):.4%} misses, room 5: {float(r5):.4%} misses (exact fractions agree)")
+    c4, c5 = miss_rate(C, 4), miss_rate(C, 5)
+    assert abs(float(c4) - .4010709) < 1e-7 and abs(float(c5) - .4884765) < 1e-7
+    print(f"second chain: {float(c4):.4%} and {float(c5):.4%}, ratio {float(c5 / c4):.5f} (first chain {float(r5 / r4):.5f})")
+    assert all(one_class(x, k) for x in (B, C) for k in (4, 5))
+    print("the initial cache does not matter for either chain and size")
     print("room 2 -> 3: potential holds on all", potential(), "states")
     print("OK")
