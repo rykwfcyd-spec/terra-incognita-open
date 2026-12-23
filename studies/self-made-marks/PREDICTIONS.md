@@ -24,3 +24,14 @@ Ladder with m rungs, N = 3m.
 ## Strongest ordinary explanation
 
 Pebbles for exploring anonymous graphs, partition functions of spin models and counts of homomorphisms probably contain most of this. The search follows after this file is committed.
+
+# Addendum, written after the first run and a first search (2026-12-23)
+
+Points 1 and 2 agreed with enumeration (2 up to m = 6). 3 held. 4 held: 40 of 40 for every size, 10 mark values, rounds growing like m^3.4. In 5 the first half **failed**: no pair up to 7 vertices is hidden from 2 values. The second half held.
+
+The search explains it. What blind marks with c values can ever reveal by pairs is the homomorphism polynomial P_c of Markström (arXiv:1401.6335), a relative of the Potts model. That paper reports the smallest different graphs with equal P_2 at 8 vertices, and with equal P_3 at 10.
+
+New question: these 8-vertex pairs are hidden from blind marks with 2 values forever. Are they also hidden from an observer who uses the same 2 values (marked, unmarked) while looking? It may mark a random unmarked object or clear a random marked one, and knows after each step how many marked objects there are and how many marked pairs are joined.
+
+Prediction: 6. Looking separates every such pair on 8 vertices.
+Decision by exact linear algebra on all possible histories, not by simulation.
