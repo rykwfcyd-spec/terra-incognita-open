@@ -24,7 +24,6 @@
   ],
   "needs": [
     "Prior work on relay feedback with moving averages",
-    "Why random starts so often reach the reversed orbit",
-    "A rule that predicts which window shapes reverse"
+    "An independent check; see window-shape-rule for the explanation so far"
   ]
 }

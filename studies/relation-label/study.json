@@ -1,0 +1,26 @@
+{
+  "title_en": "Refuted: pair labels keep their advantage when the pair is new",
+  "title_ja": "反証：二地点の関係の印は、初めての組でも役立つ",
+  "status": "refuted",
+  "novelty": "not applicable",
+  "claim_en": "One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used.",
+  "claim_ja": "二地点の「関係」に付けた印は、地点ごとの印より変化をよく予測し、その強みは過去を見ていない組でも残る、という案。",
+  "refuted_if": "With the history of the target pairs hidden, neither tested method beats the best labels per sensor. This happened in Beijing. For the road data only an upper bound was available, and no method exceeded it.",
+  "closest_prior": [
+    "https://doi.org/10.24432/C5RK5G",
+    "https://doi.org/10.24432/C52G70"
+  ],
+  "weaknesses": [
+    "The labels per sensor were chosen with the test data, which favours them.",
+    "For the roads the comparison is with an upper bound that may not be reachable, so that part is undecided.",
+    "Only two ways of predicting unseen pairs were tried.",
+    "Designed after the first result was known. No search for prior work on the follow-up."
+  ],
+  "ai": [
+    "OpenAI model via Codex (question, rules, first code)",
+    "Claude (final run, this version)"
+  ],
+  "needs": [
+    "Nothing planned. A better rule for unseen pairs would reopen it."
+  ]
+}

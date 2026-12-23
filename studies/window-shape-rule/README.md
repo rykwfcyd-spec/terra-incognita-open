@@ -1,0 +1,68 @@
+# Why memory lengths beat each other in a circle
+
+**日本語要約**：[三すくみ](../window-memory/)がなぜ起きるかを調べました。対戦は「一山の波」か「二山の波」に落ち着き、一山なら短い側、二山なら長い側が得をします。長さの比が小さいと一山、2.2前後を超えると二山になりやすく、比が3を超えると二山でも短い側が得をします。だから、比が1.6倍ずつ離れた三つの長さで三すくみが起きます。予測は[計算前に記録](PREDICTIONS.md)し、外れたものも残しています。
+
+## Setting
+
+As in [window-memory](../window-memory/): two players repeat matching pennies and answer a weighted majority of the opponent's recent moves. W1 > W2, P = W1 + W2 + 2. Player 1 uses a symmetric weight k, where k(0) is the weight at the centre of the window. Player 2 uses a flat window.
+
+## Derivation
+
+Consider the wave with two cycles per P, that is, sign changes spaced h = P/4 apart.
+
+1. **Payoff.** It pays the longer memory (3 − r)/(1 + r), with r = (W1+1)/(W2+1). This is positive only for r < 3.
+2. **Small shifts.** Let the n-th sign change come late by a small d(n). Half of player 2's window is (W2+1)/2 < h, so it contains only the central sign change, and player 2 copies the shift. Player 1's window contains sign changes at the centre and at distance ±h, but not at ±2h. Setting its weighted sum to zero gives
+
+       a·d(n) = k(h)·[d(n−1) + d(n−3)] − k(0)·d(n−2),   a = 2k(h) − k(0).
+
+3. **Stability.** The characteristic polynomial is (z − 1)(a z² + (a − k(h)) z + k(h)). The root 1 moves the whole wave in time. For a > 0 the other two lie inside the unit circle exactly when **k(h) > k(0)**.
+
+A flat window has k(h) = k(0): roots ±i, shifts neither grow nor shrink. That is why the plain wave is easily worn down by noise. A window that rises towards its ends repairs shifts; a triangular one amplifies them.
+
+The derivation treats time as continuous and shifts as small.
+
+## Tests
+
+Each prediction was committed before its run. "Kept" means the wave survived shifted sign changes.
+
+| Prediction | Result | |
+|---|---|---|
+| Extra weight at the centre destroys the wave in ≥ 90% of trials | 85% | **failed** |
+| Extra weight at ±h or in between does not | 100% kept | held |
+| Random windows, stable side ≥ 90% correct | 100% of 685 | held |
+| Random windows, other side ≥ 90% correct | 86.4% | **failed** |
+| Trapezoid windows lose it near edge 17, though the wave exists up to 33 | 18 and 33 | held |
+| Rising window wins more often, falling one < 10% | 100% and 0% (flat 87%) | held |
+| Rising window keeps its gain under 1% noise | +0.126 (flat −0.016) | held |
+| Windows three times longer: centre ≥ 95%, stable side ≥ 90% | 99%, 99.6% | held |
+| Windows three times longer: other side ≥ 93% | 91.1% | **failed** |
+| New sizes, even wave: stable side ≥ 95% kept | 99.3% of 678 | held |
+| New sizes, even wave: other side ≤ 5% kept | 14.3% of 370 | **failed** |
+| Stable side: longer memory wins ≥ 60 points more often from random starts | 77% against 16% | held |
+| New sizes three times longer: other side ≤ 5% kept | 2.9% of 138 | held |
+| Falling windows for both players break the circle | shorter wins all three | held |
+| Rising windows for both players break the circle | the circle became clearer | **failed** |
+| Four new triples: circle or not | 3 of 4 | one **failed** |
+
+The misses taught three things. Small shifts can vanish by rounding, since moves happen at whole steps; longer windows remove most of that. Many "survivors" were unevenly spaced waves with the same payoff. And the circle does not depend on flat windows being on the border.
+
+## When a circle appears
+
+With flat windows, 41 against longer memories (200 games each, exploratory):
+
+| Ratio r | 1.48 | 1.71 | 1.90 | 2.10 | 2.29 | 2.52 | 2.90 | 3.10 | 3.62 |
+|---|---|---|---|---|---|---|---|---|---|
+| Games with two cycles | 0% | 10% | 20% | 48% | 69% | 88% | 99% | 100% | 96% |
+| Mean payoff of the longer | −0.19 | −0.19 | −0.18 | −0.05 | +0.03 | +0.07 | +0.02 | −0.02 | −0.12 |
+
+One cycle favours the shorter memory. The longer one therefore wins on average only for ratios between roughly 2.2 and exactly 3. Lengths a < b < c form a circle when both steps are below this band and c/a is inside it. New triples 101/165/271 and 151/251/401 did so, and 101/183/331 (whole span 3.25) did not, as predicted. We predicted none for 101/145/209, but it lies at the edge: for its outer pair (ratio 2.06) the shorter memory got −0.009 ± 0.019 in the first run and −0.057 ± 0.018 with another seed, so it probably is a circle. The lower limit is measured and shifts with length.
+
+With falling windows the two-cycle wave is unstable, and the circle disappears.
+
+## Prior work
+
+[Kennedy (2014)](https://www.math.u-szeged.hu/ejqtde/p2659.pdf) studies one equation driven by the sign of a flat window of its own past. He states, without giving details, that it has countably many periodic solutions and that all but one are unstable. [Kennedy (2012)](https://www.math.u-szeged.hu/ejqtde/p1099.pdf) treats stability under step-like feedback; we saw only its summary. Linearising switching times is standard in relay control. We found no statement of the weight rule or of the ratio band, but we did not read that literature closely. Treat this as an explanation by known means, not as a new theory.
+
+## Run
+
+`check.py` runs all parts except two long or exploratory ones. `check.py 2x3` and `check.py 7` give those.
