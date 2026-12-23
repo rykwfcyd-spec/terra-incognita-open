@@ -46,3 +46,9 @@ New criterion: at the end every run is within 5% of h. New sizes never used befo
 Third run: 7 held (77.4% against 16.1%, a gap of 61 points). In 6 the stable class held (99.3%), but the even wave was also kept for 14.3% of the unstable class, not at most 5% (**failed**).
 
 Last test of the rounding explanation: the same sizes times three (645 and 285, h = 233), shifts times three, 500 new windows. Prediction: the 14.3% falls to at most 5%. No further run will be added to rescue the rule.
+
+# Fourth addendum: the circle itself (2026-12-23)
+
+Last run: 2.9% (138 windows), the stable class 99.6%. **Held.**
+
+A different question, written before its run. Give *both* players a rising window (weight 1 at the centre, 2 at the ends), or both a falling one (2 at the centre, 1 at the ends). Flat windows sit exactly on the border k(h) = k(0). Off the border the circle 41 > 65 > 111 > 41 should break: with rising windows the longer memory wins all three matches on average, with falling windows the shorter one does.

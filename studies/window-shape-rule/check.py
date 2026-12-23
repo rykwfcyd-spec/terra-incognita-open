@@ -139,9 +139,27 @@ def games(rng):
     return out
 
 
+def circle(rng, n=200):
+    out = {}
+    shapes = {"flat": lambda w: np.ones(w), "rising": lambda w: 1 + abs(np.arange(w) - w // 2) / (w // 2),
+              "falling": lambda w: 2 - abs(np.arange(w) - w // 2) / (w // 2)}
+    for name, f in shapes.items():
+        for a, b in ((41, 65), (65, 111), (41, 111)):
+            g = []
+            for x, y, sign in ((a, b, 1), (b, a, -1)):
+                u0, v0 = rng.choice([-1, 1], (2, n, b))
+                u, v = run(np.tile(f(x), (n, 1)), np.tile(f(y), (n, 1)), u0, v0, 40 * (a + b))
+                h = 20 * (a + b)
+                g.append(sign * (u[:, -h:] * v[:, -h:]).mean(1))
+            g = np.concatenate(g)
+            out[name, a, b] = g.mean()
+            print(f"  {name:8s} {a} vs {b}: shorter memory wins {(g > 0).mean():.1%}, mean {g.mean():+.3f} (s.e. {g.std(ddof=1) / len(g) ** .5:.3f})", flush=True)
+    return out
+
+
 if __name__ == "__main__":
     rng = np.random.default_rng(20261223)
-    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows, "5": fresh, "5x3": fresh_long}
+    parts = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows, "5": fresh, "5x3": fresh_long, "6": circle}
     for p in sys.argv[1:] or parts:
         setup(3 if "x3" in p else 1)
         if p[0] == "5":
