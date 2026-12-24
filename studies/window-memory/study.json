@@ -20,7 +20,7 @@
   "ai": [
     "Gemini (question, theorem, first experiments)",
     "Claude (this code, proof check, prior work)",
-    "local model via Hermes (audit, extensions)"
+    "local model (audit, extensions)"
   ],
   "needs": [
     "Prior work on relay feedback with moving averages",

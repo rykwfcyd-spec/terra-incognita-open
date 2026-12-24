@@ -47,3 +47,5 @@ None of three solved: two wrong answers, one out of time. By the rule above, **l
 ## Evidence available for review (2026-12-24)
 
 The descriptions of what each solver saw are the original experimenter’s reports. The archived [run summaries](runs.json) support rescoring, but omit the full inputs and session transcripts. The reference to logs above does not mean those logs are included here. Exposure to earlier results during the repeats cannot be independently ruled out.
+
+*Note on local terminology kept from the original plan:* "Hermes installation" refers to the experimenter’s private local task runner (not a model family), "worker" to its local execution queue, and "card" to the prompt text sent for a run.

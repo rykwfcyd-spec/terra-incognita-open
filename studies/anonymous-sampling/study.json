@@ -19,8 +19,8 @@
   "ai": [
     "OpenAI model via Codex (question and proof)",
     "Claude (independent check)",
-    "local model via Hermes (second derivation)",
-    "Gemini Neon High (review of the three additional sampling proofs)"
+    "local model (second derivation)",
+    "Gemini (review of the three additional sampling proofs)"
   ],
   "needs": [
     "How well solvers can reuse marks when the item count is held fixed",

@@ -1,6 +1,6 @@
 # How a local AI sorted boxes with different numbers of marks
 
-**日本語要約**　名前のない部品が入った箱を二種類に分ける課題で、最初の3回は過去の結果が入力に混じったため除外しました。残る6回の記録を再採点すると、部品12個・印64種類では3回とも正解、部品24個・印10種類では誤答2回と時間切れ1回でした。部品数も変わるため、印の数だけで差を説明できません。各回の入力全文と対話記録は未収録で、過去の解法が見えていなかったかは独立に確認できません。ここでの「再現済み」は保存された回答の採点と課題の計算に限ります。
+**日本語要約**：名前のない部品が入った箱を二種類に分ける課題で、最初の3回は過去の結果が入力に混じったため除外しました。残る6回の記録を事前条件に照らして再採点すると、部品12個・印64種類（A）では3回とも正解、部品24個・印10種類（B）では誤答2回と時間切れ1回で未達でした。部品数も変わるため、印の数だけで差を説明できません。各回の入力全文と対話記録は未収録で、過去の解法が見えていなかったかは独立に確認できません。ここでの「再現済み」は保存された回答の採点と課題の計算に限ります。
 
 ## Question
 
@@ -36,13 +36,11 @@ The difference lies in how the ring closes as a whole. One way to detect it is t
 
 ## Three void runs
 
-The first three runs, all correct, do not count. The installation had added the beginning of earlier results to the job text, including part of the method. The experimenter reported checking the repeat inputs and finding no further disclosure of the method. Some later runs could see an earlier title and a fixed sentence. The [dated notes](PREDICTIONS.md) document the exclusion rule and the reported checks.
+The first three runs, all correct, do not count. The local runner had automatically prepended the opening of earlier results to each prompt, including part of the method. The experimenter reported checking the repeat inputs and finding no further disclosure of the method. Some later runs could see an earlier title and a fixed sentence. The [dated notes](PREDICTIONS.md) document the exclusion rule and the reported checks.
 
 In run 7 the connection to the device failed for about ten seconds. The solver tried again and completed its planned observations, so the run counts.
 
 ## Independent check of the recorded decisions
-
-事前条件に照らし、A は達成、B は今回のモデルと制限時間では未達と判定します。回答の採点を再現しました。モデルを再実行した結果ではありません。
 
 Codex rescored [the nine records](runs.json) against [the dated rules](PREDICTIONS.md). Compare each box with box zero, so swapping both group names does not change a score. Exclude runs 1–3 because of leakage. Runs 4 and 6 match directly and 5 matches after swapping. Runs 7 and 9 disagree even after a swap. Run 8 has no answer and counts as a failure. Thus A clears the two-success threshold and B meets the zero-success rule. With uniform sampling of the 62 nonconstant bit strings, a fixed valid partition has probability 1/31. Three independent blind guesses would all pass with probability 1/29,791. The summaries alone cannot establish independence.
 

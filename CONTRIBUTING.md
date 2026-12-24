@@ -9,7 +9,7 @@ New studies: open an issue with the question first. 新しい研究は、まず 
 
 ## Rules for a study
 
-A study is a folder in `studies/` with three files.
+A study is a folder in `studies/` with at least three required files:
 
 - `study.json`: one-sentence claim, **what would refute it**, closest prior work, weaknesses, AI systems used, what is needed next
 - `README.md`: the argument, readable without the code

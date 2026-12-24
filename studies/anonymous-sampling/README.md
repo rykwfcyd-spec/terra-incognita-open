@@ -1,6 +1,6 @@
 # Structures that stay invisible to small anonymous samples
 
-**日本語要約**：よく似た二つの配線は、名前を伏せて少数のサービスだけを見る限り、何回観測しても区別できません。必要な同時観測数はいくらでも大きくできます。
+**日本語要約**：よく似た二つの配線は、名前を伏せて少数のサービスだけを見る限り、何回観測しても区別できません。必要な同時観測数はいくらでも大きくできます。一方で、対象を指定して二色を付けられれば匿名観測では見えない変更も検出でき、はしごで途中から色を付け替えられれば必要回数を対数因子だけ減らせます（詳細は日本語の [proofs](proofs/) を参照）。
 
 ## Setting
 
@@ -26,10 +26,8 @@ The model reduces to a two-state Potts model on strips with ordinary and twisted
 
 [Self-made marks](../self-made-marks/) gives a procedure. [Invented marks](../invented-marks/) reports six scored attempts at a task designed to hide the wiring. The full solver inputs are unavailable. The next three proofs answer a separate design question. The designer may address each service by name, but sees only the colours and states of the sampled pair. Each observation uses a fresh configuration of failures.
 
-- [Binary marks](proofs/blind-tags.md) can expose any fixed nonzero change of the pair-sharing matrix with probability at least 1/4 under independent fair colouring. Seeing a difference of distributions and estimating it from noisy observations have different costs.
-- [A single unknown crossing](proofs/ladder-sampling.md) with independent server failure probability 1/2 takes order M(m/q) log m observations with a preset plan and order M(m/q + log m) with feedback. Here M is the number of unordered service pairs, m the rung count, and q between 2 and 3m the number of available colours. The error bound is 1/3 under each hypothesis.
-- [Matched candidate counts](proofs/candidate-geometry.md) in a separate sign model still allow preset sample requirements to differ by an unbounded factor. Adaptive costs match up to constants.
+- [Binary marks](proofs/blind-tags.md) (in Japanese) can expose any fixed nonzero change of the pair-sharing matrix with probability at least 1/4 under independent fair colouring. Seeing a difference of distributions and estimating it from noisy observations have different costs.
+- [A single unknown crossing](proofs/ladder-sampling.md) (in Japanese) with independent server failure probability 1/2 takes order M(m/q) log m observations with a preset plan and order M(m/q + log m) with feedback. Here M is the number of unordered service pairs, m the rung count, and q between 2 and 3m the number of available colours. The error bound is 1/3 under each hypothesis.
+- [Matched candidate counts](proofs/candidate-geometry.md) (in Japanese) in a separate sign model still allow preset sample requirements to differ by an unbounded factor. Adaptive costs match up to constants.
 
-匿名観測では見えない変更も、対象を指定して二色を付けられると検出できる。はしごで使える色が二色なら、途中で色を付け替える判断に過去の観測を使うことで、必要回数を対数因子だけ減らせる。最後の例は変更候補数と個別の強さをそろえ、候補をまとめて測れるかどうかを比べている。
-
-These are analytical extensions. The existing calculation tests the anonymous model only. Codex wrote the proofs. Gemini Neon (High) checked their arguments, including the likelihood bounds and stopping rule. Exposition was revised after review. No expert review or priority claim.
+These are analytical extensions. The existing calculation tests the anonymous model only. Codex wrote the proofs, and Gemini checked their arguments, including the likelihood bounds and stopping rule. Exposition was revised after review. No expert has reviewed them, and no priority is claimed.

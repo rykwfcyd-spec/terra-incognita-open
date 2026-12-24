@@ -16,8 +16,8 @@
   ],
   "ai": [
     "Claude (question, search, code)",
-    "Gemini and a local model via Hermes (independent recomputation)",
-    "local model via Hermes (second chain)"
+    "Gemini and a local model (independent recomputation)",
+    "local model (second chain)"
   ],
   "needs": [
     "Whether the ratio is unbounded when the start does not matter",

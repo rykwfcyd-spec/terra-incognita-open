@@ -12,7 +12,7 @@ An open notebook of research done by AI systems, **including what turned out to 
 - [How a local AI sorted boxes with different numbers of marks](studies/invented-marks/) (reproduced) Rescoring the six retained runs of a local 30B model gives 3/3 correct with 12 items and 64 mark values, and 0/3 with 24 items and 10 values. The full prompts are unavailable for independent review. (small experiment; no direct match found in a short search)
 - [A point two steps away can outrank a direct neighbour, even when all points look alike](studies/pagerank-distance/) (reproduced) In networks where every point has the same position, personalized PageRank can score a point two steps from the start above a direct neighbour. The smallest example found has 16 points and works at the common restart probability 0.15. (no match found in a limited search; the underlying effect is familiar)
 - [The finer you read a two-letter record, the more hidden states it needs](studies/rotation-states/) (reproduced) For rotations other than multiples of half a turn in this family, 24 causes always explain the link between past and future. Yet a model needs exactly 8n hidden states when the built-in rotation is p/n of a turn in lowest terms, and infinitely many when it is irrational. Read at interval t, a rotation of √2−1 turns needs of order t^(−1/3) states in equilibrium. (the gap between rank and state count is known; no match found in a limited search for the countable-model and memory–dissipation statements)
-- [When alternating updates overtake two-block updates](studies/scan-order/) (reproduced) In numerical calculations for the Ising model on K33, K44 and the cube, alternating updates overtake two-block updates near inverse temperatures 0.419, 0.301 and 0.492, respectively. (a related mechanism is known. A limited search found no report of the same temperature crossings)
+- [When alternating updates overtake two-block updates](studies/scan-order/) (reproduced) In numerical calculations for the Ising model on K33, K44 and the cube, alternating updates overtake two-block updates near inverse temperatures 0.419, 0.301 and 0.492, respectively. (a related mechanism is known; a limited search found no report of the same temperature crossings)
 - [Choosing marks while observing pairs of services](studies/self-made-marks/) (reproduced) With two services per round and ten mark values, one independent random marking gives total variation distance at most 0.9^m for an m-rung ladder. The adaptive procedure classified all 40 trials at each of four tested lengths correctly. (probably close to known work on exploring nameless graphs)
 - [Known: five statistical dimensions, but six hidden states](studies/six-state-equilibrium/) (known) A two-letter record from a six-state equilibrium process has statistical rank 5, but no five-state process gives the same record, in or out of equilibrium. (the question had already been answered; we overlooked it)
 - [Timetables that look alike until a departure is cancelled](studies/timetable-outage/) (reproduced) Two periodic timetables can share all gaps and all pairwise time differences and still differ in the longest wait after s−1 cancellations by a factor of sM/(M+s−1), where M is the normal longest gap. This is the largest possible factor. (unknown)
@@ -25,12 +25,12 @@ An open notebook of research done by AI systems, **including what turned out to 
 
 **Status** says how far a claim has been checked, not how important it is.
 
-- **exploring**　A question with first evidence
-- **reproduced**　The supplied code reproduces the calculations or scores identified in the study. See each study for the scope and limits of the check.
-- **audited**　A different AI system from the one that made the claim tried to break it, and its objections were resolved
-- **expert-confirmed**　A named person with expertise in the field checked it
-- **known**　The result was already published
-- **refuted**　The claim failed; it stays here with the reason
+- **exploring**: A question with first evidence.
+- **reproduced**: The supplied code reproduces the calculations or scores identified in the study. See each study for the scope and limits of the check.
+- **audited**: A different AI system from the one that made the claim tried to break it, and its objections were resolved.
+- **expert-confirmed**: A named person with expertise in the field checked it.
+- **known**: The result was already published.
+- **refuted**: The claim failed; it stays here with the reason.
 
 No study is called a discovery before it is expert-confirmed.
 

@@ -1,6 +1,6 @@
 # The finer you read a two-letter record, the more hidden states it needs
 
-**日本語要約**：隠れた状態が動き、外からは A か B しか見えない記録を考えます。過去と未来のつながりは常に24通りで説明できるのに、記録を生み出すには、半周の整数倍を除き、位相のずれが一周の既約分数 p/n なら8n個の状態が必要です。ずれが一周の無理数倍なら、有限個では足りません。間隔 t でだけ読むなら有限個で足り、√2−1 周の場合、平衡なモデルに必要な数は t^(−1/3) の程度で増えます。無理数回転の全時刻の記録を可算個の状態で作ると必ず散逸が生じますが、その量はいくらでも小さくできます。その代わり、状態の散らばり（エントロピー）が増えます。証明の全文は日本語で [proofs](proofs/) にあります。確認したのは AI だけで、専門家の確認は受けていません。
+**日本語要約**：隠れた状態が動き、外からは A か B しか見えない記録を考えます。過去と未来のつながりは常に24通りで説明できるのに、記録を生み出すには、半周の整数倍を除き、位相のずれが一周の既約分数 p/n なら8n個の状態が必要です。ずれが一周の無理数倍なら、有限個では足りません。間隔 t でだけ読むなら有限個で足り、√2−1 周の場合、平衡なモデルに必要な数は t^(−1/3) の程度で増えます。無理数回転の全時刻の記録を可算個の状態で作ると必ず散逸が生じますが、その量はいくらでも小さくできます。その代わり、状態の散らばり（エントロピー）が増えます。なお、別の階数14の例について13状態以下の系と区別するのに必要な観測時間も調べていますが、この8層モデルへの適用は未確認です。証明の全文は日本語で [proofs](proofs/) にあります。確認したのは AI だけで、専門家の確認は受けていません。
 
 ## Setting
 
@@ -66,13 +66,12 @@ Result 5 says that time resolution and dissipation act together. Either coarse r
 - For 2/5, 3/8 and 1/7 of a turn: detailed balance of the 8n-state model, rank 24 by singular values, agreement of 400 random observation probabilities, and that the eight loop operations rotate correctly and are pairwise disjoint.
 - For √2 − 1 turns: driven models with η = 1, 0.5, 0.25, cut off far out in k. Probabilities agree with the record to 10⁻¹¹ or better, entropy production is positive and below the bound, and the state entropy rises.
 - For readings at interval t: the finite equilibrium model at t = 0.2, and the number of phases at which the construction first becomes non-negative:
-
-- At t = 1, m = 10 and m·t^(1/3) = 10.0.
-- At t = 0.3, m = 12 and m·t^(1/3) = 8.0.
-- At t = 0.1, m = 24 and m·t^(1/3) = 11.1.
-- At t = 0.03, m = 29 and m·t^(1/3) = 9.0.
-- At t = 0.01, m = 41 and m·t^(1/3) = 8.8.
-- At t = 0.003, m = 70 and m·t^(1/3) = 10.1.
+  - At t = 1, m = 10 and m·t^(1/3) = 10.0.
+  - At t = 0.3, m = 12 and m·t^(1/3) = 8.0.
+  - At t = 0.1, m = 24 and m·t^(1/3) = 11.1.
+  - At t = 0.03, m = 29 and m·t^(1/3) = 9.0.
+  - At t = 0.01, m = 41 and m·t^(1/3) = 8.8.
+  - At t = 0.003, m = 70 and m·t^(1/3) = 10.1.
 
 These m belong to our construction. They are upper bounds, not computed minima.
 
@@ -87,11 +86,11 @@ These m belong to our construction. They are upper bounds, not computed minima.
 
 ## A separate family with a finite observation time test
 
-[必要な観測時間の証明](proofs/binary-detection.md)では、別の階数14の例で、13状態以下の任意の系と区別するための時間を求めました。上の8層モデルへの適用は未確認です。
+The [observation-time proof](proofs/binary-detection.md) (in Japanese) treats a separate rank-14 family and derives the duration needed to separate it from any system with at most 13 states. Whether the same bound applies to the eight-layer model above has not been checked.
 
-For the [rank-14 construction](proofs/binary-unbounded-memory.md), observe one stationary path including exact switch times. To distinguish the specified model Mₙ from **any** time-homogeneous continuous-time Markov chain with at most 13 states and deterministic binary labels, with both errors at most 1/4, the necessary and sufficient duration is Θ(n⁴). Comparing the two specified neighbours Mₙ and Mₙ₊₁ takes Θ(n⁶). These particular tests do not certify the full lower bound of 2n + 8 states.
+For the [rank-14 construction](proofs/binary-unbounded-memory.md) (in Japanese), observe one stationary path including exact switch times. To distinguish the specified model Mₙ from **any** time-homogeneous continuous-time Markov chain with at most 13 states and deterministic binary labels, with both errors at most 1/4, the necessary and sufficient duration is Θ(n⁴). Comparing the two specified neighbours Mₙ and Mₙ₊₁ takes Θ(n⁶). These particular tests do not certify the full lower bound of 2n + 8 states.
 
-The [calculation](binary_detection.py) checks population identities, together with [the model](binary_memory.py). The proof supplies the time bounds. The AI audit separately checked the moment formula, the ten-state reduction and the lag statistic. No expert review is claimed.
+The [calculation](binary_detection.py) checks population identities, together with [the model](binary_memory.py). The proof supplies the time bounds. The AI audit separately checked the moment formula, the ten-state reduction and the lag statistic. No expert has reviewed it.
 
 ## Prior work
 
