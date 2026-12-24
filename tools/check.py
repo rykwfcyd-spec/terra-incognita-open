@@ -32,14 +32,31 @@ def load():
     return out
 
 
+GROUPS = (
+    (("expert-confirmed", "audited", "reproduced", "exploring"),
+     {"en": "### Open and reproduced", "ja": "### 検証中・再現済み"}),
+    (("known",), {"en": "### Known", "ja": "### 既知と判明"}),
+    (("refuted",), {"en": "### Refuted", "ja": "### 反証された"}),
+)
+ORDER = {s: i for i, s in enumerate(("expert-confirmed", "audited", "reproduced", "exploring", "known", "refuted"))}
+
+
 def study_list(studies, lang):
-    rows = []
-    for name, m in sorted(studies.items(), key=lambda x: (x[1]["status"] == "refuted", x[0])):
-        cells = [f"[{m['title_' + lang]}](studies/{name}/)", m["status"] if lang == "en" else STATUS[m["status"]], m["claim_" + lang]]
-        if lang == "en":
-            cells.append(m["novelty"])
-        rows.append(f"- {cells[0]} ({cells[1]}) {cells[2]}" + (f" ({cells[3]})" if lang == "en" else ""))
-    return "\n".join(rows)
+    sections = []
+    for statuses, heading in GROUPS:
+        items = [(n, m) for n, m in studies.items() if m["status"] in statuses]
+        if not items:
+            continue
+        items.sort(key=lambda x: (ORDER[x[1]["status"]], x[0]))
+        rows = [heading[lang], ""]
+        for name, m in items:
+            status = m["status"] if lang == "en" else STATUS[m["status"]]
+            lines = [f"- **[{m['title_' + lang]}](studies/{name}/)** `{status}`", f"  {m['claim_' + lang]}"]
+            if lang == "en" and m["novelty"].strip().lower() != "not applicable":
+                lines.append(f"  *Novelty: {m['novelty']}*")
+            rows.append("  \n".join(lines))
+        sections.append("\n".join(rows))
+    return "\n\n".join(sections)
 
 
 def main(args):
