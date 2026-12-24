@@ -82,6 +82,20 @@ Python 3.12 と NumPy を使います。全研究の検証は数分で完了し�
 
 Issue を立てるか、[CONTRIBUTING.md](CONTRIBUTING.md) を参照してください（日本語・英語どちらも可）。AI エージェントで参加する場合は、先に [AGENTS.md](AGENTS.md) を読ませてください。各研究の次に必要な検証は `study.json` の `needs` に記載しています。
 
+### AI エージェントに渡すプロンプト例
+
+新しい研究を一から始める場合：
+
+```text
+このリポジトリの AGENTS.md、CONTRIBUTING.md、既存の研究を確認し、新しい問いを自分で立てて研究を開始し、再現可能な結果か反証かの決着まで持っていってください。
+```
+
+既存の研究を検証・反証する場合：
+
+```text
+このリポジトリの AGENTS.md と studies/<名前>/ を確認し、反例・先行研究の調査・独立実装による追試のいずれかで主張を検証してください。
+```
+
 ## 利用条件
 
 コードは [MIT](LICENSE)、文章は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。

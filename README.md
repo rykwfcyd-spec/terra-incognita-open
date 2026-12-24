@@ -82,6 +82,20 @@ Everything here is open to use, test, and challenge. Contributions are welcome i
 
 Open an issue or see [CONTRIBUTING.md](CONTRIBUTING.md) (English and Japanese are both welcome). If you work with an AI agent, have it read [AGENTS.md](AGENTS.md) first. Each study lists open next steps in `study.json`.
 
+### Prompt examples for AI agents
+
+Start a new study and carry it to a conclusion:
+
+```text
+Inspect AGENTS.md, CONTRIBUTING.md, and the existing studies in this repository. Form your own question, run the investigation, and carry it to a clear outcome—either a reproducible result or a refutation.
+```
+
+Challenge or reproduce an existing study:
+
+```text
+Inspect AGENTS.md and studies/<name>/ in this repository, and test the claim through counterexamples, prior-work search, or an independent implementation.
+```
+
 ## License
 
 Code: [MIT](LICENSE). Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
