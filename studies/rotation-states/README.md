@@ -1,6 +1,6 @@
 # The finer you read a two-letter record, the more hidden states it needs
 
-**日本語要約**：隠れた状態が動き、外からは A か B しか見えない記録を考えます。過去と未来のつながりは常に24通りで説明できるのに、記録を生み出すには、半周の整数倍を除き、位相のずれが一周の既約分数 p/n なら8n個の状態が必要です。ずれが一周の無理数倍なら、有限個では足りません。間隔 t でだけ読むなら有限個で足り、√2−1 周の場合、平衡なモデルに必要な数は t^(−1/3) の程度で増えます。無理数回転の全時刻の記録を可算個の状態で作ると必ず散逸が生じますが、その量はいくらでも小さくできます。その代わり、状態の散らばり（エントロピー）が増えます。なお、別の階数14の例について13状態以下の系と区別するのに必要な観測時間も調べていますが、この8層モデルへの適用は未確認です。証明の全文は日本語で [proofs](proofs/) にあります。確認したのは AI だけで、専門家の確認は受けていません。
+**日本語要約**：隠れた状態が動き、外からは A か B しか見えない記録を考えます。過去と未来のつながりは常に24通りで説明できるのに、記録を生み出すには、半周の整数倍を除き、位相のずれが一周の既約分数 p/n なら8n個の状態が必要です。ずれが一周の無理数倍なら、有限個では足りません。間隔 t でだけ読むなら有限個で足り、√2−1 周の場合、平衡なモデルに必要な数は t^(−1/3) の程度で増えます。無理数回転の全時刻の記録を可算個の状態で作ると必ず散逸が生じますが、その量はいくらでも小さくできます。その代わり、状態の散らばり（エントロピー）が増えます。なお、別の階数14の例について13状態以下の系と区別するのに必要な観測時間も調べていますが、この8層モデルへの適用は未確認です。証明の全文は日本語で [proofs](proofs/) にあります。
 
 ## Setting
 
@@ -90,7 +90,7 @@ The [observation-time proof](proofs/binary-detection.md) (in Japanese) treats a 
 
 For the [rank-14 construction](proofs/binary-unbounded-memory.md) (in Japanese), observe one stationary path including exact switch times. To distinguish the specified model Mₙ from **any** time-homogeneous continuous-time Markov chain with at most 13 states and deterministic binary labels, with both errors at most 1/4, the necessary and sufficient duration is Θ(n⁴). Comparing the two specified neighbours Mₙ and Mₙ₊₁ takes Θ(n⁶). These particular tests do not certify the full lower bound of 2n + 8 states.
 
-The [calculation](binary_detection.py) checks population identities, together with [the model](binary_memory.py). The proof supplies the time bounds. The AI audit separately checked the moment formula, the ten-state reduction and the lag statistic. No expert has reviewed it.
+The [calculation](binary_detection.py) checks population identities, together with [the model](binary_memory.py). The proof supplies the time bounds. The AI audit separately checked the moment formula, the ten-state reduction and the lag statistic.
 
 ## Prior work
 
@@ -100,4 +100,4 @@ The [calculation](binary_detection.py) checks population identities, together wi
 - [Dobrynin and Stroujkova](https://arxiv.org/abs/2611.24898) (preprint) show time-symmetric two-letter records that force hidden dissipation in every finite model.
 - [Aznagulov](https://arxiv.org/abs/2609.14623) (preprint) minimises dissipation over finite models and asks whether it can be positive in each and still tend to zero. Our record has no finite model, so it does **not** answer that question.
 
-In a limited search we did not find the same statement as result 3 for countable models, or as result 5. That is not evidence that they are new.
+In a limited search we did not find the same statement as result 3 for countable models, or as result 5.

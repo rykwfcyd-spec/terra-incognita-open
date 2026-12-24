@@ -52,8 +52,6 @@ def study_list(studies, lang):
         for name, m in items:
             status = m["status"] if lang == "en" else STATUS[m["status"]]
             lines = [f"- **[{m['title_' + lang]}](studies/{name}/)** `{status}`", f"  {m['claim_' + lang]}"]
-            if lang == "en" and m["novelty"].strip().lower() != "not applicable":
-                lines.append(f"  *Novelty: {m['novelty']}*")
             rows.append("  \n".join(lines))
         sections.append("\n".join(rows))
     return "\n\n".join(sections)

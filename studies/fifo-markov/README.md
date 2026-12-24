@@ -22,4 +22,4 @@ A second chain widens the gap: 40.11% for size 4 and 48.85% for size 5, a ratio 
 
 ## Prior work
 
-[Fornai and Iványi](https://arxiv.org/abs/1003.1336) show that the ratio is unbounded when the initial caches may be chosen, using a plain cycle. What remains here is the version independent of the start. We did not find it stated, and we do not claim it is new.
+[Fornai and Iványi](https://arxiv.org/abs/1003.1336) show that the ratio is unbounded when the initial caches may be chosen, using a plain cycle. What remains here is the version independent of the start; we did not find it stated in our search.

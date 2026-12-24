@@ -20,7 +20,7 @@ If some rung has both servers up or both down, the crossing can be moved to that
 
 ## Prior work and limits
 
-The model reduces to a two-state Potts model on strips with ordinary and twisted ends, which is known ([Chang and Shrock](https://arxiv.org/abs/0907.0925)). [Spinoza and West](https://arxiv.org/abs/1609.00284) treat reconstruction from small subgraphs, which keep more information. Nothing here claims a new physical principle.
+The model reduces to a two-state Potts model on strips with ordinary and twisted ends, which is known ([Chang and Shrock](https://arxiv.org/abs/0907.0925)). [Spinoza and West](https://arxiv.org/abs/1609.00284) treat reconstruction from small subgraphs, which keep more information.
 
 ## What changes when the observer can assign marks?
 
@@ -30,4 +30,4 @@ The model reduces to a two-state Potts model on strips with ordinary and twisted
 - [A single unknown crossing](proofs/ladder-sampling.md) (in Japanese) with independent server failure probability 1/2 takes order M(m/q) log m observations with a preset plan and order M(m/q + log m) with feedback. Here M is the number of unordered service pairs, m the rung count, and q between 2 and 3m the number of available colours. The error bound is 1/3 under each hypothesis.
 - [Matched candidate counts](proofs/candidate-geometry.md) (in Japanese) in a separate sign model still allow preset sample requirements to differ by an unbounded factor. Adaptive costs match up to constants.
 
-These are analytical extensions. The existing calculation tests the anonymous model only. Codex wrote the proofs, and Gemini checked their arguments, including the likelihood bounds and stopping rule. Exposition was revised after review. No expert has reviewed them, and no priority is claimed.
+These are analytical extensions. The existing calculation tests the anonymous model only. Codex wrote the proofs, and Gemini checked their arguments, including the likelihood bounds and stopping rule. Exposition was revised after review.

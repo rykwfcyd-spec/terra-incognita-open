@@ -8,7 +8,7 @@
 
 A later search turned up Z. He, [A six-state obstruction to exact five-state binary equilibrium compression](https://doi.org/10.5281/zenodo.24799163) (Zenodo, 2026). According to its abstract, it answers the same question in the negative and excludes every five-state model with detailed balance. From search results we estimate that it appeared in early December 2026, before our work of 23 December. The record can no longer be opened, so we have not read the paper. We cannot say whether its proof is correct, whether its example is ours, or whether it covers models without detailed balance, as the argument below does.
 
-Our first search missed it. The study stays here for the argument and as an example of why "no match found" is not "new".
+Our first search missed it. The study stays here for the explicit example and argument.
 
 ## The example
 

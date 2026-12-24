@@ -61,7 +61,7 @@ With falling windows the two-cycle wave is unstable, and the circle disappears.
 
 ## Prior work
 
-[Kennedy (2014)](https://www.math.u-szeged.hu/ejqtde/p2659.pdf) studies one equation driven by the sign of a flat window of its own past. He states, without giving details, that it has countably many periodic solutions and that all but one are unstable. [Kennedy (2012)](https://www.math.u-szeged.hu/ejqtde/p1099.pdf) treats stability under step-like feedback; we saw only its summary. Linearising switching times is standard in relay control. We found no statement of the weight rule or of the ratio band, but we did not read that literature closely. Treat this as an explanation by known means, not as a new theory.
+[Kennedy (2014)](https://www.math.u-szeged.hu/ejqtde/p2659.pdf) studies one equation driven by the sign of a flat window of its own past. He states, without giving details, that it has countably many periodic solutions and that all but one are unstable. [Kennedy (2012)](https://www.math.u-szeged.hu/ejqtde/p1099.pdf) treats stability under step-like feedback; we saw only its summary. Linearising switching times is standard in relay control. We found no statement of the weight rule or of the ratio band, though we did not read that literature closely.
 
 ## Run
 

@@ -32,7 +32,7 @@ The procedure used ten mark values including the unmarked state. At each of 6, 1
 
 A power law fitted to these four means gives an exponent of about 3.4. Blind marks with the same ten values have a distance of at most 0.9^m per marking, 0.6% for m = 48. The simulation draws how often each pair was seen and disagreed, rather than playing every round.
 
-## What this does not show
+## Limits
 
 - **No invention.** The procedure was written by an AI that knew it was looking at a ladder. The question that started this study, whether an agent can come up with such marks without knowing the structure, is taken up in [invented-marks](../invented-marks/).
 - The number of rounds is large. We did not look for an efficient procedure.

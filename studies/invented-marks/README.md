@@ -46,7 +46,7 @@ Codex rescored [the nine records](runs.json) against [the dated rules](PREDICTIO
 
 The 3,072 nine-item subsets meeting all eight side positions consist of 8·2⁸ choices with one rung, plus 8·2⁷ choices with one double side. This counts opportunities to see the twist, not successful classifications.
 
-## What this does not show
+## Limits
 
 - Success at level A is not an invention. Naming things is an old idea and the interface offers marks.
 - Failure at level B says something about this model and this time limit only.

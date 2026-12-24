@@ -69,4 +69,4 @@ H₀ での各段階の候補数の期待値は最初 m、以後 m exp(−c₀ D
 
 ## 先行研究との関係
 
-[Haupt・Castro・Nowak](https://arxiv.org/abs/1001.5311) は弱い信号の候補を段階的に絞り込む方法を扱い、[Castro・Lugosi・Savalle](https://arxiv.org/abs/1311.5366) は相関検出で適応的な測定の効果を調べている。[Acharya ら](https://proceedings.mlr.press/v125/acharya20a.html) は分類による分布検定の情報制約を扱う。本稿では測るペア自体は選べず、共通の色関数だけを抽出前に操作できる。この制約から (1) を得た。手法や適応の利点一般に新規性は主張しない。同じ配線模型で q 依存まで含む同値な結果の有無は保留する。
+[Haupt・Castro・Nowak](https://arxiv.org/abs/1001.5311) は弱い信号の候補を段階的に絞り込む方法を扱い、[Castro・Lugosi・Savalle](https://arxiv.org/abs/1311.5366) は相関検出で適応的な測定の効果を調べている。[Acharya ら](https://proceedings.mlr.press/v125/acharya20a.html) は分類による分布検定の情報制約を扱う。本稿では測るペア自体は選べず、共通の色関数だけを抽出前に操作できる。この制約から (1) を得た。同じ配線模型で q 依存まで含む同値な先行結果の有無は未確認である。

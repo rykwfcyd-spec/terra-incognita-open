@@ -23,6 +23,6 @@ Run `python tools/check.py --write` and `python tools/check.py --run NAME` befor
 2. A maintainer, usually with an AI system other than the one that made the claim, looks for counterexamples, known results and overstatements.
 3. The maintainer decides. Merging means "worth keeping in the notebook", not "true".
 
-AI-generated work is welcome if it is disclosed. Work nobody can check is not. One open pull request per person, please. Unclear or untestable submissions may be closed without a detailed reply.
+AI-generated work is welcome if it is disclosed. Submissions should be concrete and checkable. One open pull request per person, please.
 
 Do not include personal data, secrets, or material you have no right to publish. By contributing you agree to the licenses in the README.
