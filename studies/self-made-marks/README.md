@@ -31,7 +31,7 @@ Rounds grow roughly like m^3.4. Blind marks with the same ten values have a dist
 
 ## What this does not show
 
-- **No invention.** The procedure was written by an AI that knew it was looking at a ladder. The question that started this study, whether an agent can come up with such marks without knowing the structure, is still open.
+- **No invention.** The procedure was written by an AI that knew it was looking at a ladder. The question that started this study, whether an agent can come up with such marks without knowing the structure, is taken up in [invented-marks](../invented-marks/).
 - The number of rounds is large. We did not look for an efficient procedure.
 - That marks help to explore nameless networks is well known.
 

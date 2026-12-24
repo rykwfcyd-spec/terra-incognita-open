@@ -1,0 +1,29 @@
+{
+  "title_en": "An AI found that marks help, but not how to reuse them well",
+  "title_ja": "AI は印の使い道に自分で気づいたが、足りない印の使い回し方は見つけられなかった",
+  "status": "exploring",
+  "novelty": "small experiment; no direct match found in a short search",
+  "claim_en": "A local 30B model, not told the hidden structure, sorted boxes of nameless items correctly in 3 of 3 runs when every item could get its own mark, and in 0 of 3 runs when there were fewer marks than items.",
+  "claim_ja": "構造を知らないローカルの AI は、全部に違う印を付けられるときは3回とも正解し、印が足りないときは3回とも正解できなかった。",
+  "refuted_if": "Repeats with the same model and text give at most 1 of 3 at level A or at least 2 of 3 at level B.",
+  "closest_prior": [
+    "https://arxiv.org/abs/2502.17189",
+    "https://arxiv.org/abs/2605.24043"
+  ],
+  "weaknesses": [
+    "One model, three runs per level, one pair of networks.",
+    "Naming things is an old idea in every training text, and the interface itself uses the word \"mark\".",
+    "Three earlier runs were void because earlier results leaked into the job text; the guess for the repeats was made after seeing them.",
+    "The two levels differ in size as well as in the number of marks.",
+    "The runs need the model; the script checks only the task and the recorded answers.",
+    "Prior work was seen in search results only, not read."
+  ],
+  "ai": [
+    "Claude (question, device, analysis)",
+    "Muse Glimmer 1.5 30B, run locally (solver)"
+  ],
+  "needs": [
+    "The same task with other models",
+    "Level B with a hint that local statistics cannot help"
+  ]
+}
