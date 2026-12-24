@@ -24,7 +24,7 @@ The model reduces to a two-state Potts model on strips with ordinary and twisted
 
 ## What changes when the observer can assign marks?
 
-[Self-made marks](../self-made-marks/) gives a procedure. [Invented marks](../invented-marks/) records what happened when a solver was given no description of the wiring. The next three proofs answer a separate design question. The designer may address each service by name, but sees only the colours and states of the sampled pair. Each observation uses a fresh configuration of failures.
+[Self-made marks](../self-made-marks/) gives a procedure. [Invented marks](../invented-marks/) reports six scored attempts at a task designed to hide the wiring. The full solver inputs are unavailable. The next three proofs answer a separate design question. The designer may address each service by name, but sees only the colours and states of the sampled pair. Each observation uses a fresh configuration of failures.
 
 - [Binary marks](proofs/blind-tags.md) can expose any fixed nonzero change of the pair-sharing matrix with probability at least 1/4 under independent fair colouring. Seeing a difference of distributions and estimating it from noisy observations have different costs.
 - [A single unknown crossing](proofs/ladder-sampling.md) with independent server failure probability 1/2 takes order M(m/q) log m observations with a preset plan and order M(m/q + log m) with feedback. Here M is the number of unordered service pairs, m the rung count, and q between 2 and 3m the number of available colours. The error bound is 1/3 under each hypothesis.

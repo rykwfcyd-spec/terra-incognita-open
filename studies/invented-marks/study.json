@@ -1,10 +1,10 @@
 {
-  "title_en": "An AI found that marks help, but not how to reuse them well",
-  "title_ja": "AI は印の使い道に自分で気づいたが、足りない印の使い回し方は見つけられなかった",
+  "title_en": "How a local AI sorted boxes with different numbers of marks",
+  "title_ja": "印の数と部品数が異なる二条件でのAIの箱分け",
   "status": "reproduced",
   "novelty": "small experiment; no direct match found in a short search",
-  "claim_en": "A local 30B model, not told the hidden structure, sorted boxes of nameless items correctly in 3 of 3 runs when every item could get its own mark, and in 0 of 3 runs when there were fewer marks than items.",
-  "claim_ja": "構造を知らないローカルの AI は、全部に違う印を付けられるときは3回とも正解し、印が足りないときは3回とも正解できなかった。",
+  "claim_en": "Rescoring the six retained runs of a local 30B model gives 3/3 correct with 12 items and 64 mark values, and 0/3 with 24 items and 10 values. The full prompts are unavailable for independent review.",
+  "claim_ja": "ローカルの30Bモデルの採用記録を再採点すると、部品12個・印64種類では3回とも正解、部品24個・印10種類では正解なし。各回の入力全文は未収録で、ヒントの有無は独立に確認できない。",
   "refuted_if": "Repeats with the same model and text give at most 1 of 3 at level A or at least 2 of 3 at level B.",
   "closest_prior": [
     "https://arxiv.org/abs/2502.17189",
@@ -17,7 +17,7 @@
     "The two levels differ in size as well as in the number of marks.",
     "The runs need the model; the script checks only the task and the recorded answers.",
     "Prior work was seen in search results only, not read.",
-    "The six scored outcomes can be rescored from the logs. This does not reproduce fresh solver behaviour."
+    "Only rescoring is reproducible from the run summaries. Full prompts and session transcripts are absent, so readers cannot independently verify what hints the solver saw."
   ],
   "ai": [
     "Claude (question, device, analysis)",
@@ -25,6 +25,7 @@
     "Codex (independent rescoring and combinatorial check, no model rerun)"
   ],
   "needs": [
+    "A repeat with shareable full prompts and transcripts so readers can check exposure to prior results",
     "The same task with other models",
     "Level B with a hint that local statistics cannot help"
   ]

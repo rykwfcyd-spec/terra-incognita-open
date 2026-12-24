@@ -1,4 +1,4 @@
-"""Update order in Gibbs sampling of small Ising models: exact transition matrices. Needs numpy."""
+"""Update order in Gibbs sampling of small Ising models: full transition matrices in floating point. Needs numpy."""
 from itertools import permutations, product
 
 import numpy as np
@@ -106,6 +106,6 @@ if __name__ == "__main__":
         for beta in betas:
             model = Model(2 * m, complete(m), beta)
             c = [2 / crossing_time(model.scan(o)) * np.exp(beta * energy) for o in (block[m], alt[m])]
-            print(f"K{m}{m} beta {beta}: gap x exp({energy} beta) = {c[0]:.4f} two-block, {c[1]:.4f} alternating, ratio {c[1] / c[0]:.5f}", flush=True)
+            print(f"K{m}{m} beta {beta}: (2 / mean passage time) x exp({energy} beta) = {c[0]:.4f} two-block, {c[1]:.4f} alternating, ratio {c[1] / c[0]:.5f}", flush=True)
         assert np.allclose(c, expect, rtol=1e-3)
     print("OK")

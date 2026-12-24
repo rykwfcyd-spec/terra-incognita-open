@@ -43,3 +43,7 @@ Same card text, model, time limit and conditions as the repeats, on three new de
 ## Level B, result (2026-12-24)
 
 None of three solved: two wrong answers, one out of time. By the rule above, **level B is not solved by this model**. The guess (at most 1 of 3) was right. The text sent held nothing about the task except the card itself and, for runs 8 and 9, the title and fixed sentence of run 7. Run 7 lost its connection for about ten seconds and recovered, which we do not count as a failed installation. The study ends here.
+
+## Evidence available for review (2026-12-24)
+
+The descriptions of what each solver saw are the original experimenter’s reports. The archived [run summaries](runs.json) support rescoring, but omit the full inputs and session transcripts. The reference to logs above does not mean those logs are included here. Exposure to earlier results during the repeats cannot be independently ruled out.

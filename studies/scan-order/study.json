@@ -1,11 +1,11 @@
 {
-  "title_en": "The usual update order stops being the fastest when it gets cold",
-  "title_ja": "温度を下げると、定番の更新順が最速でなくなる",
-  "status": "audited",
-  "novelty": "mechanism close to a known example; the temperature reversal and exact ratios were not found in a limited search",
-  "claim_en": "In small ferromagnetic Ising models on two-sided networks, updating one side and then the other is overtaken by alternating single updates below a certain temperature. On K33, K44 and K55 the low-temperature advantage tends to 5/3, 1.215 and 2.3.",
-  "claim_ja": "二組に分かれた小さな磁石の模型では、片側をまとめて更新する定番の順番が、ある温度より低いと、左右を1つずつ交互に更新する順番に抜かれる。",
-  "refuted_if": "An exact calculation finds no crossing on K33 near inverse temperature 0.419, or a low-temperature ratio other than 5/3.",
+  "title_en": "When alternating updates overtake two-block updates",
+  "title_ja": "温度を下げると交互更新が一括更新を上回る例",
+  "status": "reproduced",
+  "novelty": "a related mechanism is known. A limited search found no report of the same temperature crossings",
+  "claim_en": "In numerical calculations for the Ising model on K33, K44 and the cube, alternating updates overtake two-block updates near inverse temperatures 0.419, 0.301 and 0.492, respectively.",
+  "claim_ja": "小さなイジング模型の数値計算では、K33、K44、立方体でそれぞれ逆温度が約0.419、0.301、0.492のところで、交互更新の方が一括更新より速くなった。",
+  "refuted_if": "A direct calculation of the sweep eigenvalues fails to reproduce the change in sign of the gap difference near a reported crossing for the specified orders.",
   "closest_prior": [
     "https://arxiv.org/abs/1606.03432",
     "https://arxiv.org/abs/1705.05154",
@@ -15,13 +15,14 @@
     "Only networks with up to 10 spins were checked independently.",
     "In the cold all these orders are exponentially slow, so the gain has little practical use; cluster methods are the usual remedy.",
     "Growth of the advantage with size rests on a few sizes and is not claimed.",
-    "The low-temperature ratios are computed, not proved."
+    "At low temperatures the script estimates rates from mean passage times. It establishes no exact spectral-gap limit."
   ],
   "ai": [
     "Gemini (question, first results, extensions)",
-    "Claude (independent code, prior work, narrowing)"
+    "Claude (independent code, prior work, narrowing)",
+    "Codex (distinction between spectral gaps and passage rates in the text and output)"
   ],
   "needs": [
-    "A proof of the ratios for general size"
+    "A proof relating low-temperature passage rates to the spectral gaps for these update orders"
   ]
 }

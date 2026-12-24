@@ -1,33 +1,36 @@
-# Marks made while looking see what blind marks cannot
+# Choosing marks while observing pairs of services
 
-**日本語要約**：名前のないサービスの配線の違いは、少数ずつ見るだけでは何回見ても分かりません（[匿名観測](../anonymous-sampling/)）。では、観測者が自分で印を付けられたら？ 結果を見ずにでたらめに印を付ける場合、必要な手間は配線が長いほど急激に増えます。結果を見ながら付けると、10種類の印だけで、試した全ての長さで見分けられました。ただし手順は、配線の形を知っている私たちが設計したものです。「AI が自分で手がかりを発明した」とは言えません。
+**日本語要約**　毎回、無作為に選んだ二件のサービスの印と稼働状態だけを見て、はしご型の配線と一か所ねじった配線を見分けます。印を10種類に固定すると、最初に各サービスに独立に印を割り当てる方法では、段数が増えるほど二つの配線の観測分布が近づきます。観測しながら印を付け替える手順は、6、12、24、48段で各40回とも正解しました。ただし、一度に何件見ても同じ上限が成り立つという当初の予測は、3段で全9件を観測すると破れます。
 
 ## Setting
 
-The two networks of [anonymous-sampling](../anonymous-sampling/): a ladder with m rungs and its twisted version, 3m services, servers failing with probability 1/2. Each round draws two services at random and shows only whether each is running. That alone never tells the networks apart. Now the observer can also leave a lasting mark, one of c values, on a service it is shown, and remove it later.
+The two networks of [anonymous-sampling](../anonymous-sampling/): a ladder with m ≥ 3 rungs and its twisted version, 3m services, servers failing with probability 1/2. Each round uses fresh independent server failures and draws a uniformly random unordered pair of distinct services. Only their marks and running states are visible. That alone never tells the networks apart. Now the observer can also leave a lasting mark, one of c values, on a service it is shown, and remove it later.
 
-## Blind marks
+## What one random marking can reveal through pairs
 
-Each service gets an independent random mark, whatever was seen. If the two side services between two neighbouring rungs carry the same mark, the twist can be moved there and undone by renaming. The marked networks are then identical. With mark probabilities q, for any number of rounds and any number of services per round, the distance between the two cases is therefore at most
+Assign each service an independent mark with probabilities q₁,…,q_c and keep the assignment fixed. Distance here means total variation between the two laws of the observed record, averaging over the unseen assignments. For pair observations the entire one-round law is determined by the mark counts and, for each unordered pair of marks, the number of service pairs sharing a server. Each service stops with probability 1/4. Two services stop together with probability 1/8 if they share a server and 1/16 otherwise. Given a marking, rounds are independent.
 
-    (1 − Σq²)^m ≤ (1 − 1/c)^m,
+Couple the markings on the two ladders. Choose the first gap between successive rungs where the two side services have the same mark. By swapping the top and bottom server names on a consecutive stretch of rungs, place the twist at that gap. Carry the marks along with the services. The swaps only permute side services within gaps, preserve the first matching gap and are reversible. Thus they preserve the independent marking law conditional on that choice of gap.
 
-and T independent markings give at most T times that. Few mark values force a number of markings that grows exponentially with m.
+At the chosen gap, exchanging the two endpoints changes which services share a server. Both exchanged services bear the same mark, so every count of sharing pairs by mark is unchanged. The two pair records can therefore be coupled to agree for any number of rounds. Only markings without a matching gap can contribute to total variation. The gaps use disjoint side services, giving the bound
 
-Enumeration for m = 3 to 6 confirms that two values reach this limit exactly in the counts that pairs can reveal: [2q(1−q)]^m. Three values stay below it for m = 3 and 4.
+    TV ≤ (1 − Σᵢ qᵢ²)^m ≤ (1 − 1/c)^m.
+
+For T independent repetitions with fresh markings and separate pair records, a union bound multiplies the right side by T. At fixed c ≥ 2, a fixed positive distance requires exponentially many such markings as m grows.
+
+For two marks, the counts distinguish the two cases whenever every gap has one service of each mark. Count the pairs of mark-1 services that share a server. A mark-1 rung contributes two such pairs. At each rung the two incident mark-1 side services contribute one more pair if they meet on the same side. On a circuit the number of side changes is even for the ordinary ladder and odd for the twisted one. Thus the two counts have opposite parity on this event. The matching-gap part of the two distributions is identical by the coupling above. This gives equality for the count distributions, with distance [2q(1−q)]^m when mark 1 has probability q. Exact enumeration covers m = 3 to 6 at q = 1/2 and 1/5. Three uniform marks give smaller distances than the bound at m = 3 and 4.
+
+## Counterexample to the unrestricted prediction
+
+[Prediction 1](PREDICTIONS.md) also claimed the bound for any number of services per round. Take m = 3, a single mark and all nine services in one round. Its proposed upper bound is zero. Among the 64 equally likely server configurations, exactly one service stops in 15 cases on the ordinary ladder and 9 on the twisted ladder. Even that event distinguishes them. The [anonymous sampling formula](../anonymous-sampling/) gives total variation (1/2)³ = 1/8. Equality of the pair counts does not imply equality of these larger samples.
 
 ## Marks made while looking
 
 The observer finds which marked services share a server, because those disagree in 1/4 of the rounds instead of 3/8. It walks along the ladder with a few marks, reuses them, and checks at the end whether the two sides have swapped.
 
-| Rungs m | Right decisions | Mark values | Mean rounds |
-|---|---|---|---|
-| 6 | 40 of 40 | 10 | 7.4 × 10⁷ |
-| 12 | 40 of 40 | 10 | 7.8 × 10⁸ |
-| 24 | 40 of 40 | 10 | 8.0 × 10⁹ |
-| 48 | 40 of 40 | 10 | 9.1 × 10¹⁰ |
+The procedure used ten mark values including the unmarked state. At each of 6, 12, 24 and 48 rungs, all 40 trials were correct, with 20 trials per wiring. Mean rounds were approximately 7.4 × 10⁷, 7.8 × 10⁸, 8.0 × 10⁹ and 9.1 × 10¹⁰, respectively.
 
-Rounds grow roughly like m^3.4. Blind marks with the same ten values have a distance of at most 0.9^m per marking, 0.6% for m = 48. The simulation draws how often each pair was seen and disagreed, rather than playing every round.
+A power law fitted to these four means gives an exponent of about 3.4. Blind marks with the same ten values have a distance of at most 0.9^m per marking, 0.6% for m = 48. The simulation draws how often each pair was seen and disagreed, rather than playing every round.
 
 ## What this does not show
 
@@ -37,7 +40,7 @@ Rounds grow roughly like m^3.4. Blind marks with the same ten values have a dist
 
 ## Predictions
 
-[Recorded before the runs](PREDICTIONS.md). 1 to 4 held. In 5, we expected two values to fail already for some pair of networks with up to 7 objects; the search found none, so that half **failed**. The script for this search was not kept, so `check.py` does not reproduce point 5. Prediction 6 was **never tested**.
+The [original predictions](PREDICTIONS.md) are preserved. Prediction 1 was **refuted** in its stated generality. Its pair-only version holds. Predictions 2 to 4 held in the tested cases. In 5, we expected two values to fail already for some pair of networks with up to 7 objects; the search found none, so that half **failed**. The script for this search was not kept, so `check.py` does not reproduce point 5. Prediction 6 was **never tested**.
 
 ## Prior work
 
