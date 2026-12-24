@@ -22,4 +22,14 @@ If some rung has both servers up or both down, the crossing can be moved to that
 
 The model reduces to a two-state Potts model on strips with ordinary and twisted ends, which is known ([Chang and Shrock](https://arxiv.org/abs/0907.0925)). [Spinoza and West](https://arxiv.org/abs/1609.00284) treat reconstruction from small subgraphs, which keep more information. Nothing here claims a new physical principle.
 
-The open question we find most interesting: a label placed on two services makes the networks distinguishable from samples of two services, but it was designed by someone who knew the answer. Can an agent invent such a label without knowing it? [self-made-marks](../self-made-marks/) takes a first step but does not answer this.
+## What changes when the observer can assign marks?
+
+[Self-made marks](../self-made-marks/) gives a procedure. [Invented marks](../invented-marks/) records what happened when a solver was given no description of the wiring. The next three proofs answer a separate design question. The designer may address each service by name, but sees only the colours and states of the sampled pair. Each observation uses a fresh configuration of failures.
+
+- [Binary marks](proofs/blind-tags.md) can expose any fixed nonzero change of the pair-sharing matrix with probability at least 1/4 under independent fair colouring. Seeing a difference of distributions and estimating it from noisy observations have different costs.
+- [A single unknown crossing](proofs/ladder-sampling.md) with independent server failure probability 1/2 takes order M(m/q) log m observations with a preset plan and order M(m/q + log m) with feedback. Here M is the number of unordered service pairs, m the rung count, and q between 2 and 3m the number of available colours. The error bound is 1/3 under each hypothesis.
+- [Matched candidate counts](proofs/candidate-geometry.md) in a separate sign model still allow preset sample requirements to differ by an unbounded factor. Adaptive costs match up to constants.
+
+匿名観測では見えない変更も、対象を指定して二色を付けられると検出できる。はしごで使える色が二色なら、途中で色を付け替える判断に過去の観測を使うことで、必要回数を対数因子だけ減らせる。最後の例は変更候補数と個別の強さをそろえ、候補をまとめて測れるかどうかを比べている。
+
+These are analytical extensions. The existing calculation tests the anonymous model only. Codex wrote the proofs. Gemini Neon (High) checked their arguments, including the likelihood bounds and stopping rule. Exposition was revised after review. No expert review or priority claim.

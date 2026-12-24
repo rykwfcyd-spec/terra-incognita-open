@@ -219,3 +219,9 @@ if __name__ == "__main__":
     runs = [countable(eta, K) for eta, K in [(1, 25), (.5, 45), (.25, 80)]]
     assert all(a[0] > b[0] and a[1] < b[1] for a, b in zip(runs, runs[1:]))
     sampling()
+
+    # The related rank-14 example has a separate generator.
+    import binary_memory, binary_detection
+    for n in (6, 12, 60, 300):
+        binary_memory.check(n)
+        binary_detection.check(n)

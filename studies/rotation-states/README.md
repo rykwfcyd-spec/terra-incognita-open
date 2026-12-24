@@ -1,6 +1,6 @@
 # The finer you read a two-letter record, the more hidden states it needs
 
-**日本語要約**：隠れた状態が動き、外からは A か B しか見えない記録を考えます。過去と未来のつながりは常に24通りで説明できるのに、記録を生み出すには、位相のずれが一周の p/n なら8n個の状態が必要です。ずれが一周の無理数倍なら、有限個では足りません。間隔 t でだけ読むなら有限個で足り、√2−1 周の場合、平衡なモデルに必要な数は t^(−1/3) の程度で増えます。同じ記録を可算個の状態で作ると必ず散逸が生じますが、その量はいくらでも小さくできます。その代わり、状態の散らばり（エントロピー）が増えます。証明の全文は日本語で [proofs](proofs/) にあります。確認したのは AI だけで、専門家の確認は受けていません。
+**日本語要約**：隠れた状態が動き、外からは A か B しか見えない記録を考えます。過去と未来のつながりは常に24通りで説明できるのに、記録を生み出すには、半周の整数倍を除き、位相のずれが一周の既約分数 p/n なら8n個の状態が必要です。ずれが一周の無理数倍なら、有限個では足りません。間隔 t でだけ読むなら有限個で足り、√2−1 周の場合、平衡なモデルに必要な数は t^(−1/3) の程度で増えます。無理数回転の全時刻の記録を可算個の状態で作ると必ず散逸が生じますが、その量はいくらでも小さくできます。その代わり、状態の散らばり（エントロピー）が増えます。証明の全文は日本語で [proofs](proofs/) にあります。確認したのは AI だけで、専門家の確認は受けていません。
 
 ## Setting
 
@@ -24,13 +24,15 @@ Assume that θ is not a multiple of half a turn.
 
 ## Results
 
-| | Statement | Full proof (Japanese) |
-|---|---|---|
-| 1 | Cutting the record at one time, 24 hidden causes are necessary and sufficient to explain all dependence between past and future, for every θ. | [rotation-memory](proofs/rotation-memory.md) |
-| 2 | If θ is p/n of a turn (lowest terms), the smallest model has exactly 8n states. If θ is an irrational part of a turn, no finite model exists. Models that violate detailed balance are included. | [rotation-memory](proofs/rotation-memory.md) |
-| 3 | For irrational θ/2π no model with countably many states is in equilibrium. Countable driven models exist, and their entropy production can be made as small as wanted but never zero. | [rotation-dissipation](proofs/rotation-dissipation.md) |
-| 4 | Read only at multiples of t, the record has a finite equilibrium chain for every t > 0, although for irrational θ/2π no finite equilibrium process in continuous time gives even these readings. For θ = √2 − 1 turns the smallest one has order t^(−1/3) states as t → 0. | [rotation-sampling](proofs/rotation-sampling.md), [bound](proofs/rotation-sampling-bound.md) |
-| 5 | For θ = √2 − 1 turns, let C(t, s) be the smallest Shannon entropy of the stationary hidden state among models read at interval t with entropy production at most s per unit time (for t = 0, continuous-time models with a finite mean jump rate). Models need not be in equilibrium. Then C(t, s) is of order log(1/(t + s)) as t + s → 0. | [rotation-entropy](proofs/rotation-entropy.md) |
+1. Cutting the record at one time, 24 hidden causes are necessary and sufficient to explain all dependence between past and future, for every θ. See [rotation-memory](proofs/rotation-memory.md).
+
+2. If θ is p/n of a turn (lowest terms), the smallest model has exactly 8n states. If θ is an irrational part of a turn, no finite model exists. Models that violate detailed balance are included. See [rotation-memory](proofs/rotation-memory.md).
+
+3. For irrational θ/2π no model with countably many states is in equilibrium. Countable driven models exist, and their entropy production can be made as small as wanted but never zero. See [rotation-dissipation](proofs/rotation-dissipation.md).
+
+4. Read only at multiples of t, the record has a finite equilibrium chain for every t > 0, although for irrational θ/2π no finite equilibrium process in continuous time gives even these readings. For θ = √2 − 1 turns the smallest discrete-time equilibrium chain has order t^(−1/3) states as t → 0. See [rotation-sampling](proofs/rotation-sampling.md), [bound](proofs/rotation-sampling-bound.md).
+
+5. For θ = √2 − 1 turns, let C(t, s) be the infimum of the Shannon entropy of the stationary hidden state among finite or countable models read at interval t with entropy production at most s per unit time (for t = 0, continuous-time models with a finite mean jump rate). Models need not be in equilibrium. Then C(t, s) is of order log(1/(t + s)) as t + s → 0. See [rotation-entropy](proofs/rotation-entropy.md).
 
 Result 4 has a version for every irrational angle α = θ/2π: the order is min{m ≥ 3 : ‖mα‖ ≤ t m²}, where ‖·‖ is the distance to the nearest integer. Models outside equilibrium are bounded less sharply, with a possible logarithmic loss.
 
@@ -65,10 +67,12 @@ Result 5 says that time resolution and dissipation act together. Either coarse r
 - For √2 − 1 turns: driven models with η = 1, 0.5, 0.25, cut off far out in k. Probabilities agree with the record to 10⁻¹¹ or better, entropy production is positive and below the bound, and the state entropy rises.
 - For readings at interval t: the finite equilibrium model at t = 0.2, and the number of phases at which the construction first becomes non-negative:
 
-| t | 1 | 0.3 | 0.1 | 0.03 | 0.01 | 0.003 |
-|---|---|---|---|---|---|---|
-| Phases m | 10 | 12 | 24 | 29 | 41 | 70 |
-| m·t^(1/3) | 10.0 | 8.0 | 11.1 | 9.0 | 8.8 | 10.1 |
+- At t = 1, m = 10 and m·t^(1/3) = 10.0.
+- At t = 0.3, m = 12 and m·t^(1/3) = 8.0.
+- At t = 0.1, m = 24 and m·t^(1/3) = 11.1.
+- At t = 0.03, m = 29 and m·t^(1/3) = 9.0.
+- At t = 0.01, m = 41 and m·t^(1/3) = 8.8.
+- At t = 0.003, m = 70 and m·t^(1/3) = 10.1.
 
 These m belong to our construction. They are upper bounds, not computed minima.
 
@@ -80,6 +84,14 @@ These m belong to our construction. They are upper bounds, not computed minima.
 - All statements require exactly equal probabilities. They say nothing about how much data would reveal the difference.
 - The constants in 4 and 5 are not determined.
 - Entropy production is counted from the microscopic flows of the model. No statement about heat is made.
+
+## A separate family with a finite observation time test
+
+[必要な観測時間の証明](proofs/binary-detection.md)では、別の階数14の例で、13状態以下の任意の系と区別するための時間を求めました。上の8層モデルへの適用は未確認です。
+
+For the [rank-14 construction](proofs/binary-unbounded-memory.md), observe one stationary path including exact switch times. To distinguish the specified model Mₙ from **any** time-homogeneous continuous-time Markov chain with at most 13 states and deterministic binary labels, with both errors at most 1/4, the necessary and sufficient duration is Θ(n⁴). Comparing the two specified neighbours Mₙ and Mₙ₊₁ takes Θ(n⁶). These particular tests do not certify the full lower bound of 2n + 8 states.
+
+The [calculation](binary_detection.py) checks population identities, together with [the model](binary_memory.py). The proof supplies the time bounds. The AI audit separately checked the moment formula, the ten-state reduction and the lag statistic. No expert review is claimed.
 
 ## Prior work
 

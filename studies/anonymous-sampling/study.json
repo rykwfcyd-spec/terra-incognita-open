@@ -13,15 +13,17 @@
   "weaknesses": [
     "Concerns one specific pair of networks.",
     "Reduces to a known two-state model from statistical physics.",
-    "The script checks m up to 6; the general case rests on the proof."
+    "The script checks m up to 6; the general case rests on the proof.",
+    "The marked sampling bounds are analytical. The calculation checks the anonymous model."
   ],
   "ai": [
     "OpenAI model via Codex (question and proof)",
     "Claude (independent check)",
-    "local model via Hermes (second derivation)"
+    "local model via Hermes (second derivation)",
+    "Gemini Neon High (review of the three additional sampling proofs)"
   ],
   "needs": [
-    "Whether an agent that does not know the answer can invent a useful label",
+    "How well solvers can reuse marks when the item count is held fixed",
     "An earlier source for the closed formula"
   ]
 }

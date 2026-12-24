@@ -1,7 +1,7 @@
-"""Validate every study, keep the README tables current and run the checks.
+"""Validate every study, keep the README lists current and run the checks.
 
-python tools/check.py            validate metadata and the README tables
-python tools/check.py --write    rewrite the README tables
+python tools/check.py            validate metadata and the README lists
+python tools/check.py --write    rewrite the README lists
 python tools/check.py --run NAME run one study (or "all")
 """
 import json
@@ -32,14 +32,13 @@ def load():
     return out
 
 
-def table(studies, lang):
-    head = {"en": "| Study | Status | Claim | Novelty |", "ja": "| 研究 | 状態 | 主張 |"}[lang]
-    rows = [head, "|---" * (head.count("|") - 1) + "|"]
+def study_list(studies, lang):
+    rows = []
     for name, m in sorted(studies.items(), key=lambda x: (x[1]["status"] == "refuted", x[0])):
         cells = [f"[{m['title_' + lang]}](studies/{name}/)", m["status"] if lang == "en" else STATUS[m["status"]], m["claim_" + lang]]
         if lang == "en":
             cells.append(m["novelty"])
-        rows.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
+        rows.append(f"- {cells[0]} ({cells[1]}) {cells[2]}" + (f" ({cells[3]})" if lang == "en" else ""))
     return "\n".join(rows)
 
 
@@ -57,7 +56,7 @@ def main(args):
         path = ROOT / file
         text = path.read_text(encoding="utf-8")
         a, b = "<!-- studies:start -->\n", "\n<!-- studies:end -->"
-        new = text[:text.index(a) + len(a)] + table(studies, lang) + text[text.index(b):]
+        new = text[:text.index(a) + len(a)] + study_list(studies, lang) + text[text.index(b):]
         if args == ["--write"]:
             path.write_text(new, encoding="utf-8", newline="\n")
         elif new != text:
