@@ -28,8 +28,6 @@ What is new to us, what turned up no match in a search, and what has been indepe
   For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache.
 - **[Every finite machine must dissipate, yet no smallest amount exists](studies/hidden-dissipation/)** `reproduced` · `no match found`  
   One fixed two-letter record can be produced exactly by finite hidden machines, all of which dissipate, while the dissipation can be made as small as wanted by adding states. For a rotation of √2−1 turns the least dissipation with m states is of order m^(−6). With a third letter the infimum is positive, 2ρ·artanh ρ, and is again never reached.
-- **[How a local AI sorted boxes with different numbers of marks](studies/invented-marks/)** `reproduced` · `no match found`  
-  Rescoring the six retained runs of a local 30B model gives 3/3 correct with 12 items and 64 mark values, and 0/3 with 24 items and 10 values. The full prompts are unavailable for independent review.
 - **[A point two steps away can outrank a direct neighbour, even when all points look alike](studies/pagerank-distance/)** `reproduced` · `no match found`  
   In networks where every point has the same position, personalized PageRank can score a point two steps from the start above a direct neighbour. The smallest such network has 12 points. One with 16 points does it at the common restart probability 0.15.
 - **[The finer you read a two-letter record, the more hidden states it needs](studies/rotation-states/)** `reproduced` · `partly known`  
