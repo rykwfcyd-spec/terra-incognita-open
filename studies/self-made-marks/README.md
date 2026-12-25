@@ -34,7 +34,7 @@ A power law fitted to these four means gives an exponent of about 3.4. Blind mar
 
 ## Limits
 
-- **No invention.** The procedure was written by an AI that knew it was looking at a ladder. The question that started this study, whether an agent can come up with such marks without knowing the structure, is taken up in [invented-marks](../invented-marks/).
+- **No invention.** The procedure was written by an AI that knew it was looking at a ladder. Whether an agent can come up with such marks without knowing the structure is open.
 - The number of rounds is large. We did not look for an efficient procedure.
 - That marks help to explore nameless networks is well known.
 
