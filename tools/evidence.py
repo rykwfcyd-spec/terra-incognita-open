@@ -1,0 +1,77 @@
+"""Does every published statement rest on something a reader can check? Used by tools/check.py.
+
+1. Every section of a study's README is either background or names its evidence in study.json.
+2. Every decimal number and percentage in the README is printed by check.py, is one of its inputs, or has a stated source.
+3. Published text contains no working history, guesses or remarks about who looked at it.
+"""
+import re
+
+# Sections that state no result of the study.
+BACKGROUND = {"Setting", "Question", "Prior work", "Data", "Limits", "Coordinates", "What the script checks", "What Lean checks"}
+
+# Working history, unsupported remarks and hedges. State the result and its scope, or leave it out.
+BANNED = re.compile(r"""
+    \b(Codex|Gemini|Claude|GPT|AI\ systems?|AI\ family)\b | \baudit | \bfirst\ report\b | \bearlier\ version\b | \brecomputed\b | \brechecked\b
+    | \bnot\ (included|kept|reproducible|reproduced)\b | \bnever\ tested\b | \bnot\ tested\ here\b | \banother\ seed\b | \bexploratory\b
+    | \b(limited|short|our)\ search\b | \b(did\ not|could\ not)\ find\b | \bfound\ no\ (report|statement|earlier)\b | \bas\ far\ as\ we\b
+    | \bprobably\b | \bpossible\ explanation\b | \bwe\ (do\ not\ know|overlooked)\b | \bexpert\b | \bwas\ revised\b | \blater\ finding\b
+    | 専門家の確認 | 監査 | 未検査 | 追記 | 推測で | 初稿 | 確認できていない | 確認できなかった | 確認していない | 見つけていない | 調べた範囲 | 前例は見つか
+""", re.X | re.I)
+
+NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?:(\s?%)|\s×\s10([⁻⁰¹²³⁴-⁹]+))?(?![\w]|\.\d)")
+UP = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")
+
+
+def text_problems(folder, meta):
+    out = []
+    readme = (folder / "README.md").read_text(encoding="utf-8")
+    headings = re.findall(r"^## (.+)$", readme, re.M)
+    evidence = meta.get("evidence")
+    if not isinstance(evidence, dict):
+        return ["study.json has no `evidence`"]
+    for h in headings:
+        if h not in BACKGROUND and not evidence.get(h):
+            out.append(f"section '{h}' names no evidence")
+    code = "\n".join(p.read_text(encoding="utf-8") for p in folder.glob("*.py"))
+    for h, sources in evidence.items():
+        if h not in headings:
+            out.append(f"evidence for a missing section '{h}'")
+        for s in sources:
+            if s.startswith("check:"):
+                if not re.search(rf"^(def|class) {re.escape(s[6:])}\b", code, re.M):
+                    out.append(f"'{h}': no function {s[6:]}")
+            elif s not in ("check", "argument") and not (folder / s).exists():
+                out.append(f"'{h}': {s} does not exist")
+    files = [folder / "README.md", folder / "study.json", *(folder / "proofs").glob("*.md"), *(folder / "lean").glob("*.md")]
+    for f in files:
+        text = f.read_text(encoding="utf-8")
+        if f.name == "study.json":
+            text = re.sub(r'"ai": \[.*?\]', "", text, flags=re.S)
+        text = re.sub(r"\]\([^)]*\)", "]", text)
+        out += [f"{f.name}: remove '{m.group(0)}'" for m in BANNED.finditer(text)]
+    return out
+
+
+def number_problems(folder, meta, printed):
+    """Numbers in the README that neither the output nor the source of check.py contains."""
+    text = (folder / "README.md").read_text(encoding="utf-8")
+    text = re.sub(r"\]\((?:[^()]|\([^()]*\))*\)|`[^`]*`|\[[^\]]*\]\s*(?=\]\()", "]", text)
+    source = "\n".join(p.read_text(encoding="utf-8") for p in folder.glob("*.py"))
+    known = [abs(float(x)) for x in re.findall(r"\d*\.?\d+(?:e[-+]?\d+)?", printed + "\n" + source, re.I)]
+    given, out = meta.get("given", {}), []
+    for m in NUMBER.finditer(text):
+        digits, percent, power = m.groups()
+        if not (percent or power or "." in digits) or m.group(0).strip() in given:
+            continue
+        half = .5000001 * 10.0 ** -len(digits.partition(".")[2])
+        value, scales = float(digits), [1.0]
+        if power:
+            scales = [10.0 ** -int(power.translate(UP))]
+        elif percent:
+            scales = [1.0, 100.0]
+        near = [x * s for x in known for s in scales]
+        if percent:
+            near += [100 - x for x in near]
+        if not any(abs(x - value) <= half for x in near):
+            out.append(f"README.md: {m.group(0).strip()} is not printed by check.py")
+    return out

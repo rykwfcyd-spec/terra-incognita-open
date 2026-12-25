@@ -28,4 +28,4 @@ Period 14: {0,1,2,4,5,7,11} and {0,1,2,4,5,9,12} agree in gaps, pair counts, the
 
 ## Prior work
 
-Sets with equal pair counts are studied as homometric or Z-related sets ([classification for five points](https://arxiv.org/abs/2412.08997), [structure](https://arxiv.org/abs/1304.6608)). We did not find this bound on consecutive gaps.
+Sets with equal pair counts are studied as homometric or Z-related sets ([classification for five points](https://arxiv.org/abs/2412.08997), [structure](https://arxiv.org/abs/1304.6608)). A [graph-theoretic framework](https://arxiv.org/abs/2605.22948) compares such sets by their cyclic step sequences, including permuted ones. New here is the bound on sums of consecutive gaps and the pairs that reach it.

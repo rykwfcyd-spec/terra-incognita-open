@@ -7,6 +7,19 @@
   "claim_en": "One fixed two-letter record can be produced exactly by finite hidden machines, all of which dissipate, while the dissipation can be made as small as wanted by adding states. For a rotation of √2−1 turns the least dissipation with m states is of order m^(−6). With a third letter the infimum is positive, 2ρ·artanh ρ, and is again never reached.",
   "claim_ja": "ある一つの二値の記録は、有限の隠れた機械で正確に作れるが、どの機械も必ず散逸し、その量は状態を増やせばいくらでも小さくできる。回転が√2−1周なら、m状態での最小の散逸は m^(−6) の程度になる。記号を一つ加えると下限は正の値 2ρ·artanh ρ になり、やはりどの有限の機械も届かない。",
   "refuted_if": "A finite equilibrium machine reproduces the two-letter record, a finite machine reaches the stated infimum for the three-letter record, the least dissipation for √2−1 has another order in m, or a step in one of the proofs fails.",
+  "evidence": {
+    "Results": [
+      "lean/NoFiniteEquilibrium/Results.lean",
+      "proofs/vanishing-dissipation.md",
+      "proofs/dissipation-scale.md",
+      "proofs/positive-dissipation-floor.md"
+    ],
+    "Why it works": [
+      "proofs/vanishing-dissipation.md",
+      "proofs/dissipation-scale.md",
+      "proofs/positive-dissipation-floor.md"
+    ]
+  },
   "closest_prior": [
     "https://arxiv.org/abs/2609.14623",
     "https://zenodo.org/records/23721621",

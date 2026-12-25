@@ -63,5 +63,3 @@ Install [elan](https://github.com/leanprover/elan), then in this folder:
     lake build
 
 The build uses Lean 4.36.0 and a fixed Mathlib commit, and takes several gigabytes of disk. It fails if one of the five theorems depends on a gap or on an axiom other than Lean's three standard ones.
-
-Written by Claude Opus 5.6, starting from the proofs by GPT-6.3 Astra.

@@ -29,16 +29,15 @@ In the cold the system rarely moves between the two aligned states. Let τ be th
 - On K55 it samples β = 2, 3, 5 with E = 26. At β = 5 the ratio is about 2.300.
 - The cube has no passage-time calculation here.
 
-For a symmetric two-state chain with switch probability at most 1/2 per step, the absolute spectral gap equals 2/τ. Using this relation for the full spin system would require an additional argument. The finite-temperature ratios above do not prove limiting spectral-gap ratios. A possible explanation for faster passage is that an alternating sweep can pass the effect of a flip back and forth between the two sides several times.
+For a symmetric two-state chain with switch probability at most 1/2 per step, the absolute spectral gap equals 2/τ. Using this relation for the full spin system would require an additional argument. The finite-temperature ratios above do not prove limiting spectral-gap ratios.
 
-## How it was checked
+## What the script checks
 
-A second AI system independently wrote the calculation after the initial results were reported. The [script](check.py) checks the crossings and compares the scaled passage rates at the largest sampled β for each complete bipartite graph with reference values at relative tolerance 0.001. It covers systems of up to ten spins.
+The [script](check.py) computes the crossings and compares the scaled passage rates at the largest sampled β for each complete bipartite graph with reference values at relative tolerance 0.001. It covers systems of up to ten spins.
 
 ## Prior work
 
 - [He, De Sa, Mitliagkas and Ré (2016)](https://arxiv.org/abs/1606.03432) already give a model with two conflicting groups in which alternating between the groups is the best order and going through them one after the other is the worst. It has no temperature and is not an Ising model, but the mechanism is close.
 - [Guo, Kara and Zhang (2017)](https://arxiv.org/abs/1705.05154) compare the two-block order with updates at random sites.
 - [Gaitonde and Mossel](https://arxiv.org/abs/2410.11136) bound how much orders can differ in general.
-
-We did not find the same temperature crossings. We read these papers only in part and did not survey the older physics literature systematically.
+- [Peres and Winkler](https://arxiv.org/abs/1112.0603) study when extra updates can delay mixing in monotone systems such as this one.

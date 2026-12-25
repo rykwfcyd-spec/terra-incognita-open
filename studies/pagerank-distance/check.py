@@ -127,28 +127,78 @@ def all_networks(n):
         yield 1 - np.eye(n) - a
 
 
-def ahead(a, grid):
-    n, d = len(a), a[0].sum()
+COUNTS = (1, 2, 2, 4, 3, 8, 4, 14, 9, 22, 8, 74, 14, 56, 48)  # OEIS A006799, including the network without links
+
+
+def distinct(n):
+    """One copy of every network with n points in the same position and at least one link."""
+    found = {}
+    for a in all_networks(n):
+        m = a.astype(np.int64)
+        walks = [np.eye(n, dtype=np.int64)]
+        for _ in range(n):
+            walks.append(walks[-1] @ m)
+        key = (tuple(int(np.trace(w)) for w in walks), tuple(sorted(tuple(int(w[0, j]) for w in walks[:8]) for j in range(n))))
+        same = found.setdefault(key, [])
+        if not any(isomorphic(a, b) for b in same):
+            same.append(a)
+    return [a for same in found.values() for a in same]
+
+
+def isomorphic(a, b):
+    """Backtracking; point 0 may be sent to point 0 because all points have the same position."""
+    n = len(a)
+
+    def extend(image):
+        k = len(image)
+        return k == n or any(all(a[k, i] == b[v, image[i]] for i in range(k)) and extend(image + [v]) for v in range(n) if v not in image)
+
+    return extend([0])
+
+
+def can_win(a):
+    """Exact, for every restart probability in (0, 1): can an unlinked point beat a neighbour of point 0?
+
+    With t = d / (1 - alpha) > d the scores are proportional to row 0 of adj(tI - A), and det(tI - A) > 0. Each score difference is an
+    integer polynomial in t - d > 0. If no coefficient is positive, the unlinked point never wins. If one is, a positive value is exhibited.
+    """
+    n, d = len(a), int(a[0].sum())
     if d == n - 1:
         return False
-    b = np.zeros((n, 1))
-    b[0] = 1
-    p = np.linalg.solve(np.eye(n) - (1 - grid)[:, None, None] * a / d, np.broadcast_to(b, (len(grid), n, 1)))[:, :, 0]
-    far = a[0] == 0
-    far[0] = False
-    return bool((p[:, far].max(1) - p[:, a[0] == 1].min(1) > 1e-10).any())
+    m = np.array([[int(x) for x in row] for row in a], dtype=object)
+    one = np.array([[int(i == j) for j in range(n)] for i in range(n)], dtype=object)
+    b, rows = one, [one[0]]
+    for k in range(1, n):   # Faddeev-LeVerrier
+        mb = m.dot(b)
+        b = mb - sum(mb[i, i] for i in range(n)) // k * one
+        rows.append(b[0])
+    undecided = False
+    for v in range(1, n):
+        for u in range(1, n):
+            if a[0, v] == 0 and a[0, u] == 1:
+                c = [r[v] - r[u] for r in rows]
+                for i in range(1, n):   # expand in powers of t - d
+                    for j in range(1, n - i + 1):
+                        c[j] += d * c[j - 1]
+                if max(c) > 0:
+                    undecided = True
+                    for q in range(1, 1000):   # t - d = q / 100
+                        if sum(x * q ** (n - 1 - i) * 100**i for i, x in enumerate(c)) > 0:
+                            return True
+    assert not undecided
+    return False
 
 
 if __name__ == "__main__":
     a = network(12, TWELVE)
     assert same_position(a) and (a.sum(1) == 5).all() and abs(turning(a) - .0233766) < 1e-6
     print(f"smallest network, 12 points: below {turning(a):.4f}")
-    grid = np.r_[np.geomspace(1e-4, .02, 12), np.linspace(.03, .97, 30)]
     for n in range(3, 16):
-        found = [b for b in all_networks(n) if ahead(b, grid)]
-        assert bool(found) == (n == 12)
-        assert all(np.allclose(np.linalg.eigvalsh(b), np.linalg.eigvalsh(a)) for b in found)
-    print("up to 15 points: the effect appears on the grid only at 12 points, always with the spectrum of the network above")
+        nets = distinct(n)
+        assert len(nets) + 1 == COUNTS[n - 1]
+        winners = [b for b in nets if can_win(b)]
+        assert len(winners) == (n == 12) and all(isomorphic(a, b) for b in winners)
+    print("up to 15 points: every network counted (as in OEIS A006799); exact arithmetic for all restart probabilities leaves only the network above")
     for m in (3, 4, 5, 8, 20):
         a = doubled(party(m))
         for x in (.05, .15, .3, .6):
@@ -162,6 +212,9 @@ if __name__ == "__main__":
         f = (3 * m * m - 3 * m - 4 - (m + 1) * sqrt(m * (5 * m - 8))) / (2 * (m * m - m - 1))
         assert abs(t - max(f, 0)) < 1e-6
         print(f"second family, {4 * m} points: below {t:.4f}")
+    m = 10**6
+    assert abs((3 * m * m - 3 * m - 4 - (m + 1) * sqrt(m * (5 * m - 8))) / (2 * (m * m - m - 1)) - (3 - sqrt(5)) / 2) < 1e-5
+    print(f"second family, large m: limit {(3 - sqrt(5)) / 2:.4f}")
     a = degree_four()
     assert (a.sum(1) == 4).all()
     p = np.sort(pagerank(a, .003), 1)

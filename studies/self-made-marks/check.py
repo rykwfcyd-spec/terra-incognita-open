@@ -3,6 +3,7 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
+from itertools import combinations
 
 import numpy as np
 
@@ -36,6 +37,7 @@ def profile(n, pairs, c):
 
 
 def blind():
+    nine_services()
     for m in range(3, 7):
         n = 3 * m
         a, b = (profile(n, sharing(m, t), 2) for t in (0, 1))
@@ -49,6 +51,81 @@ def blind():
         tv = F(sum(abs(a[k] - b[k]) for k in a | b), 2 * 3 ** (3 * m))
         print(f"  3 values, m={m}: distance {tv} = {float(tv):.5f}, limit (2/3)^m = {(2 / 3) ** m:.5f}", flush=True)
         assert 0 < tv < F(2, 3) ** m
+
+
+def nine_services():
+    """All nine services of the 3-rung ladder at once: how often does exactly one stop, among the 64 server configurations?"""
+    counts = []
+    for twist in (0, 1):
+        edges = [(2 * i, 2 * i + 1) for i in range(3)]
+        edges += [(2 * i + z, 2 * ((i + 1) % 3) + (z ^ (twist and i == 2))) for i in range(3) for z in (0, 1)]
+        stopped = [sum(x >> a & x >> b & 1 for a, b in edges) for x in range(64)]
+        counts.append([stopped.count(k) for k in range(10)])
+    assert (counts[0][1], counts[1][1]) == (15, 9)
+    assert F(sum(abs(a - b) for a, b in zip(*counts)), 128) == F(1, 8)
+    print("  nine services at once, m=3: exactly one stops in 15 and 9 of 64 configurations, distance 1/8")
+
+
+GRAPHS = (1, 1, 2, 4, 11, 34, 156, 1044, 12346)     # OEIS A000088, by number of points
+
+
+def subsets(n):
+    return np.arange(1 << n)[:, None] >> np.arange(n) & 1
+
+
+def small_graphs():
+    """Do two mark values tell all graphs with up to 8 points apart by pairs, blindly? And with marks made while looking?"""
+    graphs = [np.zeros((1, 1), int)]
+    for n in range(2, 9):
+        near, s, found = subsets(n - 1), subsets(n), {}
+        for old in graphs:      # add one point in every possible way
+            g = np.zeros((len(near), n, n), int)
+            g[:, :-1, :-1], g[:, -1, :-1], g[:, :-1, -1] = old, near, near
+            both = np.einsum("si,gij,sj->gs", s, g, s, optimize=True) // 2
+            one = np.einsum("si,gij->gs", s, g) - 2 * both
+            for law, a in zip(np.sort((s.sum(1) * 64 + both) * 64 + one, 1), g):
+                w = a @ a
+                x = w @ a
+                d = a.sum(1)
+                fine = tuple(sorted((d[i], x[i, i], tuple(sorted(zip(w[i], a[i], d, x[i])))) for i in range(n)))
+                found.setdefault(law.tobytes(), {}).setdefault(fine, a)
+        graphs = [a for same in found.values() for a in same.values()]
+        assert len(graphs) == GRAPHS[n] and (len(found) == GRAPHS[n]) == (n < 8)
+        print(f"  {n} points: {len(graphs)} graphs, {len(found)} different laws of blind marks", flush=True)
+    hidden = [p for same in found.values() for p in combinations(same.values(), 2)]
+    assert all(separable(a, b) for a, b in hidden)
+    print(f"  {len(hidden)} pairs with 8 points are hidden from blind marks; marks made while looking separate all of them")
+
+
+def separable(a, b, prime=2147483629):
+    """Is there a history of moves (mark a random unmarked point, clear a random marked one) whose probability differs on a and b?
+
+    After each move the observer knows how many points are marked and how many marked pairs are joined. The vectors below carry the
+    probability of a history, split by the hidden set of marked points, up to a factor that depends only on the moves. Arithmetic is
+    modulo a prime, so a difference found is a true difference.
+    """
+    s = subsets(8)
+    size = len(s)
+    up = np.array([[(x | y) == y and (x ^ y).bit_count() == 1 for y in range(size)] for x in range(size)], int)
+    seen = np.concatenate([s.sum(1) * 64 + np.einsum("si,ij,sj->s", s, g, s) // 2 for g in (a, b)])
+    start = np.zeros(2 * size, int)
+    start[0] = start[size] = 1
+    basis, todo = {}, [(0, start)]
+    for label, v in todo:
+        rows = basis.setdefault(label, [])
+        for i, r in rows:
+            v = (v - v[i] * r) % prime
+        if not v.any():
+            continue
+        i = np.flatnonzero(v)[0]
+        v = v * pow(int(v[i]), -1, prime) % prime
+        if (v[:size].sum() - v[size:].sum()) % prime:
+            return True
+        rows.append((i, v))
+        for move in (up, up.T):
+            w = np.concatenate([v[:size] @ move, v[size:] @ move]) % prime
+            todo += [(m, np.where(seen == m, w, 0)) for m in np.unique(seen[w > 0])]
+    return False
 
 
 class World:
@@ -141,12 +218,12 @@ def looking(sizes=(6, 12, 24, 48), trials=40):
             print(f"  m={m:2d}: right in {ok} of {trials}, {values} mark values, {rounds:.2e} rounds", flush=True)
             assert ok >= .95 * trials and values <= 12
     slope = np.polyfit(np.log(sizes), np.log(mean), 1)[0]
-    print(f"  rounds grow like m^{slope:.2f}")
+    print(f"  rounds grow like m^{slope:.2f}; blind bound with ten values at m = 48: {.9**48:.4f}")
     assert slope <= 5
 
 
 if __name__ == "__main__":
-    for p in sys.argv[1:] or ("blind", "looking"):
+    for p in sys.argv[1:] or ("blind", "graphs", "looking"):
         print(p, flush=True)
-        {"blind": blind, "looking": looking}[p]()
+        {"blind": blind, "graphs": small_graphs, "looking": looking}[p]()
     print("OK")

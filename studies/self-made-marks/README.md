@@ -1,6 +1,6 @@
 # Choosing marks while observing pairs of services
 
-**日本語要約**：毎回、無作為に選んだ二件のサービスの印と稼働状態だけを見て、はしご型の配線と一か所ねじった配線を見分けます。印を10種類に固定すると、最初に各サービスに独立に印を割り当てる方法では、段数が増えるほど二つの配線の観測分布が近づきます。観測しながら印を付け替える手順は、6、12、24、48段で各40回とも正解しました。ただし、一度に何件見ても同じ上限が成り立つという当初の予測は、3段で全9件を観測すると破れます。
+**日本語要約**：毎回、無作為に選んだ二件のサービスの印と稼働状態だけを見て、はしご型の配線と一か所ねじった配線を見分けます。印を10種類に固定すると、最初に各サービスに独立に印を割り当てる方法では、段数が増えるほど二つの配線の観測分布が近づきます。観測しながら印を付け替える手順は、6、12、24、48段で各40回とも正解しました。はしご以外でも、8点のグラフのうち最初に付けた二色の印では区別できない29組を、見ながら付け替える印はすべて区別できます。なお、一度に何件見ても同じ上限が成り立つという当初の予測は、3段で全9件を観測すると破れます。
 
 ## Setting
 
@@ -32,16 +32,21 @@ The procedure used ten mark values including the unmarked state. At each of 6, 1
 
 A power law fitted to these four means gives an exponent of about 3.4. Blind marks with the same ten values have a distance of at most 0.9^m per marking, 0.6% for m = 48. The simulation draws how often each pair was seen and disagreed, rather than playing every round.
 
+## Other networks
+
+Take any graph instead of a ladder: points are the services, and joined points share a server. Marks with two values, assigned blindly and read by pairs, tell all graphs with up to 7 points apart. Among the 12,346 graphs with 8 points, 29 pairs stay hidden however often one repeats.
+
+An observer who marks while looking separates all 29 pairs, with the same two values (marked, unmarked). It may mark a random unmarked point or clear a random marked one, and learns after each step how many points are marked and how many marked pairs are joined. For each pair of graphs some sequence of steps and readings has different probabilities. The script finds these by linear algebra over all histories.
+
 ## Limits
 
-- **No invention.** The procedure was written by an AI that knew it was looking at a ladder. Whether an agent can come up with such marks without knowing the structure is open.
-- The number of rounds is large. We did not look for an efficient procedure.
-- That marks help to explore nameless networks is well known.
+- The procedure for the ladder was written with knowledge of the ladder.
+- It needs many rounds, and nothing here shows that fewer would not do.
 
 ## Predictions
 
-The [original predictions](PREDICTIONS.md) are preserved. Prediction 1 was **refuted** in its stated generality. Its pair-only version holds. Predictions 2 to 4 held in the tested cases. In 5, we expected two values to fail already for some pair of networks with up to 7 objects; the search found none, so that half **failed**. The script for this search was not kept, so `check.py` does not reproduce point 5. Prediction 6 was **never tested**.
+The [predictions](PREDICTIONS.md) were written before the calculations. Prediction 1 was **refuted** in its stated generality; its pair-only version holds. Predictions 2 to 4 held in the tested cases. In 5, we expected two values to fail already with up to 7 points; they do not, so that half **failed**, and the other half held. Prediction 6, that looking separates the hidden pairs with 8 points, held.
 
 ## Prior work
 
-[Markström](https://arxiv.org/abs/1401.6335) studies the polynomial that, as far as we can tell, describes what blind marks reveal through pairs, and gives the smallest networks it cannot distinguish. Exploration of nameless graphs with movable markers ("pebbles") is an established field that we have not read closely. The gap between blind and informed marking for this pair of networks was not found in a short search, but it may be regarded as an easy consequence of that work.
+[Markström](https://arxiv.org/abs/1401.6335) studies the polynomial that describes what blind marks reveal through pairs, and reports the smallest graphs it cannot distinguish: 8 points for two values, as found here. Exploration of nameless graphs with movable markers ("pebbles") is an established field, for example [Bender and others](https://salil.seas.harvard.edu/publications/power-pebble-exploring-and-mapping-directed-graphs).

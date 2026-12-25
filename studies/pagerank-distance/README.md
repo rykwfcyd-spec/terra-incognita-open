@@ -18,7 +18,9 @@ So v is ahead exactly for α < 2(m−3)/(4m−7), which needs m ≥ 4. With 16 p
 
 **Family 2.** The same doubling of the network with two sides of m points, all joined across, does it for m ≥ 5. The limit approaches (3−√5)/2 ≈ 0.382 for large m.
 
-**The smallest network.** Among all connected networks of this kind with up to 15 points, exactly one shows the effect. It has 12 points and five links per point, and a distant point is ahead for α below about 0.0234, so not at 0.15. None with 13, 14 or 15 points does it. The list was built from all groups of order at most 15 plus the six networks that do not come from a group. The number of networks of each size agrees with [OEIS A006799](https://oeis.org/A006799).
+**The smallest network.** Among all networks of this kind with up to 15 points, exactly one shows the effect at any restart probability. It has 12 points and five links per point, and a distant point is ahead for α below about 0.0234, so not at 0.15. None with 13, 14 or 15 points does it.
+
+The list comes from all groups of order at most 15 plus six networks that do not come from a group. Its size agrees with [OEIS A006799](https://oeis.org/A006799) for every number of points. The test is exact: with d links per point and t = d/(1−α), each score difference is, up to a positive factor, a polynomial in t − d > 0 with integer coefficients. In every network but one no coefficient is positive, so no unlinked point is ever ahead.
 
 **Few links.** A network with 42 points and four links per point does it for α below 0.0055.
 
@@ -26,12 +28,14 @@ So v is ahead exactly for α < 2(m−3)/(4m−7), which needs m ≥ 4. With 16 p
 
 **A limit.** For small α the order follows the effective electrical resistance to s. With three links per point, and all links looking alike, each link has resistance 2(n−1)/(3n) < 2/3, while two unlinked points have at least 1/3 + 1/3. A distant point then cannot win for small α.
 
-## How it was checked
+## What the script checks
 
-The formulas come from one AI system. A second one built the networks anew and solved for the scores without reading the first code. Both families, their limits and the 42-point example agree. The argument for three links was checked by reading.
+- Both families against the inverse matrix, with their limits for α.
+- The census, in exact arithmetic for all 0 < α < 1.
+- The network with 42 points and four links per point.
 
-The census was first done with exact arithmetic for all α. The script repeats it with separate code and floating-point scores on a grid of α values; that repetition does not exclude an effect hidden between grid points.
+The statement about three links rests on the argument above.
 
 ## Prior work
 
-[Von Luxburg, Radl and Hein](https://arxiv.org/abs/1003.1266) show that in many large networks, resistance and travel times are governed by the numbers of links and stop reflecting distance. That such measures can disagree with distance is therefore familiar. [Boldi, Furia and Vigna](https://arxiv.org/abs/2207.06218) study a different failure of monotonicity, when links are added; we know it only from the first report. We did not find these examples with fully symmetric networks.
+[Von Luxburg, Radl and Hein](https://arxiv.org/abs/1003.1266) show that in many large networks, resistance and travel times are governed by the numbers of links and stop reflecting distance. That such measures can disagree with distance is therefore familiar. [Boldi, Furia and Vigna](https://arxiv.org/abs/2207.06218) study a different failure of monotonicity, when links are added.

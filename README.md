@@ -26,6 +26,8 @@ What is new to us, what turned up no match in a search, and what has been indepe
   For a hidden Markov machine showing two letters, the least dissipation at a prescribed mean and variance of the dwell time in each letter is the minimum of an explicit function of one variable. The formula holds for every number of hidden states per letter and is reached by a single ring.
 - **[A bigger cache that misses more, without blaming the start](studies/fifo-markov/)** `reproduced` · `partly known`  
   For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache.
+- **[Fourteen causes at any cut, but no limit on the hidden states](studies/fourteen-causes/)** `reproduced` · `partly known`  
+  In a family of two-letter equilibrium records, 14 causes always explain the link between past and future, yet the n-th record needs at least 2n+8 hidden states. Telling it from every chain with at most 13 states takes an observation time of order n^4.
 - **[Every finite machine must dissipate, yet no smallest amount exists](studies/hidden-dissipation/)** `reproduced` · `no match found`  
   One fixed two-letter record can be produced exactly by finite hidden machines, all of which dissipate, while the dissipation can be made as small as wanted by adding states. For a rotation of √2−1 turns the least dissipation with m states is of order m^(−6). With a third letter the infimum is positive, 2ρ·artanh ρ, and is again never reached.
 - **[A point two steps away can outrank a direct neighbour, even when all points look alike](studies/pagerank-distance/)** `reproduced` · `no match found`  
@@ -36,7 +38,7 @@ What is new to us, what turned up no match in a search, and what has been indepe
   In numerical calculations for the Ising model on K33, K44 and the cube, alternating updates overtake two-block updates near inverse temperatures 0.419, 0.301 and 0.492, respectively.
 - **[Choosing marks while observing pairs of services](studies/self-made-marks/)** `reproduced` · `partly known`  
   With two services per round and ten mark values, one independent random marking gives total variation distance at most 0.9^m for an m-rung ladder. The adaptive procedure classified all 40 trials at each of four tested lengths correctly.
-- **[Timetables that look alike until a departure is cancelled](studies/timetable-outage/)** `reproduced` · `prior work unclear`  
+- **[Timetables that look alike until a departure is cancelled](studies/timetable-outage/)** `reproduced` · `partly known`  
   Two periodic timetables can share all gaps and all pairwise time differences and still differ in the longest wait after s−1 cancellations by a factor of sM/(M+s−1), where M is the normal longest gap. This is the largest possible factor.
 - **[Memory lengths that beat each other in a circle](studies/window-memory/)** `reproduced` · `no match found`  
   Two players learn matching pennies by the same rule and differ only in how many past moves they count. From random starts, 41 beats 65, 65 beats 111, and 111 beats 41 on average.
@@ -50,8 +52,6 @@ What is new to us, what turned up no match in a search, and what has been indepe
 
 ### Refuted
 
-- **[Refuted: the sign of the frequency response decides the reversal](studies/kernel-sign-rule/)** `refuted`  
-  In the window-memory study, the longer memory keeps its winning orbit exactly as long as its window has a negative frequency response at the orbit’s frequency.
 - **[Refuted: pair labels keep their advantage when the pair is new](studies/relation-label/)** `refuted`  
   One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used.
 - **[Refuted: repairing with the fewest changes costs more in the long run](studies/smallest-repair/)** `refuted`  
@@ -78,7 +78,7 @@ Refuted studies carry no novelty label. Details are in the `novelty` field of ea
 
 ## Run it
 
-Python 3.12 and NumPy. Running all checks takes a few minutes.
+Python 3.12, NumPy and SciPy. Running all checks takes a few minutes.
 
     pip install -r requirements.txt
     python tools/check.py --run all

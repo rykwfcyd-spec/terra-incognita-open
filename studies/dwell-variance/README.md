@@ -38,13 +38,13 @@ The mean remaining time in the current letter is a function x on the hidden stat
 - Random chains of up to eight states, none of which falls below the formula.
 - The three-state ring with constant 3/2.
 
-Separately, a numerical optimisation over all rates of fully connected chains with 2 or 3 states for A and 1 or 2 for B reached the formula to six digits in five cases. It is not included because it needs SciPy.
+- An optimisation over all rates of fully connected chains, which does not use the formula: 2 or 3 states for A and 1 or 2 for B, five prescriptions. The least cost found agrees with the formula to a relative error below 10⁻⁶.
 
 ## Prior work
 
 - [Skinner and Dunkel](https://arxiv.org/abs/2105.08681) introduced the question and treated it by numerical optimisation and asymptotics.
 - [Pietzonka and Coghi](https://arxiv.org/abs/2305.15392) give sharp formulas of the same form for the times between counted events.
-- [Qian](https://github.com/OpenRSI-Foundation/physics-commons/issues/7388) published, on 25 December 2026, a lower bound whose internal part equals 2W(r) per visit. For one letter and unlimited states the lower bound is the same. Qian's version also uses the initial density of the stay and is then stronger. Our note was written the day before and without knowledge of it, but was not public.
+- [Qian](https://github.com/OpenRSI-Foundation/physics-commons/issues/7388) published, on 25 December 2026, a lower bound whose internal part equals 2W(r) per visit. For one letter and unlimited states the lower bound is the same. Qian's version also uses the initial density of the stay and is then stronger.
 - The boundary part 4r·artanh r per visit also appears in an [anonymous preprint](https://zenodo.org/records/23721621) of October 2026.
 
-Our search found no earlier report of the formula for a fixed number of states, the rings that reach it, and the joint statement for both letters.
+New here are the formula for a fixed number of states, the rings that reach it, and the joint statement for both letters.

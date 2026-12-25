@@ -6,6 +6,8 @@
 
 For each pair of sensors, take the sign of the last change at both and multiply. The average over time says how often the two move together. Compare two ways to predict these averages in a later period: one binary label per **pair**, learned from the past, or one binary label per **sensor**. The second was given an unfair advantage: its best labels were picked with the test data.
 
+## First comparison
+
 Numbers are the share of the variance between pairs that is explained.
 
 | | Pair label | Labels per sensor |
@@ -17,7 +19,7 @@ A small advantage for pairs. But does it come from having stored every pair's pa
 
 ## Test with the pair's history hidden
 
-The rules were committed before the run. Split the sensors into two halves, hide all pairs inside one half, and predict them from their relation to the other half.
+Split the sensors into two halves, hide all pairs inside one half, and predict them from their relation to the other half.
 
 | | Adding up both sensors | Projection through the other half | Labels per sensor |
 |---|---|---|---|
@@ -30,6 +32,6 @@ Part of the structure can be predicted without the pair's own past. The advantag
 
 ## Data
 
-`beijing.json` holds only averaged products of signs, computed from S. Chen (2017), [Beijing Multi-Site Air Quality](https://doi.org/10.24432/C5RK5G). The road data are M. Cuturi (2011), [PEMS-SF](https://doi.org/10.24432/C52G70). Both are distributed by the UCI Machine Learning Repository under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+`beijing.json` and `roads.npz` hold only sums or averages of products of signs. The first was computed from S. Chen (2017), [Beijing Multi-Site Air Quality](https://doi.org/10.24432/C5RK5G). The second comes from M. Cuturi (2011), [PEMS-SF](https://doi.org/10.24432/C52G70). Both are distributed by the UCI Machine Learning Repository under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The automatic check covers Beijing only. For both, save the original files as `beijing.zip` and `pems.zip` in a folder and run `python check.py --data FOLDER`.
+The check covers both data sets. To start from the original files, save the original files as `beijing.zip` and `pems.zip` in a folder and run `python check.py --data FOLDER`.

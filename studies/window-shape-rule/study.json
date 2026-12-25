@@ -7,6 +7,29 @@
   "claim_en": "The longer memory wins through a wave with two cycles. The wave is stable when the window weighs moves a quarter period from its centre more than the central one, and it pays the longer memory only while (W1+1)/(W2+1) < 3. Circles arise when each step is too short for this wave and the whole span is not.",
   "claim_ja": "記憶の長い側は「二山の波」に入ると勝つ。波が安定するのは、窓の中心より、中心から4分の1周期離れた手を重く見るとき。長い側が得をするのは長さの比が3未満のときだけ。隣どうしの比が小さく、両端の比が3に近いと三すくみになる。",
   "refuted_if": "In windows long enough for rounding not to matter, the evenly spaced wave dies out for windows with k(h) > k(0), or persists under small shifts for windows clearly on the other side.",
+  "evidence": {
+    "Derivation": [
+      "argument"
+    ],
+    "Tests": [
+      "PREDICTIONS.md",
+      "check:random_windows",
+      "check:trapezoids",
+      "check:games",
+      "check:fresh",
+      "check:fresh_long",
+      "check:circle",
+      "check:triples"
+    ],
+    "When a circle appears": [
+      "check:scan",
+      "check:triples",
+      "check:edge_case"
+    ],
+    "Why the frequency response is not enough": [
+      "check:response"
+    ]
+  },
   "closest_prior": [
     "https://www.math.u-szeged.hu/ejqtde/p2659.pdf",
     "https://www.math.u-szeged.hu/ejqtde/p1099.pdf",
@@ -14,7 +37,7 @@
   ],
   "weaknesses": [
     "Six of the 16 recorded predictions missed, one of them only partly; see the table.",
-    "Which wave a random start reaches is measured, not derived; the lower limit of the ratio (about 2.1 to 2.25) drifts with length.",
+    "Which wave a random start reaches is measured, not derived; the lower limit of the ratio is near 2.2 for length 41 and below 2.06 for length 101.",
     "The stability rule is about small shifts of an evenly spaced wave. Unevenly spaced waves can survive where it does not.",
     "Linearising switching times is a standard method."
   ],

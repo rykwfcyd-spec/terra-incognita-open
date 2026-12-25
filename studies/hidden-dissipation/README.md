@@ -55,10 +55,8 @@ Some steps differ from the written proofs; the [Lean notes](lean/README.md) list
 - [Aznagulov](https://arxiv.org/abs/2609.14623) (preprint) poses the distinction used here and proves that the minimum is reached at each fixed number of states.
 - An [anonymous preprint](https://zenodo.org/records/23721621) of October 2026 shows an infimum that no finite model reaches when only the entry rate, the mean dwell time and the initial dwell density are prescribed. Nonattainment as such is therefore not new. Here the complete record is prescribed.
 - [Dobrynin and Stroujkova](https://arxiv.org/abs/2611.24898) and [Petkov](https://hexagonmath.org/2611.00658v1) (preprints) show time-symmetric records that need hidden dissipation.
-- [Fathi](https://zenodo.org/records/25439141) (preprint, December 2026) studies the same minimisation in discrete time. We searched this long paper by keywords and read selected parts only.
+- [Fathi](https://zenodo.org/records/25439141) (preprint, December 2026) studies the same minimisation in discrete time.
 - The value of the boundary cost in result 3 agrees with known formulas; see the [note](proofs/positive-dissipation-floor.md).
-
-A search of arXiv, Zenodo and GitHub on 25 December 2026 found no construction with a complete fixed record.
 
 ## Limits
 

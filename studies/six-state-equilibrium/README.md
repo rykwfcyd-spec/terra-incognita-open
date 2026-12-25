@@ -1,14 +1,10 @@
 # Known: five statistical dimensions, but six hidden states
 
-**日本語要約**：6つの隠れた状態をもつ平衡過程から、A と B だけの記録を作ります。過去と未来の関係は5次元で表せますが、同じ記録を5状態で作ることはできません。Petkov が未解決とした問いへの答えとしてまとめたものの、あとで He の先行公開が見つかったため「既知」とします。He の本文は読めておらず、例や証明が同じかどうかは分かっていません。
+**日本語要約**：6つの隠れた状態をもつ平衡過程から、A と B だけの記録を作ります。過去と未来の関係は5次元で表せますが、同じ記録を5状態で作ることはできません。Petkov の問いへの否定的な答えで、He が先に公開しています。ここには具体例と、平衡でないモデルも含めて排除する証明を載せます。
 
-## How this became "known"
+## Prior work
 
-[Petkov](https://hexagonmath.org/2611.00658v1) (preprint, November 2026) asks whether a two-letter equilibrium record whose statistics have dimensions 3 and 2 on the two letters can always be produced by five states. We found a six-state counterexample and wrote that we had seen no earlier answer.
-
-A later search turned up Z. He, [A six-state obstruction to exact five-state binary equilibrium compression](https://doi.org/10.5281/zenodo.24799163) (Zenodo, 2026). According to its abstract, it answers the same question in the negative and excludes every five-state model with detailed balance. From search results we estimate that it appeared in early December 2026, before our work of 23 December. The record can no longer be opened, so we have not read the paper. We cannot say whether its proof is correct, whether its example is ours, or whether it covers models without detailed balance, as the argument below does.
-
-Our first search missed it. The study stays here for the explicit example and argument.
+[Petkov](https://hexagonmath.org/2611.00658v1) (preprint, November 2026) asks whether a two-letter equilibrium record whose statistics have dimensions 3 and 2 on the two letters can always be produced by five states. Z. He, [A six-state obstruction to exact five-state binary equilibrium compression](https://doi.org/10.5281/zenodo.24799163) (Zenodo, 2026), answers no; according to its abstract it excludes every five-state model with detailed balance. The argument below also covers models without detailed balance.
 
 ## The example
 

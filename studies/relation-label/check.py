@@ -1,7 +1,7 @@
 """One label per pair of sensors against one label per sensor. Needs numpy.
 
-python check.py             Beijing, from the stored 12 x 12 moment matrices
-python check.py --data DIR  both data sets from the original files beijing.zip and pems.zip (about 30 s)
+python check.py             both data sets, from the stored averages of products of signs
+python check.py --data DIR  the same from the original files beijing.zip and pems.zip (about 30 s)
 """
 import csv
 import io
@@ -40,7 +40,7 @@ def traffic(folder):
             days = [np.array(line.strip().strip(b"[]").replace(b";", b" ").split(), float).reshape(963, 144)
                     for line in z.open(split) if line.strip()]
             s = np.concatenate([np.sign(np.diff(d, axis=1)) for d in days], 1).astype(np.float32)
-            yield (s @ s.T).astype(float) / s.shape[1]
+            yield np.rint(s.astype(float) @ s.T.astype(float)).astype(int), s.shape[1]
 
 
 def upper(m):
@@ -115,11 +115,23 @@ if __name__ == "__main__":
         m = list(beijing(folder))
         if "--store" in sys.argv:
             (HERE / "beijing.json").write_text(json.dumps([x.tolist() for x in m]) + "\n", newline="\n")
-        analyse("Beijing", *m, best_sensor_labels)
-        analyse("Roads", *traffic(folder), bound_sensor_labels)
+        roads = list(traffic(folder))
+        if "--store" in sys.argv:
+            i = np.triu_indices(963)
+            np.savez_compressed(HERE / "roads.npz", sums=np.array([(s[i] + n).astype(np.uint32) for s, n in roads]), steps=[n for _, n in roads])
+        roads = [s / n for s, n in roads]
     else:
-        r = analyse("Beijing", *(np.array(x) for x in json.loads((HERE / "beijing.json").read_text())), best_sensor_labels)
-        assert r["same pairs"][0] > r["same pairs"][1]
-        assert all(0 < r[h][0] < r[h][2] and r[h][1] < 0 for h in (0, 1))
-        print("The advantage disappears when the pair's own history is hidden.")
+        m = [np.array(x) for x in json.loads((HERE / "beijing.json").read_text())]
+        stored, roads = np.load(HERE / "roads.npz"), []
+        for s, n in zip(stored["sums"], stored["steps"]):
+            x = np.zeros((963, 963))
+            x[np.triu_indices(963)] = s.astype(float) - n
+            roads.append((x + np.triu(x, 1).T) / n)
+    r = analyse("Beijing", *m, best_sensor_labels)
+    assert r["same pairs"][0] > r["same pairs"][1]
+    assert all(0 < r[h][0] < r[h][2] and r[h][1] < 0 for h in (0, 1))
+    r = analyse("Roads", *roads, bound_sensor_labels)
+    assert r["same pairs"][0] > r["same pairs"][1]
+    assert all(max(r[h][:2]) < r[h][2] for h in (0, 1))
+    print("With the pair's own history hidden, no pair label beats the figure for sensor labels in either data set.")
     print("OK")

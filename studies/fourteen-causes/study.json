@@ -1,0 +1,41 @@
+{
+  "title_en": "Fourteen causes at any cut, but no limit on the hidden states",
+  "title_ja": "切り口では14通りで足りるのに、隠れた状態の数には上限がない",
+  "status": "reproduced",
+  "claim_en": "In a family of two-letter equilibrium records, 14 causes always explain the link between past and future, yet the n-th record needs at least 2n+8 hidden states. Telling it from every chain with at most 13 states takes an observation time of order n^4.",
+  "claim_ja": "ある二値の平衡記録の族では、過去と未来のつながりは常に14通りで説明できるのに、n番目の記録を生み出すには 2n+8 個以上の隠れた状態が要る。13状態以下のどの系とも見分けるには、n の4乗の程度の観測時間が要る。",
+  "refuted_if": "A model with fewer than 2n+8 states gives all probabilities of the record for some n, a test needs a shorter time than order n^4, or a step in one of the proofs fails.",
+  "evidence": {
+    "The example": [
+      "check"
+    ],
+    "Results": [
+      "proofs/unbounded-memory.md",
+      "proofs/detection.md"
+    ],
+    "Why it works": [
+      "proofs/unbounded-memory.md",
+      "proofs/detection.md"
+    ]
+  },
+  "novelty_label": "partly-known",
+  "novelty": "the gap between rank and state count is known; no match found for this equilibrium family and its detection time",
+  "closest_prior": [
+    "Benvenuti and Farina, An example of how positivity may force realizations of 'large' dimension, doi:10.1016/S0167-6911(98)00098-X",
+    "Vidyasagar, The complete realization problem for hidden Markov models, doi:10.1007/s00498-011-0066-7",
+    "Lehéricy, arXiv:1606.00622"
+  ],
+  "weaknesses": [
+    "The lower bound on states and the detection times are proved on paper; the script checks the exact numbers they use.",
+    "The full proofs are in Japanese; the English text is a summary.",
+    "The exact smallest number of states is open between 2n+8 and 4n+2."
+  ],
+  "ai": [
+    "Codex (question, proofs, first code)",
+    "Claude (check of the proofs, this write-up and script)"
+  ],
+  "needs": [
+    "The exact smallest number of states",
+    "A test that rules out more than 13 states"
+  ]
+}

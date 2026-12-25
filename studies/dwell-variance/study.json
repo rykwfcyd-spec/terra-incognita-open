@@ -7,6 +7,15 @@
   "claim_en": "For a hidden Markov machine showing two letters, the least dissipation at a prescribed mean and variance of the dwell time in each letter is the minimum of an explicit function of one variable. The formula holds for every number of hidden states per letter and is reached by a single ring.",
   "claim_ja": "二つの記号を示す隠れた機械について、各記号の滞在時間の平均と分散を指定したときの最小の散逸は、一変数の具体的な関数の最小値で与えられる。式は記号ごとの状態数がいくつでも成り立ち、一本の環で達成される。",
   "refuted_if": "A finite machine has less dissipation than the formula at its own dwell-time means, variances and state counts, or the ring does not reach it.",
+  "evidence": {
+    "Result": [
+      "proofs/dwell-precision.md",
+      "check:search"
+    ],
+    "Why it works": [
+      "proofs/dwell-precision.md"
+    ]
+  },
   "closest_prior": [
     "https://arxiv.org/abs/2105.08681",
     "https://arxiv.org/abs/2305.15392",

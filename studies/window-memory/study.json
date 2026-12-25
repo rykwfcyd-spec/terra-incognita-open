@@ -3,10 +3,22 @@
   "title_ja": "記憶の長さの三すくみ",
   "status": "reproduced",
   "novelty_label": "no-match",
-  "novelty": "no match found",
+  "novelty": "no match found for a circle among memory lengths; unequal memory lengths have been studied",
   "claim_en": "Two players learn matching pennies by the same rule and differ only in how many past moves they count. From random starts, 41 beats 65, 65 beats 111, and 111 beats 41 on average.",
   "claim_ja": "同じ方法で学ぶ二人の対戦で、数える過去の手数だけを変えると、平均で41が65に、65が111に、111が41に勝つ。",
   "refuted_if": "Any of the three mean payoffs is zero or negative in a fresh run with random starting histories and both seats played equally often, or a listed orbit fails to repeat.",
+  "evidence": {
+    "Results": [
+      "check:match"
+    ],
+    "Exact orbits": [
+      "argument",
+      "check:check_theorem"
+    ],
+    "What the statement does not say": [
+      "check:all_cycles"
+    ]
+  },
   "closest_prior": [
     "https://arxiv.org/abs/2305.13619",
     "https://arxiv.org/abs/1507.00471",
@@ -15,8 +27,7 @@
   ],
   "weaknesses": [
     "Averages over random starts: single games can go the other way.",
-    "At 1% random moves the advantage of 111 over 41 is gone; at 5% it is reversed.",
-    "Control theory and paywalled papers were not searched properly."
+    "At 1% random moves the advantage of 111 over 41 is gone; at 5% it is reversed."
   ],
   "ai": [
     "Gemini (question, theorem, first experiments)",

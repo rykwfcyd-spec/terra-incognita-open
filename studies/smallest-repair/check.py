@@ -4,7 +4,7 @@ from math import comb
 
 import numpy as np
 
-COUNT = np.array([bin(x).count("1") for x in range(1 << 12)], np.int8)
+COUNT = np.array([bin(x).count("1") for x in range(1 << 14)], np.int8)
 
 
 def push(weight, target):
@@ -92,39 +92,55 @@ def random_rules(n=12, trials=60, ratios=(2.5, 3.0), seed=1):
         assert a.mean() > 4 * se(a) and a.mean() > abs(b.mean())
 
 
-def totals(n=12, trials=400, ratio=4, seed=2):
-    """Total number of changes while rules arrive: fewest changes each time, against one extra change that buys freedom."""
+def totals(name, n=12, trials=400, rules=48, seed=2, kind="three variables", keep=None):
+    """Total number of changes while rules arrive: fewest changes each time, against one extra change that buys room.
+
+    Room is the number of valid states within one change (first rule) or within two changes (second rule).
+    With `keep` set, only the newest `keep` rules are in force.
+    """
     rng = np.random.default_rng(seed)
-    all_c = [broken(n, tuple(zip(v, s))) for v in combinations(range(n), 3) for s in product((0, 1), repeat=3)]
-    states, flips = np.arange(1 << n), 1 << np.arange(n)
+    states, one = np.arange(1 << n), 1 << np.arange(n)
+    two = np.r_[one, [a | b for a, b in combinations(one, 2)]]
+    signs = 1 - 2 * (states[:, None] >> np.arange(n) & 1)
+
+    def rule():
+        if kind == "half-spaces":
+            return signs @ rng.normal(size=n) >= -1.5 * n ** .5
+        return broken(n, tuple(zip(rng.choice(n, 3, replace=False), rng.integers(0, 2, 3)))) == 0
+
     rows = []
     for _ in range(trials):
-        sol, m = np.ones(1 << n, bool), 0
-        x = np.full(2, rng.integers(1 << n))
-        cost = np.zeros(2)
-        while m < ratio * n:
-            c = all_c[rng.integers(len(all_c))]
-            if not (sol & ~c).any():
+        live, m = [], 0
+        x, cost = np.full(3, rng.integers(1 << n)), np.zeros(3)
+        while m < rules:
+            old = live[1 - keep:] if keep else live
+            new = old + [rule()]
+            sol = np.logical_and.reduce(new)
+            if not sol.any():
                 continue
-            sol, m = sol & ~c, m + 1
-            for k in (0, 1):
+            live, m = new, m + 1
+            for k, room in enumerate((None, one, two)):
                 if not sol[x[k]]:
                     d = np.where(sol, COUNT[states ^ x[k]], 99)
-                    near = np.flatnonzero(d <= d.min() + k)
-                    free = sol[near[:, None] ^ flips].sum(1) if k else np.zeros(len(near))
+                    near = np.flatnonzero(d <= d.min() + (k > 0))
+                    free = sol[near[:, None] ^ room].sum(1) if k else np.zeros(len(near))
                     y = rng.choice(near[free == free.max()])
                     cost[k] += d[y]
                     x[k] = y
         rows.append(cost)
     r = np.array(rows)
-    diff = r[:, 1] - r[:, 0]
-    print(f"total changes, {ratio} rules per variable: fewest changes {r[:, 0].mean():.2f}, keeping room {r[:, 1].mean():.2f}, "
-          f"difference {diff.mean():+.2f} (s.e. {diff.std(ddof=1) / trials ** .5:.2f})")
-    assert diff.mean() > 4 * diff.std(ddof=1) / trials ** .5
+    diff = r[:, 1:] - r[:, :1]
+    se = diff.std(0, ddof=1) / trials ** .5
+    print(f"total changes, {name}: fewest changes {r[:, 0].mean():.2f}, keeping room {r[:, 1].mean():.2f} (first rule), {r[:, 2].mean():.2f} "
+          f"(second rule); standard errors of the differences {se[0]:.2f}, {se[1]:.2f}", flush=True)
+    assert (diff.mean(0) > 4 * se).all()
 
 
 if __name__ == "__main__":
     check_formula()
-    totals()
+    totals("12 variables, 48 rules")
+    totals("14 variables, 56 rules", n=14, rules=56, trials=200)
+    totals("12 variables, 48 half-spaces", kind="half-spaces", trials=200)
+    totals("12 variables, 144 rules, newest 48 in force", rules=144, keep=48, trials=200)
     random_rules()
     print("OK")

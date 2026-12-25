@@ -29,6 +29,27 @@ def check_theorem(trials=400, seed=1):
         assert sum(x * y for x, y in zip(u, v)) == 2 * k * (w2 + 1) - p
 
 
+def all_cycles(w1, w2):
+    """Every periodic orbit of the rule, from all 2^(W1+W2) histories: {(period, payoff sum over it): number of orbits}."""
+    s = np.arange(1 << (w1 + w2))
+    ones = np.array([bin(x).count("1") for x in range(1 << max(w1, w2))])
+    v, u = s & (1 << w1) - 1, s >> w1
+    a, b = (2 * ones[v] > w1).astype(int), (2 * ones[u] < w2).astype(int)
+    step = ((v << 1 | b) & (1 << w1) - 1) | ((u << 1 | a) & (1 << w2) - 1) << w1
+    pay, seen, out = np.where(a == b, 1, -1), np.zeros(len(s), int), {}
+    for x in range(len(s)):
+        path, y = [], x
+        while not seen[y]:
+            seen[y] = x + 1
+            path.append(y)
+            y = step[y]
+        if seen[y] == x + 1:
+            loop = path[path.index(y):]
+            key = len(loop), int(pay[loop].sum())
+            out[key] = out.get(key, 0) + 1
+    return out
+
+
 def play(k1, k2, trials, steps, rng, eps=0.0):
     """Mean payoff of player 1 (matcher) over the second half, one value per trial. k[0] weights the latest move."""
     n = max(len(k1), len(k2))
@@ -70,6 +91,13 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     check_theorem()
     print("exact orbits: 400 random cases, no mismatch")
+    print(f"111 against 41 on the orbit with K = 2: payoff {(4 * 42 - 154) / 154:+.4f}")
+    for w1, w2, extra in ((9, 5, (4, 0)), (9, 7, (6, -2))):
+        found = all_cycles(w1, w2)
+        p = w1 + w2 + 2
+        listed = [2 * k * (w2 + 1) - p for k in range(1, p // (w2 + 3) + 1)]     # payoff sums over p in the statement
+        assert [x for x in found if p % x[0] or x[1] * p // x[0] not in listed] == [extra]
+        print(f"windows {w1} and {w2}: all periodic orbits as (period, payoff sum): number {found}")
     rng = np.random.default_rng(20261223)
     cycle = ((41, 65), (65, 111), (111, 41))
     for a, b in cycle:

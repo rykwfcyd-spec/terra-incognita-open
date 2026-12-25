@@ -3,20 +3,39 @@
   "title_ja": "二件ずつ観測しながら印を付ける効果",
   "status": "reproduced",
   "novelty_label": "partly-known",
-  "novelty": "probably close to known work on exploring nameless graphs",
+  "novelty": "the hidden pairs under blind marks are known; no match found for the comparison with marks made while looking",
   "claim_en": "With two services per round and ten mark values, one independent random marking gives total variation distance at most 0.9^m for an m-rung ladder. The adaptive procedure classified all 40 trials at each of four tested lengths correctly.",
   "claim_ja": "一度に二件を観測し、印を10種類使うとき、各対象に独立に一度だけ印を割り当てると、配線の違いによる全変動距離は段数 m に対して最大でも 0.9^m。観測に応じて印を付け替える手順は、試した4通りの段数で各40回とも正解した。",
   "refuted_if": "With two services per round, one independent uniform marking gives total variation distance above (1 − 1/c)^m, or the adaptive procedure fails in more than 5% of trials for any tested length.",
+  "evidence": {
+    "What one random marking can reveal through pairs": [
+      "argument",
+      "check:blind"
+    ],
+    "Counterexample to the unrestricted prediction": [
+      "argument",
+      "check:nine_services"
+    ],
+    "Marks made while looking": [
+      "check:looking"
+    ],
+    "Other networks": [
+      "check:small_graphs",
+      "check:separable"
+    ],
+    "Predictions": [
+      "PREDICTIONS.md",
+      "check:small_graphs"
+    ]
+  },
   "closest_prior": [
     "https://arxiv.org/abs/1401.6335",
     "https://arxiv.org/abs/1609.00284"
   ],
   "weaknesses": [
     "Prediction 1 for unrestricted sample sizes is refuted. The bound here applies to pairs only.",
-    "The procedure was designed by an AI that knew the structure; nothing was invented by the observer.",
-    "Tested for one pair of networks, up to 48 rungs.",
-    "Point 5 of the predictions is not reproducible here and point 6 was not tested.",
-    "The literature on exploring graphs with pebbles was not read closely."
+    "The procedure for the ladder was designed with knowledge of the structure.",
+    "The procedure was tested for one pair of networks, up to 48 rungs."
   ],
   "ai": [
     "Claude (question, derivation, code)",

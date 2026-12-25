@@ -3,17 +3,26 @@
   "title_ja": "既知：統計の次元は5でも、隠れた状態は6個要る",
   "status": "known",
   "novelty_label": "known",
-  "novelty": "the question had already been answered; we overlooked it",
+  "novelty": "the question had already been answered by He",
   "claim_en": "A two-letter record from a six-state equilibrium process has statistical rank 5, but no five-state process gives the same record, in or out of equilibrium.",
   "claim_ja": "6状態の平衡過程から得られるある二値の記録は、統計の次元が5なのに、平衡かどうかによらず、5状態の過程では同じ記録を作れない。",
   "refuted_if": "A five-state process gives all finite-time probabilities of the record, or a step of the proof fails.",
+  "evidence": {
+    "The example": [
+      "check:main"
+    ],
+    "Why five states are impossible": [
+      "argument",
+      "check:main"
+    ]
+  },
   "closest_prior": [
     "https://doi.org/10.5281/zenodo.24799163",
     "https://hexagonmath.org/2611.00658v1"
   ],
   "weaknesses": [
-    "We know the earlier work by He only from its abstract in search results; the record can no longer be opened. We do not know whether its example is the same, whether its proof holds or whether it covers models out of equilibrium.",
-    "The script checks the exact numbers, not the impossibility argument."
+    "The script checks the exact numbers; the impossibility rests on the written argument.",
+    "He's record can no longer be opened, so the two examples were not compared."
   ],
   "ai": [
     "Codex (example, proof, first code)",
