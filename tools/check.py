@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATUS = {"exploring": "探索中", "reproduced": "再現済み", "audited": "監査済み",
           "expert-confirmed": "専門家が確認", "known": "既知と判明", "refuted": "反証された"}
+NOVELTY = {"no-match": ("no match found", "前例見つからず"), "partly-known": ("partly known", "一部は既知"),
+           "known": ("known", "既知"), "unclear": ("prior work unclear", "先行研究は未確認"), "not-applicable": None}
 TEXT = ("title_en", "title_ja", "claim_en", "claim_ja", "refuted_if", "novelty")
 LISTS = ("closest_prior", "weaknesses", "ai", "needs")
 LIMIT = 300  # seconds per study
@@ -26,6 +28,8 @@ def load():
         bad += [f for f in ("README.md", "check.py") if not (d / f).is_file()]
         if m.get("status") not in STATUS:
             bad.append("status")
+        if m.get("novelty_label") not in NOVELTY:
+            bad.append("novelty_label")
         if bad:
             sys.exit(f"{d.name}: missing or invalid: {', '.join(bad)}")
         out[d.name] = m
@@ -51,7 +55,9 @@ def study_list(studies, lang):
         rows = [heading[lang], ""]
         for name, m in items:
             status = m["status"] if lang == "en" else STATUS[m["status"]]
-            lines = [f"- **[{m['title_' + lang]}](studies/{name}/)** `{status}`", f"  {m['claim_' + lang]}"]
+            label = NOVELTY[m["novelty_label"]]
+            tag = f" · `{label[lang == 'ja']}`" if label and m["status"] != "known" else ""
+            lines = [f"- **[{m['title_' + lang]}](studies/{name}/)** `{status}`{tag}", f"  {m['claim_' + lang]}"]
             rows.append("  \n".join(lines))
         sections.append("\n".join(rows))
     return "\n\n".join(sections)

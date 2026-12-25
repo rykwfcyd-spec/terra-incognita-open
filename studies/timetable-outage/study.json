@@ -2,6 +2,7 @@
   "title_en": "Timetables that look alike until a departure is cancelled",
   "title_ja": "欠便で差が出る時刻表",
   "status": "reproduced",
+  "novelty_label": "unclear",
   "novelty": "unknown",
   "claim_en": "Two periodic timetables can share all gaps and all pairwise time differences and still differ in the longest wait after s−1 cancellations by a factor of sM/(M+s−1), where M is the normal longest gap. This is the largest possible factor.",
   "claim_ja": "間隔も時差の分布もすべて同じ二つの時刻表でも、s−1便の欠便後の最長間隔は sM/(M+s−1) 倍まで違い得る（Mは通常の最長間隔）。",

@@ -2,6 +2,7 @@
   "title_en": "A bigger cache that misses more, without blaming the start",
   "title_ja": "大きくすると失敗が増えるキャッシュ",
   "status": "reproduced",
+  "novelty_label": "partly-known",
   "novelty": "small extension of a known effect",
   "claim_en": "For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache.",
   "claim_ja": "直前の要求だけで次が決まる要求列でも、FIFOキャッシュを4から5に増やすと、長期の失敗率が41.19%から46.23%に増える例がある。",

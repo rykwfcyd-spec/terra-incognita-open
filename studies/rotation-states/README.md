@@ -98,6 +98,6 @@ The [calculation](binary_detection.py) checks population identities, together wi
 - [Tripodo](https://hexagonmath.org/2612.06401v1) (preprint) has a quantum record whose cuts all need three causes while the classical state count grows as the 1/3 power of the record length. The exponent and the use of rational approximation are the same as in 4; the variable there is length, here the reading interval.
 - [Petkov](https://hexagonmath.org/2611.00658v1) (preprint) separates the absence of an equilibrium model from a positive lower bound on dissipation.
 - [Dobrynin and Stroujkova](https://arxiv.org/abs/2611.24898) (preprint) show time-symmetric two-letter records that force hidden dissipation in every finite model.
-- [Aznagulov](https://arxiv.org/abs/2609.14623) (preprint) minimises dissipation over finite models and asks whether it can be positive in each and still tend to zero. Our record has no finite model, so it does **not** answer that question.
+- [Aznagulov](https://arxiv.org/abs/2609.14623) (preprint) minimises dissipation over finite models and asks whether it can be positive in each and still tend to zero. Our record has no finite model, so it does **not** answer that question. A different record with finite models is treated in [hidden-dissipation](../hidden-dissipation/).
 
 In a limited search we did not find the same statement as result 3 for countable models, or as result 5.

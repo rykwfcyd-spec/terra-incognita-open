@@ -2,6 +2,7 @@
   "title_en": "Structures that stay invisible to small anonymous samples",
   "title_ja": "少数の匿名観測では見えない構造",
   "status": "reproduced",
+  "novelty_label": "partly-known",
   "novelty": "closely related to known models",
   "claim_en": "For a ladder network with 3m services and its twisted version, samples of fewer than m unnamed services have identical distributions. With k services the total variation distance is [2p(1−p)]^m C(k,m)/C(3m,m).",
   "claim_ja": "はしご型の配線と、端を一か所ねじった配線は、名前を伏せたm未満のサービスを何度観測しても区別できない。",
