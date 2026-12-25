@@ -1,43 +1,59 @@
-# Machine-checked proof: no finite equilibrium machine
+# Machine-checked proofs: finite machines and hidden dissipation
 
-**日本語要約**：「この二値の記録を正確に作る有限の機械はあるが、平衡にある有限の機械では作れない」ことを、証明検査プログラム Lean 4 で検証しました。未証明の仮定は残っていません。状態数を増やすと散逸がいくらでも小さくなること、m の6乗の法則、三つ目の記号の結果は、まだこの方法では検証していません。
+**日本語要約**：この研究の主な結果を、証明検査プログラム Lean 4 で検証しました。二値の記録については、正確に作る有限の機械はあるが平衡にある機械では作れないこと、散逸はいくらでも小さくできるがゼロにはできないこと、回転が√2−1周なら最小の散逸が m⁻⁶ の程度になることです。三つ目の記号を加えた記録については、下限が 2ρ·artanh ρ であること、どの有限の機械もそれより真に大きいこと、超過分が m⁻⁶ の程度になることです。未証明の仮定は残っていません。検証していない点は下の「Not checked here」にあります。
 
-## The checked statement
+## The checked statements
 
-`record_needs_dissipation` in [Machine.lean](NoFiniteEquilibrium/Machine.lean): for every irrational α
+In [Machine.lean](NoFiniteEquilibrium/Machine.lean) and [Results.lean](NoFiniteEquilibrium/Results.lean). A reading is any finite list of waiting times and letters. A machine is any finite stationary Markov chain: any number of states, any rates, states of probability zero and moves that do not change the letter are allowed.
 
-1. some finite Markov chain, given explicitly, produces every reading of the two-letter record with the right probability;
-2. no finite stationary Markov chain that does so satisfies detailed balance.
+| Theorem | Statement |
+| --- | --- |
+| `record_needs_dissipation` | For every irrational α some finite machine produces the two-letter record, and none that does so satisfies detailed balance. |
+| `zero_infimum` | For every irrational α the dissipation of such machines comes arbitrarily close to 0, but with at most m states it stays above a positive constant. |
+| `sixth_power` | For α = √2 − 1 the least dissipation with at most m states lies between a·m^(−6) for all m ≥ 1 and b·m^(−6) for all m ≥ 800, with constants a, b > 0. |
+| `positive_infimum` | For every irrational α and 0 < ρ < 1 the infimum for the three-letter record is 2ρ·artanh ρ > 0, and with at most m states the excess stays above a positive constant. |
+| `sixth_power_excess` | For α = √2 − 1 that excess lies between a·m^(−6) for all m ≥ 1 and b·m^(−6) for all m ≥ 802, with constants that do not depend on ρ. |
 
-A reading is any finite list of waiting times and letters. The second part allows any finite number of states, any rates, states of probability zero and moves that do not change the letter.
+Bounds for general α, in terms of ‖nα‖ / n², are `dissipation_lower`, `dissipation_upper` and `three_lower`. The constants a and b are not computed.
 
 ## What to read
 
-To trust the statement, read only the definitions; Lean checks the rest.
+To trust the statements, read only the definitions; Lean checks the rest.
 
 | File | Definitions |
 | --- | --- |
 | [Words.lean](NoFiniteEquilibrium/Words.lean) | `look`, `reading`, `prob`, `Forward` |
-| [Record.lean](NoFiniteEquilibrium/Record.lean) | the record: `coef`, `turn`, `jump`, `move`, `gen`, `one`, `start`, `recordProb` |
+| [Record.lean](NoFiniteEquilibrium/Record.lean) | the two-letter record: `coef`, `turn`, `jump`, `move`, `gen`, `one`, `start`, `recordProb` |
 | [Main.lean](NoFiniteEquilibrium/Main.lean) | `IsMachine`, `IsEquilibrium`, `Produces` |
+| [Dissipation.lean](NoFiniteEquilibrium/Dissipation.lean) | `cost`, `dissipation` (infinite if a move is possible in one direction only) |
+| [Three.lean](NoFiniteEquilibrium/Three.lean) | the three-letter record: `attach`, `mean3`, `col3`, `one3`, `share`, `lamb`, `gen3`, `recordProb3`, `Produces3` |
+| [Results.lean](NoFiniteEquilibrium/Results.lean) | `Achieves`, `Achieves3` |
 
-The matrix `gen` describes how 136 prediction coordinates evolve. It is not itself a Markov chain, which is why part 1 matters: it shows that the numbers are the probabilities of a real process.
+The matrices `gen` and `gen3` describe how prediction coordinates evolve. They are not themselves Markov chains, which is why the existence of machines matters: it shows that the numbers are the probabilities of a real process.
 
-| File | Step of the [proof](../proofs/vanishing-dissipation.md) |
+| Files | Step |
 | --- | --- |
-| [Words.lean](NoFiniteEquilibrium/Words.lean) | equal readings give equal inner products (section 2) |
-| [Symmetry.lean](NoFiniteEquilibrium/Symmetry.lean) | the record is symmetric in time |
-| [Cone.lean](NoFiniteEquilibrium/Cone.lean) | hidden symbols recovered from two letters (section 4) |
-| [Rigid.lean](NoFiniteEquilibrium/Rigid.lean) | three kinds and the forced rotation (section 2) |
-| [Kernel.lean](NoFiniteEquilibrium/Kernel.lean), [Machine.lean](NoFiniteEquilibrium/Machine.lean) | a finite machine with 32 phases and δ = 1/100 (section 3) |
+| Words, Match | equal readings give equal inner products |
+| Symmetry, Cone, Rigid | no equilibrium machine: symmetry in time, hidden symbols, three kinds and the forced rotation |
+| Kernel, Machine | a finite machine with 32 phases and δ = 1/100 |
+| Compare, Mass, Family, Rep, Separate, Symbols, Kinds | lower bound: comparison of forward and backward moves through their geometric mean, and approximate versions of the hidden symbols and the three kinds |
+| Loop, Rotate, Cycle | lower bound: a nearly rotating matrix on m states and the angle it can reach |
+| Ring, Design, Upper | upper bound: machines with 8(n + 16) states |
+| Three, Border, ThreeMain | the third letter, the cost of the edges into and out of it, and the remaining cost |
 
-One step differs from the written proof. To single out a symbol it uses powers of a short stay and the inequality between arithmetic and geometric means, in place of the limit of exp(tL).
+## Differences from the written proofs
+
+- To single out a symbol, powers of a short stay and the inequality between arithmetic and geometric means replace the limit of exp(tL).
+- The lower bound works with resolvents of matrices instead of measures on paths, and with a shortest-path potential instead of a decomposition into cycles.
+- In the cost of the third letter, a tangent line in the square of the imbalance replaces Jensen's inequality.
+
+The machines for the upper bound follow the second note and have the same number of states.
 
 ## Not checked here
 
-- That the dissipation can be made arbitrarily small, and the bounds of order m^(−3) and m^(−6).
-- The positive infimum with three letters.
-- The step from "not in detailed balance" to positive dissipation, which is immediate from the formula for σ.
+- The rewriting of the bounds for general α as a number of states needed for a given dissipation, and the order κ^(−1/7) with a price per state.
+- The m^(−3) family of the first note.
+- For the three-letter record, symmetry in time is checked as a property of its generator (`gen3_reversible`), not as a statement about reversed readings.
 - That these definitions express the question well. That is for a reader to judge.
 
 ## Run it
@@ -47,6 +63,6 @@ Install [elan](https://github.com/leanprover/elan), then in this folder:
     lake exe cache get
     lake build
 
-The build uses Lean 4.36.0 and a fixed Mathlib commit, and takes several gigabytes of disk. It fails if a proof has a gap or uses an axiom other than Lean's three standard ones.
+The build uses Lean 4.36.0 and a fixed Mathlib commit, and takes several gigabytes of disk. It fails if one of the five theorems depends on a gap or on an axiom other than Lean's three standard ones.
 
-Written by Claude Opus 5.6 from the proof by GPT-6.3 Astra.
+Written by Claude Opus 5.6, starting from the proofs by GPT-6.3 Astra.

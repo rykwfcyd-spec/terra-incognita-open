@@ -15,8 +15,8 @@
     "https://zenodo.org/records/25439141"
   ],
   "weaknesses": [
-    "That no finite equilibrium machine produces the two-letter record is checked in Lean. The other lower bounds and non-existence statements, including the sixth-power law and the three-letter result, are proved on paper only.",
-    "The proofs were read step by step by one AI system besides the one that wrote them, and by no expert. The section on fixed state counts in the first note uses a theorem from an unrefereed preprint; the sixth-power result does not need it.",
+    "The claim above is checked in Lean, but whether the Lean definitions express the question well has been judged by no expert. For general rotations, the number of states needed for a given dissipation is derived on paper only.",
+    "The written proofs were read step by step by one AI system besides the one that wrote them, and by no expert. The section on fixed state counts in the first note uses a theorem from an unrefereed preprint; the sixth-power result does not need it.",
     "The records are constructed for the purpose. The specific renewal record in Aznagulov's paper is not settled.",
     "The constant in the sixth-power law is not determined.",
     "The proofs are in Japanese; the English text is a summary.",
@@ -27,10 +27,9 @@
     "Claude Opus 5.6 (reading of the proofs, Lean formalisation, separate numerical checks, prior work, this write-up)"
   ],
   "needs": [
-    "An expert in stochastic thermodynamics or hidden Markov models to check the proofs",
+    "An expert in stochastic thermodynamics or hidden Markov models to check the definitions and proofs",
     "Earlier work with the same statement for a complete record",
     "Whether a positive infimum can be missed with only two letters",
-    "Whether the infimum is reached for Aznagulov's renewal record",
-    "A Lean proof of the remaining results"
+    "Whether the infimum is reached for Aznagulov's renewal record"
   ]
 }

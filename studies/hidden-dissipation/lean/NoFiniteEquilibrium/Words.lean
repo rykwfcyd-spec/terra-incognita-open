@@ -8,39 +8,39 @@ set_option linter.unusedSectionVars false
 
 namespace HiddenDissipation
 
-variable {S : Type*} [Fintype S] [DecidableEq S]
+variable {S : Type*} [Fintype S] [DecidableEq S] {A : Type*} [DecidableEq A]
 
 /-- Keep the entries whose colour is `a`. -/
-def look (c : S → Bool) (a : Bool) (y : S → ℝ) : S → ℝ := fun s => if c s = a then y s else 0
+def look (c : S → A) (a : A) (y : S → ℝ) : S → ℝ := fun s => if c s = a then y s else 0
 
-/-- A reading is a list of waiting times and letters. `reading Q c one w s` is the probability,
+/-- A reading is a list of waiting times and letters from an alphabet `A`. `reading Q c one w s` is the probability,
 starting in state `s`, of seeing each letter after the corresponding wait
 (for a Markov chain with generator `Q`, colours `c`, and `one = 1`). -/
-noncomputable def reading (Q : Matrix S S ℝ) (c : S → Bool) (one : S → ℝ) :
-    List (ℝ × Bool) → S → ℝ
+noncomputable def reading (Q : Matrix S S ℝ) (c : S → A) (one : S → ℝ) :
+    List (ℝ × A) → S → ℝ
   | [] => one
   | (t, a) :: w => exp (t • Q) *ᵥ look c a (reading Q c one w)
 
 /-- Probability of a reading when the first state has distribution `p`. -/
-noncomputable def prob (p : S → ℝ) (Q : Matrix S S ℝ) (c : S → Bool) (one : S → ℝ)
-    (w : List (ℝ × Bool)) : ℝ := p ⬝ᵥ reading Q c one w
+noncomputable def prob (p : S → ℝ) (Q : Matrix S S ℝ) (c : S → A) (one : S → ℝ)
+    (w : List (ℝ × A)) : ℝ := p ⬝ᵥ reading Q c one w
 
 /-- All waiting times are nonnegative. -/
-def Forward (w : List (ℝ × Bool)) : Prop := ∀ x ∈ w, 0 ≤ x.1
+def Forward (w : List (ℝ × A)) : Prop := ∀ x ∈ w, 0 ≤ x.1
 
-lemma look_add (c : S → Bool) (a : Bool) (x y : S → ℝ) :
+lemma look_add (c : S → A) (a : A) (x y : S → ℝ) :
     look c a (x + y) = look c a x + look c a y := by
   ext s; simp only [look, Pi.add_apply]; split_ifs <;> simp
 
-lemma look_smul (c : S → Bool) (a : Bool) (r : ℝ) (y : S → ℝ) :
+lemma look_smul (c : S → A) (a : A) (r : ℝ) (y : S → ℝ) :
     look c a (r • y) = r • look c a y := by
   ext s; simp only [look, Pi.smul_apply]; split_ifs <;> simp
 
-lemma look_zero (c : S → Bool) (a : Bool) : look c a (0 : S → ℝ) = 0 := by
+lemma look_zero (c : S → A) (a : A) : look c a (0 : S → ℝ) = 0 := by
   ext s; simp [look]
 
-lemma look_split (c : S → Bool) (y : S → ℝ) : look c true y + look c false y = y := by
-  ext s; cases h : c s <;> simp [look, h]
+lemma look_split [Fintype A] (c : S → A) (y : S → ℝ) : ∑ a, look c a y = y := by
+  ext s; simp [look, Finset.sum_apply]
 
 section Exp
 
@@ -120,7 +120,7 @@ lemma form_smul_right (m x y : S → ℝ) (r : ℝ) : form m x (r • y) = r * f
 lemma form_comm (m x y : S → ℝ) : form m x y = form m y x :=
   Finset.sum_congr rfl fun _ _ => by ring
 
-lemma form_look (c : S → Bool) (a : Bool) (m x y : S → ℝ) :
+lemma form_look (c : S → A) (a : A) (m x y : S → ℝ) :
     form m (look c a x) y = form m x (look c a y) :=
   Finset.sum_congr rfl fun s _ => by simp only [look]; split_ifs <;> simp
 
@@ -131,11 +131,19 @@ lemma form_exp {m : S → ℝ} {Q : Matrix S S ℝ} (h : ∀ i j, m i * Q i j = 
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   linear_combination x i * y j * exp_symm h t j i
 
+/-- Matrices that are transposes for the weights `m`. -/
+lemma form_adj {m : S → ℝ} {Q Q' : Matrix S S ℝ} (h : ∀ i j, m i * Q i j = m j * Q' j i)
+    (x y : S → ℝ) : form m x (Q *ᵥ y) = form m (Q' *ᵥ x) y := by
+  simp only [form, mulVec, dotProduct, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
+  linear_combination x i * y j * h i j
+
 section Pair
 
 variable {T : Type*} [Fintype T] [DecidableEq T]
-variable (Q : Matrix S S ℝ) (c : S → Bool) (one : S → ℝ)
-variable (B : Matrix T T ℝ) (d : T → Bool) (one' : T → ℝ)
+variable (Q : Matrix S S ℝ) (c : S → A) (one : S → ℝ)
+variable (B : Matrix T T ℝ) (d : T → A) (one' : T → ℝ)
 
 /-- Joint span of all readings of two systems. -/
 noncomputable def joint : Submodule ℝ ((S → ℝ) × (T → ℝ)) :=
@@ -146,7 +154,7 @@ variable {Q c one B d one'}
 lemma joint_one : (one, one') ∈ joint Q c one B d one' :=
   Submodule.subset_span ⟨[], by simp [Forward], rfl⟩
 
-lemma joint_step {t : ℝ} (ht : 0 ≤ t) (a : Bool) {z : (S → ℝ) × (T → ℝ)}
+lemma joint_step {t : ℝ} (ht : 0 ≤ t) (a : A) {z : (S → ℝ) × (T → ℝ)}
     (hz : z ∈ joint Q c one B d one') :
     (exp (t • Q) *ᵥ look c a z.1, exp (t • B) *ᵥ look d a z.2) ∈ joint Q c one B d one' := by
   induction hz using Submodule.span_induction with
@@ -163,19 +171,25 @@ lemma joint_step {t : ℝ} (ht : 0 ≤ t) (a : Bool) {z : (S → ℝ) × (T → 
   | smul r x _ hx =>
     simpa [look_smul, mulVec_smul] using Submodule.smul_mem _ r hx
 
-lemma joint_look (a : Bool) {z : (S → ℝ) × (T → ℝ)} (hz : z ∈ joint Q c one B d one') :
+lemma joint_look (a : A) {z : (S → ℝ) × (T → ℝ)} (hz : z ∈ joint Q c one B d one') :
     (look c a z.1, look d a z.2) ∈ joint Q c one B d one' := by
   simpa using joint_step le_rfl a hz
 
-lemma joint_exp {t : ℝ} (ht : 0 ≤ t) {z : (S → ℝ) × (T → ℝ)} (hz : z ∈ joint Q c one B d one') :
+lemma joint_exp [Fintype A] {t : ℝ} (ht : 0 ≤ t) {z : (S → ℝ) × (T → ℝ)}
+    (hz : z ∈ joint Q c one B d one') :
     (exp (t • Q) *ᵥ z.1, exp (t • B) *ᵥ z.2) ∈ joint Q c one B d one' := by
-  have := add_mem (joint_step ht true hz) (joint_step ht false hz)
-  simpa [← mulVec_add, look_split] using this
+  have h := sum_mem (fun a (_ : a ∈ Finset.univ) => joint_step ht a hz)
+  have e : ∑ a, (exp (t • Q) *ᵥ look c a z.1, exp (t • B) *ᵥ look d a z.2) =
+      (exp (t • Q) *ᵥ z.1, exp (t • B) *ᵥ z.2) := by
+    ext1
+    · rw [Prod.fst_sum]; simp only [← mulVec_sum, look_split]
+    · rw [Prod.snd_sum]; simp only [← mulVec_sum, look_split]
+  rwa [e] at h
 
 lemma joint_closed : IsClosed (joint Q c one B d one' : Set ((S → ℝ) × (T → ℝ))) :=
   Submodule.isClosed_of_finiteDimensional _
 
-lemma joint_generator {z : (S → ℝ) × (T → ℝ)} (hz : z ∈ joint Q c one B d one') :
+lemma joint_generator [Fintype A] {z : (S → ℝ) × (T → ℝ)} (hz : z ∈ joint Q c one B d one') :
     (Q *ᵥ z.1, B *ᵥ z.2) ∈ joint Q c one B d one' := by
   have h := (tendsto_generator Q z.1).prodMk_nhds (tendsto_generator B z.2)
   refine joint_closed.mem_of_tendsto h ?_
@@ -183,7 +197,7 @@ lemma joint_generator {z : (S → ℝ) × (T → ℝ)} (hz : z ∈ joint Q c one
   exact Submodule.smul_mem _ t⁻¹ (sub_mem (joint_exp (le_of_lt ht) hz) hz)
 
 /-- Equal readings give equal inner products, when both systems are symmetric. -/
-lemma joint_form {m : S → ℝ} {m' : T → ℝ} (hQ : ∀ i j, m i * Q i j = m j * Q j i)
+lemma joint_form [Fintype A] {m : S → ℝ} {m' : T → ℝ} (hQ : ∀ i j, m i * Q i j = m j * Q j i)
     (hB : ∀ i j, m' i * B i j = m' j * B j i)
     (hp : ∀ w, Forward w → form m one (reading Q c one w) = form m' one' (reading B d one' w))
     {z z' : (S → ℝ) × (T → ℝ)} (hz : z ∈ joint Q c one B d one')
@@ -219,7 +233,7 @@ lemma joint_form {m : S → ℝ} {m' : T → ℝ} (hQ : ∀ i j, m i * Q i j = m
     simp [form_smul_right, hx]
 
 /-- With positive weights, the first system is a linear image of the second. -/
-lemma exists_map {m : S → ℝ} {m' : T → ℝ} (hm : ∀ s, 0 < m s)
+lemma exists_map [Fintype A] {m : S → ℝ} {m' : T → ℝ} (hm : ∀ s, 0 < m s)
     (hQ : ∀ i j, m i * Q i j = m j * Q j i) (hB : ∀ i j, m' i * B i j = m' j * B j i)
     (hp : ∀ w, Forward w → form m one (reading Q c one w) = form m' one' (reading B d one' w)) :
     ∃ J : (T → ℝ) →ₗ[ℝ] (S → ℝ), ∀ z ∈ joint Q c one B d one', J z.2 = z.1 := by
