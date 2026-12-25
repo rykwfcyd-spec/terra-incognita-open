@@ -11,7 +11,7 @@ New studies: open an issue with the question first. 新しい研究は、まず 
 
 A study is a folder in `studies/` with at least three required files:
 
-- `study.json`: one-sentence claim, **what would refute it**, closest prior work, weaknesses, AI systems used, what is needed next
+- `study.json`: one-sentence claim, **what would refute it**, closest prior work, a `novelty_label` (`no-match`, `partly-known`, `known`, `unclear` or `not-applicable`), weaknesses, AI systems used, what is needed next
 - `README.md`: the argument, readable without the code
 - `check.py`: reproduces the stated results, fails if they do not hold, and finishes within 5 minutes without network access, secrets or files outside its folder
 

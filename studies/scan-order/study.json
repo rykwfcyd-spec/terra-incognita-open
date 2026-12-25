@@ -2,6 +2,7 @@
   "title_en": "When alternating updates overtake two-block updates",
   "title_ja": "温度を下げると交互更新が一括更新を上回る例",
   "status": "reproduced",
+  "novelty_label": "no-match",
   "novelty": "a related mechanism is known; a limited search found no report of the same temperature crossings",
   "claim_en": "In numerical calculations for the Ising model on K33, K44 and the cube, alternating updates overtake two-block updates near inverse temperatures 0.419, 0.301 and 0.492, respectively.",
   "claim_ja": "小さなイジング模型の数値計算では、K33、K44、立方体でそれぞれ逆温度が約0.419、0.301、0.492のところで、交互更新の方が一括更新より速くなった。",

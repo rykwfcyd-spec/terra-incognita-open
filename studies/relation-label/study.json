@@ -2,6 +2,7 @@
   "title_en": "Refuted: pair labels keep their advantage when the pair is new",
   "title_ja": "反証：二地点の関係の印は、初めての組でも役立つ",
   "status": "refuted",
+  "novelty_label": "not-applicable",
   "novelty": "not applicable",
   "claim_en": "One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used.",
   "claim_ja": "二地点の「関係」に付けた印は、地点ごとの印より変化をよく予測し、その強みは過去を見ていない組でも残る、という案。",

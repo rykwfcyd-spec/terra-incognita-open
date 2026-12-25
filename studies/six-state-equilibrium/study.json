@@ -2,6 +2,7 @@
   "title_en": "Known: five statistical dimensions, but six hidden states",
   "title_ja": "既知：統計の次元は5でも、隠れた状態は6個要る",
   "status": "known",
+  "novelty_label": "known",
   "novelty": "the question had already been answered; we overlooked it",
   "claim_en": "A two-letter record from a six-state equilibrium process has statistical rank 5, but no five-state process gives the same record, in or out of equilibrium.",
   "claim_ja": "6状態の平衡過程から得られるある二値の記録は、統計の次元が5なのに、平衡かどうかによらず、5状態の過程では同じ記録を作れない。",

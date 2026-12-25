@@ -2,6 +2,7 @@
   "title_en": "The finer you read a two-letter record, the more hidden states it needs",
   "title_ja": "二値の記録は、細かく読むほど多くの隠れた状態を必要とする",
   "status": "reproduced",
+  "novelty_label": "partly-known",
   "novelty": "the gap between rank and state count is known; no match found in a limited search for the countable-model and memory–dissipation statements",
   "claim_en": "For rotations other than multiples of half a turn in this family, 24 causes always explain the link between past and future. Yet a model needs exactly 8n hidden states when the built-in rotation is p/n of a turn in lowest terms, and infinitely many when it is irrational. Read at interval t, a rotation of √2−1 turns needs of order t^(−1/3) states in equilibrium.",
   "claim_ja": "この二値記録の族では、半周の整数倍を除き、過去と未来のつながりは常に24通りで説明できる。それでも記録を生み出すには、回転が一周の既約分数 p/n なら8n個、無理数なら無限個の隠れた状態が要る。√2−1周の回転を間隔 t で読むなら、平衡なモデルに要る状態は t^(−1/3) の程度になる。",
@@ -29,7 +30,6 @@
   "needs": [
     "An expert in hidden Markov models or stochastic thermodynamics to check the proofs, above all the entropy bound",
     "Prior work on countable equilibrium models of a fixed record",
-    "Whether the memory–dissipation law holds beyond this family",
-    "A record with finite models that all dissipate, with the dissipation tending to zero"
+    "Whether the memory–dissipation law holds beyond this family"
   ]
 }
