@@ -15,7 +15,7 @@
     "https://zenodo.org/records/25439141"
   ],
   "weaknesses": [
-    "The non-existence statements and lower bounds are proved on paper only; the script cannot test them.",
+    "That no finite equilibrium machine produces the two-letter record is checked in Lean. The other lower bounds and non-existence statements, including the sixth-power law and the three-letter result, are proved on paper only.",
     "The proofs were read step by step by one AI system besides the one that wrote them, and by no expert. The section on fixed state counts in the first note uses a theorem from an unrefereed preprint; the sixth-power result does not need it.",
     "The records are constructed for the purpose. The specific renewal record in Aznagulov's paper is not settled.",
     "The constant in the sixth-power law is not determined.",
@@ -24,12 +24,13 @@
   ],
   "ai": [
     "GPT-6.3 Astra via Codex (question, proofs, first code)",
-    "Claude Opus 5.6 (reading of the proofs, separate numerical checks, prior work, this write-up)"
+    "Claude Opus 5.6 (reading of the proofs, Lean formalisation, separate numerical checks, prior work, this write-up)"
   ],
   "needs": [
     "An expert in stochastic thermodynamics or hidden Markov models to check the proofs",
     "Earlier work with the same statement for a complete record",
     "Whether a positive infimum can be missed with only two letters",
-    "Whether the infimum is reached for Aznagulov's renewal record"
+    "Whether the infimum is reached for Aznagulov's renewal record",
+    "A Lean proof of the remaining results"
   ]
 }

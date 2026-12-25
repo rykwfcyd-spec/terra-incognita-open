@@ -1,7 +1,8 @@
 """Finite checks for the three dissipation results. NumPy only, about a minute.
 
-The lower bounds over all finite machines and the statements "no finite machine
-reaches the infimum" are proved in proofs/. No finite calculation settles them.
+The absence of a finite equilibrium machine is proved in lean/. The lower
+bounds over all finite machines and the statements "no finite machine reaches
+the infimum" are proved in proofs/. No finite calculation settles them.
 """
 from itertools import permutations
 from math import atanh
