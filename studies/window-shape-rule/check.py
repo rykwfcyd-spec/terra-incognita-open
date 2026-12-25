@@ -90,6 +90,7 @@ def random_windows(rng, n=1500):
     for name, m in (("wave exists, k(h) > k(0)", e & (r > 1)), ("wave exists, k(h) < k(0)", e & (r < 1)), ("wave does not exist", ~e)):
         print(f"  {name:26s} n={m.sum():4d}  survives {s[m].mean() if m.any() else float('nan'):.1%}", flush=True)
     rule = e & (r > 1)
+    print(f"  rule right on the stable side {s[rule].mean():.1%}, on the other side {1 - s[~rule].mean():.1%}")
     return s[rule].mean(), 1 - s[~rule].mean()
 
 
@@ -106,6 +107,7 @@ def fresh(rng, n=1500):
     a, b, c = e & (r > 1), e & (r < 1), ~e
     for name, q in (("wave exists, k(h) > k(0)", a), ("wave exists, k(h) < k(0)", b), ("wave does not exist", c)):
         print(f"  {name:26s} n={q.sum():4d}  even wave kept {s[q].mean():.1%}  longer memory wins from random starts {win[q].mean():.1%}", flush=True)
+    print(f"  longer memory wins: stable side {win[a].mean():.1%}, all others {win[~a].mean():.1%}")
     return s[a].mean(), s[b].mean(), win[a].mean() - win[~a].mean()
 
 
@@ -181,8 +183,34 @@ def triples(rng):
     return out
 
 
+def valid(w1, w2, b, i, j):
+    """Is the period-two-wave orbit with runs i, j, h-i, h-j exact for a trapezoid of flat length w1+1-b and edge b?"""
+    p = w1 + w2 + 2
+    h = p // 2
+    u = np.repeat([1, -1, 1, -1], [i, j, h - i, h - j])
+    v = -np.roll(u, (w2 + 1) // 2)
+    k = np.convolve(np.ones(w1 + 1 - b), np.ones(b))
+    x = sum(k[a] * np.roll(v, a + 1) for a in range(w1))
+    return bool((np.sign(x) == u).all())
+
+
+def response(rng):
+    """Does the sign of the window's frequency response decide whether exact orbits exist? Windows 111 and 41."""
+    h, lo, count = 77, 22, {}
+    for b in (1, 10, *range(20, 41)):
+        count[b] = sum(valid(111, 41, b, i, j) for i in range(lo, h - lo + 1) for j in range(lo, h - lo + 1))
+        r = np.sinc((112 - b) / h) * np.sinc(b / h)
+        print(f"  edge {b:2d}  response {r:+.3f}  exact orbits {count[b]}", flush=True)
+        assert (r < -1e-9) == (b <= 34)
+    return count
+
+
+def edge_case(rng):
+    return duel("flat", 101, 209, 2000, rng)
+
+
 PARTS = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows,
-         "5": fresh, "5x3": fresh_long, "6": circle, "7": scan, "8": triples}
+         "5": fresh, "5x3": fresh_long, "6": circle, "7": scan, "8": triples, "9": edge_case, "10": response}
 HOLDS = {
     "1": lambda r: r["centre"] < .3 and min(r["flat"], r["quarter period"], r["in between"]) > .9,
     "2": lambda r: r[0] > .95 and r[1] > .8,
@@ -193,7 +221,9 @@ HOLDS = {
     "5": lambda r: r[0] > .95 and r[1] < .25 and r[2] > .5,
     "5x3": lambda r: r[0] > .95 and r[1] < .05,
     "6": lambda r: all((x > 0) == (n == "falling" or i < 2) for n, m in r.items() for i, x in enumerate(m)),
-    "7": lambda r: True,
+    "7": lambda r: min(r[:6]) > 0 and max(r[6:9]) < 0 and min(r[9:]) > 0,
+    "9": lambda r: r < -.02,
+    "10": lambda r: r[23] > 0 and not any(r[b] for b in r if b >= 24),
     "8": lambda r: r[0] and not r[2] and r[3]}
 
 
@@ -207,7 +237,7 @@ def part(p):
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or [p for p in PARTS if p not in ("2x3", "7")]
+    names = sys.argv[1:] or list(PARTS)
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
         results = list(pool.map(part, names))
     for text, _ in results:

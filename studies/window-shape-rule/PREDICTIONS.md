@@ -20,7 +20,7 @@ Only the weights at the centre and at distance h matter near the wave.
 
 1. **Local bumps.** W1 = 111, W2 = 43, h = 39. Raise 13 weights by 30%: (a) around the centre, (b) around both ±39, (c) around both ±19. After small shifts of the sign changes, (a) loses the wave in at least 90% of trials, (b) and (c) keep it in at least 90%.
 2. **Random windows.** For random smooth symmetric positive windows with |k(h)/k(0) − 1| > 0.1 the rule "the filtered wave keeps one sign per half-wave, and k(h) > k(0)" predicts whether the wave survives, with at least 90% correct in each of the two classes.
-3. **Trapezoids.** Survival after shifts ends near edge b = (W1+1)/2 − h = 17, while the undisturbed wave exists up to b = 33 when P is divisible by 4. The boundary 23 reported in `kernel-sign-rule` is then an effect of P = 154 not being divisible by 4.
+3. **Trapezoids.** Survival after shifts ends near edge b = (W1+1)/2 − h = 17, while the undisturbed wave exists up to b = 33 when P is divisible by 4. The boundary 23 for windows 111 and 41 is then an effect of P = 154 not being divisible by 4.
 4. **Random starts.** With a window rising linearly from 1 at the centre to 2 at the ends, 111 beats 43 from random starts more often than with a flat window. With the reverse (2 at the centre, 1 at the ends) it wins in less than 10% of games.
 5. **Noise.** With 1% random moves, the rising window keeps a mean payoff above +0.05.
 

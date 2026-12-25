@@ -2,18 +2,31 @@
   "title_en": "Timetables that look alike until a departure is cancelled",
   "title_ja": "欠便で差が出る時刻表",
   "status": "reproduced",
-  "novelty_label": "unclear",
-  "novelty": "unknown",
+  "novelty_label": "partly-known",
+  "novelty": "sets with equal pair counts and permuted gaps are studied in music theory; no match found for the bound after cancellations",
   "claim_en": "Two periodic timetables can share all gaps and all pairwise time differences and still differ in the longest wait after s−1 cancellations by a factor of sM/(M+s−1), where M is the normal longest gap. This is the largest possible factor.",
   "claim_ja": "間隔も時差の分布もすべて同じ二つの時刻表でも、s−1便の欠便後の最長間隔は sM/(M+s−1) 倍まで違い得る（Mは通常の最長間隔）。",
   "refuted_if": "A pair with the same gaps has a larger ratio, or the listed construction fails for some s ≥ 2 and M ≥ s²+1.",
+  "evidence": {
+    "Example": [
+      "check:worst"
+    ],
+    "General bound": [
+      "argument",
+      "check:window"
+    ],
+    "Which is safer can depend on the threshold": [
+      "check:worst"
+    ]
+  },
   "closest_prior": [
     "https://arxiv.org/abs/2412.08997",
-    "https://arxiv.org/abs/1304.6608"
+    "https://arxiv.org/abs/1304.6608",
+    "https://arxiv.org/abs/2605.22948"
   ],
   "weaknesses": [
     "Worst-case choice of cancellations, not a typical one.",
-    "Uses the known hexachord theorem; only the combination may be new."
+    "Uses the known hexachord theorem."
   ],
   "ai": [
     "OpenAI model via Codex (question and proof)",

@@ -1,6 +1,10 @@
-"""FIFO caches: more room, more misses, for a one-step Markov request stream. Exact fractions, standard library only."""
+"""FIFO caches: more room, more misses, for a one-step Markov request stream. Exact fractions; the noise test needs numpy and scipy."""
 from fractions import Fraction as F
 from itertools import permutations
+
+import numpy as np
+from scipy.sparse import csr_matrix, identity
+from scipy.sparse.linalg import spsolve
 
 ONE = F(1)
 B = {0: {1: ONE}, 1: {2: ONE}, 2: {3: ONE}, 3: {0: F(3, 5), 4: F(2, 5)}, 4: {5: F(99, 100), 6: F(1, 100)},
@@ -105,6 +109,23 @@ def potential():
     return len(seen)
 
 
+def noisy(chain, k, e):
+    """Miss rate when each request is replaced by a uniform one with probability e. Floating point."""
+    n, states = len(chain), [(q, c) for q in permutations(chain, k) for c in q]
+    at = {s: i for i, s in enumerate(states)}
+    p = np.full((n, n), e / n)
+    for i in chain:
+        for j, w in chain[i].items():
+            p[i, j] += (1 - e) * float(w)
+    to = np.array([[at[(q if x in q else q[1:] + (x,), x)] for x in range(n)] for q, c in states])
+    miss, w = np.array([[x not in q for x in range(n)] for q, c in states]), p[[c for q, c in states]]
+    m = csr_matrix((w.ravel(), (to.ravel(), np.repeat(np.arange(len(states)), n))), (len(states),) * 2)
+    a = (m - identity(len(states))).tocsc()[:-1, :-1]     # fix the last weight to 1, then normalise
+    x = np.r_[spsolve(a, -m[:-1, [-1]].toarray().ravel()), 1.]
+    assert abs(m @ x - x).max() < 1e-8 * x.max()
+    return (x[:, None] * w * miss).sum() / x.sum()
+
+
 if __name__ == "__main__":
     r4, r5 = miss_rate(B, 4), miss_rate(B, 5)
     assert r4 == F(164546237666924713925854136055518144, 399495206337120258105464554826607375)
@@ -115,5 +136,9 @@ if __name__ == "__main__":
     print(f"second chain: {float(c4):.4%} and {float(c5):.4%}, ratio {float(c5 / c4):.5f} (first chain {float(r5 / r4):.5f})")
     assert all(one_class(x, k) for x in (B, C) for k in (4, 5))
     print("the initial cache does not matter for either chain and size")
+    for e in (.001, .003, .01):
+        rates = [[noisy(x, k, e) for k in (4, 5)] for x in (B, C)]
+        assert all((r[1] > r[0]) == (e < .01) for r in rates)
+        print(f"uniform requests {e:.1%}: " + ", ".join(f"{a:.2%} and {b:.2%}" for a, b in rates))
     print("room 2 -> 3: potential holds on all", potential(), "states")
     print("OK")

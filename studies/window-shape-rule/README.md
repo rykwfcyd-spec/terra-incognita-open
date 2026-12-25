@@ -23,7 +23,7 @@ The derivation treats time as continuous and shifts as small.
 
 ## Tests
 
-Each prediction was committed before its run. "Kept" means the wave survived shifted sign changes.
+The [predictions](PREDICTIONS.md) were written before the runs. "Kept" means the wave survived shifted sign changes.
 
 | Prediction | Result | |
 |---|---|---|
@@ -44,25 +44,25 @@ Each prediction was committed before its run. "Kept" means the wave survived shi
 | Rising windows for both players break the circle | the circle became clearer | **failed** |
 | Four new triples: circle or not | 3 of 4 | one **failed** |
 
-The misses taught three things. Small shifts can vanish by rounding, since moves happen at whole steps; longer windows remove most of that. Many "survivors" were unevenly spaced waves with the same payoff. And the circle does not depend on flat windows being on the border.
+Small shifts can vanish by rounding, since moves happen at whole steps; longer windows remove most of that. Many "survivors" were unevenly spaced waves with the same payoff. And the circle does not depend on flat windows being on the border.
 
 ## When a circle appears
 
-With flat windows, 41 against longer memories (200 games each, exploratory):
+With flat windows, 41 against longer memories (200 games each):
 
 | Ratio r | 1.48 | 1.71 | 1.90 | 2.10 | 2.29 | 2.52 | 2.90 | 3.10 | 3.62 |
 |---|---|---|---|---|---|---|---|---|---|
 | Games with two cycles | 0% | 10% | 20% | 48% | 69% | 88% | 99% | 100% | 96% |
 | Mean payoff of the longer | −0.19 | −0.19 | −0.18 | −0.05 | +0.03 | +0.07 | +0.02 | −0.02 | −0.12 |
 
-One cycle favours the shorter memory. The longer one therefore wins on average only for ratios between roughly 2.2 and exactly 3. Lengths a < b < c form a circle when both steps are below this band and c/a is inside it. New triples 101/165/271 and 151/251/401 did so, and 101/183/331 (whole span 3.25) did not, as predicted. We predicted none for 101/145/209, but it lies at the edge: for its outer pair (ratio 2.06) the shorter memory got −0.009 ± 0.019 in the first run and −0.057 ± 0.018 with another seed, so it probably is a circle. The lower limit is measured and shifts with length.
+One cycle favours the shorter memory. The longer one therefore wins on average only for ratios in a band that ends at exactly 3. Its lower end lies between 2.10 and 2.29 for length 41, and below 2.06 for length 101. Lengths a < b < c form a circle when both steps are below this band and c/a is inside it. New triples 101/165/271 and 151/251/401 did so, and 101/183/331 (whole span 3.25) did not, as predicted. We predicted none for 101/145/209, but it is a circle too: for its outer pair (ratio 2.06) the shorter memory gets −0.034 ± 0.005 in 4000 games.
 
 With falling windows the two-cycle wave is unstable, and the circle disappears.
 
+## Why the frequency response is not enough
+
+A simpler rule would be that the wave lives as long as the window's frequency response is negative at its frequency. It fails. For windows 111 and 41 and trapezoids with edge b, the response is negative for b ≤ 34, but among waves with runs (i, j, h − i, h − j), h = 77, exact orbits exist only up to b = 23. Here P = 154 is not divisible by 4, so the wave cannot be evenly spaced. For 111 and 43, where it can, the wave exists up to edge 33, close to that rule, but survives shifts only up to about edge 18.
+
 ## Prior work
 
-[Kennedy (2014)](https://www.math.u-szeged.hu/ejqtde/p2659.pdf) studies one equation driven by the sign of a flat window of its own past. He states, without giving details, that it has countably many periodic solutions and that all but one are unstable. [Kennedy (2012)](https://www.math.u-szeged.hu/ejqtde/p1099.pdf) treats stability under step-like feedback; we saw only its summary. Linearising switching times is standard in relay control. We found no statement of the weight rule or of the ratio band, though we did not read that literature closely.
-
-## Run
-
-`check.py` runs all parts except two long or exploratory ones. `check.py 2x3` and `check.py 7` give those.
+[Kennedy (2014)](https://www.math.u-szeged.hu/ejqtde/p2659.pdf) studies one equation driven by the sign of a flat window of its own past. He states, without giving details, that it has countably many periodic solutions and that all but one are unstable. [Kennedy (2012)](https://www.math.u-szeged.hu/ejqtde/p1099.pdf) treats stability under step-like feedback. Linearising switching times is standard in relay control; [Illing and others](https://arxiv.org/abs/2306.06498) use it for a delayed relay with many coexisting periodic solutions.

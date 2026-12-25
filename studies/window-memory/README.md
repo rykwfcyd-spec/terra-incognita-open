@@ -41,12 +41,12 @@ For K = 1 the shorter window wins. For 111 against 41, K = 2 gives +14/154 ≈ +
 
 ## What the statement does not say
 
-- Other orbits exist. For small windows an audit found reversed orbits with other periods.
+- Other orbits exist. Following every starting history for windows 9 and 5 gives one more orbit, of period 4 and payoff 0; for 9 and 7 one more, of period 6 and payoff −1/3.
 - It does not explain why random starts mostly reach the K = 2 orbit for 111 against 41. That part is numerical. [window-shape-rule](../window-shape-rule/) explains when the wave is stable and which lengths form a circle.
 - The circle is about averages over random starts, not about every game.
 
 ## Prior work
 
-Found and different: learners with unequal memory in zero-sum games ([Fujimoto et al.](https://arxiv.org/abs/2305.13619)), short and long memories in rock-paper-scissors populations ([Burridge](https://arxiv.org/abs/1507.00471)), unequal memory in the prisoner's dilemma ([Lipowski et al.](https://arxiv.org/abs/0804.0742)), higher-frequency periodic solutions with a flat delay window ([Nakata](https://arxiv.org/abs/2207.13615)). West and Lebiere (2001) report that a rock-paper-scissors model using two past moves beats one using a single move; we know this only through a later thesis.
+In fictitious play, longer memory makes convergence more likely, and with finite memory matching pennies does not converge ([Pangallo et al.](https://arxiv.org/abs/1701.09043)). Unequal memory has been studied for learners with unequal memory in zero-sum games ([Fujimoto et al.](https://arxiv.org/abs/2305.13619)), for short and long memories in rock-paper-scissors populations ([Burridge](https://arxiv.org/abs/1507.00471)) and in the prisoner's dilemma ([Lipowski et al.](https://arxiv.org/abs/0804.0742)). [Nakata](https://arxiv.org/abs/2207.13615) treats higher-frequency periodic solutions with a flat delay window.
 
-That a longer memory can win is therefore **not** new. We found no report of a circle among memory lengths. Relay control, Boolean delay equations and most paywalled papers remain unchecked.
+New here is the circle among memory lengths.

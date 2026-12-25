@@ -1,6 +1,6 @@
 # 変更の場所が未知のはしごでの観測回数
 
-2026-12-22。[前稿](../README.md)の一回の識別距離を、実験の設計に使える情報と観測回数に分けて調べる。[問いを立てた時点の記録](blind-tags.md)に沿う。
+2026-12-22。[前稿](../README.md)の一回の識別距離を、実験の設計に使える情報と観測回数に分けて調べる。二色の場合の基本は[別稿](blind-tags.md)にある。
 
 ## 結果
 
@@ -69,4 +69,4 @@ H₀ での各段階の候補数の期待値は最初 m、以後 m exp(−c₀ D
 
 ## 先行研究との関係
 
-[Haupt・Castro・Nowak](https://arxiv.org/abs/1001.5311) は弱い信号の候補を段階的に絞り込む方法を扱い、[Castro・Lugosi・Savalle](https://arxiv.org/abs/1311.5366) は相関検出で適応的な測定の効果を調べている。[Acharya ら](https://proceedings.mlr.press/v125/acharya20a.html) は分類による分布検定の情報制約を扱う。本稿では測るペア自体は選べず、共通の色関数だけを抽出前に操作できる。この制約から (1) を得た。同じ配線模型で q 依存まで含む同値な先行結果の有無は未確認である。
+[Haupt・Castro・Nowak](https://arxiv.org/abs/1001.5311) は弱い信号の候補を段階的に絞り込む方法を扱い、[Castro・Lugosi・Savalle](https://arxiv.org/abs/1311.5366) は相関検出で適応的な測定の効果を調べている。[Acharya ら](https://proceedings.mlr.press/v125/acharya20a.html) は分類による分布検定の情報制約を扱う。本稿では測るペア自体は選べず、共通の色関数だけを抽出前に操作できる。この制約から (1) を得た。

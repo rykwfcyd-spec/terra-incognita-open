@@ -3,7 +3,7 @@ from math import log
 
 import numpy as np
 
-from binary_memory import model
+from memory import model
 
 
 LAYERS = {"a": ("A", 1), "x": ("A", 2), "b": ("B", 1),

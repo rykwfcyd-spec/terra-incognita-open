@@ -1,6 +1,6 @@
 """Validate every study, keep the README lists current and run the checks.
 
-python tools/check.py            validate metadata and the README lists
+python tools/check.py            validate metadata, evidence and the README lists
 python tools/check.py --write    rewrite the README lists
 python tools/check.py --run NAME run one study (or "all")
 """
@@ -8,6 +8,8 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+
+from evidence import number_problems, text_problems
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUS = {"exploring": "探索中", "reproduced": "再現済み", "audited": "監査済み",
@@ -20,7 +22,7 @@ LIMIT = 300  # seconds per study
 
 
 def load():
-    out = {}
+    out, problems = {}, []
     for d in sorted(p for p in (ROOT / "studies").iterdir() if p.is_dir()):
         m = json.loads((d / "study.json").read_text(encoding="utf-8"))
         bad = [k for k in TEXT if not isinstance(m.get(k), str) or not m[k].strip()]
@@ -32,7 +34,10 @@ def load():
             bad.append("novelty_label")
         if bad:
             sys.exit(f"{d.name}: missing or invalid: {', '.join(bad)}")
+        problems += [f"{d.name}: {p}" for p in text_problems(d, m)]
         out[d.name] = m
+    if problems:
+        sys.exit("\n".join(problems))
     return out
 
 
@@ -71,7 +76,14 @@ def main(args):
             sys.exit("unknown study")
         for n in names:
             print(f"== {n}", flush=True)
-            subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "studies" / n / "check.py")], check=True, timeout=LIMIT)
+            folder = ROOT / "studies" / n
+            done = subprocess.run([sys.executable, "-X", "utf8", str(folder / "check.py")], stdout=subprocess.PIPE, encoding="utf-8", timeout=LIMIT)
+            print(done.stdout, end="", flush=True)
+            if done.returncode:
+                sys.exit(f"{n}: check.py failed")
+            missing = number_problems(folder, studies[n], done.stdout)
+            if missing:
+                sys.exit("\n".join(f"{n}: {p}" for p in missing))
         return
     for file, lang in (("README.md", "en"), ("README.ja.md", "ja")):
         path = ROOT / file

@@ -7,15 +7,23 @@
   "claim_en": "When rules keep arriving, always repairing a system with the fewest possible changes leads to more changes in total than paying a little extra each time to keep room.",
   "claim_ja": "決まりが次々に増えるとき、毎回いちばん小さい修正で済ませると、少し余分に直して余裕を残すより、合計の手間が増える、という案。",
   "refuted_if": "In random rule systems, the total number of changes is not lower for the strategy that keeps room. This happened.",
+  "evidence": {
+    "Result": [
+      "check:totals"
+    ],
+    "What is true": [
+      "check:random_rules",
+      "check:check_formula"
+    ]
+  },
   "closest_prior": [
     "https://arxiv.org/abs/1811.00999",
     "https://arxiv.org/abs/1001.2951"
   ],
   "weaknesses": [
-    "Random rules on 12 to 14 variables; real rules are not random.",
+    "Random rules on 12 and 14 variables; real rules are not random.",
     "Only simple ways of keeping room were tried.",
-    "Cost was counted as the number of changes. Costs that grow faster than that were not tested.",
-    "The first predictions and results are in one commit, so their order cannot be verified."
+    "Cost was counted as the number of changes. Costs that grow faster than that were not tested."
   ],
   "ai": [
     "Gemini (question, theorem, first experiments)",

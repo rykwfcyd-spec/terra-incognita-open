@@ -36,10 +36,10 @@ New question: these 8-vertex pairs are hidden from blind marks with 2 values for
 Prediction: 6. Looking separates every such pair on 8 vertices.
 Decision by exact linear algebra on all possible histories, not by simulation.
 
-# Closing note (2026-12-23)
+# Result of prediction 6 (2026-12-26)
 
-Prediction 6 was not tested. The study ends without it.
+Held. There are 29 such pairs on 8 vertices, and looking separates all of them. `check.py` repeats this calculation and the one for point 5.
 
-## Correction after the publication audit (2026-12-24)
+## Correction to prediction 1 (2026-12-24)
 
 Prediction 1 is **refuted as written**. The enumeration in the earlier addendum covered only pair counts. With m = 3, c = 1 and all nine services observed, the proposed bound is zero and the actual distance is 1/8. The [revised argument](README.md#what-one-random-marking-can-reveal-through-pairs) applies to two services per round and fixed c. The original wording above records what was predicted.

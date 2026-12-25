@@ -7,6 +7,19 @@
   "claim_en": "For a ladder network with 3m services and its twisted version, samples of fewer than m unnamed services have identical distributions. With k services the total variation distance is [2p(1−p)]^m C(k,m)/C(3m,m).",
   "claim_ja": "はしご型の配線と、端を一か所ねじった配線は、名前を伏せたm未満のサービスを何度観測しても区別できない。",
   "refuted_if": "An exact enumeration for some m ≥ 3 and 0 < p < 1 gives a different distance.",
+  "evidence": {
+    "Result": [
+      "check:sample"
+    ],
+    "Why": [
+      "argument"
+    ],
+    "Marks assigned by a designer": [
+      "proofs/blind-tags.md",
+      "proofs/ladder-sampling.md",
+      "proofs/candidate-geometry.md"
+    ]
+  },
   "closest_prior": [
     "https://arxiv.org/abs/0907.0925",
     "https://arxiv.org/abs/1609.00284"

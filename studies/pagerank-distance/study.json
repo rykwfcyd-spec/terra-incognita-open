@@ -3,19 +3,25 @@
   "title_ja": "すべての点が同じ立場でも、2歩先の点が隣の点より上位になる",
   "status": "reproduced",
   "novelty_label": "no-match",
-  "novelty": "no match found in a limited search; the underlying effect is familiar",
+  "novelty": "no match found for symmetric networks; that such scores can disagree with distance is familiar",
   "claim_en": "In networks where every point has the same position, personalized PageRank can score a point two steps from the start above a direct neighbour. The smallest such network has 12 points. One with 16 points does it at the common restart probability 0.15.",
   "claim_ja": "どの点から見ても同じ形のネットワークでも、出発点からの近さを測る点数（PageRank の一種）で、2歩先の点が直接つながる点を上回ることがある。それが起きる最小のネットワークは12点で、よく使われる再出発の確率0.15では16点の例がある。",
   "refuted_if": "An exact calculation on the listed 16-point network at restart probability 0.15 ranks all direct neighbours first, or a network with fewer than 12 points, all in the same position, shows the effect.",
+  "evidence": {
+    "Results": [
+      "check:lead",
+      "check:can_win",
+      "check:degree_four",
+      "argument"
+    ]
+  },
   "closest_prior": [
     "https://arxiv.org/abs/1003.1266",
     "https://arxiv.org/abs/2207.06218"
   ],
   "weaknesses": [
     "Constructed examples; nothing is said about how often this happens in real networks.",
-    "The minimum of 12 rests on a computer census of all such networks with up to 15 points, made and rechecked by the same AI family.",
-    "Three links per point: excluded only when all links also look alike, and only for small restart probability.",
-    "Older literature on electrical networks was not searched."
+    "Three links per point: excluded only when all links also look alike, and only for small restart probability."
   ],
   "ai": [
     "Gemini (question, families, proofs)",

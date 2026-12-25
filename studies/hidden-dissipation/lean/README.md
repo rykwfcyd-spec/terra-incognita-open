@@ -54,7 +54,6 @@ The machines for the upper bound follow the second note and have the same number
 - The rewriting of the bounds for general α as a number of states needed for a given dissipation, and the order κ^(−1/7) with a price per state.
 - The m^(−3) family of the first note.
 - For the three-letter record, symmetry in time is checked as a property of its generator (`gen3_reversible`), not as a statement about reversed readings.
-- That these definitions express the question well. That is for a reader to judge.
 
 ## Run it
 
@@ -64,5 +63,3 @@ Install [elan](https://github.com/leanprover/elan), then in this folder:
     lake build
 
 The build uses Lean 4.36.0 and a fixed Mathlib commit, and takes several gigabytes of disk. It fails if one of the five theorems depends on a gap or on an axiom other than Lean's three standard ones.
-
-Written by Claude Opus 5.6, starting from the proofs by GPT-6.3 Astra.

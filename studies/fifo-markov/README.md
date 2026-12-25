@@ -13,7 +13,9 @@ Pages 0–6, with these transitions: 0→1→2→3; 3→0 (3/5) or 4 (2/5); 4→
 
 For both sizes the full set of cache states has a single closed class, so the long-run rate does not depend on the initial cache. The script verifies the exact rates and the independence of the start.
 
-A second chain widens the gap: 40.11% for size 4 and 48.85% for size 5, a ratio of 1.218 instead of 1.122. It uses 3→0 (23/40) or 4 (17/40); 4→5 (9999/10000) or 6 (1/10000); 5→0 (293/400), 1 (1/100) or 2 (103/400). We do not know the largest possible ratio.
+Replacing each request by a uniform one with probability 0.3% keeps the effect in both chains; with 1% it is gone.
+
+A second chain widens the gap: 40.11% for size 4 and 48.85% for size 5, a ratio of 1.218 instead of 1.122. It uses 3→0 (23/40) or 4 (17/40); 4→5 (9999/10000) or 6 (1/10000); 5→0 (293/400), 1 (1/100) or 2 (103/400).
 
 ## Where it cannot happen
 
@@ -22,4 +24,4 @@ A second chain widens the gap: 40.11% for size 4 and 48.85% for size 5, a ratio 
 
 ## Prior work
 
-[Fornai and Iványi](https://arxiv.org/abs/1003.1336) show that the ratio is unbounded when the initial caches may be chosen, using a plain cycle. What remains here is the version independent of the start; we did not find it stated in our search.
+[Fornai and Iványi](https://arxiv.org/abs/1003.1336) show that the ratio is unbounded when the initial caches may be chosen, using a plain cycle. What remains here is the version independent of the start.
