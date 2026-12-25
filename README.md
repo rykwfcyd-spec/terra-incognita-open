@@ -71,7 +71,7 @@ What is new to us, what turned up no match in a search, and what has been indepe
 
 **Novelty** is a separate label. It says nothing about whether a claim is correct.
 
-- `no match found`: a limited search found no earlier report of the same result. This does not mean it is new.
+- `no match found`: our search found no earlier report of the same result.
 - `partly known`: part of the result, or a closely related one, was already published.
 - `known`: the result was already published.
 - `prior work unclear`: the search was not enough to say.

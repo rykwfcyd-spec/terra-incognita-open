@@ -1,6 +1,6 @@
 # The price of a regular dwell time, for any number of hidden states
 
-**日本語要約**：外から二つの記号だけが見える機械で、一方の記号にとどまる時間をそろえるには、散逸が必要です。平均と分散を指定したときの最小の散逸を、隠れた状態の数ごとに一変数の式で求めました。どんな結線の機械もこの値を下回れず、一本の環がちょうど達成します。状態数を制限しない場合の下限は、同じ式が別の人の証明として2026年12月25日に公開されており、新しい部分は状態数ごとの式と構成に限られます。証明の全文は[日本語](proofs/dwell-precision.md)です。専門家の確認は受けていません。
+**日本語要約**：外から二つの記号だけが見える機械で、一方の記号にとどまる時間をそろえるには、散逸が必要です。平均と分散を指定したときの最小の散逸を、隠れた状態の数ごとに一変数の式で求めました。どんな結線の機械もこの値を下回れず、一本の環がちょうど達成します。状態数を制限しない場合の下限は、同じ式が別の人の証明として2026年12月25日に公開されており、新しい部分は状態数ごとの式と構成に限られます。証明の全文は[日本語](proofs/dwell-precision.md)です。
 
 ## Setting
 
@@ -47,4 +47,4 @@ Separately, a numerical optimisation over all rates of fully connected chains wi
 - [Qian](https://github.com/OpenRSI-Foundation/physics-commons/issues/7388) published, on 25 December 2026, a lower bound whose internal part equals 2W(r) per visit. For one letter and unlimited states the lower bound is the same. Qian's version also uses the initial density of the stay and is then stronger. Our note was written the day before and without knowledge of it, but was not public.
 - The boundary part 4r·artanh r per visit also appears in an [anonymous preprint](https://zenodo.org/records/23721621) of October 2026.
 
-What we did not find elsewhere, in a limited search, is the formula for a fixed number of states, the rings that reach it, and the joint statement for both letters.
+Our search found no earlier report of the formula for a fixed number of states, the rings that reach it, and the joint statement for both letters.

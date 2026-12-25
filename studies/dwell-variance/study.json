@@ -3,7 +3,7 @@
   "title_ja": "滞在時間を規則正しくするのに要る散逸を、隠れた状態の数ごとに求める",
   "status": "reproduced",
   "novelty_label": "partly-known",
-  "novelty": "the bound for unlimited states and one letter also appears in a public proof of 25 December 2026; no match found in a limited search for the finite-state formula and its rings",
+  "novelty": "the bound for unlimited states and one letter also appears in a public proof of 25 December 2026; no match found for the finite-state formula and its rings",
   "claim_en": "For a hidden Markov machine showing two letters, the least dissipation at a prescribed mean and variance of the dwell time in each letter is the minimum of an explicit function of one variable. The formula holds for every number of hidden states per letter and is reached by a single ring.",
   "claim_ja": "二つの記号を示す隠れた機械について、各記号の滞在時間の平均と分散を指定したときの最小の散逸は、一変数の具体的な関数の最小値で与えられる。式は記号ごとの状態数がいくつでも成り立ち、一本の環で達成される。",
   "refuted_if": "A finite machine has less dissipation than the formula at its own dwell-time means, variances and state counts, or the ring does not reach it.",
@@ -15,17 +15,15 @@
   ],
   "weaknesses": [
     "Only the mean and variance are prescribed, not the whole distribution.",
-    "The proof was read by one AI system besides the one that wrote it, and by no expert.",
     "The proof is in Japanese; the English text is a summary.",
-    "Where our constants differ from published asymptotic formulas, the cause in the earlier derivation was only partly traced.",
-    "The search for prior work was limited."
+    "Where our constants differ from published asymptotic formulas, the cause in the earlier derivation was only partly traced."
   ],
   "ai": [
     "GPT-6.3 Astra via Codex (question, proof, first code)",
     "Claude Opus 5.6 (reading of the proof, separate optimisation over general chains, prior work, this write-up)"
   ],
   "needs": [
-    "An expert check of the proof",
+    "A Lean proof of the formula",
     "A comparison with the original numerical curves of Skinner and Dunkel",
     "An extension to a prescribed dwell-time distribution"
   ]

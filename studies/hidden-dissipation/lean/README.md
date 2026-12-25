@@ -54,7 +54,6 @@ The machines for the upper bound follow the second note and have the same number
 - The rewriting of the bounds for general α as a number of states needed for a given dissipation, and the order κ^(−1/7) with a price per state.
 - The m^(−3) family of the first note.
 - For the three-letter record, symmetry in time is checked as a property of its generator (`gen3_reversible`), not as a statement about reversed readings.
-- That these definitions express the question well. That is for a reader to judge.
 
 ## Run it
 

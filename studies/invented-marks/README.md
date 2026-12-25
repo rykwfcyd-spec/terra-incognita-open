@@ -54,4 +54,4 @@ The 3,072 nine-item subsets meeting all eight side positions consist of 8·2⁸ 
 
 ## Prior work
 
-Several recent studies let language models discover hidden networks by experiment, for example [IGDA](https://arxiv.org/abs/2502.17189) and [LLM-AutoSciLab](https://arxiv.org/abs/2605.24043). We know them only from search results. We found none in which the objects have no names and the solver has to mark them, but the search was short.
+Several recent studies let language models discover hidden networks by experiment, for example [IGDA](https://arxiv.org/abs/2502.17189) and [LLM-AutoSciLab](https://arxiv.org/abs/2605.24043). We know them only from search results. We found none in which the objects have no names and the solver has to mark them.

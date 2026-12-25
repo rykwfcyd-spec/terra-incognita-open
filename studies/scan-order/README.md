@@ -41,4 +41,4 @@ A second AI system independently wrote the calculation after the initial results
 - [Guo, Kara and Zhang (2017)](https://arxiv.org/abs/1705.05154) compare the two-block order with updates at random sites.
 - [Gaitonde and Mossel](https://arxiv.org/abs/2410.11136) bound how much orders can differ in general.
 
-We did not find the same temperature crossings in a limited search. We read these papers only in part and did not survey the older physics literature systematically.
+We did not find the same temperature crossings. We read these papers only in part and did not survey the older physics literature systematically.

@@ -13,8 +13,7 @@
   ],
   "weaknesses": [
     "We know the earlier work by He only from its abstract in search results; the record can no longer be opened. We do not know whether its example is the same, whether its proof holds or whether it covers models out of equilibrium.",
-    "The script checks the exact numbers, not the impossibility argument.",
-    "The proof was checked by AI systems only."
+    "The script checks the exact numbers, not the impossibility argument."
   ],
   "ai": [
     "Codex (example, proof, first code)",

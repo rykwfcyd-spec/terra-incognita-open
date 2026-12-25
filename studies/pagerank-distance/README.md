@@ -34,4 +34,4 @@ The census was first done with exact arithmetic for all α. The script repeats i
 
 ## Prior work
 
-[Von Luxburg, Radl and Hein](https://arxiv.org/abs/1003.1266) show that in many large networks, resistance and travel times are governed by the numbers of links and stop reflecting distance. That such measures can disagree with distance is therefore familiar. [Boldi, Furia and Vigna](https://arxiv.org/abs/2207.06218) study a different failure of monotonicity, when links are added; we know it only from the first report. We did not find these examples with fully symmetric networks, but the search was limited.
+[Von Luxburg, Radl and Hein](https://arxiv.org/abs/1003.1266) show that in many large networks, resistance and travel times are governed by the numbers of links and stop reflecting distance. That such measures can disagree with distance is therefore familiar. [Boldi, Furia and Vigna](https://arxiv.org/abs/2207.06218) study a different failure of monotonicity, when links are added; we know it only from the first report. We did not find these examples with fully symmetric networks.

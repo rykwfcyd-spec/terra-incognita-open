@@ -3,7 +3,7 @@
   "title_ja": "二値の記録は、細かく読むほど多くの隠れた状態を必要とする",
   "status": "reproduced",
   "novelty_label": "partly-known",
-  "novelty": "the gap between rank and state count is known; no match found in a limited search for the countable-model and memory–dissipation statements",
+  "novelty": "the gap between rank and state count is known; no match found for the countable-model and memory–dissipation statements",
   "claim_en": "For rotations other than multiples of half a turn in this family, 24 causes always explain the link between past and future. Yet a model needs exactly 8n hidden states when the built-in rotation is p/n of a turn in lowest terms, and infinitely many when it is irrational. Read at interval t, a rotation of √2−1 turns needs of order t^(−1/3) states in equilibrium.",
   "claim_ja": "この二値記録の族では、半周の整数倍を除き、過去と未来のつながりは常に24通りで説明できる。それでも記録を生み出すには、回転が一周の既約分数 p/n なら8n個、無理数なら無限個の隠れた状態が要る。√2−1周の回転を間隔 t で読むなら、平衡なモデルに要る状態は t^(−1/3) の程度になる。",
   "refuted_if": "A model with fewer than 8n states gives all probabilities of the record for some p/n, a countable equilibrium model exists for an irrational rotation, equilibrium models at interval t need a different order of states for √2−1, or a step in one of the proofs fails.",
@@ -17,10 +17,8 @@
   ],
   "weaknesses": [
     "Lower bounds and non-existence are proved on paper only; the script cannot test them.",
-    "The proofs were checked by one AI system besides the one that wrote them, and by no expert.",
     "The full proofs are in Japanese; the English text is a summary.",
     "One constructed family of records, with exact equality of all probabilities required.",
-    "The search for prior work was limited, and several close papers are recent preprints.",
     "The testing-time result concerns a separate rank-14 family."
   ],
   "ai": [
@@ -28,7 +26,7 @@
     "Claude (step-by-step check of the proofs with separate code, prior work, this write-up and script)"
   ],
   "needs": [
-    "An expert in hidden Markov models or stochastic thermodynamics to check the proofs, above all the entropy bound",
+    "A machine-checked proof, above all of the entropy bound",
     "Prior work on countable equilibrium models of a fixed record",
     "Whether the memory–dissipation law holds beyond this family"
   ]

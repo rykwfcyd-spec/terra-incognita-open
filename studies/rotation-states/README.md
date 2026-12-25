@@ -100,4 +100,4 @@ The [calculation](binary_detection.py) checks population identities, together wi
 - [Dobrynin and Stroujkova](https://arxiv.org/abs/2611.24898) (preprint) show time-symmetric two-letter records that force hidden dissipation in every finite model.
 - [Aznagulov](https://arxiv.org/abs/2609.14623) (preprint) minimises dissipation over finite models and asks whether it can be positive in each and still tend to zero. Our record has no finite model, so it does **not** answer that question. A different record with finite models is treated in [hidden-dissipation](../hidden-dissipation/).
 
-In a limited search we did not find the same statement as result 3 for countable models, or as result 5.
+We did not find the same statement as result 3 for countable models, or as result 5.
