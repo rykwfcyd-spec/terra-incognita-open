@@ -49,4 +49,4 @@ For K = 1 the shorter window wins. For 111 against 41, K = 2 gives +14/154 ≈ +
 
 In fictitious play, longer memory makes convergence more likely, and with finite memory matching pennies does not converge ([Pangallo et al.](https://arxiv.org/abs/1701.09043)). Unequal memory has been studied for learners with unequal memory in zero-sum games ([Fujimoto et al.](https://arxiv.org/abs/2305.13619)), for short and long memories in rock-paper-scissors populations ([Burridge](https://arxiv.org/abs/1507.00471)) and in the prisoner's dilemma ([Lipowski et al.](https://arxiv.org/abs/0804.0742)). [Nakata](https://arxiv.org/abs/2207.13615) treats higher-frequency periodic solutions with a flat delay window.
 
-New here is the circle among memory lengths.
+No match was found for a circle among memory lengths.
