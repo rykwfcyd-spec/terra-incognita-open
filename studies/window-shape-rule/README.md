@@ -1,6 +1,10 @@
 # Why memory lengths beat each other in a circle
 
-**日本語要約**：[三すくみ](../window-memory/)がなぜ起きるかを調べました。対戦は「一山の波」か「二山の波」に落ち着き、一山なら短い側、二山なら長い側が得をします。長さの比が小さいと一山、2.2前後を超えると二山になりやすく、比が3を超えると二山でも短い側が得をします。だから、比が1.6倍ずつ離れた三つの長さで三すくみが起きます。予測は[計算前に記録](PREDICTIONS.md)し、外れたものも残しています。
+<!-- summary:start -->
+**In short.** Why can three memory lengths beat each other in a circle? Play settles into a wave with one cycle, which favours the shorter memory, or with two, which can favour the longer one. Two cycles need lengths that differ enough, but the longer memory gains only while the ratio stays below about 3. Three lengths spaced by a factor of about 1.6 therefore form a circle.
+
+`self-checked` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Setting
 

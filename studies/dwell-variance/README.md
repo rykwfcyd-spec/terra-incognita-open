@@ -1,6 +1,12 @@
 # The price of a regular dwell time, for any number of hidden states
 
-**日本語要約**：外から二つの記号だけが見える機械で、一方の記号にとどまる時間をそろえるには、散逸が必要です。平均と分散を指定したときの最小の散逸を、隠れた状態の数ごとに一変数の式で求めました。どんな結線の機械もこの値を下回れず、どちらの分散も平均の二乗以下なら一本の環がちょうど達成します。分散がそれを超える記号には、互いに直接つながらない2状態の混合を使います。状態数を制限しない場合の下限は、同じ式が別の人の証明として2026年12月25日に公開されており、一致する先行研究が見つからなかったのは、状態数ごとの式、それを達成する構成、二つの記号の同時指定です。証明の全文は[日本語](proofs/dwell-precision.md)です。
+<!-- summary:start -->
+**In short.** Keeping the time spent in one visible state regular costs energy. This study gives the least cost for a chosen mean and variance of that time, for every number of hidden states. No wiring can do better, and explicit machines reach the minimum.
+
+`self-checked` · `partly known` · [Hidden states, memory and energy](../../README.md#hidden-states-memory-and-energy) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 

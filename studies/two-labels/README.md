@@ -1,6 +1,12 @@
 # Each input alone needs no label, both together need many
 
-**日本語要約**　二人が選ばれ、それぞれ自分だけを見て合図を一つ送ります。受け手は二つの合図だけから、正解を含む候補を二つまで挙げます。どちらか一人の名前が分かっていれば合図は一つも要らない問題でも、二人とも分からないと、最悪の場合に人数 n の 2/3 乗の程度の種類の合図が必要で、それで足ります。どの組でも誤り率 ε までを許すと min(n^(2/3), √(n/ε)) の程度に、平均の誤り率だけなら人数によらない数に減ります。入力を片方ずつ調べて「区別は不要」と判断するのは誤りです。
+<!-- summary:start -->
+**In short.** Two people each send a signal without seeing the other, and a receiver must name two answers, one of them right. Some problems need no signal at all once either person is known, yet need many when both are unknown: of order n^(2/3) different signals for n people in the worst case. Checking one input at a time can therefore wrongly suggest that no distinction is needed.
+
+`self-checked` · `prior work unclear` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 

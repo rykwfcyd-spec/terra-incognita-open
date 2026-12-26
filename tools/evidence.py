@@ -49,6 +49,7 @@ def text_problems(folder, meta):
             text = re.sub(r'"ai": \[.*?\]', "", text, flags=re.S)
             # tools/check.py validates the status; `audited` and `expert-confirmed` are names, not remarks.
             text = re.sub(r'"status": "[^"]*"', "", text)
+        text = re.sub(r"^`(audited|expert-confirmed)` ·", "", text, flags=re.M)
         text = re.sub(r"\]\([^)]*\)", "]", text)
         out += [f"{f.name}: remove '{m.group(0)}'" for m in BANNED.finditer(text)]
     return out

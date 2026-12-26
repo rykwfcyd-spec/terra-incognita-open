@@ -1,6 +1,12 @@
 # The finer you read a two-letter record, the more hidden states it needs
 
-**日本語要約**：隠れた状態が動き、外からは A か B しか見えない記録を考えます。過去と未来のつながりは常に24通りで説明できるのに、記録を生み出すには、半周の整数倍を除き、位相のずれが一周の既約分数 p/n なら8n個の状態が必要です。ずれが一周の無理数倍なら、有限個では足りません。間隔 t でだけ読むなら有限個で足り、√2−1 周の場合、平衡なモデルに必要な数は t^(−1/3) の程度で増えます。無理数回転の全時刻の記録を可算個の状態で作ると必ず散逸が生じますが、その量はいくらでも小さくできます。その代わり、状態の散らばり（エントロピー）が増えます。証明の全文は日本語で [proofs](proofs/) にあります。
+<!-- summary:start -->
+**In short.** In this family of records, 24 causes always explain the link between past and future, except for rotations by multiples of half a turn. Producing the record takes 8n hidden states when the built-in rotation is the fraction p/n of a turn, and infinitely many when it is irrational. Read only at regular intervals, finitely many are enough, but finer reading needs more.
+
+`self-checked` · `partly known` · [Hidden states, memory and energy](../../README.md#hidden-states-memory-and-energy) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 

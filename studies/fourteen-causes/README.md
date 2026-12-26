@@ -1,6 +1,12 @@
 # Fourteen causes at any cut, but no limit on the hidden states
 
-**日本語要約**：A か B だけが見える平衡過程の族 Mₙ を作ります。どの時刻で切っても、過去と未来のつながりは14通りの原因で説明できます。それでも、同じ記録を生み出すには 2n+8 個以上の隠れた状態が必要で、n に上限はありません。また、Mₙ の記録を13状態以下のどの系とも見分けるのに必要な観測時間は、n の4乗の程度です。証明の全文は日本語で [proofs](proofs/) にあります。
+<!-- summary:start -->
+**In short.** In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.
+
+`self-checked` · `partly known` · [Hidden states, memory and energy](../../README.md#hidden-states-memory-and-energy) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 

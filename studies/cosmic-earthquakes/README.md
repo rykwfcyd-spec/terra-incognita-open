@@ -1,6 +1,10 @@
 # Refuted: cosmic rays announce earthquakes two weeks ahead
 
-**日本語要約**　宇宙線の強さが大きく変わると、15日後に世界の地震が増えるという報告があります。有意さは 6σ を超え、約11年の周期で強弱するとされました。設定を選ぶのに使われた年を除いた約48年分で調べると、両者が同じ側に動いた割合は 50.5% で、偶然の 50% と区別できません。11年の周期は、地震の代わりにただの直線を入れても現れます。6σ という値は、ゆっくり動く系列を独立な点として数えたことと、窓の開始時刻を探したことで大きくなっていました。
+<!-- summary:start -->
+**In short.** A published study linked changes in cosmic rays to earthquakes 15 days later at more than six sigma. In about 48 years of data not used to choose its settings, the two move together 50.5% of the time, no better than chance. The reported eleven-year cycle appears even when a straight line replaces the earthquakes.
+
+`refuted` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Question
 

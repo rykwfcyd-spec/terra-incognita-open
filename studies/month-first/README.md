@@ -1,6 +1,10 @@
 # On the first of the month, weather records repeat the day before
 
-**日本語要約**　米国の協力観測網の日ごとの記録では、毎月1日に、最高気温と最低気温がどちらも前日と同じ値になる回数が 28% 多くなっています。前日が雨だった日には、降水量まで含めて三つとも同じ行が、ふだんの 4.4 倍あります。空港の記録にはこの増え方がありません。1950〜2010年の 332 万回の「1日」のうち約 1 万 2 千回で、月の境目の行が写されたか、1日ずれています。一方、観測者が出かけていそうなクリスマスには、欠測は 2.8 倍に増えますが、前日の値を写した跡は増えていません。
+<!-- summary:start -->
+**In short.** In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show no such surplus, which points to rows copied or shifted by a day at the turn of the month.
+
+`self-checked` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Question
 

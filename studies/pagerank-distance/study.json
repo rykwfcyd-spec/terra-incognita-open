@@ -1,11 +1,11 @@
 {
-  "title_en": "A point two steps away can outrank a direct neighbour, even when all points look alike",
-  "title_ja": "すべての点が同じ立場でも、2歩先の点が隣の点より上位になる",
-  "status": "reproduced",
+  "title": "A point two steps away can outrank a direct neighbour, even when all points look alike",
+  "field": "networks",
+  "status": "self-checked",
   "novelty_label": "no-match",
+  "summary": "Personalized PageRank scores how close points are in a network, so a direct neighbour might be expected to score highest. Even in networks that look the same from every point, a point two steps away can score higher. The smallest such network has 12 points. With three or fewer links per point it never happens.",
+  "claim": "In networks where every point has the same position, personalized PageRank can score a point two steps from the start above a direct neighbour. The smallest such network has 12 points. One with 16 points does it at the common restart probability 0.15. With three links per point it never happens; with four it can.",
   "novelty": "no match found for symmetric networks; that such scores can disagree with distance is familiar",
-  "claim_en": "In networks where every point has the same position, personalized PageRank can score a point two steps from the start above a direct neighbour. The smallest such network has 12 points. One with 16 points does it at the common restart probability 0.15. With three links per point it never happens; with four it can.",
-  "claim_ja": "どの点から見ても同じ形のネットワークでも、出発点からの近さを測る点数（PageRank の一種）で、2歩先の点が直接つながる点を上回ることがある。それが起きる最小のネットワークは12点で、よく使われる再出発の確率0.15では16点の例がある。1点あたりのつながりが3本なら決して起きず、4本なら起きることがある。",
   "refuted_if": "An exact calculation on the listed 16-point network at restart probability 0.15 ranks all direct neighbours first, or a network with fewer than 12 points, all in the same position, shows the effect. So does a network with three links per point, all points in the same position, that shows it.",
   "evidence": {
     "Results": [

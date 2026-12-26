@@ -1,6 +1,12 @@
 # Every finite machine must dissipate, yet no smallest amount exists
 
-**日本語要約**：外からは A か B しか見えない記録を、隠れた状態を持つ機械で正確に作ることを考えます。ここで作った記録では、どの有限の機械も必ずエネルギーの散逸を伴います。しかし状態を増やせば散逸はいくらでも減らせるため、「最も無駄の少ない機械」は存在しません。回転が√2−1周の場合、m 状態での最小の散逸は m の6乗に反比例する程度です。三つ目の記号を加えた記録では、下限が正の値になり、それでもどの有限の機械も届きません。証明の全文は日本語で [proofs](proofs/) にあります。主な結果は、三つ目の記号の場合も含めて、証明検査プログラム [Lean で検証済み](lean/)です。
+<!-- summary:start -->
+**In short.** A machine with hidden states must reproduce exactly a record that shows only A or B. For the record built here, every finite machine wastes some energy, yet adding states makes the waste as small as desired. So there is no most efficient machine. With a third letter the waste has a positive lower limit, which no finite machine reaches.
+
+`self-checked` · `no match found` · [Hidden states, memory and energy](../../README.md#hidden-states-memory-and-energy) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 

@@ -1,9 +1,10 @@
 {
-  "title_en": "In a deterministic grid world, an exact law for totals can only repeat",
-  "title_ja": "決定論的な格子世界では、全体量の正確な法則は繰り返ししかない",
-  "status": "reproduced",
-  "claim_en": "If the next value of a total of a deterministic cellular automaton on Z^d is a function of its present value, or of finitely many past values, then the total is periodic after a transient, with one period and one transient for all finite configurations. Exact decay, growth and damped oscillation are impossible. With fair coins, the possible factors of decay are exactly the numbers that are integral over Z[1/2] with all conjugates inside the unit circle.",
-  "claim_ja": "Z^d 上の決定論的なセル・オートマトンで、全体量の次の値が今の値（または有限個の過去の値）で決まるなら、その量は全ての有限配置に共通の過渡と周期で繰り返す。正確な減衰、増殖、弱まる振動はない。公正な硬貨を使う場合、可能な減衰率は、Z[1/2] 上で整で共役が全て単位円の内側にある数にちょうど一致する。",
+  "title": "In a deterministic grid world, an exact law for totals can only repeat",
+  "field": "algorithms",
+  "status": "self-checked",
+  "novelty_label": "no-match",
+  "summary": "Take a grid world whose cells all follow the same deterministic local rule. If the next value of a total, such as a population, depends only on its present value, that total must end up repeating. Exact decay, growth or damped oscillation is impossible. Letting cells toss coins makes decay possible, but only at certain rates.",
+  "claim": "If the next value of a total of a deterministic cellular automaton on Z^d is a function of its present value, or of finitely many past values, then the total is periodic after a transient, with one period and one transient for all finite configurations. Exact decay, growth and damped oscillation are impossible. With fair coins, the possible factors of decay are exactly the numbers that are integral over Z[1/2] with all conjugates inside the unit circle.",
   "refuted_if": "A deterministic rule has a closed total that is not eventually periodic with a common period, a rule with fair coins multiplies an expected total by a factor outside the stated set, or a step in one of the proofs fails.",
   "evidence": {
     "Results": [
@@ -27,7 +28,6 @@
       "proofs/exact-macro-laws.md"
     ]
   },
-  "novelty_label": "no-match",
   "novelty": "no match found for a uniform transient and period under arbitrary closed laws with memory; the finite reversible case and conserved totals are known",
   "closest_prior": [
     "https://arxiv.org/abs/cond-mat/0508089",

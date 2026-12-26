@@ -1,6 +1,12 @@
 # With one loop, counting and memory measure the same twist; with two loops they do not
 
-**日本語要約**　どの一部分を見ても同じなのに、輪を一周したときだけ「ずれ」が残る仕組みがあります。このずれを外から見つけるには、いくつの部品を同時に観測すればよいでしょうか。また、このずれを含む記録を再現する機械には、いくつの内部状態が要るでしょうか。輪が1本なら、二つの答えは比例します。輪が2本以上あると分かれ、必要な観測数は状態数よりはるかに小さくなります。証明の全文は日本語で [proofs](proofs/loop-twist.md) にあります。
+<!-- summary:start -->
+**In short.** Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.
+
+`self-checked` · `no match found` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 

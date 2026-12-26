@@ -1,9 +1,10 @@
 {
-  "title_en": "Refuted: cosmic rays announce earthquakes two weeks ahead",
-  "title_ja": "反証：宇宙線は2週間後の地震を知らせる",
+  "title": "Refuted: cosmic rays announce earthquakes two weeks ahead",
+  "field": "data",
   "status": "refuted",
-  "claim_en": "Changes in the rate of cosmic rays are linked to the world's earthquakes 15 days later at more than six sigma, with a strength that follows the solar cycle.",
-  "claim_ja": "宇宙線の強さの変化は、15日後の世界の地震と6σを超える有意さで結びつき、その強さは太陽活動の周期に従う。",
+  "novelty_label": "not-applicable",
+  "summary": "A published study linked changes in cosmic rays to earthquakes 15 days later at more than six sigma. In about 48 years of data not used to choose its settings, the two move together 50.5% of the time, no better than chance. The reported eleven-year cycle appears even when a straight line replaces the earthquakes.",
+  "claim": "Changes in the rate of cosmic rays are linked to the world's earthquakes 15 days later at more than six sigma, with a strength that follows the solar cycle.",
   "refuted_if": "Outside the years used to choose the settings, the interval for the share of agreement includes 50% and excludes the published 66%.",
   "evidence": {
     "The published counts": [
@@ -25,7 +26,6 @@
       "check:searched"
     ]
   },
-  "novelty_label": "not-applicable",
   "novelty": "the statistical points are standard; no other test of this claim was found",
   "closest_prior": [
     "https://arxiv.org/abs/2204.12310"

@@ -1,7 +1,5 @@
 # Machine-checked proofs: finite machines and hidden dissipation
 
-**日本語要約**：この研究の主な結果を、証明検査プログラム Lean 4 で検証しました。二値の記録については、正確に作る有限の機械はあるが平衡にある機械では作れないこと、散逸はいくらでも小さくできるがゼロにはできないこと、回転が√2−1周なら最小の散逸が m⁻⁶ の程度になることです。三つ目の記号を加えた記録については、下限が 2ρ·artanh ρ であること、どの有限の機械もそれより真に大きいこと、超過分が m⁻⁶ の程度になることです。未証明の仮定は残っていません。検証していない点は下の「Not checked here」にあります。
-
 ## The checked statements
 
 In [Machine.lean](NoFiniteEquilibrium/Machine.lean) and [Results.lean](NoFiniteEquilibrium/Results.lean). A reading is any finite list of waiting times and letters. A machine is any finite stationary Markov chain: any number of states, any rates, states of probability zero and moves that do not change the letter are allowed.

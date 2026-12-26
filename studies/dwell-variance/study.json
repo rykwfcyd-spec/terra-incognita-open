@@ -1,11 +1,11 @@
 {
-  "title_en": "The price of a regular dwell time, for any number of hidden states",
-  "title_ja": "滞在時間を規則正しくするのに要る散逸を、隠れた状態の数ごとに求める",
-  "status": "reproduced",
+  "title": "The price of a regular dwell time, for any number of hidden states",
+  "field": "hidden-states",
+  "status": "self-checked",
   "novelty_label": "partly-known",
+  "summary": "Keeping the time spent in one visible state regular costs energy. This study gives the least cost for a chosen mean and variance of that time, for every number of hidden states. No wiring can do better, and explicit machines reach the minimum.",
+  "claim": "For a hidden Markov machine showing two letters, the least dissipation at a prescribed mean and variance of the dwell time in each letter is the minimum of an explicit function of one variable. The formula holds for every number of hidden states per letter and is reached by a single ring when neither variance exceeds the squared mean. A letter with a larger variance instead uses a mixture of two states with no direct link.",
   "novelty": "the bound for unlimited states and one letter also appears in a public proof of 25 December 2026; no match found for the finite-state formula and the chains that reach it",
-  "claim_en": "For a hidden Markov machine showing two letters, the least dissipation at a prescribed mean and variance of the dwell time in each letter is the minimum of an explicit function of one variable. The formula holds for every number of hidden states per letter and is reached by a single ring when neither variance exceeds the squared mean. A letter with a larger variance instead uses a mixture of two states with no direct link.",
-  "claim_ja": "二つの記号を示す隠れた機械について、各記号の滞在時間の平均と分散を指定したときの最小の散逸は、一変数の具体的な関数の最小値で与えられる。式は記号ごとの状態数がいくつでも成り立ち、どちらの分散も平均の二乗以下なら一本の環で達成される。分散がそれを超える記号には、互いに直接つながらない2状態の混合を使う。",
   "refuted_if": "A finite machine has less dissipation than the formula at its own dwell-time means, variances and state counts, or the stated construction does not reach it.",
   "evidence": {
     "Result": [

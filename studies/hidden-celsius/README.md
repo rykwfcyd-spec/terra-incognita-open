@@ -1,6 +1,10 @@
 # A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records
 
-**日本語要約**　米国の協力観測網では、日々の最高・最低気温が華氏の整数で記録されてきました。ところが電子温度計 MMTS を使った期間の値には、0.1℃ 刻みを一度通った跡があります。華氏の値を9で割った余りによって、出やすい値と出にくい値が約2割違うのです。この跡は MMTS の導入とともに現れ、後継の表示器 NIMBUS への交換で消えます。どちらも、予測を先に固定した別の観測所で確かめました。跡の位置は観測所によって三通りに分かれます。80° ずれた群は、観測者が小数を捨てるか切り上げていたという説明に合いますが、別の観測所だけではその強さを 0 と区別できません。160° ずれた群の原因は決まっていません。
+<!-- summary:start -->
+**In short.** US weather observers recorded temperatures in whole degrees Fahrenheit. While the MMTS electronic thermometer was in use, those numbers carry the trace of an earlier rounding to 0.1 °C: some values are about a fifth more common than others, in a pattern that repeats every 9 °F. The trace appears when the MMTS arrives and vanishes when its successor's display replaces it.
+
+`self-checked` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Question
 

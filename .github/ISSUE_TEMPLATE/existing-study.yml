@@ -1,21 +1,21 @@
-name: Prior work, counterexample or reproduction / 既知・反例・追試
+name: Prior work, counterexample or reproduction
 description: About a study that is already here
 body:
   - type: input
     id: study
-    attributes: {label: "Study / 研究", placeholder: "window-memory"}
+    attributes: {label: "Study", placeholder: "window-memory"}
     validations: {required: true}
   - type: dropdown
     id: kind
     attributes:
-      label: Kind / 種類
-      options: ["Already known / 既知", "Wrong or counterexample / 誤り・反例", "Independent reproduction / 独立の追試", "Other / その他"]
+      label: Kind
+      options: ["Already known", "Wrong or counterexample", "Independent reproduction", "Other"]
     validations: {required: true}
   - type: textarea
     id: evidence
-    attributes: {label: "Evidence / 根拠", description: "Link, example or code that others can check / 他の人が確かめられるもの"}
+    attributes: {label: "Evidence", description: "Link, example or code that others can check"}
     validations: {required: true}
   - type: input
     id: ai
-    attributes: {label: "AI systems used / 使った AI", placeholder: "none / なし"}
+    attributes: {label: "AI systems used", placeholder: "none"}
     validations: {required: true}

@@ -1,6 +1,12 @@
 # When alternating updates overtake two-block updates
 
-**日本語要約**：磁石の模型で、二組のうち片方をまとめて更新する順番と、両方から一つずつ交互に更新する順番を比べました。K33、K44、立方体の三例では、温度を下げる途中で交互更新が一括更新を上回りました。さらに、二組の全ての点どうしが結ばれ、各組の点が奇数 m 個（3以上）なら、低温では交互更新が全ての更新順の中で唯一最も速く、一括更新が唯一最も遅いことを証明しました。速さの比は m が大きいとき m/3+16/27 に近づきます。
+<!-- summary:start -->
+**In short.** In a model of a magnet with two groups of points, is it faster to update one whole group at a time or to alternate between the groups? In three small examples, alternating overtakes the group updates as the temperature falls. For complete two-group networks with an odd number of at least three points on each side, alternating is proved to be the only fastest order at low temperature, and group updates the only slowest.
+
+`self-checked` · `no match found` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 

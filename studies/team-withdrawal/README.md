@@ -1,6 +1,10 @@
 # When teams withdraw, how much rest is left?
 
-**日本語要約**　1会場で1試合ずつ行う大会で、チームが辞退してその試合を詰めると、残ったチームの休みはどこまで短くなるでしょうか。どんな日程でも、最短の休みは辞退したチームの数だけしか縮みません。1チームの辞退なら、8チーム以上の総当たり戦を最良の休みで組むと、誰が辞退しても休みは必ず1試合分縮みます。8チームで2チームが辞退するときは、どんなに日程を工夫しても、28組中25組以上の辞退で連戦が生じます。4回の休憩を後から入れれば、必ず解消できる日程があります。
+<!-- summary:start -->
+**In short.** In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of eight or more teams with the best possible rest, every single withdrawal costs that one match.
+
+`self-checked` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Setting
 

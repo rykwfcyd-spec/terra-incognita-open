@@ -1,6 +1,10 @@
 # Refuted: weather observers nudge a tied record into a new one
 
-**日本語要約**　人が温度計を読んで紙に書いていた時代、過去最高に並んだ値を「記録更新」に、99°F を「100°F」に書き換えた人は多かったでしょうか。米国の観測網の数十年分を調べると、どちらの跡もありませんでした。1950〜84年の記録更新 134,171 件のうち、余分とみなせるのは多くても 0.2% です。切りのよい数字を好む癖は、記録とは関係なくはっきり残っています。
+<!-- summary:start -->
+**In short.** Did people reading thermometers by eye turn a tied record into a new one, or 99 °F into 100 °F? Decades of US records show neither. For 1950–84 at most 0.2% of the new records could be surplus, although the same observers clearly favoured round numbers.
+
+`refuted` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Question
 

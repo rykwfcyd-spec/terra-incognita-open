@@ -1,6 +1,10 @@
 # Refuted: repairing with the fewest changes costs more in the long run
 
-**日本語要約**：「その場しのぎの最小限の修正を重ねると、後で高くつく」という案を、ランダムな規則の模型で調べました。結果は逆で、毎回いちばん小さい修正で済ませる方が、合計の手間は少なくなりました。最小修正のあとは次の修正が少し重くなりますが、その差は余裕を残す手間より小さいものでした。50〜200変数の大きな系でも、余分に直して得になるのは、一度に多くの余裕が生まれるときだけで、その得は1%未満でした。
+<!-- summary:start -->
+**In short.** Does always making the smallest repair cost more in the long run? In a model with random rules the opposite held: the smallest repairs needed fewer changes in total. In larger systems, paying extra helped only when it freed a lot of room, and then by less than 1%.
+
+`refuted` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Question
 

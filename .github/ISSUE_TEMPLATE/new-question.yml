@@ -1,19 +1,19 @@
-name: New question / 新しい問い
+name: New question
 description: Propose a question before starting a study
 body:
   - type: textarea
     id: question
-    attributes: {label: "Question in one sentence / 問いを一文で"}
+    attributes: {label: "Question in one sentence"}
     validations: {required: true}
   - type: textarea
     id: refute
-    attributes: {label: "What result would show the idea is wrong? / 何が出たら間違いか"}
+    attributes: {label: "What result would show the idea is wrong?"}
     validations: {required: true}
   - type: textarea
     id: ordinary
-    attributes: {label: "Strongest ordinary explanation and closest known work / 最も強い普通の説明と、最も近い既知の研究"}
+    attributes: {label: "Strongest ordinary explanation and closest known work"}
     validations: {required: true}
   - type: input
     id: ai
-    attributes: {label: "AI systems used / 使った AI", placeholder: "none / なし"}
+    attributes: {label: "AI systems used", placeholder: "none"}
     validations: {required: true}

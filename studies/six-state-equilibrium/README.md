@@ -1,6 +1,10 @@
 # Known: five statistical dimensions, but six hidden states
 
-**日本語要約**：6つの隠れた状態をもつ平衡過程から、A と B だけの記録を作ります。過去と未来の関係は5次元で表せますが、同じ記録を5状態で作ることはできません。Petkov の問いへの否定的な答えで、He が先に公開しています。ここには具体例と、平衡でないモデルも含めて排除する証明を載せます。
+<!-- summary:start -->
+**In short.** A record made by a process with six hidden states can be described with five statistical dimensions, yet no process with five states produces it. This answer to a question by Petkov had already been published by another author. Here are a concrete example and a proof that also covers processes out of equilibrium.
+
+`known` · [Hidden states, memory and energy](../../README.md#hidden-states-memory-and-energy) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Prior work
 

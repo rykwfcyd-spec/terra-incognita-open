@@ -1,9 +1,10 @@
 {
-  "title_en": "The number of extra terms that agree does not tell which guessed recurrence will fail",
-  "title_ja": "余分に合った項数は、推定した漸化式のどれが破れるかを教えない",
-  "status": "reproduced",
-  "claim_en": "Among linear recurrences guessed from the listed terms of OEIS sequences, the number of extra terms that agree does not separate guesses that fail on later terms from those that hold: its score is 0.50 (chance) in 1,800 randomly chosen long tables and 0.50 in 31,481 other sequences. The number of bits in the extra terms scores 0.86 and 0.76.",
-  "claim_ja": "OEIS の収録項から推定した線形漸化式で、余分に合った項数は、後の項で破れる推定と破れない推定を区別しない。無作為に選んだ 1,800 の長い数表でも、別の 31,481 列でも、当てる力は偶然と同じ 0.50 である。余分に合った項のビット数なら 0.86 と 0.76 になる。",
+  "title": "The number of extra terms that agree does not tell which guessed recurrence will fail",
+  "field": "algorithms",
+  "status": "self-checked",
+  "novelty_label": "no-match",
+  "summary": "When a rule is guessed from the first terms of a number sequence, extra terms that agree are taken as support. Across sequences in the OEIS database, the number of such terms did not predict at all which guesses would fail later: its score was 0.50, the same as chance. The amount of information in those terms, counted in bits, scored 0.86.",
+  "claim": "Among linear recurrences guessed from the listed terms of OEIS sequences, the number of extra terms that agree does not separate guesses that fail on later terms from those that hold: its score is 0.50 (chance) in 1,800 randomly chosen long tables and 0.50 in 31,481 other sequences. The number of bits in the extra terms scores 0.86 and 0.76.",
   "refuted_if": "In a new random sample of long tables, the 95% interval of the score for the number of extra terms lies above 0.6, or the score for bits is not higher than that for extra terms.",
   "evidence": {
     "Method": [
@@ -28,7 +29,6 @@
       "check:same_sequences"
     ]
   },
-  "novelty_label": "no-match",
   "novelty": "no match found for a measurement of how well extra terms predict failure; the practice itself and its fallibility are well known",
   "closest_prior": [
     "https://arxiv.org/abs/2202.07966"

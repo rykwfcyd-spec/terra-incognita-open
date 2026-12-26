@@ -1,6 +1,10 @@
 # Memory lengths that beat each other in a circle
 
-**日本語要約**：同じ方法で学ぶ二人の対戦で、数える過去の手数だけを変えると三すくみになります。41は65に、65は111に、111は41に平均で勝ちます。相手が1%でたらめな手を混ぜると、111の優位は消えます。
+<!-- summary:start -->
+**In short.** Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the advantage of 111 over 41 disappears.
+
+`self-checked` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Setting
 
