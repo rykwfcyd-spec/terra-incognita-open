@@ -1,6 +1,10 @@
 # The number of extra terms that agree does not tell which guessed recurrence will fail
 
-**日本語要約**　数列の最初の何項かから規則（線形漸化式）を推定すると、余分に何項か合ったことを確からしさの根拠にします。整数列の公開データベース OEIS で調べると、この「余分に合った項数」は、どの推定が後で破れるかを全く当てませんでした（当てる力 0.50、偶然と同じ）。余分に合った項の情報量をビット数で数えると 0.86、規則の長さなら 0.83 でした。一つの数列の中では、合う項が増えるほど破れにくくなります。当てにならないのは、項の大きさが違う数列どうしを項数で比べることです。
+<!-- summary:start -->
+**In short.** When a rule is guessed from the first terms of a number sequence, extra terms that agree are taken as support. Across sequences in the OEIS database, the number of such terms did not predict at all which guesses would fail later: its score was 0.50, the same as chance. The amount of information in those terms, counted in bits, scored 0.86.
+
+`self-checked` · `no match found` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Question
 

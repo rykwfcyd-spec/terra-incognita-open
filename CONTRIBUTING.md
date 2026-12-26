@@ -1,21 +1,21 @@
-# Contributing / 参加方法
+# Contributing
 
-日本語でも英語でも構いません。 Japanese and English are both fine.
+Issues and pull requests may be in English or Japanese. The published text of a study is in English.
 
 ## Right now
 
 Accepted: prior work, counterexamples, independent reproductions and corrections for **existing** studies.
-New studies: open an issue with the question first. 新しい研究は、まず Issue で問いを出してください。
+New studies: open an issue with the question first.
 
 ## Rules for a study
 
 A study is a folder in `studies/` with at least three required files:
 
-- `study.json`: one-sentence claim, **what would refute it**, closest prior work, a `novelty_label` (`no-match`, `partly-known`, `known`, `unclear` or `not-applicable`), weaknesses, AI systems used, what is needed next, and `evidence`: for each README section that states a result, where it is shown (`check:function`, a file in the study, or `argument` if the section itself proves it)
+- `study.json`: a `title`, a `summary` for readers outside the field (two to four plain sentences; for a refuted claim, what was found), the exact `claim`, a `field` (`data`, `games`, `algorithms`, `networks` or `hidden-states`), a `status` ([labels](README.md#labels)), **what would refute it**, closest prior work, a `novelty_label` (`no-match`, `partly-known`, `known`, `unclear` or `not-applicable`), weaknesses, AI systems used, what is needed next, and `evidence`: for each README section that states a result, where it is shown (`check:function`, a file in the study, or `argument` if the section itself proves it)
 - `README.md`: the argument, readable without the code
 - `check.py`: reproduces the stated results, fails if they do not hold, and finishes within 5 minutes without network access, secrets or files outside its folder
 
-Run `python tools/check.py --write` and `python tools/check.py --run NAME` before opening a pull request.
+`tools/check.py --write` copies the summary and labels into the front page, the top of the study and [studies/index.json](studies/index.json). Do not edit those parts by hand. Run `python tools/check.py --write` and `python tools/check.py --run NAME` before opening a pull request.
 
 ## How a pull request is judged
 

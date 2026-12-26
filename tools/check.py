@@ -1,10 +1,11 @@
-"""Validate every study, keep the README lists current and run the checks.
+"""Validate every study, keep the generated text current and run the checks.
 
-python tools/check.py            validate metadata, evidence and the README lists
-python tools/check.py --write    rewrite the README lists
+python tools/check.py            validate metadata, evidence and the generated text
+python tools/check.py --write    rewrite the README list, the study summaries and studies/index.json
 python tools/check.py --run NAME run one study (or "all")
 """
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -12,11 +13,13 @@ from pathlib import Path
 from evidence import number_problems, text_problems
 
 ROOT = Path(__file__).resolve().parent.parent
-STATUS = {"exploring": "探索中", "reproduced": "再現済み", "audited": "監査済み",
-          "expert-confirmed": "専門家が確認", "known": "既知と判明", "refuted": "反証された"}
-NOVELTY = {"no-match": ("no match found", "前例見つからず"), "partly-known": ("partly known", "一部は既知"),
-           "known": ("known", "既知"), "unclear": ("prior work unclear", "先行研究は未確認"), "not-applicable": None}
-TEXT = ("title_en", "title_ja", "claim_en", "claim_ja", "refuted_if", "novelty")
+FIELDS = {"data": "Weather, earthquakes and other data", "games": "Games, ratings and schedules",
+          "algorithms": "Algorithms and computation", "networks": "Networks and what observers can see",
+          "hidden-states": "Hidden states, memory and energy"}
+STATUS = ("expert-confirmed", "audited", "self-checked", "exploring", "known", "refuted")
+NOVELTY = {"no-match": "no match found", "partly-known": "partly known", "known": "known",
+           "unclear": "prior work unclear", "not-applicable": None}
+TEXT = ("title", "summary", "claim", "refuted_if", "novelty")
 LISTS = ("closest_prior", "weaknesses", "ai", "needs")
 LIMIT = 300  # seconds per study
 
@@ -32,6 +35,8 @@ def load():
             bad.append("status")
         if m.get("novelty_label") not in NOVELTY:
             bad.append("novelty_label")
+        if m.get("field") not in FIELDS:
+            bad.append("field")
         if bad:
             sys.exit(f"{d.name}: missing or invalid: {', '.join(bad)}")
         problems += [f"{d.name}: {p}" for p in text_problems(d, m)]
@@ -41,31 +46,54 @@ def load():
     return out
 
 
-GROUPS = (
-    (("expert-confirmed", "audited", "reproduced", "exploring"),
-     {"en": "### Open and reproduced", "ja": "### 検証中・再現済み"}),
-    (("known",), {"en": "### Known", "ja": "### 既知と判明"}),
-    (("refuted",), {"en": "### Refuted", "ja": "### 反証された"}),
-)
-ORDER = {s: i for i, s in enumerate(("expert-confirmed", "audited", "reproduced", "exploring", "known", "refuted"))}
+def labels(m):
+    novelty = NOVELTY[m["novelty_label"]]
+    return f"`{m['status']}`" + (f" · `{novelty}`" if novelty and novelty != m["status"] else "")
 
 
-def study_list(studies, lang):
-    sections = []
-    for statuses, heading in GROUPS:
-        items = [(n, m) for n, m in studies.items() if m["status"] in statuses]
-        if not items:
-            continue
-        items.sort(key=lambda x: (ORDER[x[1]["status"]], x[0]))
-        rows = [heading[lang], ""]
-        for name, m in items:
-            status = m["status"] if lang == "en" else STATUS[m["status"]]
-            label = NOVELTY[m["novelty_label"]]
-            tag = f" · `{label[lang == 'ja']}`" if label and m["status"] != "known" else ""
-            lines = [f"- **[{m['title_' + lang]}](studies/{name}/)** `{status}`{tag}", f"  {m['claim_' + lang]}"]
-            rows.append("  \n".join(lines))
-        sections.append("\n".join(rows))
-    return "\n\n".join(sections)
+def anchor(heading):
+    return "#" + "".join(c for c in heading.lower().replace(" ", "-") if c.isalnum() or c == "-")
+
+
+def study_list(studies):
+    counts = [f"{n} {s}" for s in STATUS if (n := sum(m["status"] == s for m in studies.values()))]
+    out = [f"{len(studies)} studies: {', '.join(counts)}."]
+    groups = {f: sorted((n for n, m in studies.items() if m["field"] == f), key=lambda n: (STATUS.index(studies[n]["status"]), n))
+              for f in FIELDS}
+    out.append("\n".join(f"- [{FIELDS[f]}]({anchor(FIELDS[f])}) ({len(names)})" for f, names in groups.items() if names))
+    for f, names in groups.items():
+        if names:
+            out.append(f"### {FIELDS[f]}")
+            out.append("\n\n".join(f"**[{studies[n]['title']}](studies/{n}/)**<br>\n{studies[n]['summary']}<br>\n{labels(studies[n])}" for n in names))
+    return "\n\n".join(out)
+
+
+def study_header(folder, m):
+    japanese = any(re.search("[ぁ-ん]", p.read_text(encoding="utf-8")) for p in folder.rglob("*.md") if p != folder / "README.md")
+    line = f"{labels(m)} · [{FIELDS[m['field']]}](../../README.md{anchor(FIELDS[m['field']])}) · [what the labels mean](../../README.md#labels)"
+    return f"**In short.** {m['summary']}\n\n{line}" + ("\n\nThe full proofs are written in Japanese." if japanese else "")
+
+
+def index(studies):
+    keys = ("title", "field", "status", "novelty_label", "summary", "claim", "refuted_if")
+    return json.dumps([{"name": n, "path": f"studies/{n}/", **{k: m[k] for k in keys}} for n, m in studies.items()], ensure_ascii=False, indent=1) + "\n"
+
+
+def between(text, name, new):
+    a, b = f"<!-- {name}:start -->\n", f"\n<!-- {name}:end -->"
+    if a not in text or "\n" + b.lstrip("\n") not in text:
+        sys.exit(f"markers for '{name}' are missing")
+    return text[:text.index(a) + len(a)] + new + text[text.index(b, text.index(a) + len(a) - 1):]
+
+
+def generated(studies):
+    """Every file with generated text, and what it should contain."""
+    front = ROOT / "README.md"
+    yield front, between(front.read_text(encoding="utf-8"), "studies", study_list(studies))
+    yield ROOT / "studies" / "index.json", index(studies)
+    for n, m in studies.items():
+        page = ROOT / "studies" / n / "README.md"
+        yield page, between(page.read_text(encoding="utf-8"), "summary", study_header(page.parent, m))
 
 
 def main(args):
@@ -85,15 +113,11 @@ def main(args):
             if missing:
                 sys.exit("\n".join(f"{n}: {p}" for p in missing))
         return
-    for file, lang in (("README.md", "en"), ("README.ja.md", "ja")):
-        path = ROOT / file
-        text = path.read_text(encoding="utf-8")
-        a, b = "<!-- studies:start -->\n", "\n<!-- studies:end -->"
-        new = text[:text.index(a) + len(a)] + study_list(studies, lang) + text[text.index(b):]
+    for path, new in generated(studies):
         if args == ["--write"]:
             path.write_text(new, encoding="utf-8", newline="\n")
-        elif new != text:
-            sys.exit(f"{file} is out of date: run python tools/check.py --write")
+        elif not path.exists() or new != path.read_text(encoding="utf-8"):
+            sys.exit(f"{path.relative_to(ROOT).as_posix()} is out of date: run python tools/check.py --write")
     print(f"{len(studies)} studies valid")
 
 

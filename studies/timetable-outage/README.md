@@ -1,6 +1,10 @@
 # Timetables that look alike until a departure is cancelled
 
-**日本語要約**：普段の間隔も時差の分布もまったく同じ二つの時刻表が、1便欠けると違う結果になります。周期12の例では、最悪の間隔が5と6に分かれます。また、続けて何便欠けても差が出ない二つの時刻表が、離れた2便の欠便では差を見せることがあります。
+<!-- summary:start -->
+**In short.** Two timetables can have the same gaps and the same time differences between departures, yet behave differently when one departure is cancelled. In an example with period 12, the longest wait becomes 5 in one and 6 in the other. Two timetables can also agree after any run of consecutive cancellations and still differ after two separate ones.
+
+`self-checked` · `partly known` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Example
 

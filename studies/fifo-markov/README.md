@@ -1,6 +1,12 @@
 # A bigger cache that misses more, without blaming the start
 
-**日本語要約**：キャッシュを大きくすると失敗が増える「ベラディの異常」は1969年から知られています。ここでは、直前の要求だけで次が決まる単純な要求列でも、初期状態に関係なく起きる例を示します。1ページ分だけ大きくしたときの失敗率の増え方には、このような要求列でも上限がありません。
+<!-- summary:start -->
+**In short.** A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.
+
+`self-checked` · `partly known` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Example
 
@@ -48,8 +54,6 @@ Suppose requests move forward by short steps or occasionally jump a third of the
 Fix the probabilities of step 1 and of the long jump. For the six remaining steps 2 through 7, total mass and the first five moments determine all six probabilities. Allow step 8 and the answer changes. There are two streams with identical moments through order five for which the first misses more often on $3S+1$ pages and less often on $3S+2$ pages for every sufficiently large $S$. For example, the ranking reverses between 28 and 29 pages with a long jump of 9. The cache grows with the ring. The two request laws stay fixed between those sizes.
 
 The gap is of order $1/n^4$ for these two remainders. Three long jumps cover $3S$ pages. The one or two pages left over make the probabilities of short steps 2 and 3 matter separately. The [proof and counterexamples](ring.md) give the exact limits, including why the split disappears for jumps of a quarter of the ring. This comparison fixes the cyclic queue order and varies the request stream. The seven-page example above fixes the stream and varies the cache capacity.
-
-**日本語要約**　輪に並べたページのうち、キャッシュに入らないのは常に1枚。要求がときどき輪の3分の1だけ先へ飛ぶとき、歩幅の分布の5次までのモーメントが一致する二つの要求列でも、ページ数が $3S+1$ から $3S+2$ に増えると、ミス率の高低が逆転する。例えば、9枚先へ飛ぶ場合は28枚と29枚で逆転する。長い跳躍3回で一周に足りない距離が変わり、歩幅2と3の確率が別々に効くためだ。
 
 ## Prior work
 

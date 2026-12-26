@@ -1,9 +1,10 @@
 {
-  "title_en": "When teams withdraw, how much rest is left?",
-  "title_ja": "チームが辞退すると、休みはどこまで短くなるか",
-  "status": "reproduced",
-  "claim_en": "With one match at a time, the withdrawal of t teams shortens the shortest rest r to max(0, r − t) at worst. In a round-robin of eight or more teams with the best possible rest, every single withdrawal shortens it. With eight teams, at least 25 of the 28 pairs that could withdraw cause a back-to-back match in every schedule with a rest of two.",
-  "claim_ja": "1試合ずつ行う日程で t チームが辞退すると、最短の休み r は最悪で max(0, r−t) になる。8チーム以上の総当たり戦を最良の休みで組むと、誰が辞退しても休みが縮む。8チームで休み2試合の日程では、どう組んでも、辞退する28組のうち25組以上で連戦が生じる。",
+  "title": "When teams withdraw, how much rest is left?",
+  "field": "games",
+  "status": "self-checked",
+  "novelty_label": "no-match",
+  "summary": "In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of eight or more teams with the best possible rest, every single withdrawal costs that one match.",
+  "claim": "With one match at a time, the withdrawal of t teams shortens the shortest rest r to max(0, r − t) at worst. In a round-robin of eight or more teams with the best possible rest, every single withdrawal shortens it. With eight teams, at least 25 of the 28 pairs that could withdraw cause a back-to-back match in every schedule with a rest of two.",
   "refuted_if": "A schedule loses more than one match of shortest rest per withdrawn team, or a round-robin of eight teams with a rest of two has four pairs that can withdraw without a back-to-back match.",
   "evidence": {
     "Any schedule: one match of rest per withdrawal": [
@@ -20,7 +21,6 @@
       "check:protect"
     ]
   },
-  "novelty_label": "no-match",
   "novelty": "guaranteed rest is an established measure; no match found for its loss under withdrawals",
   "closest_prior": [
     "https://arxiv.org/abs/1804.04504",

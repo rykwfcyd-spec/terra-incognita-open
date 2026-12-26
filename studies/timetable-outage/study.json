@@ -1,11 +1,11 @@
 {
-  "title_en": "Timetables that look alike until a departure is cancelled",
-  "title_ja": "欠便で差が出る時刻表",
-  "status": "reproduced",
+  "title": "Timetables that look alike until a departure is cancelled",
+  "field": "games",
+  "status": "self-checked",
   "novelty_label": "partly-known",
+  "summary": "Two timetables can have the same gaps and the same time differences between departures, yet behave differently when one departure is cancelled. In an example with period 12, the longest wait becomes 5 in one and 6 in the other. Two timetables can also agree after any run of consecutive cancellations and still differ after two separate ones.",
+  "claim": "Two periodic timetables can share all gaps and all pairwise time differences and still differ in the longest wait after s−1 cancellations by a factor of sM/(M+s−1), where M is the normal longest gap. This is the largest possible factor. Two timetables can also agree after any run of consecutive cancellations and differ after two separate ones; this needs at least three different gap lengths.",
   "novelty": "sets with equal pair counts and permuted gaps are studied in music theory; no match found for the bound after cancellations",
-  "claim_en": "Two periodic timetables can share all gaps and all pairwise time differences and still differ in the longest wait after s−1 cancellations by a factor of sM/(M+s−1), where M is the normal longest gap. This is the largest possible factor. Two timetables can also agree after any run of consecutive cancellations and differ after two separate ones; this needs at least three different gap lengths.",
-  "claim_ja": "間隔も時差の分布もすべて同じ二つの時刻表でも、s−1便の欠便後の最長間隔は sM/(M+s−1) 倍まで違い得る（Mは通常の最長間隔）。また、続けて何便欠けても結果の分布が同じ二つの時刻表が、離れた2便の欠便では違う結果になり得る。そのためには、間隔の長さが3種類以上要る。",
   "refuted_if": "A pair with the same gaps has a larger ratio, or the listed construction fails for some s ≥ 2 and M ≥ s²+1. Or two timetables with only two gap lengths agree in all sums of consecutive gaps and differ after two cancellations.",
   "evidence": {
     "Example": [

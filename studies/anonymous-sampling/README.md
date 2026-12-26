@@ -1,6 +1,12 @@
 # Structures that stay invisible to small anonymous samples
 
-**日本語要約**：よく似た二つの配線は、名前を伏せて少数のサービスだけを見る限り、何回観測しても区別できません。必要な同時観測数はいくらでも大きくできます。一方で、対象を指定して二色を付けられれば匿名観測では見えない変更も検出でき、はしごで途中から色を付け替えられれば必要回数を対数因子だけ減らせます（詳細は日本語の [proofs](proofs/) を参照）。
+<!-- summary:start -->
+**In short.** Two slightly different networks can be impossible to tell apart when only a few unnamed services are seen at a time, however often one looks. The number that must be seen together can be made as large as desired.
+
+`self-checked` · `partly known` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 

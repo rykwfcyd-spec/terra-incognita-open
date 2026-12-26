@@ -1,9 +1,10 @@
 {
-  "title_en": "With one loop, counting and memory measure the same twist; with two loops they do not",
-  "title_ja": "輪が1本なら観測数と記憶量は同じねじれで決まり、2本なら分かれる",
-  "status": "reproduced",
-  "claim_en": "In a graph whose loops carry shifts in Z_N, the number of services that must be observed together to tell two arrangements of shifts apart is the length of the shortest loop with total shift zero, while the number of hidden states needed to reproduce a record is N times the number of vertices plus 2. For one loop the two are proportional; for b loops the first is at most of order N^(1/b).",
-  "claim_ja": "輪に Z_N のずれを持つグラフで、二つのずれ方を見分けるのに同時に見るべきサービスの数は、ずれの合計が0になる最短の輪の長さで決まる。記録の再現に要る隠れた状態の数は、N×頂点数＋2 である。輪が1本なら両者は比例し、b本なら前者は高々 N^(1/b) の程度になる。",
+  "title": "With one loop, counting and memory measure the same twist; with two loops they do not",
+  "field": "networks",
+  "status": "self-checked",
+  "novelty_label": "no-match",
+  "summary": "Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.",
+  "claim": "In a graph whose loops carry shifts in Z_N, the number of services that must be observed together to tell two arrangements of shifts apart is the length of the shortest loop with total shift zero, while the number of hidden states needed to reproduce a record is N times the number of vertices plus 2. For one loop the two are proportional; for b loops the first is at most of order N^(1/b).",
   "refuted_if": "Two arrangements with shortest loops of length λ and λ' can be told apart from fewer than min(λ, λ') services, a stationary finite Markov chain reproduces the record with fewer states, or a step of the proofs fails.",
   "evidence": {
     "Results": [
@@ -20,7 +21,6 @@
       "proofs/loop-twist.md"
     ]
   },
-  "novelty_label": "no-match",
   "novelty": "no match found for the comparison of the two costs; the length of shortest loops in such covers and the count of distinguishable phases each have close predecessors",
   "closest_prior": [
     "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1n2/pdf",

@@ -1,11 +1,11 @@
 {
-  "title_en": "A bigger cache that misses more, without blaming the start",
-  "title_ja": "大きくすると失敗が増えるキャッシュ",
-  "status": "reproduced",
+  "title": "A bigger cache that misses more, without blaming the start",
+  "field": "algorithms",
+  "status": "self-checked",
   "novelty_label": "partly-known",
+  "summary": "A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.",
+  "claim": "For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache. For such streams the ratio of the two miss rates, for sizes k + 1 and k, has no upper limit.",
   "novelty": "The two-step hitting time is Tanaka’s Theorem 2.2 at distance one. The ring result characterizes the fourth-order split by the probabilities of steps 2 and 3 and gives a ranking reversal under moment matching.",
-  "claim_en": "For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache. For such streams the ratio of the two miss rates, for sizes k + 1 and k, has no upper limit.",
-  "claim_ja": "直前の要求だけで次が決まる要求列でも、FIFOキャッシュを4から5に増やすと、長期の失敗率が41.19%から46.23%に増える例がある。このような要求列でも、容量を1増やしたときの失敗率の比に上限はない。",
   "refuted_if": "The exact stationary miss rates of the listed chain differ from the stated fractions. For the ring comparison, a failure of the limit formula or of the opposite signs in the parity construction would refute the corresponding result. For the unbounded ratio: a failure of one of the four lemmas in unbounded.md.",
   "evidence": {
     "Example": [

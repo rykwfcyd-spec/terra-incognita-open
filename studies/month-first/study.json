@@ -1,9 +1,10 @@
 {
-  "title_en": "On the first of the month, weather records repeat the day before",
-  "title_ja": "毎月1日の気温の記録は、前日の値を繰り返している",
-  "status": "reproduced",
-  "claim_en": "In the US cooperative network, 1950-2010, both daily temperatures equal those of the day before 27.9% more often on day 1 of a month than on days 5-25, and after a wet day both temperatures and the rainfall do so 4.4 times as often. Airport records show neither. At Christmas gaps nearly triple but repeats do not increase.",
-  "claim_ja": "1950〜2010年の米国の協力観測網では、最高・最低気温がどちらも前日と同じになる割合が、毎月1日には5〜25日より27.9%高い。前日が雨の日に降水量まで三つとも同じになる割合は4.4倍になる。空港の記録ではどちらも増えない。クリスマスには欠測が3倍近くに増えるが、前日と同じ値は増えない。",
+  "title": "On the first of the month, weather records repeat the day before",
+  "field": "data",
+  "status": "self-checked",
+  "novelty_label": "no-match",
+  "summary": "In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show no such surplus, which points to rows copied or shifted by a day at the turn of the month.",
+  "claim": "In the US cooperative network, 1950-2010, both daily temperatures equal those of the day before 27.9% more often on day 1 of a month than on days 5-25, and after a wet day both temperatures and the rainfall do so 4.4 times as often. Airport records show neither. At Christmas gaps nearly triple but repeats do not increase.",
   "refuted_if": "With the same data, the interval for the surplus of repeats on day 1 at volunteer stations includes zero, or airports show a surplus of the same size.",
   "evidence": {
     "Method": [
@@ -25,7 +26,6 @@
       "check:first_of_month"
     ]
   },
-  "novelty_label": "no-match",
   "novelty": "no match found for the surplus on the first of the month; misdated entries in this network are known",
   "closest_prior": [
     "Durre et al. (2010), Comprehensive automated quality assurance of daily surface observations, J. Appl. Meteorol. Climatol. 49, 1615",

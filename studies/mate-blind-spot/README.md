@@ -1,6 +1,10 @@
 # Refuted: the mates you miss are the mates you allow
 
-**日本語要約**　チェスで、離れた位置からのクイーンの一手詰みを（王に接した詰みより）見逃しやすい人は、守るときにも同じ型の詰みを許しやすいのでしょうか。Lichess の 25,327 人で調べると、そのような関係はありませんでした。攻撃での偏りが標準偏差1つ分大きくても、守備での偏りはオッズ比で 0.985 倍（95% 区間 0.962〜1.009）です。そもそも攻撃での偏りは、同じ人でも翌週にはほとんど残りません（相関 0.015）。
+<!-- summary:start -->
+**In short.** Do chess players who overlook queen mates from a distance also allow them more often? Among 25,327 Lichess players there was no such link. The tendency in attack barely persists from one week to the next, even for the same player.
+
+`refuted` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Question
 

@@ -1,6 +1,10 @@
 # A rating that does not depend on the order of games cannot see how strong the opponents were
 
-**日本語要約**　対局した二人だけを更新し、しかも結果が処理の順番によらない格付けは、相手の強さを反映できません。全員が同じ状態から始まるなら、見えるのは自分の対局の勝敗だけです。相手の強さを評価するには、順番への依存を受け入れるか、対局していない選手も更新する必要があります。Lichess の約527万局では、相手を評価した分の大きさは中央値で 25.7 点、順番を変えたときの揺れは 24.4 点で、ほぼ同じでした。
+<!-- summary:start -->
+**In short.** If a rating updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.
+
+`self-checked` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Question
 

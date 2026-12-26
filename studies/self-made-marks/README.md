@@ -1,6 +1,10 @@
 # Choosing marks while observing pairs of services
 
-**日本語要約**：毎回、無作為に選んだ二件のサービスの印と稼働状態だけを見て、はしご型の配線と一か所ねじった配線を見分けます。印を10種類に固定すると、最初に各サービスに独立に印を割り当てる方法では、段数が増えるほど二つの配線の観測分布が近づきます。観測しながら印を付け替える手順は、6、12、24、48段で各40回とも正解しました。はしご以外でも、8点のグラフのうち最初に付けた二色の印では区別できない29組を、見ながら付け替える印はすべて区別できます。なお、一度に何件見ても同じ上限が成り立つという当初の予測は、3段で全9件を観測すると破れます。
+<!-- summary:start -->
+**In short.** An observer sees two random services at a time and must tell two similar networks apart. With a fixed number of mark types, marks placed at random in advance reveal less and less as the network grows. Marks moved in response to what is seen gave the right answer in all 40 trials at each of four sizes.
+
+`self-checked` · `partly known` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Setting
 

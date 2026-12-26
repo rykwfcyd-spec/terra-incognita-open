@@ -1,9 +1,10 @@
 {
-  "title_en": "A rating that does not depend on the order of games cannot see how strong the opponents were",
-  "title_ja": "対局の順番によらない格付けは、相手の強さを見られない",
-  "status": "reproduced",
-  "claim_en": "If a rating updates only the two players of each game and its result does not depend on the order of the games, then a player's final state is determined by the results of the player's own games and the initial states. If players up to distance k are updated, exactly the games within distance k can matter.",
-  "claim_ja": "対局した二人だけを更新し、結果が対局の順番によらない格付けでは、選手の最終状態は自分の対局の結果と初期状態だけで決まる。距離 k までの選手を更新するなら、影響しうるのはちょうど距離 k 以内の対局である。",
+  "title": "A rating that does not depend on the order of games cannot see how strong the opponents were",
+  "field": "games",
+  "status": "self-checked",
+  "novelty_label": "no-match",
+  "summary": "If a rating updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.",
+  "claim": "If a rating updates only the two players of each game and its result does not depend on the order of the games, then a player's final state is determined by the results of the player's own games and the initial states. If players up to distance k are updated, exactly the games within distance k can matter.",
   "refuted_if": "A rule that updates only the two players gives the same result in every order and still depends on a game in which the player took no part, or a step of the proof fails.",
   "evidence": {
     "Theorem": [
@@ -17,7 +18,6 @@
       "argument"
     ]
   },
-  "novelty_label": "no-match",
   "novelty": "no match found for the theorem; the order dependence of Elo is known",
   "closest_prior": [
     "https://arxiv.org/abs/2209.03950",

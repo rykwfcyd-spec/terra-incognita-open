@@ -1,11 +1,11 @@
 {
-  "title_en": "Refuted: pair labels keep their advantage when the pair is new",
-  "title_ja": "反証：二地点の関係の印は、初めての組でも役立つ",
+  "title": "Refuted: pair labels keep their advantage when the pair is new",
+  "field": "data",
   "status": "refuted",
   "novelty_label": "not-applicable",
+  "summary": "Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage could no longer be shown. Remembering the same pairs explains the first result.",
+  "claim": "One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used.",
   "novelty": "not applicable",
-  "claim_en": "One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used.",
-  "claim_ja": "二地点の「関係」に付けた印は、地点ごとの印より変化をよく予測し、その強みは過去を見ていない組でも残る、という案。",
   "refuted_if": "With the history of the target pairs hidden, neither tested method beats the best labels per sensor. This happened in Beijing. For the road data only an upper bound was available, and no method exceeded it.",
   "evidence": {
     "First comparison": [

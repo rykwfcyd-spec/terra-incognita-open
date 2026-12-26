@@ -1,6 +1,10 @@
 # Refuted: pair labels keep their advantage when the pair is new
 
-**日本語要約**：二地点の「関係」に印を付けると、地点ごとの印より変化をよく予測できました。しかし、同じ組の過去を隠すと、その強みは確認できなくなりました。過去の状態を組ごとに覚えていたことで説明できます。この線は終了とします。
+<!-- summary:start -->
+**In short.** Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage could no longer be shown. Remembering the same pairs explains the first result.
+
+`refuted` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
 
 ## Question
 

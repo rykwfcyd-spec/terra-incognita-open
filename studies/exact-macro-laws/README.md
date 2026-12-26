@@ -1,6 +1,12 @@
 # In a deterministic grid world, an exact law for totals can only repeat
 
-**日本語要約**　有限個の状態を持つセルが同じ局所規則で動く世界を考えます。個体数のような全体の量の「次の値」が「今の値」だけで決まるなら、その量は必ず、短い過渡の後に同じ値を繰り返します。指数的な減衰や増殖、弱まる振動、拡散は、全ての配置で成り立つ正確な法則にはなりません。各セルに硬貨を投げさせれば減衰は作れますが、作れる減衰率は限られます。正確さを少しだけ諦めれば、決定論的な規則でも減衰を極めてよく真似られます。中心の定理は証明検査プログラム [Lean](lean/) で検証済みで、五つの定理の証明の全文は日本語で [proofs](proofs/exact-macro-laws.md) にあります。
+<!-- summary:start -->
+**In short.** Take a grid world whose cells all follow the same deterministic local rule. If the next value of a total, such as a population, depends only on its present value, that total must end up repeating. Exact decay, growth or damped oscillation is impossible. Letting cells toss coins makes decay possible, but only at certain rates.
+
+`self-checked` · `no match found` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 

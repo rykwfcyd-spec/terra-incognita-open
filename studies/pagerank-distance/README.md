@@ -1,6 +1,12 @@
 # A point two steps away can outrank a direct neighbour, even when all points look alike
 
-**日本語要約**：ネットワーク上の「近さ」を測る点数では、直接つながる相手が一番高くなりそうに思えます。しかし、どの点から見ても同じ形のネットワークでも、2歩先の点が直接の隣を上回る例があります。隣への道が1本しかなく、2歩先への道が何本もあるときに起きます。起きる最小のネットワークは12点で、よく使われる再出発の確率0.15では16点の例があります。つながりが1点あたり3本以下なら決して起きず、4本では42点の例があります。
+<!-- summary:start -->
+**In short.** Personalized PageRank scores how close points are in a network, so a direct neighbour might be expected to score highest. Even in networks that look the same from every point, a point two steps away can score higher. The smallest such network has 12 points. With three or fewer links per point it never happens.
+
+`self-checked` · `no match found` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
+<!-- summary:end -->
 
 ## Setting
 
