@@ -24,6 +24,8 @@ What is new to us, what turned up no match in a search, and what has been indepe
   For a ladder network with 3m services and its twisted version, samples of fewer than m unnamed services have identical distributions. With k services the total variation distance is [2p(1−p)]^m C(k,m)/C(3m,m).
 - **[The price of a regular dwell time, for any number of hidden states](studies/dwell-variance/)** `reproduced` · `partly known`  
   For a hidden Markov machine showing two letters, the least dissipation at a prescribed mean and variance of the dwell time in each letter is the minimum of an explicit function of one variable. The formula holds for every number of hidden states per letter and is reached by a single ring.
+- **[In a deterministic grid world, an exact law for totals can only repeat](studies/exact-macro-laws/)** `reproduced` · `no match found`  
+  If the next value of a total of a deterministic cellular automaton on Z^d is a function of its present value, or of finitely many past values, then the total is periodic after a transient, with one period and one transient for all finite configurations. Exact decay, growth and damped oscillation are impossible. With fair coins, the possible factors of decay are exactly the numbers that are integral over Z[1/2] with all conjugates inside the unit circle.
 - **[A bigger cache that misses more, without blaming the start](studies/fifo-markov/)** `reproduced` · `partly known`  
   For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache.
 - **[Fourteen causes at any cut, but no limit on the hidden states](studies/fourteen-causes/)** `reproduced` · `partly known`  
