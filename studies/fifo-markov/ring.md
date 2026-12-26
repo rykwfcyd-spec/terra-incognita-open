@@ -205,6 +205,31 @@ $e=-(m+1)d$. Thus no fixed number of moments determines even the sign
 of the difference across all finite supports. Exchanging X and Y
 preserves all the specified moments and reverses the sign for remainder 1.
 
+## How the frequency of long jumps affects the prediction
+
+On steps 2 through 7 the same three predictors work throughout
+$0<\beta<\mu$. Their coefficients are analytic functions of $\beta$.
+Indeed, the inverse Vandermonde matrix depends only on the step sizes.
+Equation (2) contributes a cubic in $\beta$. In (3) the integer density
+sum has absolute value at most two, as shown below. After factoring
+out $\Delta b_3$, the remaining power series is bounded term by term
+by a constant times $(j+1)(|\beta|/\mu)^j$. It converges on the open
+disk $|\beta|<\mu$.
+
+Changing the shared value of $b_2$ while holding $p$ and $\mu$ fixed
+can change which pairs of laws are feasible. It leaves every coefficient
+unchanged because neither the inverse matrix nor (2) or (3) uses that
+shared value. Equality of $b_2$ within each pair is what cancels the
+lower-order term.
+
+For example, take weights $(63,2,2,2,7,0)/400$ and $(64,0,2,4,6,0)/400$
+on steps 2 through 7. Equations (2) and (3) give the following limits
+in remainder order, rounded to six decimal places.
+
+- At $\beta=1/2$ the limits are 0.253827, −0.681076 and −0.727821.
+- At $\beta=7/10$ they are 0.438046, −2.127328 and −2.255597.
+- At $\beta=9/10$ they are 0.475628, −4.976727 and −5.249344.
+
 ## Evaluating the limits
 
 The first pair has opposite signs for remainders 0 and 1. The second

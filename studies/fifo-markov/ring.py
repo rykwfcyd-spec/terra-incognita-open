@@ -13,15 +13,16 @@ def moments(weights, degree):
                  for k in range(degree + 1))
 
 
-def limits(x, y):
-    """n^4 times the difference of miss rates. Integer weights in units of 1/400."""
+def limits(x, y, beta=BETA):
+    """n^4 times the difference of miss rates. Weights in units of 1/400."""
     p, excess, second, third = moments(x, 3)
     assert (p, excess, second) == moments(y, 2)
     mu = 1 + excess
     delta = (third - moments(y, 3)[3]) / 6
-    b = BETA / mu
+    b = beta / mu
+    assert 0 < b < 1
     # j=3, followed by the density of a sum of j-2 uniforms at integers.
-    total = 4 * delta * BETA**3 / mu**5
+    total = 4 * delta * beta**3 / mu**5
     density = [F(0), F(1)]
     stop = 160
     for j in range(4, stop + 1):
@@ -38,7 +39,7 @@ def limits(x, y):
         (stop+2)/(1-b) + b/(1-b)**2)
     assert tail < F(1, 10**12)
     d, e = (F(x.get(i, 0) - y.get(i, 0), 400) for i in (2, 3))
-    return [scale * (total + BETA**3 * shift)
+    return [scale * (total + beta**3 * shift)
             for shift in (0, 4*d, (16-20*p)*d + 4*e)]
 
 
@@ -96,6 +97,15 @@ def ring():
         for p in (F(1, n), F(1, 3), F(1, 2)):
             h = n*p/(1-(-p)**n) + 1/(1+p)
             assert abs(hitting(n, {1: 1-p, 2: p}) - float(h)) < 1e-11
+    # Hold the short steps fixed and vary the frequency of the long jump.
+    x, y = {2: 63, 3: 2, 4: 2, 5: 2, 6: 7}, {2: 64, 4: 2, 5: 4, 6: 6}
+    for k, digits in [(5, (253827, -681076, -727821)),
+                      (7, (438046, -2127328, -2255597)),
+                      (9, (475628, -4976727, -5249344))]:
+        values = limits(x, y, F(k, 10))
+        for a, target in zip(values, digits):
+            assert abs(a - F(target, 10**6)) + F(1, 10**12) < F(1, 2*10**6)
+        print("beta", F(k, 10), *(f"{float(a):+.6f}" for a in values))
     # Two pairs of short-step laws, then the two halves of a sixth difference.
     even, odd = ({i+2: comb(6, i) for i in range(k, 7, 2)} for k in (0, 1))
     assert moments(even, 5) == moments(odd, 5)
