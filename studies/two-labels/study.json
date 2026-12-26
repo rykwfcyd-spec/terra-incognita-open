@@ -1,0 +1,41 @@
+{
+  "title_en": "Each input alone needs no label, both together need many",
+  "title_ja": "片方ずつなら区別は不要でも、両方が不明なら多くの合図が要る",
+  "status": "reproduced",
+  "claim_en": "Two of n people each send a label, and a receiver must name two answers, one of them right. Even if no label is needed once either person is known, the hardest problems need of order n^(2/3) labels. An error of at most ε for every pair lowers this to min(n^(2/3), √(n/ε)); an average error of ε lowers it to min(n, 1/ε)^(2/3).",
+  "claim_ja": "n 人のうち二人が合図を一つずつ送り、受け手は正解を含む候補を二つまで挙げる。どちらか一人が分かれば合図が要らない問題でも、最悪の場合には n^(2/3) の程度の種類の合図が必要になる。どの組でも誤り率 ε までを許せば min(n^(2/3), √(n/ε))、平均の誤り率 ε までなら min(n, 1/ε)^(2/3) の程度になる。",
+  "refuted_if": "A family of problems of this kind needs more than a fixed multiple of the stated number of labels, or the listed hard problems can be solved with fewer than t²/2 labels for t² groups of t people.",
+  "evidence": {
+    "Results": [
+      "proofs.md",
+      "check:exact",
+      "check:lower",
+      "check:with_errors"
+    ],
+    "Why": [
+      "proofs.md",
+      "check:lower"
+    ],
+    "What follows": [
+      "proofs.md",
+      "check:lower"
+    ]
+  },
+  "novelty_label": "unclear",
+  "novelty": "neighbouring problems in function compression are well studied; no match found for these three orders of growth",
+  "closest_prior": [
+    "https://arxiv.org/abs/2204.02586",
+    "https://arxiv.org/abs/0902.3056"
+  ],
+  "weaknesses": [
+    "The results give orders of growth, not exact numbers.",
+    "They hold for at most two answers per person and two named answers; other numbers are not treated."
+  ],
+  "ai": [
+    "Codex (question and proofs)",
+    "Claude (check of the proofs, code, this write-up)"
+  ],
+  "needs": [
+    "The same question for three or more answers per person"
+  ]
+}

@@ -8,7 +8,7 @@ A linear recurrence of order L is fixed by 2L terms of a sequence. If it also re
 
 ## Method
 
-For a sequence with N listed terms in the [On-Line Encyclopedia of Integer Sequences](https://oeis.org/), take the shortest recurrence that fits all listed terms and test it on the long table of the same sequence, which has many more terms. The 1,800 sequences are a random choice among those with at least six extra terms and a table file at least three times as large as the listing; finite sequences, tables read by rows and entries with a stated conjecture are left out.
+For a sequence with N listed terms in the [On-Line Encyclopedia of Integer Sequences](https://oeis.org/), take the shortest recurrence that fits all listed terms and test it on the long table of the same sequence, which has many more terms. The 1,800 sequences are a random choice among those with at least six extra terms and a table file at least three times as large as the listing; finite sequences, tables read by rows, decimal expansions of constants, withdrawn entries, table files above 400 kB and entries with a stated conjecture are left out.
 
 A sign is scored by the chance that a guess that fails looks worse than a guess that holds: 0.5 is chance, 1 is perfect. Intervals are 95%, from resampling families of sequences with the same name up to numbers.
 

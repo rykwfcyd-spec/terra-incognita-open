@@ -30,7 +30,7 @@ The attack score itself hardly belongs to the player. Between the first and the 
 
 ## What follows
 
-A list of missed mates from two weeks of games says nothing useful about which mates the same player will allow. It does not even say which mates the player will miss in the following week.
+A list of missed mates from two weeks of games says nothing useful about which mates the same player will allow. It says almost nothing even about the mates the player will miss in the following week.
 
 ## Prior work
 

@@ -1,6 +1,7 @@
 """Repairing with the fewest changes: where does it leave the system? Exact enumeration. Needs numpy."""
 from itertools import combinations, product
 from math import comb
+from pathlib import Path
 
 import numpy as np
 
@@ -136,6 +137,28 @@ def totals(name, n=12, trials=400, rules=48, seed=2, kind="three variables", kee
     assert (diff.mean(0) > 4 * se).all()
 
 
+def large():
+    """Costs per repetition from large.py, with intervals that hold for all 27 comparisons at once."""
+    with np.load(Path(__file__).with_name("large.npz")) as f:
+        n, ratio, cost = f["variables"], f["rules_per_variable"], f["cost"]
+    t = {480: 3.1305, 240: 3.1482, 120: 3.1844}   # Student quantile at 1 - 0.05 / 54
+    low, high, choice = [], [], []
+    for v in (50, 100, 200):
+        for a in (2.5, 3, 3.5):
+            c = cost[(n == v) & (ratio == a)]
+            base, out = c[:, 1].mean(), []
+            for k in (2, 3, 4):
+                d = (c[:, k] - c[:, 1]) / base * 100
+                e = t[len(d)] * d.std(ddof=1) / len(d) ** .5
+                low.append(d.mean() - e)
+                high.append(d.mean() + e)
+                out.append(f"{d.mean():+.2f}% ({low[-1]:+.2f} to {high[-1]:+.2f})")
+            choice.append((c[:, 0].mean() / base - 1) * 100)
+            print(f"{v} variables, {a} rules per variable: one extra change if it frees 3, 5, 7 more: {', '.join(out)}; random smallest repair {choice[-1]:+.2f}%")
+    print(f"largest saving inside any interval: {-min(low):.2f}%")
+    assert min(low) > -1 and all(x > 0 for x in low[::3]) and any(h < 0 for h in high) and min(choice) > 0
+
+
 if __name__ == "__main__":
     check_formula()
     totals("12 variables, 48 rules")
@@ -143,4 +166,5 @@ if __name__ == "__main__":
     totals("12 variables, 48 half-spaces", kind="half-spaces", trials=200)
     totals("12 variables, 144 rules, newest 48 in force", rules=144, keep=48, trials=200)
     random_rules()
+    large()
     print("OK")
