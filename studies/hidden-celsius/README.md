@@ -1,6 +1,6 @@
 # A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records
 
-**日本語要約**　米国の協力観測網では、日々の最高・最低気温が華氏の整数で記録されてきました。ところが電子温度計 MMTS を使った期間の値には、0.1℃ 刻みを一度通った跡があります。華氏の値を9で割った余りによって、出やすい値と出にくい値が約2割違うのです。この跡は MMTS の導入とともに現れ、後継の表示器 NIMBUS への交換で消えます。値の並びだけから、どの機器がいつ使われたか、表示の小数を観測者がどう整数にしたかを読み取れます。
+**日本語要約**　米国の協力観測網では、日々の最高・最低気温が華氏の整数で記録されてきました。ところが電子温度計 MMTS を使った期間の値には、0.1℃ 刻みを一度通った跡があります。華氏の値を9で割った余りによって、出やすい値と出にくい値が約2割違うのです。この跡は MMTS の導入とともに現れ、後継の表示器 NIMBUS への交換で消えます。どちらも、予測を先に固定した別の観測所で確かめました。跡の位置は観測所によって三通りに分かれます。80° ずれた群は、観測者が小数を捨てるか切り上げていたという説明に合いますが、別の観測所だけではその強さを 0 と区別できません。160° ずれた群の原因は決まっていません。
 
 ## Question
 
@@ -24,7 +24,7 @@ The step size can be told apart too. Periods were chosen by a strong pattern in 
 
 ## It follows the instrument
 
-NOAA's station history says which thermometer a station used and when. The claim was formed on the first part of that file. The ranges for the remaining stations were fixed before their history was read: 0.40 to 0.56 for MMTS and within 0.05 of zero for the other two.
+NOAA's station history says which thermometer a station used and when. The claim was formed on the first part of that file. Held-out stations are those whose `SOURCE_ID` does not occur in that part. Their ranges were fixed before their history was read: 0.40 to 0.56 for MMTS and within 0.05 of zero for the other two. Here and below, ± is one standard error.
 
 | instrument | stations used to form the claim | held-out stations |
 |---|---|---|
@@ -45,9 +45,9 @@ NIMBUS reads [the same type of sensor](https://www.weather.gov/media/directives/
 
 The size is a property of the station. Among 2,108 MMTS periods measured to better than 0.1 it runs from 0.06 to 0.87 (10th to 90th percentile), and highs and lows of the same period agree (correlation 0.79).
 
-## The reader shows through as well
+## Three positions of the pattern
 
-The display showed tenths of °F and the observer wrote a whole number. Different habits move the pattern along the scale. Of 2,702 stations with a clear position, 2,465 sit where the instructions put them: the display cuts to tenths and the observer rounds a half up. At 166 stations the pattern is shifted by 80°, at 71 by 160°.
+The display showed tenths of °F and the observer wrote a whole number. Different habits would move the pattern along the scale. Of 2,702 stations with a clear position, 2,465 sit where the instructions put them: the display cuts to tenths and the observer rounds a half up. At 166 stations the pattern is shifted by 80°, at 71 by 160°.
 
 Above 0 °F, a shift of 80° could come from the display or from the observer. Below 0 °F the two part ways, because an observer who drops the decimal moves toward zero while the display keeps going down. Stations were sorted by their values at or above 0 °F, and the predicted shape was then fitted below 0 °F. A positive size supports the explanation, a negative one contradicts it.
 
@@ -59,7 +59,11 @@ Above 0 °F, a shift of 80° could come from the display or from the observer. B
 | 160° | display cuts, observer rounds a half down | +0.77 ± 0.16 | +0.12 ± 0.25 |
 | 160° | display rounds up | +0.66 ± 0.18 | +0.34 ± 0.27 |
 
-So a shift of 80° marks the observer, not the instrument. For 160° both explanations fit.
+For 80°, both columns speak against a display that rounds to nearest. The size for an observer who drops the decimal or always rounds up is clear over all stations, but among the 53 held-out stations alone it cannot be told from zero.
+
+For 160°, the cause is open. Over all stations both explanations fit equally well, and the 19 held-out stations confirm neither.
+
+The link to the instrument is thus confirmed on separate stations. What moves the pattern at the 237 shifted stations is known less well.
 
 ## What it does to averages
 

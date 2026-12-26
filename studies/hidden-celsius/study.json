@@ -8,7 +8,7 @@
   "evidence": {
     "The pattern": ["check:pattern", "check:period"],
     "It follows the instrument": ["check:instruments", "check:swaps"],
-    "The reader shows through as well": ["check:below_zero"],
+    "Three positions of the pattern": ["check:below_zero"],
     "What it does to averages": ["check:shift"]
   },
   "novelty_label": "no-match",
@@ -20,7 +20,7 @@
   "weaknesses": [
     "The 0.1 °C step is inferred from the values. A design document of the MMTS display would settle it directly.",
     "Two predictions made before the history was read were wrong: the median size for MMTS was expected to be at least 0.7 (it is 0.51), and stations shifted by 80° were expected to read at least 0.3 °F lower (the change is −0.01 °F).",
-    "The test below 0 °F was designed after the three positions had been seen; on held-out stations only its signs were predicted."
+    "The test below 0 °F was designed after the three positions had been seen; on held-out stations only the signs for 80° were predicted. The size for a reader who drops the decimal (+0.28 ± 0.21) and both sizes for 160° cannot be told from zero there."
   ],
   "ai": [
     "Claude (question, analysis, held-out test, text and script)"

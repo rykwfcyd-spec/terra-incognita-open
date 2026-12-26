@@ -58,6 +58,8 @@ What is new to us, what turned up no match in a search, and what has been indepe
 
 ### Refuted
 
+- **[Refuted: cosmic rays announce earthquakes two weeks ahead](studies/cosmic-earthquakes/)** `refuted`  
+  Changes in the rate of cosmic rays are linked to the world's earthquakes 15 days later at more than six sigma, with a strength that follows the solar cycle.
 - **[Refuted: weather observers nudge a tied record into a new one](studies/record-temptation/)** `refuted`  
   Observers who read thermometers by eye turned values that tied the record of the day into new records, and 99 °F into 100 °F.
 - **[Refuted: pair labels keep their advantage when the pair is new](studies/relation-label/)** `refuted`  
