@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Which guessed recurrences fail later?</title>
+<desc>Share of guesses that fail, in fifths. Sorted by extra terms the shares hardly fall; sorted by bits they fall from 44% to almost none.</desc>
+<rect width="720" height="370" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Which guessed recurrences fail later?</text>
+<text x="60.0" y="66.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Sorted by number of extra terms</text>
+<polyline points="60.0,290.0 340.0,290.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="54.0" y="294.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<polyline points="60.0,206.0 340.0,206.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="54.0" y="210.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<polyline points="60.0,122.0 340.0,122.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="54.0" y="126.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">40%</text>
+<rect x="70.0" y="220.5" width="44.0" height="69.5" rx="2" fill="#257de0"/>
+<text x="92.0" y="214.5" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">17%</text>
+<rect x="124.0" y="256.8" width="44.0" height="33.2" rx="2" fill="#257de0"/>
+<text x="146.0" y="250.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">8%</text>
+<rect x="178.0" y="241.7" width="44.0" height="48.3" rx="2" fill="#257de0"/>
+<text x="200.0" y="235.7" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">11%</text>
+<rect x="232.0" y="239.8" width="44.0" height="50.2" rx="2" fill="#257de0"/>
+<text x="254.0" y="233.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">12%</text>
+<rect x="286.0" y="230.3" width="44.0" height="59.7" rx="2" fill="#257de0"/>
+<text x="308.0" y="224.3" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">14%</text>
+<text x="70.0" y="310.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">fewest</text>
+<text x="330.0" y="310.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">most</text>
+<text x="400.0" y="66.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Sorted by bits in the extra terms</text>
+<polyline points="400.0,290.0 680.0,290.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="394.0" y="294.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<polyline points="400.0,206.0 680.0,206.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="394.0" y="210.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<polyline points="400.0,122.0 680.0,122.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="394.0" y="126.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">40%</text>
+<rect x="410.0" y="103.2" width="44.0" height="186.8" rx="2" fill="#257de0"/>
+<text x="432.0" y="97.2" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">44%</text>
+<rect x="464.0" y="252.5" width="44.0" height="37.5" rx="2" fill="#257de0"/>
+<text x="486.0" y="246.5" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">9%</text>
+<rect x="518.0" y="274.8" width="44.0" height="15.2" rx="2" fill="#257de0"/>
+<text x="540.0" y="268.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">4%</text>
+<rect x="572.0" y="269.2" width="44.0" height="20.8" rx="2" fill="#257de0"/>
+<text x="594.0" y="263.2" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">5%</text>
+<rect x="626.0" y="288.8" width="44.0" height="1.2" rx="2" fill="#257de0"/>
+<text x="648.0" y="282.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">0.3%</text>
+<text x="410.0" y="310.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">fewest</text>
+<text x="670.0" y="310.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">most</text>
+<text x="24.0" y="345.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Share of guesses that fail, 1,800 sequences from the OEIS split into five groups of about equal size.</text>
+</svg>

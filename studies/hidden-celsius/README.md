@@ -6,6 +6,8 @@
 `self-checked` · `data` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Size of the Celsius trace for each half year from five years before to five years after a change of instrument. It jumps up when the MMTS replaces the glass thermometers and drops to zero when NIMBUS replaces the MMTS.](figure.svg)
+
 ## Question
 
 Volunteers of the US cooperative network wrote down daily highs and lows as whole degrees Fahrenheit. Can the numbers alone show which instrument stood behind them?

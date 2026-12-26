@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>The same record, produced with less and less dissipation</title>
+<desc>Dissipation against the number of states on logarithmic scales for two families of machines. It falls as the third power for the first and as the sixth power for the second.</desc>
+<rect width="720" height="430" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The same record, produced with less and less dissipation</text>
+<polyline points="90.0,360.0 560.0,360.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="80.0" y="364.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10⁻¹²</text>
+<polyline points="90.0,265.3 560.0,265.3" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="80.0" y="269.3" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10⁻⁹</text>
+<polyline points="90.0,170.7 560.0,170.7" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="80.0" y="174.7" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10⁻⁶</text>
+<polyline points="90.0,76.0 560.0,76.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="80.0" y="80.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10⁻³</text>
+<polyline points="90.0,360.0 90.0,365.0" fill="none" stroke="#666666" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="90.0" y="381.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">300</text>
+<polyline points="228.4,360.0 228.4,365.0" fill="none" stroke="#666666" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="228.4" y="381.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">500</text>
+<polyline points="416.2,360.0 416.2,365.0" fill="none" stroke="#666666" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="416.2" y="381.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1,000</text>
+<polyline points="526.1,360.0 526.1,365.0" fill="none" stroke="#666666" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="526.1" y="381.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1,500</text>
+<polyline points="145.4,85.2 318.0,121.4 523.9,157.7" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="145.4" cy="85.2" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="318.0" cy="121.4" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="523.9" cy="157.7" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<text x="535.9" y="155.7" font-size="13" fill="#191919" text-anchor="start" font-weight="600">first construction</text>
+<text x="535.9" y="172.7" font-size="12" fill="#666666" text-anchor="start" font-weight="400">falls as 1/states³</text>
+<polyline points="139.4,203.9 314.9,276.3 522.4,348.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="139.4" cy="203.9" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="314.9" cy="276.3" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="522.4" cy="348.8" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="534.4" y="346.8" font-size="13" fill="#191919" text-anchor="start" font-weight="600">best possible order</text>
+<text x="534.4" y="363.8" font-size="12" fill="#666666" text-anchor="start" font-weight="400">falls as 1/states⁶</text>
+<text x="24.0" y="52.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">entropy production per unit time</text>
+<text x="325.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">number of states of the machine</text>
+<text x="24.0" y="422.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Every machine shown gives exactly the same two-letter record. No finite machine reaches zero.</text>
+</svg>

@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `data` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Rank correlation with the Lichess rating: 0.32 for own games only, 0.60 for Elo in random order, 0.64 for Elo in the actual order, 0.87 for all games fitted together.](figure.svg)
+
 ## Question
 
 Elo updates the two players of each game and nobody else. Its values depend on the order in which games are processed. Can a better formula of the same kind remove that dependence?

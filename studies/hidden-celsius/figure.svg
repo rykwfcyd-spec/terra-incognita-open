@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>The hidden 0.1 °C steps come and go with the instrument</title>
+<desc>Size of the Celsius trace in each half year around a change of instrument. It rises from about 0.1 to 0.4 when the MMTS arrives and falls from 0.27 to 0.01 when NIMBUS replaces it.</desc>
+<rect width="720" height="380" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The hidden 0.1 °C steps come and go with the instrument</text>
+<text x="70.0" y="66.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Glass thermometer to MMTS</text>
+<text x="70.0" y="84.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">1,985 changes</text>
+<polyline points="70.0,300.0 350.0,300.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="62.0" y="304.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<polyline points="70.0,224.0 350.0,224.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="62.0" y="228.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.2</text>
+<polyline points="70.0,148.0 350.0,148.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="62.0" y="152.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.4</text>
+<polyline points="210.0,96.0 210.0,312.0" fill="none" stroke="#666666" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<text x="202.0" y="106.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">glass</text>
+<text x="218.0" y="106.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">MMTS</text>
+<polyline points="77.0,283.3 91.0,267.8 105.0,289.4 119.0,281.9 133.0,275.4 147.0,268.7 161.0,270.4 175.0,277.5 189.0,270.5 203.0,255.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="217.0,146.1 231.0,132.1 245.0,139.1 259.0,121.1 273.0,127.5 287.0,118.4 301.0,127.5 315.0,123.6 329.0,116.8 343.0,104.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="77.0" cy="283.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="91.0" cy="267.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="105.0" cy="289.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="119.0" cy="281.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="133.0" cy="275.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="147.0" cy="268.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="161.0" cy="270.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="175.0" cy="277.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="189.0" cy="270.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="203.0" cy="255.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="217.0" cy="146.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="231.0" cy="132.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="245.0" cy="139.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="259.0" cy="121.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="273.0" cy="127.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="287.0" cy="118.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="301.0" cy="127.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="315.0" cy="123.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="329.0" cy="116.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="343.0" cy="104.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="98.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−4</text>
+<text x="154.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−2</text>
+<text x="210.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="266.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<text x="322.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="210.0" y="350.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">years from the change</text>
+<text x="400.0" y="66.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">MMTS to NIMBUS</text>
+<text x="400.0" y="84.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">3,197 changes</text>
+<polyline points="400.0,300.0 680.0,300.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="392.0" y="304.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<polyline points="400.0,224.0 680.0,224.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="392.0" y="228.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.2</text>
+<polyline points="400.0,148.0 680.0,148.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="392.0" y="152.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.4</text>
+<polyline points="540.0,96.0 540.0,312.0" fill="none" stroke="#666666" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<text x="532.0" y="106.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">MMTS</text>
+<text x="548.0" y="106.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">NIMBUS</text>
+<polyline points="407.0,140.1 421.0,140.5 435.0,146.3 449.0,162.0 463.0,157.4 477.0,158.1 491.0,162.8 505.0,178.8 519.0,184.6 533.0,198.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="547.0,296.6 561.0,299.8 575.0,295.5 589.0,298.4 603.0,296.9 617.0,296.0 631.0,293.4 645.0,293.3 659.0,299.7 673.0,302.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="407.0" cy="140.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="421.0" cy="140.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="435.0" cy="146.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="449.0" cy="162.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="463.0" cy="157.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="477.0" cy="158.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="491.0" cy="162.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="505.0" cy="178.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="519.0" cy="184.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="533.0" cy="198.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="547.0" cy="296.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="561.0" cy="299.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="575.0" cy="295.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="589.0" cy="298.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="603.0" cy="296.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="617.0" cy="296.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="631.0" cy="293.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="645.0" cy="293.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="659.0" cy="299.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="673.0" cy="302.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="428.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−4</text>
+<text x="484.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">−2</text>
+<text x="540.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="596.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<text x="652.0" y="330.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="540.0" y="350.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">years from the change</text>
+<text x="24.0" y="371.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Vertical axis: size of the trace; 1 means that every value passed through steps of 0.1 °C. Each dot is half a year.</text>
+</svg>

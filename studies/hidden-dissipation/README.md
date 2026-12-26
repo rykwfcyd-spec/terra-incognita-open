@@ -6,6 +6,8 @@
 `self-checked` · `Lean` · `proof` · `no match found` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Entropy production against the number of states on logarithmic scales for two families of machines that give the same record. The second family falls much faster than the first.](figure.svg)
+
 ## Setting
 
 A machine is a stationary continuous-time Markov chain with finitely many hidden states, each showing one letter. It *produces* a record if all probabilities of the letters at all times agree exactly. Its dissipation is the entropy production rate σ, the sum over pairs of states of (F − F′)·log(F/F′) with F and F′ the stationary flows in the two directions. Nothing changes sign under time reversal. Let V(m) be the infimum of σ over machines with at most m states that produce a given record.

@@ -6,6 +6,8 @@
 `self-checked` · `Lean` · `proof` · `no match found` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Two complex planes with the unit circle. A deterministic rule allows only the factor 0 and roots of unity on the circle; with fair coins many factors inside the circle are possible as well, but not 1/3 or (√5−1)/2.](figure.svg)
+
 ## Setting
 
 Cells lie on Z^d. Each has one of finitely many states, among them a quiet state 0, and all are updated by the same local rule, which leaves the empty configuration empty. A *total* M is a local quantity summed over all cells: the population, the number of occurrences of a pattern, or a vector of such counts. Configurations have finitely many non-quiet cells. M is *closed* if M(x) = M(y) always implies that the next values are equal too. The function that gives the next value may have any form.
