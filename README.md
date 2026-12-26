@@ -28,8 +28,12 @@ What is new to us, what turned up no match in a search, and what has been indepe
   For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache.
 - **[Fourteen causes at any cut, but no limit on the hidden states](studies/fourteen-causes/)** `reproduced` · `partly known`  
   In a family of two-letter equilibrium records, 14 causes always explain the link between past and future, yet the n-th record needs at least 2n+8 hidden states. Telling it from every chain with at most 13 states takes an observation time of order n^4.
+- **[A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records](studies/hidden-celsius/)** `reproduced` · `no match found`  
+  Whole-degree Fahrenheit records of the US cooperative network carry a pattern of period 9 °F, left by a pass through steps of 0.1 °C, while the electronic thermometer MMTS was in use. It appears when MMTS arrives and vanishes when the NIMBUS display replaces it.
 - **[Every finite machine must dissipate, yet no smallest amount exists](studies/hidden-dissipation/)** `reproduced` · `no match found`  
   One fixed two-letter record can be produced exactly by finite hidden machines, all of which dissipate, while the dissipation can be made as small as wanted by adding states. For a rotation of √2−1 turns the least dissipation with m states is of order m^(−6). With a third letter the infimum is positive, 2ρ·artanh ρ, and is again never reached.
+- **[On the first of the month, weather records repeat the day before](studies/month-first/)** `reproduced` · `no match found`  
+  In the US cooperative network, 1950-2010, both daily temperatures equal those of the day before 27.9% more often on day 1 of a month than on days 5-25, and after a wet day both temperatures and the rainfall do so 4.4 times as often. Airport records show neither. At Christmas gaps nearly triple but repeats do not increase.
 - **[A point two steps away can outrank a direct neighbour, even when all points look alike](studies/pagerank-distance/)** `reproduced` · `no match found`  
   In networks where every point has the same position, personalized PageRank can score a point two steps from the start above a direct neighbour. The smallest such network has 12 points. One with 16 points does it at the common restart probability 0.15.
 - **[The finer you read a two-letter record, the more hidden states it needs](studies/rotation-states/)** `reproduced` · `partly known`  
@@ -52,6 +56,8 @@ What is new to us, what turned up no match in a search, and what has been indepe
 
 ### Refuted
 
+- **[Refuted: weather observers nudge a tied record into a new one](studies/record-temptation/)** `refuted`  
+  Observers who read thermometers by eye turned values that tied the record of the day into new records, and 99 °F into 100 °F.
 - **[Refuted: pair labels keep their advantage when the pair is new](studies/relation-label/)** `refuted`  
   One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used.
 - **[Refuted: repairing with the fewest changes costs more in the long run](studies/smallest-repair/)** `refuted`  

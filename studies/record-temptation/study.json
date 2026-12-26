@@ -1,0 +1,30 @@
+{
+  "title_en": "Refuted: weather observers nudge a tied record into a new one",
+  "title_ja": "反証：気温の観測者は、記録に並んだ値を記録更新に書き換える",
+  "status": "refuted",
+  "claim_en": "Observers who read thermometers by eye turned values that tied the record of the day into new records, and 99 °F into 100 °F.",
+  "claim_ja": "温度計を目で読む観測者は、その日の過去最高に並んだ値を記録更新に、99°F を 100°F に書き換えていた。",
+  "refuted_if": "Among volunteers in 1950-84, records broken by exactly 1 °F show no surplus against the records of the days a week away, or 100 °F shows no surplus against 90 °F.",
+  "evidence": {
+    "Method": ["check:made_up", "check:round_effect", "check:record_effect"],
+    "Records": ["check:ties"],
+    "One hundred degrees": ["check:hundred", "check:habit"],
+    "What follows": ["check:ties", "check:habit"]
+  },
+  "novelty_label": "not-applicable",
+  "novelty": "digit preference in these records is known; no test of a pull toward records was found",
+  "closest_prior": [
+    "Nese (1994), Systematic biases in manual observations of daily maximum and minimum temperature, J. Climate 7, 834",
+    "Wergen, Volovik, Redner and Krug (2012), Rounding effects in record statistics, arXiv:1206.4432"
+  ],
+  "weaknesses": [
+    "A bias shared equally by ties and by all neighbouring values would not show.",
+    "The test covers the network as a whole; single observers may have behaved differently."
+  ],
+  "ai": [
+    "Claude (question, analysis, text and script)"
+  ],
+  "needs": [
+    "The same test in a network where records were published in the local newspaper on the next day"
+  ]
+}
