@@ -1,182 +1,182 @@
-# どの有限機械も散逸するのに、同じ二値記録を保ったまま散逸をゼロに近づけられる
+# Every finite machine dissipates, yet the dissipation can approach zero for one fixed two-letter record
 
-2026-12-24 UTC。定常、既約、時間一様な有限状態連続時間マルコフ連鎖を、各状態に固定した二値で観測する。時間反転で状態の名は変えない。生成行列 Q、定常分布 π、流量 Fᵢⱼ=πᵢQᵢⱼ に対し、自然対数で
+2026-12-24 UTC. A stationary, irreducible, time-homogeneous continuous-time Markov chain with finitely many states is observed through two letters, one fixed letter per state. Time reversal does not rename states. For the generator Q, the stationary distribution π and the flows Fᵢⱼ=πᵢQᵢⱼ we use, with natural logarithms,
 
-    σ(Q) = Σ_{i<j} (Fᵢⱼ−Fⱼᵢ) log(Fᵢⱼ/Fⱼᵢ)
+    σ(Q) = Σ_{i<j} (Fᵢⱼ−Fⱼᵢ) log(Fᵢⱼ/Fⱼᵢ).
 
-を使う。両方向ゼロなら 0、片方だけゼロなら無限大とする。P を観測の経路法則、Vₘ(P) を P と完全に一致する高々 m 状態の機械の σ の下限とし、空集合では無限大とする。
+A term is 0 if both directions are zero and infinite if only one is. Let P be the law of the observed path, and let Vₘ(P) be the infimum of σ over machines with at most m states that reproduce P exactly; the infimum of the empty set is infinite.
 
-**結論。** 一つの固定した時間反転対称な二値法則 P で、全ての有限 m について Vₘ(P)>0、十分大きい m では Vₘ(P)<∞、かつ infₘ Vₘ(P)=0 となる。任意の無理数 α に対し以下の P=Pα がその例。特に α=√2−1 では Vₘ(P)≤C m⁻³。構成に使う機械の最大退出率は状態数によらず 53 以下である。平衡を排除する相手には率の制限を置かない。
+**Result.** For one fixed time-reversal symmetric two-letter law P, Vₘ(P)>0 for every finite m, Vₘ(P)<∞ for all sufficiently large m, and infₘ Vₘ(P)=0. The law P=Pα below is an example for any irrational α. For α=√2−1 in particular, Vₘ(P)≤C m⁻³. The largest exit rate of the machines used in the construction is at most 53, whatever the number of states. No limit on the rates is placed on the competitors when equilibrium is excluded.
 
-[Aznagulov 第2版第6節](https://arxiv.org/pdf/2609.14623)の類型 (iii) の存在問題に対する構成案である。同稿の特定の更新過程 Pq については既に正の下限がある。ここでは記号の変化をまたいで情報を持ち越す別の法則を作る。
+This is a proposed construction for the existence question of type (iii) in [Section 6 of version 2 of Aznagulov](https://arxiv.org/pdf/2609.14623). For the particular renewal process Pq of that paper a positive infimum is already known. Here we build a different law, which carries information across changes of letter.
 
-[以前の無理回転](../../rotation-states/proofs/rotation-dissipation.md)では有限機械自体が存在しなかった。今回は平衡を課したときに限って内部の三種類を厳密に区別できるようにする。一種類だけを追うと無理回転が現れる。平衡を外せば、三種類を予測する一部の座標に小さな負の値を許せる。実際の遷移確率は全て非負のまま、この違いを使って有限の円周格子に回転を収める。
+For the [earlier irrational rotation](../../rotation-states/proofs/rotation-dissipation.md) no finite machine existed at all. This time, imposing equilibrium, and only that, makes three hidden types exactly distinguishable. Following one type alone reveals an irrational rotation. Without equilibrium, some of the coordinates that predict the three types may take small negative values. All actual transition probabilities stay non-negative, and this difference is used to fit the rotation onto a finite circular grid.
 
-## 1　まず 52 記号の目標を定める
+## 1. First, a target with 52 letters
 
-四つの中心 0,1,2,3 を正方形の順につなぎ、各中心に独立した 12 枚の葉を付ける。中心と葉をそれぞれ一つの観測記号とする。中心内の隠れ状態は次の三種類で、括弧内は計算用の座標 (p,z)∈ℝ³×ℂ。eⱼ は三次元の標準基底である。
+Connect four centres 0,1,2,3 in the order of a square, and attach 12 separate leaves to each centre. Each centre and each leaf is one observed letter. The hidden states within a centre have the following three types. The coordinates (p,z)∈ℝ³×ℂ in brackets are for calculation, and eⱼ is the standard basis of three dimensions.
 
-- 種類 1 は単位円上の x を持つ (e₁,exp(ix))。
-- 種類 2 と 3 は一点ずつで (e₂,0), (e₃,0)。
+- Type 1 has a point x on the unit circle: (e₁,exp(ix)).
+- Types 2 and 3 are single points: (e₂,0), (e₃,0).
 
-各種類を確率 1/3 ずつ、x を一様に取った法則を μ とする。葉はそれぞれ一点。θ=2πα とし、中心 i から隣の j への角度を θ₃₀=θ、θ₀₃=−θ、それ以外は 0 とする。
+Let μ be the law that gives each type probability 1/3 and takes x uniform. Each leaf is a single point. Put θ=2πα, and let the angle from centre i to its neighbour j be θ₃₀=θ, θ₀₃=−θ, and 0 otherwise.
 
-**中心の間。** 隣の中心それぞれに率 1 で移る。到着種類を等確率で選ぶ。種類 1 から 1 のときは位相に θᵢⱼ を加える。種類 2 または 3 から 1 のときは一様な位相を新たに引く。
+**Between centres.** Move to each neighbouring centre at rate 1. Choose the type on arrival with equal probabilities. From type 1 to type 1, add θᵢⱼ to the phase. From type 2 or 3 to type 1, draw a new uniform phase.
 
-**葉との往復。** g を (0,1,3) の六つの順列、s を ±1 とし、この組で 12 枚の葉を区別する。g のゼロの位置を a とする。g₁ が 0,1,3 のとき u(g) をそれぞれ 0,1,i（虚数単位）とする。
+**To the leaves and back.** Let g be one of the six permutations of (0,1,3) and s be ±1; these pairs label the 12 leaves. Let a be the position of the zero of g. Let u(g) be 0,1,i (the imaginary unit) when g₁ is 0,1,3, respectively.
 
     b(p,z) = g·p + (s/2) Re(conj(u(g)) z).
 
-中心の状態からこの葉への率は b/16。b≥0 で 12 枚への率の和は 1。葉からは率 1 で親の中心へ戻り、その分布は μ に対して密度 3b/4 を持つ。Eμ b=4/3 だから正規化されている。中心の全退出率は 3。記号の内側の移動はない。
+The rate from a state of the centre to this leaf is b/16. Since b≥0, this is a rate, and the rates to the 12 leaves add up to 1. From a leaf the chain returns to its parent centre at rate 1, with density 3b/4 relative to μ. This is normalised because Eμ b=4/3. The total exit rate of a centre is 3. There are no moves within a letter.
 
-各中心に質量 1/8 を与えて内部を μ とし、各葉に 1/96 を与えると詳細釣り合いが成立する。回転の辺の逆移動が逆回転であることと、葉からの帰りの密度を使えば直接分かる。この連続状態の平衡系は目標法則を定義するために使う。
+Give each centre mass 1/8, distributed inside as μ, and each leaf mass 1/96. Then detailed balance holds. This follows directly from the fact that the reverse of a move with a rotation is the opposite rotation, and from the density of the return from the leaves. This equilibrium system with continuous states is used to define the target law.
 
-### 全ての観測時刻を扱う小さな線形空間
+### A small linear space that covers all observation times
 
-各中心で p₁,p₂,p₃,Re z,Im z、各葉で定数を取る直和を V とする。次に行く中心または葉を指定したときの率と一次モーメントは以下の通り。
+Let V be the direct sum of the span of p₁,p₂,p₃,Re z,Im z on each centre and the constants on each leaf. Given the next centre or leaf, the rates and first moments are as follows.
 
-- 隣の中心への率は 1 で、到着点の平均は (𝟙/3, exp(iθᵢⱼ) z/3)。𝟙 は三成分が全て 1 のベクトル。
-- 葉への率は b/16 で、そこから親に戻る際の平均は (g/4, s u(g)/16)。
+- The rate to a neighbouring centre is 1, and the mean at arrival is (𝟙/3, exp(iθᵢⱼ) z/3). Here 𝟙 is the vector with all three components 1.
+- The rate to a leaf is b/16, and the mean on return from it to the parent is (g/4, s u(g)/16).
 
-二つ目の複素平均は一様な x で exp(ix) Re(conj(u)exp(ix)) の平均が u/2 であることによる。従って V は生成作用素と記号射影で不変で、定数を含む。各中心から各葉への率は語の微分で取り出せる。符号平均で g·p が全て、符号差で Re z,Im z が取り出せるため、語が張る空間はちょうど V である。語とは、各時刻の記号を指定する射影と時刻間の半群を交互に掛けたものをいう。
+The second complex mean holds because the average of exp(ix) Re(conj(u)exp(ix)) over uniform x is u/2. Hence V is invariant under the generator and the letter projections, and it contains the constants. The rate from each centre to each leaf can be extracted by differentiating words. Averages over the sign give all g·p, and differences between the signs give Re z and Im z, so the space spanned by the words is exactly V. A word is an alternating product of projections that specify the letter at given times and the semigroup over the times between them.
 
-## 2　平衡なら三種類が隠せない
+## 2. In equilibrium the three types cannot be hidden
 
-同じ観測を出す任意の有限平衡機械を仮定する。ゼロ質量の状態を除く。定常内積で半群と射影が自己随伴なので、二つの未来の語を定数に作用させたベクトルどうしの内積は、一方を時間反転してつないだ観測確率である。従って V から候補の定常 L² への等長写像があり、定数、記号射影、半群とその微分である生成作用素を保つ。写した関数にも同じ記号を使う。
+Suppose that some finite equilibrium machine gives the same observations. Remove the states of zero mass. The semigroup and the projections are self-adjoint in the stationary inner product, so the inner product of two vectors obtained by applying future words to the constant is the observation probability for one word reversed in time and joined to the other. There is therefore an isometry from V into the stationary L² of the candidate that preserves the constants, the letter projections, the semigroup and its derivative, the generator. We use the same symbols for the image functions.
 
-各中心にいる候補状態で Σpⱼ=1。各葉への率は非負だから、両符号を合わせると g·p≥0 が全ての g で成立する。ここで
+In a candidate state at any centre, Σpⱼ=1. The rate to each leaf is non-negative, so combining both signs gives g·p≥0 for all g. Here
 
-    Σ pⱼ² ≤ 1,    等号は e₁,e₂,e₃ のみ。                   (1)
+    Σ pⱼ² ≤ 1,    with equality only for e₁,e₂,e₃.                   (1)
 
-実際、全て非負なら明らか。負の成分 −r があれば他の二つはともに 3r 以上で、和が 1+r だから 0<r≤1/5。このとき二乗和は高々 r²+(3r)²+(1−2r)²=1−4r+14r²<1 である。
+This is clear if all components are non-negative. If there is a negative component −r, the other two are both at least 3r, and since the sum is 1+r we get 0<r≤1/5. The sum of squares is then at most r²+(3r)²+(1−2r)²=1−4r+14r²<1.
 
-等長性より中心での二乗和の条件付き平均は 1。よって全状態で (1) は等号になり、三種類が復元される。p=e₂ または e₃ なら、該当成分が 0 になる二通りの g で u(g) は 1 と i を取る。各々の二符号の率が非負なので Re z=Im z=0 である。
+By the isometry, the conditional mean of the sum of squares at a centre is 1. So (1) is an equality in every state, and the three types are recovered. If p=e₂ or e₃, then for the two g in which the corresponding component is 0, u(g) takes the values 1 and i. The rates for both signs of each are non-negative, so Re z=Im z=0.
 
-**残る種類に強制される回転。** i の種類 1 から隣 j の種類 1 への総率は p₁ の式から 1/3。率を正規化した行確率行列を Tᵢⱼ とする。他種類で z=0 だから Tᵢⱼ zⱼ=exp(iθᵢⱼ) zᵢ。有限集合なので、全中心の種類 1 の中で |z| が最大の状態から出発する。最大値は等長性から正。三角不等式で等号になるため j の行き先は全て z が正確に exp(iθᵢⱼ) 倍され、再び最大値を取る。順に正方形を回ると、一周ごとに互いに異なる値が必要になる。有限性に矛盾する。
+**The rotation forced on the remaining type.** By the equation for p₁, the total rate from type 1 of i to type 1 of a neighbour j is 1/3. Let Tᵢⱼ be the row-stochastic matrix obtained by normalising the rates. Since z=0 on the other types, Tᵢⱼ zⱼ=exp(iθᵢⱼ) zᵢ. The set is finite, so start from a state with the largest |z| among the states of type 1 of all centres. By the isometry this maximum is positive. The triangle inequality is an equality, so at every destination in j, z is multiplied by exactly exp(iθᵢⱼ) and attains the maximum again. Going round the square requires a new, different value on each round. This contradicts finiteness.
 
-この議論は中心ごとに任意の正数倍で時計を変えても、中心から出る各率を同じ数で割り戻せば通る。記号の内部で動く候補も排除している。別の記号に支えを持つ関数への生成作用素の作用だけを用いたからである。
+The argument also works if the clock at each centre is changed by any positive factor, provided the rates out of that centre are divided by the same number. Candidates with motion inside a letter are excluded as well, because only the action of the generator on functions supported on other letters was used.
 
-## 3　有限の非平衡機械で法則を正確に保つ
+## 3. A finite machine out of equilibrium that keeps the law exactly
 
-n≥21 とする。各中心の種類 1 を n 個の等間隔の位相 xₖ=2πk/n にする。他の二種類に加え三個の補助状態を用意し、三つの座標を次のようにする。
+Let n≥21. Give type 1 of each centre n equally spaced phases xₖ=2πk/n. Besides the other two types, provide three auxiliary states with the coordinates
 
-    hⱼ = (4𝟙−5eⱼ)/7,    補助状態の (p,z)=(hⱼ,0).
+    hⱼ = (4𝟙−5eⱼ)/7,    (p,z)=(hⱼ,0) in the auxiliary state.
 
-hⱼ の j 成分は −1/7 だが、どの g でも g·hⱼ≥1/7。葉への率 b/16 はそのまま使える。以下で負になるのは座標だけで、移動の率は負にならない。
+The j-th component of hⱼ is −1/7, but g·hⱼ≥1/7 for every g. The rates b/16 to the leaves can be used as they are. In what follows only coordinates become negative; the rates of moves do not.
 
-ε=‖nα‖ℤ を最寄りの整数までの距離として
+With ε=‖nα‖ℤ the distance to the nearest integer, put
 
     δ=8ε/n²,       0<δ<1/100.
 
-### 隣の中心へ
+### To the neighbouring centres
 
-率 1 で移るときの到着先は、元の三種類と三つの補助状態の順に
+For a move at rate 1, the distribution on arrival, in the order of the three original types and the three auxiliary states, is
 
     q = (1/3+δ, 1/3−9δ, 1/3−9δ, 15δ, δ, δ).
 
-全て正で和は 1、p の平均は正確に 𝟙/3。出発状態が種類 1 以外なら到着種類 1 の位相を一様に選ぶ。種類 1 から種類 1 へは、次の平均を持つ巡回確率行列を使う。
+All entries are positive and add up to 1, and the mean of p is exactly 𝟙/3. If the move does not start from type 1, choose the phase of an arrival at type 1 uniformly. From type 1 to type 1, use a circulant stochastic matrix with the mean
 
-    E[exp(ix到着) | x出発, 1→1] = exp(i(x出発+θᵢⱼ))/(1+3δ).
+    E[exp(ix_arrival) | x_start, 1→1] = exp(i(x_start+θᵢⱼ))/(1+3δ).
 
-こうすれば種類 1 に着く確率を掛けると、目標の z の式が正確に出る。逆辺には転置を使う。
+Multiplied by the probability of arriving at type 1, this gives exactly the target equation for z. Use the transpose on the reverse edge.
 
-この行列が存在する理由は正 n 角形の幾何で分かる。角度 θ の方向で辺に当たる半径は
+The geometry of a regular n-gon shows that this matrix exists. In the direction of the angle θ, the radius at which the side is met is
 
     ρ = cos(π/n) / cos((1−2ε)π/n).
     1/ρ−1 = 2 sin(επ/n) sin((1−ε)π/n) / cos(π/n)
             ≤ 2π² ε / (n² cos(π/n)) < 3δ.
 
-従って隣り合う二頂点の混合で半径 ρ を実現してから、さらに一様分布を混ぜて所望の半径にできる。角度 0 の辺では同じ位相と一様分布を混ぜる。全ての出発位相で同じ相対変位分布を使うので二重確率行列になる。
+So realise the radius ρ by a mixture of two adjacent vertices, and then mix in the uniform distribution to obtain the desired radius. On edges with angle 0, mix the same phase with the uniform distribution. The distribution of the relative displacement is the same for all starting phases, so the matrix is doubly stochastic.
 
-### 葉から戻るとき
+### Returning from a leaf
 
-戻りの率は 1。gₐ=0 の葉から三つの補助状態に、a なら 8δ、他の二つなら δ ずつ配分する。残りの三種類へは合計質量
+The rate of return is 1. From a leaf with gₐ=0, give the auxiliary state a the probability 8δ and each of the other two δ. Give the three remaining types the total masses
 
-    rⱼ = gⱼ/4 − 5δ 𝟙{j≠a}
+    rⱼ = gⱼ/4 − 5δ 𝟙{j≠a}.
 
-をそれぞれ配る。補助状態の p への寄与は a で 0、他で 5δ だから、戻りの平均は g/4 のままである。種類 1 の質量は m=s u(g)/16 として、位相 k に
+The auxiliary states contribute 0 to component a of p and 5δ to the others, so the mean on return remains g/4. For the mass of type 1, put m=s u(g)/16 and give phase k
 
-    (r₁ + 2 Re(conj(m) exp(ixₖ))) / n
+    (r₁ + 2 Re(conj(m) exp(ixₖ))) / n.
 
-を配分する。g₁=0 のときは m=r₁=0。その他では r₁−2|m|≥1/4−5δ−1/8>0。一次と二次の非定数フーリエ成分の一様平均がゼロだから、複素平均は正確に m。葉との辺は全て双方向か両方向ゼロである。
+If g₁=0, then m=r₁=0. Otherwise r₁−2|m|≥1/4−5δ−1/8>0. The uniform averages of the non-constant Fourier components of first and second order are zero, so the complex mean is exactly m. Every edge to a leaf has either both directions or neither.
 
-### 定常性と法則の同一性
+### Stationarity and identity of the law
 
-葉を等確率に選んで戻ると、種類 1 の中では一様で、六種類の質量は
+If the chain returns from a leaf chosen with equal probabilities, it is uniform within type 1, and the masses of the six kinds are
 
     r̄ = (1/3−10δ/3, 1/3−10δ/3, 1/3−10δ/3, 10δ/3, 10δ/3, 10δ/3).
 
-各中心の質量を 1/8、内部を ν=(2q+r̄)/3 とし、種類 1 の位相を一様にする。葉の質量はそれぞれ 1/96。中心で p の平均は 𝟙/3、z の平均は 0 なので各葉に必要な流れが届く。中心への二方向からの流入はそれぞれ q/8、葉からの合計は r̄/8 となり流出に一致する。全中心間で任意の種類へ行けて各葉とも往復できるので有限機械は既約。
+Give each centre mass 1/8, distributed inside as ν=(2q+r̄)/3 with uniform phases in type 1, and each leaf mass 1/96. At a centre the mean of p is 𝟙/3 and the mean of z is 0, so each leaf receives the flow it needs. The inflow to a centre is q/8 from each of two directions and r̄/8 in total from the leaves, which equals the outflow. Any type can be reached from any centre, and each leaf is connected in both directions, so the finite machine is irreducible.
 
-V の関数をこの機械の座標で評価する写像を J と書く。第 1 節と同じ率と一次モーメントがあるので、目標の V 上の生成行列を B とすると
+Let J be the map that evaluates a function in V at the coordinates of this machine. The rates and first moments are those of Section 1, so with B the matrix of the generator on V for the target,
 
-    QJ=JB,    E記号 J=J E記号,    J1=1,    πJ=目標の定常平均.
+    QJ=JB,    E_letter J=J E_letter,    J1=1,    πJ=stationary mean of the target.
 
-よって exp(tQ)J=J exp(tB)。任意の長さの記号列、任意の時間差で確率が一致する。両方とも経路が右連続で有限時間内の跳躍数は有限なので、経路法則も一致する。J が等長であることは要らない。
+Hence exp(tQ)J=J exp(tB). The probabilities agree for letter sequences of any length and any time differences. In both systems paths are right-continuous with finitely many jumps in finite time, so the path laws agree as well. J need not be an isometry.
 
-### 散逸
+### Dissipation
 
-補助状態と接する辺の総流量は O(δ)。両向きの流量比は n によらず正の上下界を持つ。中心間では各状態の定常質量を到着配分 q と比較すればよく、葉との間では g·hⱼ≥1/7 と帰りの δ または 8δ を使う。両端が補助状態なら両方向とも δ² の定数倍である。
+The total flow on edges that touch an auxiliary state is O(δ). The ratio of the flows in the two directions has positive upper and lower bounds that do not depend on n. Between centres it is enough to compare the stationary mass of each state with the arrival distribution q; for the leaves use g·hⱼ≥1/7 and the return probabilities δ or 8δ. If both ends are auxiliary states, both directions are constant multiples of δ².
 
-他の辺では両方向ゼロを除くと比は 1+O(δ)。種類 1 同士では逆辺が転置なので正確に同じ流れであり、小さな行列成分で割る問題は生じない。葉との辺では δ=0 の釣り合いからの一状態当たりの差は種類 1 で O(δ/n)、それ以外で O(δ)。非零の基準流量はそれぞれ c/n、c 以上である。従って他の辺の散逸の和は O(δ²) で、全体では σ≤Cδ となる。
+On the other edges, apart from those with zero flow in both directions, the ratio is 1+O(δ). Between states of type 1 the reverse edge uses the transpose, so the flows are exactly equal, and no problem of dividing by small matrix entries arises. On the edges to the leaves, the difference from the balance at δ=0 is O(δ/n) per state for type 1 and O(δ) for the others. The non-zero reference flows are at least c/n and c, respectively. So the dissipation of the other edges adds up to O(δ²), and the total is σ≤Cδ.
 
-## 4　二値の観測だけで同じ排除ができる
+## 4. The same exclusion with two letters only
 
-元の記号を v=0,…,51 と番号付けする。中心ごとに中心、12 枚の葉の順に並べる。元の退出率を Rᵥ（中心 3、葉 1）とし、
+Number the original letters v=0,…,51, for each centre first the centre and then its 12 leaves. Let Rᵥ be the original exit rate (3 for centres, 1 for leaves), and put
 
-    dᵥ=2+v,     aᵥ=dᵥ/(2Rᵥ)
+    dᵥ=2+v,     aᵥ=dᵥ/(2Rᵥ).
 
-とする。連続の目標と各有限機械に次の同じ操作を行う。
+Apply the following operations to the continuous target and to every finite machine alike.
 
-- 記号 v の元の各状態で率を aᵥ 倍にする。各状態にその状態専用の待機場所を一つ付け、そこへ率 dᵥ/2 で移り、率 1 で元の状態へ戻る。元の状態の全退出率は dᵥ、待機場所は 1。
-- 正方形の中心を交互に A,B とし、葉にはその親と異なる色を与える。待機場所にも対応する元の状態と異なる色を与える。全ての移動で色が変わる。観測者はこの色だけを見る。
+- In every original state of letter v, multiply the rates by aᵥ. Attach to each state a waiting place of its own; move there at rate dᵥ/2 and return to the original state at rate 1. The total exit rate is dᵥ for the original state and 1 for the waiting place.
+- Colour the centres of the square alternately A,B, and give each leaf the colour different from its parent. Give each waiting place the colour different from its original state. Every move then changes the colour. The observer sees only this colour.
 
-元の定常質量を各状態で π と略記すると、新しい元の状態には π/aᵥ、待機場所には πRᵥ を与え、全体を共通の Z で割ると定常になる。Z は元の記号の周辺分布と Rᵥ,dᵥ だけで決まる。待機場所との流れは釣り合い、他の流れは以前の 1/Z 倍。従って散逸も 1/Z 倍。待機場所を含む二つの直和に J を適用すると、同じ生成作用素の関係と平均の一致が保たれる。二値での目標法則 Pα は全ての n で同一である。ここまでで連続状態の平衡実現と 8(n+17) 状態の有限実現が得られた。
+Write π for the original stationary mass of a state. Giving mass π/aᵥ to the original state and πRᵥ to its waiting place, and dividing everything by a common Z, makes the new system stationary. Z depends only on the marginal distribution of the original letters and on Rᵥ,dᵥ. The flows to and from the waiting places are balanced, and all other flows are 1/Z times the earlier ones. The dissipation is therefore also multiplied by 1/Z. Applying J to both summands of the direct sum that includes the waiting places preserves the relations for the generator and the agreement of the means. The two-letter target law Pα is the same for all n. We now have an equilibrium realisation with continuous states and finite realisations with 8(n+17) states.
 
-### 隠した記号を平衡候補に強制する仕掛け
+### A device that forces the hidden letters on an equilibrium candidate
 
-二値の目標の有限次元の計算空間を V⊕V とし、生成作用素を G と書く。色の射影を Eₐ とする。色の観測語の非負係数の結合と、この空間での極限を使う。
+Let V⊕V be the finite-dimensional space for computations with the two-letter target, G its generator, and Eₐ the colour projections. We use combinations of colour words with non-negative coefficients and limits in this space.
 
     F = Σ_{a≠b} Eₐ G E_b,     L = G−F.
 
-F は異色間の短時間遷移を時間で割った極限。exp(tL) は全ての隣接時点で同色という条件を課して分割を細かくすれば得られる。実際、[Σₐ Eₐ exp(tG/k) Eₐ]ᵏ の極限である。目標では L は各元記号で −dᵥ、待機場所で −1 のスカラーなので、
+F is the limit of short-time transitions between different colours divided by the time. exp(tL) is obtained by requiring equal colours at all successive times and refining the subdivision; it is the limit of [Σₐ Eₐ exp(tG/k) Eₐ]ᵏ. For the target, L is the scalar −dᵥ on each original letter and −1 on the waiting places, so
 
     K = lim_{t→∞} exp(t) exp(tL)
 
-は待機場所だけを残す。K F exp(tL) F K は待機場所から親へ行き、その場にとどまり、元の待機場所へ戻る作用。記号 v に対応する待機場所では (dᵥ/2) exp(−dᵥt) 倍の恒等写像である。t=1/dᵤ とすれば d exp(−d/dᵤ) が d=dᵤ で一意に最大となる。最大倍率で割ってべき極限を取ると、u の待機場所の射影 Kᵤ が得られる。従って
+keeps only the waiting places. K F exp(tL) F K goes from a waiting place to its parent, stays there, and returns to the original waiting place. On the waiting places for letter v it is (dᵥ/2) exp(−dᵥt) times the identity. For t=1/dᵤ, d exp(−d/dᵤ) has its unique maximum at d=dᵤ. Dividing by the largest factor and taking the limit of powers gives the projection Kᵤ onto the waiting places of u. Therefore
 
     Πᵤ = (2/dᵤ) F Kᵤ F
 
-は元の記号 u の射影である。全て非負な語の極限である。
+is the projection onto the original letter u. All of these are limits of non-negative words.
 
-これで各元記号と待機場所の指示関数を定数から取り出せる。中心と葉の間の作用 Π中心 F Π葉 から b が得られ、待機場所にも F を介して写せる。ゆえに二値語が張る空間は V⊕V 全体。この段落で挙げた非負な局所関数の線形包だけで十分である。
+This extracts from the constants the indicator functions of each original letter and of its waiting places. The operation Π_centre F Π_leaf between a centre and a leaf gives b, and F carries it to the waiting places as well. So the space spanned by the two-letter words is all of V⊕V. The linear span of the non-negative local functions named in this paragraph is already enough.
 
-有限平衡候補があれば第 2 節の等長写像が使える。上の非負な語で定数から作った各関数は候補でも非負である。候補の全空間で射影の極限を取る必要はなく、定数に作用させたベクトルの収束を等長性で移せばよい。元記号と待機場所の指示関数の像は互いに直交する非負関数で和が 1。従って実際の分割の指示関数になる。各非負な局所関数も他の全区分の指示関数と直交するので正しい区分に支えがある。線形包を取れば p,z にもこれが成り立つ。
+If there were a finite equilibrium candidate, the isometry of Section 2 would be available. Each function made from the constant by the non-negative words above is non-negative on the candidate as well. There is no need to take the limit of the projections on the whole space of the candidate; it is enough to transfer the convergence of the vectors obtained from the constant by the isometry. The images of the indicator functions of the original letters and the waiting places are mutually orthogonal non-negative functions with sum 1. They are therefore indicator functions of an actual partition. Each non-negative local function is orthogonal to the indicator functions of all other classes, so it is supported on the right class. Taking linear spans, the same holds for p and z.
 
-よって他の元記号に支えを持つ関数への生成作用素の作用を aᵥ で割ると、第 2 節の全ての率と平均の関係が戻る。三種類の復元と回転の矛盾はそのまま成立し、有限平衡候補は存在しない。候補自体には観測されない跳躍、待機場所と無関係な構造、任意の率を許している。
+Dividing by aᵥ the action of the generator on functions supported on other original letters therefore restores all relations for rates and means of Section 2. The recovery of the three types and the contradiction from the rotation hold as before, and there is no finite equilibrium candidate. The candidate itself may have unobserved jumps, structure unrelated to waiting places, and any rates.
 
-## 5　全ての固定状態数での正の下限
+## 5. A positive lower bound for every fixed number of states
 
-有限の候補で σ=0 は詳細釣り合いと同値。これだけでは固定 m での下限の正値までは出ない。ここで [Aznagulov 第2版 定理 A、B](https://arxiv.org/pdf/2609.14623) の固定状態数での達成を使える。Pα は有限既約機械で生成できるので定常、エルゴード的であり、有限文字で右連続左極限付きという仮定を満たす。従って Vₘ が有限なら達成され、正でなければならない。全 m にわたる下限は第 3、4 節から 0。
+For a finite candidate, σ=0 is equivalent to detailed balance. This alone does not show that the infimum for fixed m is positive. Here we can use [Theorems A and B of version 2 of Aznagulov](https://arxiv.org/pdf/2609.14623), by which the infimum is attained for a fixed number of states. Pα can be generated by a finite irreducible machine, so it is stationary and ergodic, and it satisfies the assumption of finitely many letters and right-continuous paths with left limits. So if Vₘ is finite, it is attained and must be positive. The infimum over all m is 0 by Sections 3 and 4.
 
-α=√2−1 のときは ‖nα‖ℤ≥c/n が整数の平方差から従う。任意の大きな N に対し鳩の巣原理で 1≤n≤N、‖nα‖ℤ≤1/N を選べば n≥cN。N=⌊m/8⌋−17 として上の δ を使えば Vₘ≤C m⁻³ が従う。全角度で同じべきの下限があるとは言えない。非常に良い有理近似を持つ角度では対応する部分列でずっと小さくできる。
+For α=√2−1, ‖nα‖ℤ≥c/n follows from the difference of integer squares. For any large N, the pigeonhole principle gives 1≤n≤N with ‖nα‖ℤ≤1/N, and then n≥cN. Taking N=⌊m/8⌋−17 and the δ above gives Vₘ≤C m⁻³. We do not claim a lower bound with the same power for all angles. For angles with very good rational approximations, the dissipation can be made much smaller along the corresponding subsequence.
 
-## 計算の再現
+## Reproducing the calculation
 
-[実装](../vanishing_dissipation.py)は Python と NumPy で動く。リポジトリ直下で `python -B -X utf8 studies/hidden-dissipation/vanishing_dissipation.py` を実行する。生成行列と座標行列を別に作り、率の符号、流れの両方向性、定常性、色の一致、QJ=JB、時計変更と散逸の関係を確認する。α=√2−1 での二値機械の出力は次の通り。
+The [implementation](../vanishing_dissipation.py) runs on Python and NumPy. From the root of the repository, run `python -B -X utf8 studies/hidden-dissipation/vanishing_dissipation.py`. It builds the generator and the matrix of coordinates separately and checks the signs of the rates, that flows exist in both directions, stationarity, agreement of the colours, QJ=JB, and the relation between the change of clock and the dissipation. For the two-letter machines with α=√2−1 it prints the following.
 
-- n=29、368 状態で σ=0.000511992577。
-- n=70、696 状態で σ=0.0000363628865。
-- n=169、1,488 状態で σ=0.00000258389484。
+- n=29, 368 states: σ=0.000511992577.
+- n=70, 696 states: σ=0.0000363628865.
+- n=169, 1,488 states: σ=0.00000258389484.
 
-行和、定常性、生成作用素の関係の最大絶対残差は 2×10⁻¹⁴ 以下。数値実験の役割は実装と式のずれを検出すること。無理性、無限個の候補の排除、全時刻での厳密性の根拠は上の証明である。
+The largest absolute residual for row sums, stationarity and the relations of the generator is at most 2×10⁻¹⁴. The numerical experiment serves to detect discrepancies between the implementation and the formulas. Irrationality, the exclusion of infinitely many candidates and exactness at all times rest on the proof above.
 
-## 先行研究と判定
+## Prior work and assessment
 
-- [Aznagulov](https://arxiv.org/abs/2609.14623) は固定次元の達成、状態ごとの価格を入れた最適化、更新型の例での正の散逸下限を示し、第 6 節で非達成の存在を問う。本稿の差分は一つの法則を固定したまま有限状態での非達成を構成した点。
-- [Dobrynin と Stroujkova](https://arxiv.org/abs/2611.24898) は二値の相関した滞在時間から正の散逸下限を示す。[Petkov](https://hexagonmath.org/2611.00658v1) は反射した観測の完全正値性と平衡の動力学を区別し、有限の統計量で全ての平衡実現から分離される例を与える。ここでは連続状態の平衡実現があり、有限の平衡法則でも任意に近づける。例えば θ を有理回転で近似し、同じ手順で一周が閉じる等間隔格子を使えばよい。
-- [以前の二値回転族](../../rotation-states/proofs/rotation-memory.md)の回転と正の選別、平衡時の等長性を利用した。今回の鍵は、平衡時に等号を強制する六つの線形制約、全確率を保つ負の予測座標、二値にしても区分を強制する待機場所の組み合わせである。
+- [Aznagulov](https://arxiv.org/abs/2609.14623) shows attainment for fixed dimension, optimisation with a price per state, and a positive lower bound on dissipation for a renewal example, and asks in Section 6 whether nonattainment occurs. The difference here is a construction in which the infimum is not attained by finitely many states while one law stays fixed.
+- [Dobrynin and Stroujkova](https://arxiv.org/abs/2611.24898) derive a positive lower bound on dissipation from correlated dwell times of two letters. [Petkov](https://hexagonmath.org/2611.00658v1) distinguishes complete positivity of reflected observations from equilibrium dynamics and gives an example that finitely many statistics separate from all equilibrium realisations. Here there is an equilibrium realisation with continuous states, and even finite equilibrium laws come arbitrarily close. For example, approximate θ by a rational rotation and use the same procedure with an equally spaced grid that closes after one round.
+- The rotation, the selection by positivity and the isometry in equilibrium come from the [earlier family of two-letter rotations](../../rotation-states/proofs/rotation-memory.md). The key here is the combination of six linear constraints that force equality in equilibrium, negative predictive coordinates that preserve all probabilities, and waiting places that force the classes even with two letters.
 
-数値例の n³σ がほぼ一定であることから、全ての競合機械に対する最適な次数は推論できない。実際、[続稿](dissipation-scale.md)では同じ目標に対して Θ(m⁻⁶) が最適となることを示す。
+That n³σ is nearly constant in the numerical examples does not show that this order is optimal against all competing machines. In fact, the [next note](dissipation-scale.md) shows that Θ(m⁻⁶) is optimal for the same target.
 
-[匿名の未査読稿](https://zenodo.org/records/23721621)（2026-10-28）は、進入頻度、平均滞在時間、開始時の密度だけを固定した最小化で、有限の機械が下限に届かないことを示している。非達成という現象自体は本稿が最初ではない。本稿は経路法則の全体を固定する点が異なる。
+An [anonymous unrefereed preprint](https://zenodo.org/records/23721621) (2026-10-28) shows that finite machines do not reach the infimum in a minimisation that fixes only the entry rate, the mean dwell time and the density at the start. Nonattainment as such therefore does not appear here for the first time. The difference is that this note fixes the entire path law.

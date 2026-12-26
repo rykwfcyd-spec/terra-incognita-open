@@ -1,235 +1,235 @@
-# 同じ二値の経路を再現する機械の最小散逸は、状態数の六乗に反比例しうる
+# The least dissipation of machines that reproduce the same two-letter path can fall as the sixth power of the number of states
 
-2026-12-24 UTC。[前稿の二値法則 Pα](vanishing-dissipation.md)を一切変えずに、有限状態での散逸と状態数の交換条件を求める。観測は定常で、全時刻の経路法則の完全一致を要求する。σ は単位時間当たりのエントロピー生成、Vₘ は高々 m 状態での σ の下限。以下で定数は固定した目標に依存してよい。競合機械の率、状態の質量、結線には依存しない。
+2026-12-24 UTC. Without changing the [two-letter law Pα of the previous note](vanishing-dissipation.md) in any way, we determine the trade-off between dissipation and the number of states for finite machines. Observations are stationary, and the path law must agree exactly at all times. σ is the entropy production per unit time, and Vₘ is the infimum of σ over at most m states. The constants below may depend on the fixed target. They do not depend on the rates, the masses of states or the wiring of the competing machines.
 
-## 結論
+## Result
 
-無理数 α に対し、σ≤s の有限機械に必要な最小状態数を Nα(s) とすると、s↓0 で
+For an irrational number α, let Nα(s) be the least number of states of a finite machine with σ≤s. As s↓0,
 
     Nα(s) = Θ(Aα(√s)),    Aα(t) = min{n≥3 : ‖nα‖ℤ ≤ t n²}.
 
-‖x‖ℤ は最寄りの整数までの距離。特に α=√2−1、一般には全ての正整数 n で ‖nα‖ℤ≥b/n となる b>0 がある場合、
+‖x‖ℤ is the distance to the nearest integer. For α=√2−1 in particular, and in general whenever there is a b>0 with ‖nα‖ℤ≥b/n for all positive integers n,
 
     Vₘ = Θ(m⁻⁶),      Nα(s) = Θ(s^(−1/6)).
 
-一状態ごとに κ を課すと、κ↓0 で最小の総費用 infₘ(Vₘ+κm) は Θ(κ^(6/7))、最適な状態数は Θ(κ^(−1/7)) になる。この次数は [Aznagulov の第 6 節](https://arxiv.org/pdf/2609.14623)が一般形で論じた価格の効果を、具体的な経路法則で決める。
+With a price κ per state, as κ↓0 the least total cost infₘ(Vₘ+κm) is Θ(κ^(6/7)), and the optimal number of states is Θ(κ^(−1/7)). These orders determine, for a concrete path law, the effect of a price that [Section 6 of Aznagulov](https://arxiv.org/pdf/2609.14623) discusses in general form.
 
-前稿では回転を格子に載せるのに必要な余裕 δ に比例する質量の補助状態を足した。そこに流れる確率の比が 1 に近づかず、費用は O(δ) だった。今回は正の一定質量を持つ状態の間に、観測のどの長さにも現れないずれを作り、費用を O(δ²) に下げる。下限では逆に、小さな散逸しかない機械から観測者に見えない回転を復元する。
+The previous note added auxiliary states whose mass was proportional to the slack δ needed to put the rotation on a grid. The ratio of the probability flows through them did not approach 1, and the cost was O(δ). Here we create, between states of constant positive mass, an imbalance that appears in no observation of any length, and so lower the cost to O(δ²). For the lower bound we go the other way and recover the rotation that the observer cannot see from a machine that dissipates little.
 
-## 1　上限を与える有限機械
+## 1. Finite machines that give the upper bound
 
-前稿第 1、4 節の四つの中心、各 12 枚の葉、二色にする待機場所、全ての時計を使う。変えるのは中心内部と中心間の移動である。c=1/3、n≥21、δ=8‖nα‖ℤ/n² とする。
+Use the four centres, the 12 leaves of each, the waiting places for two colours and all the clocks of Sections 1 and 4 of the previous note. Only the inside of the centres and the moves between centres change. Let c=1/3, n≥21 and δ=8‖nα‖ℤ/n².
 
-各中心に次の状態を置く。質量はその中心の中で正規化した値である。p はその種類の標準基底。
+Give each centre the following states. The masses are normalised within the centre. p is the standard basis vector of the type.
 
-- 種類 1 のうち符号 + は等間隔の n 位相を持ち、z=√2 exp(ix)。合計質量 1/6 を等分。
-- 種類 1 の符号 − は一点で z=0、質量 1/6。
-- 種類 2 は符号 ± の二点でともに z=0、それぞれ質量 1/6。
-- 種類 3 は一点で z=0、質量 1/3。
+- Sign + of type 1 has n equally spaced phases and z=√2 exp(ix). They share the total mass 1/6 equally.
+- Sign − of type 1 is one point with z=0 and mass 1/6.
+- Type 2 consists of two points with signs ±, both with z=0 and mass 1/6 each.
+- Type 3 is one point with z=0 and mass 1/3.
 
-この分布を ν とする。p,z の一次、二次モーメントは目標の μ と同一。中心の種類 j の指示関数を pⱼ と書き、j=1,2 では種類 j の中の符号を Dⱼ とする。他種類では Dⱼ=0。次の関数を追加する。
+Call this distribution ν. The first and second moments of p,z are the same as for μ in the target. Write pⱼ for the indicator function of type j at the centre, and for j=1,2 let Dⱼ be the sign within type j. On other types Dⱼ=0. Add the function
 
     A = D₁+2D₂.
 
-A は ν の下で定数、p,z の全成分に直交する。葉への率 b/16 は前稿のままで、|z|=√2 のところでも非負。葉からは ν に対する密度 3b/4 で戻る。よって葉との詳細釣り合い、目標の帰りの平均が保たれ、帰りの A の平均は 0 である。
+Under ν, A is orthogonal to the constants and to all components of p,z. The rates b/16 to the leaves stay as in the previous note; they are non-negative also where |z|=√2. From a leaf, return with density 3b/4 relative to ν. This preserves detailed balance with the leaves and the target means on return, and the mean of A on return is 0.
 
-### 中心間の移動
+### Moves between centres
 
-各隣へ率 1。移動の行確率行列 T について、到着種類の確率 tⱼ と、到着符号の平均 sⱼ を出発状態の関数として次で定める。
+Move to each neighbour at rate 1. For the row-stochastic matrix T of a move, define the probability tⱼ of the type on arrival and the mean sⱼ of the sign on arrival as functions of the starting state:
 
     t₁ = c+δA,    t₂ = c−δA,    t₃ = c,
     s₁ = c(D₁−D₂/2)+δ(p₁−p₂),    s₂ = −s₁/2.
 
-種類 j の符号 ± への確率は (tⱼ±sⱼ)/2。種類 1 から 1 へは同じ符号に限られ、それ以外の種類・符号の組は全て許される。実際、出発が 2 のとき |s₁|≤c/2+δ、t₁≥c−2δ。全出発点で |s₂|≤(c+δ)/2、t₂≥c−2δ。δ<1/100 だから許される組の確率には正の一様下限がある。
+The probability of sign ± of type j is (tⱼ±sⱼ)/2. From type 1 to type 1 only equal signs are possible; all other combinations of type and sign are allowed. Indeed, when the move starts from type 2, |s₁|≤c/2+δ and t₁≥c−2δ. From every start |s₂|≤(c+δ)/2 and t₂≥c−2δ. Since δ<1/100, the probabilities of the allowed combinations have a uniform positive lower bound.
 
-1 の + から 1 の + へは、[前稿第 3 節の正多角形](vanishing-dissipation.md)の巡回行列を使い、複素位相の平均を exp(iθᵢⱼ)/(1+3δ) 倍する。逆は転置。他から 1 の + に来るときは一様な位相にする。ν の下で tⱼ の平均は c、sⱼ の平均は 0 であり、位相の一様性も保たれる。従って各 T は ν を保つ。
+From + of type 1 to + of type 1, use the circulant matrix of the [regular polygon in Section 3 of the previous note](vanishing-dissipation.md), which multiplies the mean of the complex phase by exp(iθᵢⱼ)/(1+3δ). Use the transpose in reverse. On arrival at + of type 1 from anywhere else, take a uniform phase. Under ν the mean of tⱼ is c and that of sⱼ is 0, and uniformity of the phase is preserved. So each T preserves ν.
 
-### なぜ全ての時刻で同じ記録になるか
+### Why the record is the same at all times
 
-隣の中心から出発中心に関数を引き戻すと
+Pulling functions back from a neighbouring centre to the starting centre gives
 
     T p₁=c+δA,    T p₂=c−δA,    T p₃=c,
     T z=c exp(iθᵢⱼ) z,    T A=0.
 
-最後の等式は s₁+2s₂=0 そのもの。複素平均の等式は (c+δ)/(1+3δ)=c による。
+The last equation is just s₁+2s₂=0. The equation for the complex mean follows from (c+δ)/(1+3δ)=c.
 
-中心ごとの A が張る空間は記号射影と生成行列で不変である。実際、別の中心や葉への引き戻しはゼロで、中心自体での対角部は −3 倍。従ってこの空間で割った商で、生成行列と全ての記号射影は前稿の目標と同じ作用をする。定常平均は A を消す。定数から始め、どれだけ多くの発展と射影を掛けても観測確率は変わらない。待機場所を付けた後は A とその待機場所のコピーで割れば全く同様。
+The space spanned by the functions A of the centres is invariant under the letter projections and the generator. Pulled back to another centre or to a leaf, A gives zero, and the diagonal part at the centre itself multiplies it by −3. On the quotient by this space, the generator and all letter projections therefore act as for the target of the previous note. The stationary mean annihilates A. Starting from the constants, observation probabilities do not change however many evolutions and projections are applied. After the waiting places are attached, divide by A and its copy on the waiting places; the argument is the same.
 
-1 の + 同士の個々の辺、1 の − 同士の辺、葉との辺は釣り合う。他の辺では δ=0 で種類・符号間の流れが対称である。例えば 1 の符号 r から 2 の符号 t へとその逆は、どちらも移動確率が c(1−rt/2)/2。δ による両向きの比は 1+O(δ) であり、位相の等分係数は消える。総流量が有界だから σ=O(δ²)。待機場所への移動は釣り合い、時計変更の効果は前稿の定数 1/Z 倍だけである。状態数は 8(n+16)。既約性は種類 3 を経由できることから従う。
+The individual edges between + states of type 1, the edges between − states of type 1, and the edges to the leaves are balanced. On the other edges, the flows between types and signs are symmetric at δ=0. For example, the move from sign r of type 1 to sign t of type 2 and its reverse both have probability c(1−rt/2)/2. The ratio of the two directions is 1+O(δ) because of δ, and the factor for the equal division into phases cancels. The total flow is bounded, so σ=O(δ²). The moves to the waiting places are balanced, and the change of clock only contributes the constant factor 1/Z of the previous note. The number of states is 8(n+16). Irreducibility follows because type 3 can always be used on the way.
 
-n=Aα(√s) のとき δ≤8√s。n を固定した十分大きな整数 k 倍にすると ‖knα‖ℤ≤k‖nα‖ℤ なので δ を少なくとも 1/k 倍まで下げられる。これで σ≤s と上限が得られる。
+For n=Aα(√s) we have δ≤8√s. Replacing n by kn for a sufficiently large fixed integer k reduces δ at least by the factor 1/k, because ‖knα‖ℤ≤k‖nα‖ℤ. This gives σ≤s and the upper bound.
 
-## 2　下限の準備。隠れた動きの対称化
+## 2. Preparing the lower bound: symmetrising the hidden motion
 
-Pα に厳密に一致し σ≤s である有限機械を任意に取る。π は隠れた定常質量。質量 0 は除く。以下 η=√s と書く。目標の二値の計算空間は前稿の V⊕V で、連続状態の定常内積を使う。候補の関数は ℓᵖ(π) で測り、誤差を Oₚ(η) と書く。
+Take any finite machine that agrees with Pα exactly and has σ≤s. π is the hidden stationary mass. Remove states of mass 0. From here on write η=√s. The space for computations with the two-letter target is V⊕V of the previous note, with the stationary inner product of the continuous states. Functions on the candidate are measured in ℓᵖ(π), and Oₚ(η) denotes errors in that norm.
 
-候補の定常逆生成行列を Q† とし、対角は Q と同じ、非対角は
+Let Q† be the stationary reversed generator of the candidate. Use the matrix G whose diagonal is that of Q and whose off-diagonal entries are
 
-    Gₓᵧ = √(Qₓᵧ Q†ₓᵧ)
+    Gₓᵧ = √(Qₓᵧ Q†ₓᵧ).
 
-とした行列 G を使う。自己随伴で行和が非正であり、殺されることのある連鎖を表す。観測が同色の部分を L、異色の部分を F と分け、G=L+F とする。目標の平衡系についてはそのままの生成作用素を使い、対応する量に添字 0 を付ける。
+It is self-adjoint with non-positive row sums and represents a chain that may be killed. Split it as G=L+F, with L the part between equal observed colours and F the part between different ones. For the equilibrium system of the target, use the generator as it is, and mark the corresponding quantities with the index 0.
 
-長さ t の定常経路で、G の重みは正逆の隠れ経路重みの幾何平均である。正逆で退出率は同じで、跳躍ごとに上の平方根を掛ければよい。観測が時間対称なので、Cauchy–Schwarz よりどの観測事象でも G の質量は目標以下。全経路での差は高々 st/2 である。実際、正逆の対数尤度比の期待値は tσ、幾何平均の総質量は Jensen の不等式から exp(−tσ/2) 以上である。この議論により、隠れた跳躍率を固定しないで誤差を評価できる。
+On stationary paths of length t, the weight of G is the geometric mean of the forward and backward weights of the hidden path: the exit rates agree in both directions, and each jump contributes the square root above. The observations are time-symmetric, so by the Cauchy–Schwarz inequality the mass of G on any observed event is at most that of the target. Over all paths the difference is at most st/2. Indeed, the expected log-likelihood ratio of the two directions is tσ, and by Jensen's inequality the total mass of the geometric mean is at least exp(−tσ/2). This argument allows errors to be estimated without fixing the hidden jump rates.
 
-色射影と固定時間の発展からなる語を定数に掛け、目標の空間の基底を選ぶ。定数自身も入れる。対応する語を G で評価して線形に延長する写像を J とする。前稿の証明からそのような基底が存在する。この節以後の J は上限の機械の座標写像とは別に、任意の候補について作る。固定ベクトル v,w について
+Apply words made of colour projections and evolutions over fixed times to the constant, and choose a basis of the target space among the results. Include the constant itself. Let J be the linear extension of the map that evaluates the corresponding words with G. The proof in the previous note shows that such a basis exists. From this section on, J is constructed for an arbitrary candidate and is different from the coordinate map of the machines in the upper bound. For fixed vectors v,w,
 
     J1=1,    ‖Jv‖∞≤Cᵥ,    ⟨Jv,Jw⟩π=⟨v,w⟩₀+O(s).            (1)
 
-基底語を連結した内積と観測事象の誤差から従う。定数 Cᵥ は候補に依存しない。
+This follows from the inner products of joined basis words and the error for observed events. The constant Cᵥ does not depend on the candidate.
 
-### 率そのものを近似しなくてよい作用素
+### Operators that do not require approximating the rates themselves
 
-a>0 に対し
+For a>0 use
 
-    Rₐ=(aI−L)⁻¹,    Tₐ=Rₐ F Rₐ,    U=exp(I+L)
+    Rₐ=(aI−L)⁻¹,    Tₐ=Rₐ F Rₐ,    U=exp(I+L).
 
-を使う。exp(tL) は色の変化がない区間に対応する。Rₐ はそれを exp(−at) で積分したもの。Tₐ は色の変化がちょうど一回の区間を同じ重みで積分したもの。実際、変化の前後の時間を別々に積分すれば上式を得る。これらは非負で自己随伴。Rₐ,Tₐ の各行和は 1/a 以下。従って ℓ¹,ℓ²,ℓ∞ で一様に有界。固定 t の exp(tL) と U も同じく有界である。
+exp(tL) corresponds to intervals without a change of colour. Rₐ is its integral against exp(−at). Tₐ is the integral, with the same weights, over intervals with exactly one change of colour, as one sees by integrating separately over the times before and after the change. These operators are non-negative and self-adjoint. The row sums of Rₐ,Tₐ are at most 1/a. They are therefore uniformly bounded on ℓ¹,ℓ²,ℓ∞. For fixed t, exp(tL) and U are bounded in the same way.
 
-これらの固定個の積 W と目標側の対応物 W₀ について
+For a product W of a fixed number of these operators and its counterpart W₀ for the target,
 
     WJv = J W₀v + O₂(η).                                    (2)
 
-差の二乗ノルムを展開すると、全て固定語と上記の区間条件の連結の内積となる。目標での値は差し引き 0、各項での誤差は O(s)。積分する時間は指数重みを持ち、連結した区間長の一次モーメントまで有限だからである。
+Expand the squared norm of the difference. Every term is an inner product of joined fixed words and the interval conditions above. Their values for the target add up to 0, and each term has error O(s). The integrated times carry exponential weights, and the first moments of the joined interval lengths are finite.
 
-a=0 での R₀,T₀ についても (2) は成立する。この段落では添字 0 は積分パラメータを表す。実際、候補の ⟨1,exp(tL)1⟩π は目標での無変化確率以下であり、後者は exp(−t) 以下。自己随伴 L の最大固有値は −1 以下である。非負な exp(tL) の最大固有空間には非負かつ非零のベクトルが取れ、定数と直交しないからである。従って ‖R₀‖₂≤1。恒等式
+(2) also holds for R₀,T₀ at a=0. In this paragraph the index 0 denotes the integration parameter. For the candidate, ⟨1,exp(tL)1⟩π is at most the probability of no change for the target, which is at most exp(−t). The largest eigenvalue of the self-adjoint L is therefore at most −1, because the top eigenspace of the non-negative exp(tL) contains a non-zero non-negative vector, which is not orthogonal to the constants. Hence ‖R₀‖₂≤1. Use the identities
 
-    R₀=Rₐ(I−aRₐ)⁻¹,    T₀=(I+aR₀) Tₐ (I+aR₀)
+    R₀=Rₐ(I−aRₐ)⁻¹,    T₀=(I+aR₀) Tₐ (I+aR₀).
 
-を使う。逆行列は両系とも ℓ² ノルム 1+a 以下なので、逆行列の差の公式を J の両側に使えば (2) が従う。a=0 での ℓ¹,ℓ∞ ノルムは必要としない。
+In both systems the inverse matrix has ℓ² norm at most 1+a, so applying the formula for a difference of inverses on both sides of J gives (2). ℓ¹ and ℓ∞ norms at a=0 are not needed.
 
-## 3　観測されない区分を小さな誤差で取り出す
+## 3. Extracting the unobserved classes with small error
 
-目標の元の記号 v と、その待機場所の指示関数をそれぞれ oᵥ,hᵥ とする。o=Σoᵥ、h=Σhᵥ。目標で U は待機場所上が 1、元の記号 v 上が βᵥ=exp(1−dᵥ)<1 の倍率である。候補の J は正値性を保つと仮定できない。ここでの目標は、Joᵥ,Jhᵥ を実際の集合の指示関数に ℓ¹ 誤差 O(η) で置き換えること。
+Let oᵥ,hᵥ be the indicator functions, for the target, of the original letter v and of its waiting places. Put o=Σoᵥ, h=Σhᵥ. For the target, U multiplies by 1 on the waiting places and by βᵥ=exp(1−dᵥ)<1 on the original letter v. We may not assume that J preserves positivity for the candidate. The aim of this section is to replace Joᵥ,Jhᵥ by indicator functions of actual sets with ℓ¹ error O(η).
 
-### 待機場所全体
+### All waiting places together
 
-f=Jh とし、負の部分を ξ=max(−f,0) とする。(2) で Uf=f+O₂(η)。U が非負なので Uξ≥ξ−|Uf−f| が成分ごとに成立する。固定した整数 k まで反復して定数と内積を取り、自己随伴性を使うと
+Let f=Jh and let ξ=max(−f,0) be its negative part. By (2), Uf=f+O₂(η). U is non-negative, so Uξ≥ξ−|Uf−f| holds componentwise. Iterate up to a fixed integer k, take the inner product with the constant and use self-adjointness:
 
     ⟨ξ,Uᵏ1⟩π ≥ ‖ξ‖₁ − Cₖη.
     Uᵏ1 = f + Σ βᵥᵏ Joᵥ + O₂(η).
 
-(1) の一様上界により、和の部分の無限大ノルムが 1/2 以下になる固定 k がある。ξf≤0 なので ‖ξ‖₁=O(η)。ここでは ξ の二乗平均が同じ次数で小さくなることを要求しない。
+By the uniform bound in (1), there is a fixed k for which the supremum norm of the sum is at most 1/2. Since ξf≤0, ‖ξ‖₁=O(η). We do not require the mean square of ξ to be small to the same order.
 
-積分パラメータ 0 の T₀ は目標で h を o/2 に写す。待機場所へ跳ぶ率 dᵥ/2 が二つの積分で dᵥ と 1 で割られるからである。T₀ は非負であり、(2) で T₀1 は一様有界な関数と O₂(η) の和になる。従って
+T₀, with integration parameter 0, maps h to o/2 for the target, because the rate dᵥ/2 of jumps to the waiting place is divided by dᵥ and by 1 in the two integrals. T₀ is non-negative, and by (2) T₀1 is the sum of a uniformly bounded function and O₂(η). Therefore
 
     ‖T₀ξ‖₁=⟨T₀1,ξ⟩π ≤ C‖ξ‖₁+Cη‖ξ‖₂=O(η).
 
-(2) より Jo=2T₀f+O₂(η) なので Jo の負の部分も ℓ¹ で O(η)。Jo+Jh=1、⟨Jo,Jh⟩π=O(s) で両者が一様有界だから、S={Jh≥1/2}、O=その補集合とすると
+By (2), Jo=2T₀f+O₂(η), so the negative part of Jo is also O(η) in ℓ¹. We have Jo+Jh=1 and ⟨Jo,Jh⟩π=O(s), and both are uniformly bounded. With S={Jh≥1/2} and O its complement,
 
     Jh=1_S+O₁(η),     Jo=1_O+O₁(η).                         (3)
 
-実際、区間 [0,1] の外での距離は負の部分の和で抑えられ、区間内では近い方の端点までの距離が 2f(1−f) 以下になる。
+Indeed, outside the interval [0,1] the distance is bounded by the sum of the negative parts, and inside it the distance to the nearer end is at most 2f(1−f).
 
-### 各区分の関数を正しい側に置く
+### Putting the functions of each class on the right side
 
-目標で待機場所だけに支えがある任意の固定関数 y を取る。b=|Jy| とすれば (2) から Ub≥b−|UJy−Jy|。元の記号側で b の質量が小さいことを次で示す。
+Take any fixed function y supported on the waiting places for the target. For b=|Jy|, (2) gives Ub≥b−|UJy−Jy|. We show that b has little mass on the side of the original letters.
 
     lₖ=⟨b,Uᵏ1_O⟩π ≥ 0,      lₖ₊₁≥lₖ−Cₖη.
     lₖ=Σᵥ βᵥᵏ cᵥ+Oₖ(η),    cᵥ=⟨b,Joᵥ⟩π.
 
-一行目は自己随伴性、二行目は (2),(3) と固定 k での ℓ¹ 有界性を使う。ここで各固定 k に対して上の式が成り立てば、全ての cᵥ は O(η) である。そうでなければ係数ベクトルのノルムが η の無限倍になる列を取り、そのノルムで割り単位球上で極限を取る。極限の指数和は全ての k で非負かつ非減少だが、各 βᵥ<1 だから 0 に収束する。従って恒等的に 0。各 βᵥ は相異なるので最初の 52 本の Vandermonde 行列が可逆であり、極限が単位ベクトルであることに矛盾する。特に l₀=O(η)。よって
+The first line uses self-adjointness; the second uses (2), (3) and boundedness on ℓ¹ for fixed k. If these relations hold for each fixed k, all cᵥ are O(η). Otherwise take a sequence along which the norm of the vector of coefficients becomes an infinite multiple of η, divide by that norm and pass to a limit on the unit sphere. The limiting sum of exponentials is non-negative and non-decreasing for all k, but it converges to 0 because every βᵥ<1. So it is identically 0. The βᵥ are distinct, so the Vandermonde matrix of the first 52 equations is invertible, which contradicts that the limit is a unit vector. In particular l₀=O(η). Hence
 
     ‖1_O Jy‖₁=O(η).                                          (4)
 
-以下 a=100 とし T=Tₐ と書く。目標で T は各待機場所から対応する元の状態へ、関数を非零の一定倍率で引き戻す。従って元の状態だけに支えがある任意の固定関数 x は、ある待機場所の関数 y から作れる。T の非負性、(2),(3) により
+From here on take a=100 and write T=Tₐ. For the target, T pulls functions back from each waiting place to the corresponding original state with a fixed non-zero factor. So any fixed function x supported on the original states can be made from some function y on the waiting places. Since T is non-negative, (2) and (3) give
 
     ‖1_S Jx‖₁ ≤ ⟨T1_S,|Jy|⟩π + O(η)
               = Σᵥ wᵥ cᵥ + O(η) = O(η).                     (5)
 
-wᵥ=dᵥ/[2(a+dᵥ)(a+1)] は目標の T が hᵥ を oᵥ に移す倍率。ここで T は ℓ¹ で有界。これで (4),(5) が得られた。
+wᵥ=dᵥ/[2(a+dᵥ)(a+1)] is the factor with which T maps hᵥ to oᵥ for the target. Here T is bounded on ℓ¹. This establishes (4) and (5).
 
-### 52 個を個別に分ける
+### Separating the 52 classes
 
-1_S を掛ける作用を P_S と書き、正の t について
+Write P_S for multiplication by 1_S. For positive t use
 
-    W(t)=P_S T exp(tL) T P_S
+    W(t)=P_S T exp(tL) T P_S.
 
-を使う。これは非負、自己随伴で、ℓ¹,ℓ∞ のノルムが一様有界である。(4),(5) は P_S が J の像で目標の待機場所射影を ℓ¹ 誤差 O(η) で代行できるという意味。従って (2) と望遠和で、W(t) と任意の固定回数のべきも同じ精度で目標から移せる。
+It is non-negative and self-adjoint, with uniformly bounded ℓ¹ and ℓ∞ norms. (4) and (5) say that on the image of J, P_S can stand in for the target's projection onto the waiting places with ℓ¹ error O(η). By (2) and a telescoping sum, W(t) and any fixed number of its powers can therefore be transferred from the target with the same accuracy.
 
-目標では元の状態は消え、各待機場所での倍率は
+For the target the original states drop out, and the factor on each waiting place is
 
     bᵥ(t) = dᵥ exp(−dᵥ t) / [2(a+1)²(a+dᵥ)²].
 
-u を選び t=1/dᵤ−2/(a+dᵤ)>0 とすると、u が一意に最大となる。d が 2 から 53 の範囲で log d−2 log(a+d) の二階微分は負である。W(t) を bᵤ(t) で割ったものを M とすれば
+Choose u and put t=1/dᵤ−2/(a+dᵤ)>0. Then u is the unique maximum, because the second derivative of log d−2 log(a+d) is negative for d from 2 to 53. With M the operator W(t) divided by bᵤ(t),
 
     M Jhᵤ=Jhᵤ+O₁(η),
-    Mᵏ1=Jhᵤ+Σ_{v≠u}(bᵥ/bᵤ)ᵏ Jhᵥ+O₁(η)     (固定 k≥1).
+    Mᵏ1=Jhᵤ+Σ_{v≠u}(bᵥ/bᵤ)ᵏ Jhᵥ+O₁(η)     (fixed k≥1).
 
-待機場所全体のときと同じく、ξ=(Jhᵤ)⁻ とすれば Mξ≥ξ−|MJhᵤ−Jhᵤ|。固定 k で他の項の和の無限大ノルムを 1/2 以下にして ⟨ξ,Mᵏ1⟩π を両側から評価すれば ‖ξ‖₁=O(η)。T の作用を一度使えば Joᵤ の負の部分も同じく O₁(η)。
+As for all waiting places together, ξ=(Jhᵤ)⁻ satisfies Mξ≥ξ−|MJhᵤ−Jhᵤ|. Choose a fixed k for which the supremum norm of the sum of the other terms is at most 1/2, and estimate ⟨ξ,Mᵏ1⟩π from both sides. This gives ‖ξ‖₁=O(η). One application of T shows that the negative part of Joᵤ is O₁(η) as well.
 
-こうして得た全ての関数 Joᵥ,Jhᵥ は和が 1 で、異なる二つの内積は O(s)。一様有界で負の部分の ℓ¹ ノルムが O(η) だから、正の部分同士の積の積分は O(η)。各状態で最も大きい成分は少なくとも 1/104 なので、その成分に割り当てると他の正の成分の積分の合計は O(η)。従って真の分割に ℓ¹ 誤差 O(η) で置き換えられる。元の記号 v の集合を Cᵥ と記す。
+The functions Joᵥ,Jhᵥ obtained in this way add up to 1, and the inner product of two different ones is O(s). They are uniformly bounded and their negative parts have ℓ¹ norm O(η), so the integrals of products of positive parts are O(η). In each state the largest component is at least 1/104. Assign the state to that component; the integrals of the other positive components then add up to O(η). So the functions can be replaced by an actual partition with ℓ¹ error O(η). Write Cᵥ for the set of the original letter v.
 
-## 4　三種類の復元
+## 4. Recovering the three types
 
-元の中心 i の 12 個の関数 b を、中心以外では 0 に延長して考える。対応する元の葉の指示関数に目標の T を作用させ、元の状態側に制限すると b の正の一定倍になる。従って (2),(4),(5) と前節の非負性から Jb の負の部分は O₁(η)。他の全区分の指示関数との内積は、(1) と区分の置き換えから O(η)。よって Jb は Cᵢ の外で O₁(η) である。線形結合で作る p,z の像も Cᵢ の外で同じ評価を持つ。
+Consider the 12 functions b of an original centre i, extended by 0 outside the centre. Applying the target's T to the indicator function of the corresponding original leaf and restricting to the original states gives a positive constant multiple of b. By (2), (4), (5) and the non-negativity in the previous section, the negative part of Jb is O₁(η). By (1) and the replacement of the classes, its inner product with the indicator functions of all other classes is O(η). So Jb is O₁(η) outside Cᵢ. The images of p,z, which are linear combinations, satisfy the same estimate outside Cᵢ.
 
-Cᵢ 上で Pⱼ=Jpⱼ、Z=Jz と置く。誤差
+On Cᵢ put Pⱼ=Jpⱼ, Z=Jz. The error
 
     r = |ΣPⱼ−1| + Σ_{g,s} (g·P+(s/2) Re(conj(u(g)) Z))⁻
 
-は ℓ¹ で O(η)。P′=(P+r𝟙)/(ΣPⱼ+3r) は分母が 1 以上で、和が 1、g·P′≥0、‖P−P′‖≤Cr である。前稿 (1) の定量版として
+is O(η) in ℓ¹. P′=(P+r𝟙)/(ΣPⱼ+3r) has a denominator of at least 1, sum 1, g·P′≥0 and ‖P−P′‖≤Cr. The quantitative version of (1) in the previous note is
 
     1−‖P′‖² ≥ (1/6) minⱼ ‖P′−eⱼ‖₁.                         (6)
 
-非負の場合には二乗和が最大成分以下。負の成分が −l なら他の二つを v≤w として v≥3l、w≥(1+l)/2。左辺は 2(vw−l(1+l))≥v/3 で、右辺は v/3 である。
+If P′ is non-negative, the sum of squares is at most the largest component. If there is a negative component −l, let the other two be v≤w; then v≥3l and w≥(1+l)/2. The left side is 2(vw−l(1+l))≥v/3, and the right side is v/3.
 
-(1) から Cᵢ 上での ΣPⱼ² の積分は π(Cᵢ)+O(η)。実際、目標で二乗和は oᵢ であり、区分の外での誤差は一様有界性と ℓ¹ 評価を使えばよい。P′ に替えても同じなので、(6) から最も近い頂点へ丸める ℓ¹ 誤差は O(η)。種類 1 に割り当てた集合を Dᵢ と書けば
+By (1), the integral of ΣPⱼ² over Cᵢ is π(Cᵢ)+O(η). Indeed the sum of squares is oᵢ for the target, and the error outside the class is controlled by uniform boundedness and the ℓ¹ estimate. The same holds with P′, so by (6) the ℓ¹ error of rounding to the nearest vertex is O(η). Let Dᵢ be the set assigned to type 1. Then
 
     Jp₁=1_{Dᵢ}+O₁(η),     Jz=1_{Dᵢ} Z+O₁(η).                (7)
 
-二つ目は他種類で、該当成分がゼロの二つの g それぞれの両符号を使えば |Re Z| と |Im Z| の両方を r と丸め誤差の定数倍で抑えられるためである。Dᵢ の質量は正の定数以上。Dᵢ に条件付けた分布を νᵢ とすれば、‖Z‖∞≤C、E_{νᵢ}|Z|²=1+O(η)。
+For the second relation, on the other types use both signs of each of the two g whose corresponding component is zero; they bound |Re Z| and |Im Z| by a constant multiple of r and the rounding error. The mass of Dᵢ is at least a positive constant. With νᵢ the distribution conditioned on Dᵢ, ‖Z‖∞≤C and E_{νᵢ}|Z|²=1+O(η).
 
-## 5　回転から状態数へ
+## 5. From the rotation to the number of states
 
-i,j を正方形の順に隣り合う中心とし、Zᵢ を Dᵢ における第 4 節の Z とする。T の Dᵢ 行 Dⱼ 列を Tᵢⱼ とする。前稿の時計変更の倍率 aᵢ を使い
+Let i,j be neighbouring centres in the order of the square, and let Zᵢ be the Z of Section 4 on Dᵢ. Let Tᵢⱼ be the block of T with rows Dᵢ and columns Dⱼ. With the clock factors aᵢ of the previous note, put
 
-    bᵢⱼ = aᵢ / [3(a+dᵢ)(a+dⱼ)]
+    bᵢⱼ = aᵢ / [3(a+dᵢ)(a+dⱼ)].
 
-と置く。目標の T が一度の異色移動の前後で滞在時間を積分した作用であることから、(2),(7) により Dᵢ 上で
+For the target, T integrates over the dwell times before and after a single change of colour. So by (2) and (7), on Dᵢ,
 
     Tᵢⱼ 1 = bᵢⱼ + O₁(η),
     Tᵢⱼ Zⱼ = bᵢⱼ exp(iθᵢⱼ) Zᵢ + O₁(η).
 
-逆向きも同様。候補の T は π に関して対称なので π(Dᵢ)bᵢⱼ=π(Dⱼ)bⱼᵢ+O(η)。従って非負行列
+The same holds in the reverse direction. The candidate's T is symmetric with respect to π, so π(Dᵢ)bᵢⱼ=π(Dⱼ)bⱼᵢ+O(η). The row and column sums of the non-negative matrix
 
     Γ(x,y) = νᵢ(x) Tᵢⱼ(x,y) / bᵢⱼ
 
-の行和と列和は νᵢ,νⱼ にそれぞれ ℓ¹ 誤差 O(η) で一致する。超過した行を比例縮小し、次に超過した列を比例縮小する。不足した両周辺の積を共通の不足総量で割って足す。既に一致するときは何もしない。動かす質量は O(η) で、正確な結合となる。Z が有界なので、行を νᵢ(x) で割って得た行確率行列 Pᵢⱼ はなお
+therefore agree with νᵢ,νⱼ, respectively, up to an ℓ¹ error O(η). Scale down the rows that are too large, then the columns that are too large. Add the product of the two missing marginals divided by the common missing total. If they already agree, do nothing. The mass moved is O(η), and the result is an exact coupling. Z is bounded, so the row-stochastic matrix Pᵢⱼ obtained by dividing the rows by νᵢ(x) still satisfies
 
     ‖Pᵢⱼ Zⱼ − exp(iθᵢⱼ) Zᵢ‖₁,νᵢ ≤ Cη.
 
-四つを掛けた P は ν₀ を定常分布に持つ。f=Z₀ とし、条件付き平均の ℓ¹ 収縮性と望遠和を使うと、任意の整数 q≥1 で
+The product P of the four has the stationary distribution ν₀. Let f=Z₀. Contraction of conditional means in ℓ¹ and a telescoping sum give, for any integer q≥1,
 
     |⟨f,Pᑫ f⟩ν₀ / ‖f‖²₂,ν₀ − exp(iqθ)| ≤ C q η.             (8)
 
-### 有理近似の制約
+### The constraint from rational approximation
 
-全体の状態数が m なら、(8) の内積比 w は
+If the total number of states is m, the ratio w of inner products in (8) satisfies
 
-    |Im w| tan(π/m) ≤ 1−Re w
+    |Im w| tan(π/m) ≤ 1−Re w.
 
-を満たす。これは [閉路流の角度制約](../../fourteen-causes/proofs/unbounded-memory.md)。定常流 ν₀(x)Pᑫ(x,y) を長さ m 以下の単純な有向閉路に分ける。各閉路の関数をフーリエ展開すれば、一歩の内積は長さに対応する単位根の非負結合であり、同じ係数の和が二乗ノルムになる。全閉路を合わせて上式が従う。m≥3 は目標の階数から明らか。
+This is the [constraint on angles for flows along cycles](../../fourteen-causes/proofs/unbounded-memory.md). Split the stationary flow ν₀(x)Pᑫ(x,y) into simple directed cycles of length at most m. Expand the function on each cycle in a Fourier series. The inner product after one step is then a non-negative combination of roots of unity for that length, and the sum of the same coefficients is the squared norm. Combining all cycles gives the inequality. That m≥3 is clear from the rank of the target.
 
-鳩の巣原理で 1≤q≤4m、φ=2π‖qα‖ℤ≤π/(2m) が取れる。単位円上の exp(iqθ) は制約を sin φ [tan(π/m)−tan(φ/2)]≥c′φ/m だけ破る。従って (8) から
+By the pigeonhole principle there is a q with 1≤q≤4m and φ=2π‖qα‖ℤ≤π/(2m). The point exp(iqθ) on the unit circle violates the constraint by sin φ [tan(π/m)−tan(φ/2)]≥c′φ/m. So (8) gives
 
     ‖qα‖ℤ ≤ C m q η.
 
-q を m 以上になる最小の整数倍 q′ にすれば m≤q′≤4m、‖q′α‖ℤ≤C q′²η。さらに固定整数倍で C を吸収して Aα(η)≤C′m。これで下限が証明された。定数を増やさずに任意の候補の大きな隠れ遷移率を許す鍵は、第 2 節で色の変化回数が既知の区間を積分し、第 3 節で固定回数のべきだけを使ったところにある。
+Let q′ be the smallest integer multiple of q that is at least m. Then m≤q′≤4m and ‖q′α‖ℤ≤C q′²η. A further fixed integer multiple absorbs C and gives Aα(η)≤C′m. This proves the lower bound. Large hidden transition rates of arbitrary candidates are allowed without larger constants because Section 2 integrates over intervals with a known number of colour changes and Section 3 uses only a fixed number of powers.
 
-### べきと価格
+### Powers and prices
 
-‖qα‖ℤ≥b/q の場合、定義から Aα(t)≥(b/t)^(1/3)。鳩の巣原理で q≤N、‖qα‖ℤ≤1/N を満たす q を選べば q≥bN なので、N を t^(−1/3) の十分大きい定数倍にして上限も出る。Nα と Vₘ の二つの制約を逆に読めば冒頭の次数が従う。特に各固定 m での正の下限も、外部の固定次元達成定理を使わずに従う。
+If ‖qα‖ℤ≥b/q, the definition gives Aα(t)≥(b/t)^(1/3). By the pigeonhole principle choose q with q≤N and ‖qα‖ℤ≤1/N; then q≥bN, and taking N to be a sufficiently large constant multiple of t^(−1/3) gives the upper bound as well. Reading the two constraints on Nα and Vₘ in reverse gives the orders stated at the beginning. In particular, the positive lower bound for each fixed m also follows without the external theorem on attainment in fixed dimension.
 
-価格付きの上限は m を κ^(−1/7) に近い整数にして得る。これより十分小さい m は散逸項だけで、十分大きい m は価格項だけで、上限を超える。従って最適な m はその定数倍の範囲内。範囲内でも価格項だけで冒頭の下限が従う。有限の各 m で下限を達成する機械の存在をいう場合には [Aznagulov 定理 A、B](https://arxiv.org/abs/2609.14623)を用いる。
+The upper bound with a price is obtained by taking m to be an integer close to κ^(−1/7). For m sufficiently smaller than this, the dissipation term alone exceeds the upper bound; for m sufficiently larger, the price term alone does. The optimal m therefore lies within constant multiples of it, and within that range the price term alone gives the lower bound stated at the beginning. To say that a machine attains the infimum for each finite m, use [Theorems A and B of Aznagulov](https://arxiv.org/abs/2609.14623).
 
-## 計算、先例、限界
+## Calculation, precedents and limits
 
-[実装](../dissipation_scale.py)は前稿の正多角形と二値化を使う。リポジトリ直下で `python -B -X utf8 studies/hidden-dissipation/dissipation_scale.py` を実行する。α=√2−1 の例を示す。
+The [implementation](../dissipation_scale.py) uses the regular polygon and the two-letter construction of the previous note. From the root of the repository, run `python -B -X utf8 studies/hidden-dissipation/dissipation_scale.py`. Examples for α=√2−1:
 
-- n=29、360 状態で σ=8.85863449×10⁻⁸、n⁶σ=52.69322。
-- n=70、688 状態で σ=4.47728862×10⁻¹⁰、n⁶σ=52.67485。
-- n=169、1,480 状態で σ=2.26104425×10⁻¹²、n⁶σ=52.67800。
+- n=29, 360 states: σ=8.85863449×10⁻⁸, n⁶σ=52.69322.
+- n=70, 688 states: σ=4.47728862×10⁻¹⁰, n⁶σ=52.67485.
+- n=169, 1,480 states: σ=2.26104425×10⁻¹², n⁶σ=52.67800.
 
-A を含む六座標で生成行列の作用を計算し、A の列が他の座標に出ず、定常平均が A を消すことを確認した。行和、定常性、生成作用素の関係の最大絶対残差は 2×10⁻¹⁴ 以下。これらは上限を与える一構成の値。下限の最良定数や最適機械での極限係数は求めていない。
+The action of the generator is computed in six coordinates including A. The column of A does not enter the other coordinates, and the stationary mean annihilates A. The largest absolute residual for row sums, stationarity and the relations of the generator is at most 2×10⁻¹⁴. These are values for one construction that gives the upper bound. The best constant in the lower bound and the limiting coefficient of optimal machines are not determined.
 
-先行文献は[前稿](vanishing-dissipation.md)と共通。正逆の経路の幾何平均と語の内積は[以前の定常エントロピーの議論](../../rotation-states/proofs/rotation-entropy.md)、確率結合の補正と有理近似は[標本間隔の下限](../../rotation-states/proofs/rotation-sampling-bound.md)を利用した。今回の候補は、観測から消える方向 A による二乗の費用、色が一度変わる区間からの定量的な区分の再構成、それらを組み合わせた全ての有限機械に対する次数の一致である。
+The literature is the same as in the [previous note](vanishing-dissipation.md). The geometric mean of forward and backward paths and the inner products of words come from the [earlier argument on stationary entropy](../../rotation-states/proofs/rotation-entropy.md); the correction of couplings and the rational approximation come from the [lower bound for sampling intervals](../../rotation-states/proofs/rotation-sampling-bound.md). The contributions proposed here are the quadratic cost obtained from a direction A that disappears from the observations, the quantitative recovery of the classes from intervals with one change of colour, and, by combining them, matching orders over all finite machines.
