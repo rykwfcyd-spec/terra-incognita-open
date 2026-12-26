@@ -57,7 +57,7 @@ The space spanned by the functions A of the centres is invariant under the lette
 
 The individual edges between + states of type 1, the edges between − states of type 1, and the edges to the leaves are balanced. On the other edges, the flows between types and signs are symmetric at δ=0. For example, the move from sign r of type 1 to sign t of type 2 and its reverse both have probability c(1−rt/2)/2. The ratio of the two directions is 1+O(δ) because of δ, and the factor for the equal division into phases cancels. The total flow is bounded, so σ=O(δ²). The moves to the waiting places are balanced, and the change of clock only contributes the constant factor 1/Z of the previous note. The number of states is 8(n+16). Irreducibility follows because type 3 can always be used on the way.
 
-For n=Aα(√s) we have δ≤8√s. Replacing n by kn for a sufficiently large fixed integer k reduces δ at least by the factor 1/k, because ‖knα‖ℤ≤k‖nα‖ℤ. This gives σ≤s and the upper bound.
+For n=Aα(√s) we have δ≤8√s. Replacing n by kn for a sufficiently large fixed integer k makes δ at most 1/k times as large, because ‖knα‖ℤ≤k‖nα‖ℤ. This gives σ≤s and the upper bound.
 
 ## 2. Preparing the lower bound: symmetrising the hidden motion
 
