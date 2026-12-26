@@ -2,6 +2,9 @@
   "title": "Refuted: cosmic rays announce earthquakes two weeks ahead",
   "field": "data",
   "status": "refuted",
+  "basis": [
+    "data"
+  ],
   "novelty_label": "not-applicable",
   "summary": "A published study linked changes in cosmic rays to earthquakes 15 days later at more than six sigma. In about 48 years of data not used to choose its settings, the two move together 50.5% of the time, no better than chance. The reported eleven-year cycle appears even when a straight line replaces the earthquakes.",
   "claim": "Changes in the rate of cosmic rays are linked to the world's earthquakes 15 days later at more than six sigma, with a strength that follows the solar cycle.",

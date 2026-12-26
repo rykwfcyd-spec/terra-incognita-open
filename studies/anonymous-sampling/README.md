@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** Two slightly different networks can be impossible to tell apart when only a few unnamed services are seen at a time, however often one looks. The number that must be seen together can be made as large as desired.
 
-`self-checked` · `partly known` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
+`self-checked` · `proof` · `partly known` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
 
 The full proofs are written in Japanese.
 <!-- summary:end -->

@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** A machine with hidden states must reproduce exactly a record that shows only A or B. For the record built here, every finite machine wastes some energy, yet adding states makes the waste as small as desired. So there is no most efficient machine. With a third letter the waste has a positive lower limit, which no finite machine reaches.
 
-`self-checked` · `no match found` · [Hidden states, memory and energy](../../README.md#hidden-states-memory-and-energy) · [what the labels mean](../../README.md#labels)
+`self-checked` · `Lean` · `proof` · `no match found` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 
 The full proofs are written in Japanese.
 <!-- summary:end -->

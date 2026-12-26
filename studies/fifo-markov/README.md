@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.
 
-`self-checked` · `partly known` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+`self-checked` · `proof` · `computation` · `partly known` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
 
 The full proofs are written in Japanese.
 <!-- summary:end -->

@@ -2,6 +2,10 @@
   "title": "Timetables that look alike until a departure is cancelled",
   "field": "games",
   "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
   "novelty_label": "partly-known",
   "summary": "Two timetables can have the same gaps and the same time differences between departures, yet behave differently when one departure is cancelled. In an example with period 12, the longest wait becomes 5 in one and 6 in the other. Two timetables can also agree after any run of consecutive cancellations and still differ after two separate ones.",
   "claim": "Two periodic timetables can share all gaps and all pairwise time differences and still differ in the longest wait after s−1 cancellations by a factor of sM/(M+s−1), where M is the normal longest gap. This is the largest possible factor. Two timetables can also agree after any run of consecutive cancellations and differ after two separate ones; this needs at least three different gap lengths.",

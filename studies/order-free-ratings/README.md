@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** If a rating updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.
 
-`self-checked` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+`self-checked` · `proof` · `data` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
 ## Question

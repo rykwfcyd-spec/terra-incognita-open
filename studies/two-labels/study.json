@@ -2,6 +2,9 @@
   "title": "Each input alone needs no label, both together need many",
   "field": "algorithms",
   "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
   "novelty_label": "unclear",
   "summary": "Two people each send a signal without seeing the other, and a receiver must name two answers, one of them right. Some problems need no signal at all once either person is known, yet need many when both are unknown: of order n^(2/3) different signals for n people in the worst case. Checking one input at a time can therefore wrongly suggest that no distinction is needed.",
   "claim": "Two of n people each send a label, and a receiver must name two answers, one of them right. Even if no label is needed once either person is known, the hardest problems need of order n^(2/3) labels. An error of at most ε for every pair lowers this to min(n^(2/3), √(n/ε)); an average error of ε lowers it to min(n, 1/ε)^(2/3).",

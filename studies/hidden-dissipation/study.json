@@ -1,7 +1,11 @@
 {
   "title": "Every finite machine must dissipate, yet no smallest amount exists",
-  "field": "hidden-states",
+  "field": "laws",
   "status": "self-checked",
+  "basis": [
+    "lean",
+    "proof"
+  ],
   "novelty_label": "no-match",
   "summary": "A machine with hidden states must reproduce exactly a record that shows only A or B. For the record built here, every finite machine wastes some energy, yet adding states makes the waste as small as desired. So there is no most efficient machine. With a third letter the waste has a positive lower limit, which no finite machine reaches.",
   "claim": "One fixed two-letter record can be produced exactly by finite hidden machines, all of which dissipate, while the dissipation can be made as small as wanted by adding states. For a rotation of √2−1 turns the least dissipation with m states is of order m^(−6). With a third letter the infimum is positive, 2ρ·artanh ρ, and is again never reached.",

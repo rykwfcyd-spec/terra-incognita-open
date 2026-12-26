@@ -1,7 +1,11 @@
 {
   "title": "The price of a regular dwell time, for any number of hidden states",
-  "field": "hidden-states",
+  "field": "laws",
   "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
   "novelty_label": "partly-known",
   "summary": "Keeping the time spent in one visible state regular costs energy. This study gives the least cost for a chosen mean and variance of that time, for every number of hidden states. No wiring can do better, and explicit machines reach the minimum.",
   "claim": "For a hidden Markov machine showing two letters, the least dissipation at a prescribed mean and variance of the dwell time in each letter is the minimum of an explicit function of one variable. The formula holds for every number of hidden states per letter and is reached by a single ring when neither variance exceeds the squared mean. A letter with a larger variance instead uses a mixture of two states with no direct link.",

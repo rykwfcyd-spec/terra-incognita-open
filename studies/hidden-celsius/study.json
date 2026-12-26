@@ -2,6 +2,9 @@
   "title": "A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records",
   "field": "data",
   "status": "self-checked",
+  "basis": [
+    "data"
+  ],
   "novelty_label": "no-match",
   "summary": "US weather observers recorded temperatures in whole degrees Fahrenheit. While the MMTS electronic thermometer was in use, those numbers carry the trace of an earlier rounding to 0.1 °C: some values are about a fifth more common than others, in a pattern that repeats every 9 °F. The trace appears when the MMTS arrives and vanishes when its successor's display replaces it.",
   "claim": "Whole-degree Fahrenheit records of the US cooperative network carry a pattern of period 9 °F, left by a pass through steps of 0.1 °C, while the electronic thermometer MMTS was in use. It appears when MMTS arrives and vanishes when the NIMBUS display replaces it.",

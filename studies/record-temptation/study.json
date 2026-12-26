@@ -2,6 +2,9 @@
   "title": "Refuted: weather observers nudge a tied record into a new one",
   "field": "data",
   "status": "refuted",
+  "basis": [
+    "data"
+  ],
   "novelty_label": "not-applicable",
   "summary": "Did people reading thermometers by eye turn a tied record into a new one, or 99 °F into 100 °F? Decades of US records show neither. For 1950–84 at most 0.2% of the new records could be surplus, although the same observers clearly favoured round numbers.",
   "claim": "Observers who read thermometers by eye turned values that tied the record of the day into new records, and 99 °F into 100 °F.",

@@ -2,6 +2,9 @@
   "title": "Refuted: the mates you miss are the mates you allow",
   "field": "games",
   "status": "refuted",
+  "basis": [
+    "data"
+  ],
   "novelty_label": "not-applicable",
   "summary": "Do chess players who overlook queen mates from a distance also allow them more often? Among 25,327 Lichess players there was no such link. The tendency in attack barely persists from one week to the next, even for the same player.",
   "claim": "Chess players who miss distant queen mates more often than near ones also allow distant ones more often: at least 1.10 times the odds per standard deviation of the difference in attack.",

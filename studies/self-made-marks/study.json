@@ -2,6 +2,10 @@
   "title": "Choosing marks while observing pairs of services",
   "field": "networks",
   "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
   "novelty_label": "partly-known",
   "summary": "An observer sees two random services at a time and must tell two similar networks apart. With a fixed number of mark types, marks placed at random in advance reveal less and less as the network grows. Marks moved in response to what is seen gave the right answer in all 40 trials at each of four sizes.",
   "claim": "With two services per round and ten mark values, one independent random marking gives total variation distance at most 0.9^m for an m-rung ladder. The adaptive procedure classified all 40 trials at each of four tested lengths correctly.",

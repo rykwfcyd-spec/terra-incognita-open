@@ -2,6 +2,10 @@
   "title": "When alternating updates overtake two-block updates",
   "field": "algorithms",
   "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
   "novelty_label": "no-match",
   "summary": "In a model of a magnet with two groups of points, is it faster to update one whole group at a time or to alternate between the groups? In three small examples, alternating overtakes the group updates as the temperature falls. For complete two-group networks with an odd number of at least three points on each side, alternating is proved to be the only fastest order at low temperature, and group updates the only slowest.",
   "claim": "In numerical calculations for the Ising model on K33, K44 and the cube, alternating updates overtake two-block updates near inverse temperatures 0.419, 0.301 and 0.492, respectively. On K_{m,m} with odd m ≥ 3, the alternating order is the only fastest and the two-block order the only slowest of all update orders in the cold limit; their ratio grows like m/3.",

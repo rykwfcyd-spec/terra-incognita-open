@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** Two people each send a signal without seeing the other, and a receiver must name two answers, one of them right. Some problems need no signal at all once either person is known, yet need many when both are unknown: of order n^(2/3) different signals for n people in the worst case. Checking one input at a time can therefore wrongly suggest that no distinction is needed.
 
-`self-checked` · `prior work unclear` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+`self-checked` · `proof` · `prior work unclear` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
 
 The full proofs are written in Japanese.
 <!-- summary:end -->
@@ -42,4 +42,4 @@ When two inputs are compressed separately, checking each input with the other on
 
 ## Prior work
 
-Compressing inputs separately for a joint function is studied through graph colourings; [Basu, Seo and Varshney](https://arxiv.org/abs/2204.02586) treat it with hypergraphs when some error is allowed. Shared randomness and separate messages for relations are studied by [Jain and Klauck](https://arxiv.org/abs/0902.3056). Lines in a finite plane are a standard tool. New here are the three orders of growth when each person sees at most two answers and the receiver may name two.
+Compressing inputs separately for a joint function is studied through graph colourings; [Basu, Seo and Varshney](https://arxiv.org/abs/2204.02586) treat it with hypergraphs when some error is allowed. Shared randomness and separate messages for relations are studied by [Jain and Klauck](https://arxiv.org/abs/0902.3056). Lines in a finite plane are a standard tool. No match was found for the three orders of growth when each person sees at most two answers and the receiver may name two.
