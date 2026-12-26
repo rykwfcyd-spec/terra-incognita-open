@@ -2,6 +2,8 @@
 from fractions import Fraction as F
 from itertools import permutations
 
+from ring import ring
+
 import numpy as np
 from scipy.sparse import csr_matrix, identity
 from scipy.sparse.linalg import spsolve
@@ -141,4 +143,5 @@ if __name__ == "__main__":
         assert all((r[1] > r[0]) == (e < .01) for r in rates)
         print(f"uniform requests {e:.1%}: " + ", ".join(f"{a:.2%} and {b:.2%}" for a, b in rates))
     print("room 2 -> 3: potential holds on all", potential(), "states")
+    ring()
     print("OK")
