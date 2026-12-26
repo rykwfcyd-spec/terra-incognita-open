@@ -156,15 +156,13 @@ def isomorphic(a, b):
     return extend([0])
 
 
-def can_win(a):
-    """Exact, for every restart probability in (0, 1): can an unlinked point beat a neighbour of point 0?
+def differences(a):
+    """Exact, for every restart probability in (0, 1): the scores of unlinked points minus those of neighbours of point 0.
 
     With t = d / (1 - alpha) > d the scores are proportional to row 0 of adj(tI - A), and det(tI - A) > 0. Each score difference is an
-    integer polynomial in t - d > 0. If no coefficient is positive, the unlinked point never wins. If one is, a positive value is exhibited.
+    integer polynomial in t - d > 0; its coefficients are returned, highest power first.
     """
     n, d = len(a), int(a[0].sum())
-    if d == n - 1:
-        return False
     m = np.array([[int(x) for x in row] for row in a], dtype=object)
     one = np.array([[int(i == j) for j in range(n)] for i in range(n)], dtype=object)
     b, rows = one, [one[0]]
@@ -172,7 +170,6 @@ def can_win(a):
         mb = m.dot(b)
         b = mb - sum(mb[i, i] for i in range(n)) // k * one
         rows.append(b[0])
-    undecided = False
     for v in range(1, n):
         for u in range(1, n):
             if a[0, v] == 0 and a[0, u] == 1:
@@ -180,13 +177,64 @@ def can_win(a):
                 for i in range(1, n):   # expand in powers of t - d
                     for j in range(1, n - i + 1):
                         c[j] += d * c[j - 1]
-                if max(c) > 0:
-                    undecided = True
-                    for q in range(1, 1000):   # t - d = q / 100
-                        if sum(x * q ** (n - 1 - i) * 100**i for i, x in enumerate(c)) > 0:
-                            return True
+                yield c
+
+
+def can_win(a):
+    """If no coefficient is positive, the unlinked point never wins. If one is, a positive value is exhibited."""
+    n, undecided = len(a), False
+    for c in differences(a):
+        if max(c) > 0:
+            undecided = True
+            for q in range(1, 1000):   # t - d = q / 100
+                if sum(x * q ** (n - 1 - i) * 100**i for i, x in enumerate(c)) > 0:
+                    return True
     assert not undecided
     return False
+
+
+def eight_points():
+    """The two connected networks with 8 points and three links each: the neighbour is strictly ahead, also in the limit t = 3."""
+    for name, steps in (("ring with opposite points linked", [(1, 7, 4)] * 8), ("cube", None)):
+        a = np.zeros((8, 8))
+        for i in range(8):
+            a[i, [(i + s) % 8 for s in steps[i]] if steps else [i ^ 1, i ^ 2, i ^ 4]] = 1
+        # The determinant has a simple zero at t = 3, so the constant term is 0 and the linear one decides the limit.
+        assert all(max(c) <= 0 and c[-1] == 0 and c[-2] < 0 for c in differences(a))
+        print(f"8 points, {name}: every neighbour strictly ahead for all restart probabilities")
+
+
+def three_links():
+    """The theorem on three links, its inequalities included, on networks with up to 78 points."""
+    nets = []
+    for k in range(3, 40):   # generalized Petersen networks, some of which do not come from a group
+        for s in range(1, (k + 1) // 2):
+            if s * s % k in (1, k - 1) or (k, s) == (10, 2):
+                nets.append([[(i + 1) % k, (i - 1) % k, k + i] for i in range(k)] + [[k + (i + s) % k, k + (i - s) % k, i] for i in range(k)])
+    rings = len(nets)
+    for m in range(3, 30):   # three reflections of a regular polygon, or a rotation and a reflection
+        for i in range(1, min(m, 6)):
+            for j in range(i + 1, min(m, 9)):
+                nets.append([[m + (x + y) % m for y in (0, i, j)] for x in range(m)] + [[(x - y) % m for y in (0, i, j)] for x in range(m)])
+        nets.append([[(x + 1) % (2 * m), (x - 1) % (2 * m), (x + m) % (2 * m)] for x in range(2 * m)])
+    checked = 0
+    for nb in nets:
+        n = len(nb)
+        a = np.zeros((n, n))
+        a[np.arange(n)[:, None], nb] = 1
+        assert (a == a.T).all() and (a.sum(0) == 3).all()
+        if np.linalg.matrix_rank(3 * np.eye(n) - a) < n - 1:
+            continue   # not connected
+        checked += 1
+        for lam in (1e-3, .1, .53, 3, 30):
+            mu = 3 + lam
+            f = np.linalg.inv(mu * np.eye(n) - a)[0]
+            r, near = f[0] - f, a[0] == 1
+            far = ~near
+            far[0] = False
+            assert abs(r[near].sum() - (1 - lam * f[0])) < 1e-8 and f[0] > mu / (mu * mu - 1) and r[near].min() > 1 / (mu + 1)
+            assert r[far].min() >= 1 / mu - 1e-12 and r[near].max() < r[far].min()
+    print(f"three links per point: {checked} networks ({rings} generalized Petersen), neighbours always ahead")
 
 
 if __name__ == "__main__":
@@ -222,4 +270,6 @@ if __name__ == "__main__":
     t = turning(a)
     assert abs(t - .005485) < 1e-5
     print(f"four links per point, {len(a)} points: below {t:.6f}")
+    eight_points()
+    three_links()
     print("OK")

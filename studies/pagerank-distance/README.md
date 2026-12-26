@@ -1,6 +1,6 @@
 # A point two steps away can outrank a direct neighbour, even when all points look alike
 
-**日本語要約**：ネットワーク上の「近さ」を測る点数では、直接つながる相手が一番高くなりそうに思えます。しかし、どの点から見ても同じ形のネットワークでも、2歩先の点が直接の隣を上回る例があります。隣への道が1本しかなく、2歩先への道が何本もあるときに起きます。起きる最小のネットワークは12点で、よく使われる再出発の確率0.15では16点の例があります。
+**日本語要約**：ネットワーク上の「近さ」を測る点数では、直接つながる相手が一番高くなりそうに思えます。しかし、どの点から見ても同じ形のネットワークでも、2歩先の点が直接の隣を上回る例があります。隣への道が1本しかなく、2歩先への道が何本もあるときに起きます。起きる最小のネットワークは12点で、よく使われる再出発の確率0.15では16点の例があります。つながりが1点あたり3本以下なら決して起きず、4本では42点の例があります。
 
 ## Setting
 
@@ -22,19 +22,22 @@ So v is ahead exactly for α < 2(m−3)/(4m−7), which needs m ≥ 4. With 16 p
 
 The list comes from all groups of order at most 15 plus six networks that do not come from a group. Its size agrees with [OEIS A006799](https://oeis.org/A006799) for every number of points. The test is exact: with d links per point and t = d/(1−α), each score difference is, up to a positive factor, a polynomial in t − d > 0 with integer coefficients. In every network but one no coefficient is positive, so no unlinked point is ever ahead.
 
-**Few links.** A network with 42 points and four links per point does it for α below 0.0055.
+**Few links.** Four links per point are the least number for which this can happen.
+
+- With three links per point it never happens. In every connected network of this kind in which some points are not linked, every direct neighbour of s scores strictly higher than every other point except s, for every restart probability. The [proof](proofs/three-links.md) uses an identity between the scores of the neighbours and those of the points two steps away.
+- With two links per point the network is a ring, and the score falls with distance.
+- With four links per point, a network with 42 points does it for α below 0.0055.
 
 **Why.** The copy u is reached mainly through one link. The opposite point v shares many neighbours with s, so many short routes lead there.
 
-**A limit.** For small α the order follows the effective electrical resistance to s. With three links per point, and all links looking alike, each link has resistance 2(n−1)/(3n) < 2/3, while two unlinked points have at least 1/3 + 1/3. A distant point then cannot win for small α.
+For small α the order of the scores follows the effective electrical resistance to s. The result for three links holds for resistance as well: a neighbour is always strictly closer than a point that is not linked.
 
 ## What the script checks
 
 - Both families against the inverse matrix, with their limits for α.
 - The census, in exact arithmetic for all 0 < α < 1.
 - The network with 42 points and four links per point.
-
-The statement about three links rests on the argument above.
+- For three links per point: the two networks with 8 points in exact arithmetic, and the inequalities of the proof on networks with up to 78 points.
 
 ## Prior work
 

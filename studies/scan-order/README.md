@@ -1,6 +1,6 @@
 # When alternating updates overtake two-block updates
 
-**日本語要約**：磁石の模型で、二組のうち片方をまとめて更新する順番と、両方から一つずつ交互に更新する順番を比べました。K33、K44、立方体の三例では、温度を下げる途中で交互更新が一括更新を上回りました。交差点は遷移行列の固有値から求めました。さらに低い温度では、全スピンが下向きの状態から全て上向きになるまでの平均時間を比べました。この時間から求めた比は有限の温度での数値で、温度をゼロに近づけたときの極限は未証明です。
+**日本語要約**：磁石の模型で、二組のうち片方をまとめて更新する順番と、両方から一つずつ交互に更新する順番を比べました。K33、K44、立方体の三例では、温度を下げる途中で交互更新が一括更新を上回りました。さらに、二組の全ての点どうしが結ばれ、各組の点が奇数 m 個（3以上）なら、低温では交互更新が全ての更新順の中で唯一最も速く、一括更新が唯一最も遅いことを証明しました。速さの比は m が大きいとき m/3+16/27 に近づきます。
 
 ## Setting
 
@@ -29,11 +29,25 @@ In the cold the system rarely moves between the two aligned states. Let τ be th
 - On K55 it samples β = 2, 3, 5 with E = 26. At β = 5 the ratio is about 2.300.
 - The cube has no passage-time calculation here.
 
-For a symmetric two-state chain with switch probability at most 1/2 per step, the absolute spectral gap equals 2/τ. Using this relation for the full spin system would require an additional argument. The finite-temperature ratios above do not prove limiting spectral-gap ratios.
+## The cold limit for every order
+
+Take K_{m,m} with m = 2k + 1 odd, and let 1 − λ₂ be the gap of one sweep, with λ₂ the second largest eigenvalue. For every update order, 1 − λ₂ falls like C·exp(−Eβ) as β grows, with the same E. The factor C measures the speed of the order.
+
+**Theorem.** Pick k + 1 random points on each side and read them in the cyclic update order. Let r be the number of places where a point of the second side is followed by one of the first. Then C(order)/C(two-block) is the mean of r. Therefore, for odd m ≥ 3 and up to rotation of the sweep:
+
+- the two-block order is the only slowest order,
+- the alternating order is the only fastest order,
+- the alternating order is faster by the factor m·Σ C(j,k)² / C(2k+1,k)², summed over j = k, …, 2k. This is 5/3 for m = 3, 23/10 for m = 5, and m/3 + 16/27 + O(1/m) for large m.
+
+The reason: between the two aligned states the system must pass a state in which k + 1 points on each side are out of place. Whether it falls back or crosses is decided by which side has the next such point in the update order. Every change of side is a chance to cross, and the alternating order has the most of them. The full [proof](proofs/cold-limit.md) is in Japanese.
+
+For even m a point can have as many neighbours up as down, and the proof does not apply.
 
 ## What the script checks
 
 The [script](check.py) computes the crossings and compares the scaled passage rates at the largest sampled β for each complete bipartite graph with reference values at relative tolerance 0.001. It covers systems of up to ten spins.
+
+For the theorem it evaluates the mean of r exactly for all orders with m = 3, 5, 7 and 9, compares it with a listing of all choices for m = 3 and 5, and compares 24 random orders on K33 and K55 with passage times from the full transition matrix.
 
 ## Prior work
 

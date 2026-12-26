@@ -1,6 +1,6 @@
 # A bigger cache that misses more, without blaming the start
 
-**日本語要約**：キャッシュを大きくすると失敗が増える「ベラディの異常」は1969年から知られています。ここでは、直前の要求だけで次が決まる単純な要求列でも、初期状態に関係なく起きる例を示します。既知の現象の小さな拡張です。
+**日本語要約**：キャッシュを大きくすると失敗が増える「ベラディの異常」は1969年から知られています。ここでは、直前の要求だけで次が決まる単純な要求列でも、初期状態に関係なく起きる例を示します。1ページ分だけ大きくしたときの失敗率の増え方には、このような要求列でも上限がありません。
 
 ## Example
 
@@ -13,6 +13,26 @@ For both sizes the full set of cache states has a single closed class, so the lo
 Replacing each request by a uniform one with probability 0.3% keeps the effect in both chains; with 1% it is gone.
 
 A second chain widens the gap: 40.11% for size 4 and 48.85% for size 5, a ratio of 1.218 instead of 1.122. It uses 3→0 (23/40) or 4 (17/40); 4→5 (9999/10000) or 6 (1/10000); 5→0 (293/400), 1 (1/100) or 2 (103/400).
+
+## No limit on the loss
+
+**Theorem.** For every M there are a request stream that remembers only its last request and a cache size k such that, whatever the initial cache, FIFO with k + 1 pages misses at least M times as often in the long run as FIFO with k pages. The [proof](unbounded.md) is in Japanese.
+
+The idea, with n pages on a ring, k = n − 2, and requests that go around the ring:
+
+1. With room for n − 1 pages exactly one page is missing. The missing page and the queue form a cyclic order that never changes. Filled in ring order, the cache misses on every step.
+2. With room for n − 2 pages two pages are missing. If the one that left later is requested first, the two swap places in the cyclic order. Let the order run W times around the ring. Then the cache misses once in W steps.
+3. Rarely, a request skips a page. One skip, or two close together, leave W unchanged. Three skips in the right places raise W by one, and it takes at least four close together to lower it. So W grows, and the smaller cache misses ever less.
+4. A rare excursion through n other pages resets both caches. It makes the result independent of the start, and it is so rare that W has time to grow.
+
+The chain of the proof is too slow to simulate. The effect is visible in a simpler walk: go one step, or two steps with probability 1/n. Here both caches are first filled once in ring order.
+
+| k | misses with k pages | misses with k + 1 pages | ratio |
+|---|---|---|---|
+| 10 | 0.448 | 0.520 | 1.16 |
+| 20 | 0.295 | 0.511 | 1.73 |
+| 40 | 0.183 | 0.506 | 2.77 |
+| 80 | 0.111 | 0.503 | 4.55 |
 
 ## Where it cannot happen
 
@@ -33,7 +53,7 @@ The gap is of order $1/n^4$ for these two remainders. Three long jumps cover $3S
 
 ## Prior work
 
-[Fornai and Iványi](https://arxiv.org/abs/1003.1336) show that the ratio is unbounded when the initial caches may be chosen, using a plain cycle.
+[Fornai and Iványi](https://arxiv.org/abs/1003.1336) show that the ratio is unbounded for arbitrary request sequences, and with a plain cycle when the initial caches may be chosen. The theorem above needs neither: the stream has one step of memory and the start does not matter.
 
 [Zhang](https://arxiv.org/pdf/2302.01963#page=6) gives the hitting-time formula on finite abelian groups. [Tanaka](https://arxiv.org/pdf/2310.16571v3#page=3) gives the exact answer for steps 1 and 2. The [finite-difference identity](https://dlmf.nist.gov/26.8.E6) supplies distributions with matching moments.
 

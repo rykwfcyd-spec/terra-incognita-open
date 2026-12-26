@@ -4,15 +4,17 @@
   "status": "reproduced",
   "novelty_label": "no-match",
   "novelty": "no match found for symmetric networks; that such scores can disagree with distance is familiar",
-  "claim_en": "In networks where every point has the same position, personalized PageRank can score a point two steps from the start above a direct neighbour. The smallest such network has 12 points. One with 16 points does it at the common restart probability 0.15.",
-  "claim_ja": "どの点から見ても同じ形のネットワークでも、出発点からの近さを測る点数（PageRank の一種）で、2歩先の点が直接つながる点を上回ることがある。それが起きる最小のネットワークは12点で、よく使われる再出発の確率0.15では16点の例がある。",
-  "refuted_if": "An exact calculation on the listed 16-point network at restart probability 0.15 ranks all direct neighbours first, or a network with fewer than 12 points, all in the same position, shows the effect.",
+  "claim_en": "In networks where every point has the same position, personalized PageRank can score a point two steps from the start above a direct neighbour. The smallest such network has 12 points. One with 16 points does it at the common restart probability 0.15. With three links per point it never happens; with four it can.",
+  "claim_ja": "どの点から見ても同じ形のネットワークでも、出発点からの近さを測る点数（PageRank の一種）で、2歩先の点が直接つながる点を上回ることがある。それが起きる最小のネットワークは12点で、よく使われる再出発の確率0.15では16点の例がある。1点あたりのつながりが3本なら決して起きず、4本なら起きることがある。",
+  "refuted_if": "An exact calculation on the listed 16-point network at restart probability 0.15 ranks all direct neighbours first, or a network with fewer than 12 points, all in the same position, shows the effect. So does a network with three links per point, all points in the same position, that shows it.",
   "evidence": {
     "Results": [
       "check:lead",
       "check:can_win",
       "check:degree_four",
-      "argument"
+      "check:eight_points",
+      "check:three_links",
+      "proofs/three-links.md"
     ]
   },
   "closest_prior": [
@@ -20,14 +22,13 @@
     "https://arxiv.org/abs/2207.06218"
   ],
   "weaknesses": [
-    "Constructed examples; nothing is said about how often this happens in real networks.",
-    "Three links per point: excluded only when all links also look alike, and only for small restart probability."
+    "Constructed examples; nothing is said about how often this happens in real networks."
   ],
   "ai": [
     "Gemini (question, families, proofs)",
-    "Claude (independent code, narrowing, census up to 15 points)"
+    "Claude (independent code, narrowing, census up to 15 points, theorem on three links)"
   ],
   "needs": [
-    "An older source for the electrical version"
+    "The smallest network with four links per point that shows the effect"
   ]
 }

@@ -3,6 +3,7 @@ from fractions import Fraction as F
 from itertools import permutations
 
 from ring import ring
+from unbounded import unbounded
 
 import numpy as np
 from scipy.sparse import csr_matrix, identity
@@ -144,4 +145,5 @@ if __name__ == "__main__":
         print(f"uniform requests {e:.1%}: " + ", ".join(f"{a:.2%} and {b:.2%}" for a, b in rates))
     print("room 2 -> 3: potential holds on all", potential(), "states")
     ring()
+    unbounded()
     print("OK")

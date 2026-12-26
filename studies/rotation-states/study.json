@@ -16,7 +16,8 @@
       "proofs/rotation-dissipation.md",
       "proofs/rotation-sampling.md",
       "proofs/rotation-sampling-bound.md",
-      "proofs/rotation-entropy.md"
+      "proofs/rotation-entropy.md",
+      "proofs/rotation-log-free.md"
     ],
     "Why it works": [
       "proofs/rotation-memory.md",
@@ -40,7 +41,7 @@
   ],
   "ai": [
     "Codex (question, proofs, first code)",
-    "Claude (step-by-step check of the proofs with separate code, prior work, this write-up and script)"
+    "Claude (step-by-step check of the proofs with separate code, prior work, the twelve-layer record, this write-up and script)"
   ],
   "needs": [
     "A machine-checked proof, above all of the entropy bound",
