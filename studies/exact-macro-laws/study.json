@@ -1,7 +1,11 @@
 {
   "title": "In a deterministic grid world, an exact law for totals can only repeat",
-  "field": "algorithms",
+  "field": "laws",
   "status": "self-checked",
+  "basis": [
+    "lean",
+    "proof"
+  ],
   "novelty_label": "no-match",
   "summary": "Take a grid world whose cells all follow the same deterministic local rule. If the next value of a total, such as a population, depends only on its present value, that total must end up repeating. Exact decay, growth or damped oscillation is impossible. Letting cells toss coins makes decay possible, but only at certain rates.",
   "claim": "If the next value of a total of a deterministic cellular automaton on Z^d is a function of its present value, or of finitely many past values, then the total is periodic after a transient, with one period and one transient for all finite configurations. Exact decay, growth and damped oscillation are impossible. With fair coins, the possible factors of decay are exactly the numbers that are integral over Z[1/2] with all conjugates inside the unit circle.",

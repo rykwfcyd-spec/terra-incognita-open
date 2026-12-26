@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** In a model of a magnet with two groups of points, is it faster to update one whole group at a time or to alternate between the groups? In three small examples, alternating overtakes the group updates as the temperature falls. For complete two-group networks with an odd number of at least three points on each side, alternating is proved to be the only fastest order at low temperature, and group updates the only slowest.
 
-`self-checked` · `no match found` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+`self-checked` · `proof` · `computation` · `no match found` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
 
 The full proofs are written in Japanese.
 <!-- summary:end -->

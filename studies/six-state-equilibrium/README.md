@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** A record made by a process with six hidden states can be described with five statistical dimensions, yet no process with five states produces it. This answer to a question by Petkov had already been published by another author. Here are a concrete example and a proof that also covers processes out of equilibrium.
 
-`known` · [Hidden states, memory and energy](../../README.md#hidden-states-memory-and-energy) · [what the labels mean](../../README.md#labels)
+`known` · `proof` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
 ## Prior work

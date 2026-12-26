@@ -1,7 +1,10 @@
 {
   "title": "Fourteen causes at any cut, but no limit on the hidden states",
-  "field": "hidden-states",
+  "field": "laws",
   "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
   "novelty_label": "partly-known",
   "summary": "In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.",
   "claim": "In a family of two-letter equilibrium records, 14 causes always explain the link between past and future, yet the n-th record needs at least 2n+8 hidden states. Telling it from every chain with at most 13 states takes an observation time of order n^4.",

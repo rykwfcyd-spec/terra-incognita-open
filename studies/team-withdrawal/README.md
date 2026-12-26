@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of eight or more teams with the best possible rest, every single withdrawal costs that one match.
 
-`self-checked` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+`self-checked` · `proof` · `computation` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
 ## Setting

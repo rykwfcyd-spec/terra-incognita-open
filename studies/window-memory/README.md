@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the advantage of 111 over 41 disappears.
 
-`self-checked` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+`self-checked` · `computation` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
 ## Setting

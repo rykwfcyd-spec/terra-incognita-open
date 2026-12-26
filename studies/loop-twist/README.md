@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.
 
-`self-checked` · `no match found` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
+`self-checked` · `proof` · `no match found` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
 
 The full proofs are written in Japanese.
 <!-- summary:end -->

@@ -2,6 +2,10 @@
   "title": "When teams withdraw, how much rest is left?",
   "field": "games",
   "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
   "novelty_label": "no-match",
   "summary": "In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of eight or more teams with the best possible rest, every single withdrawal costs that one match.",
   "claim": "With one match at a time, the withdrawal of t teams shortens the shortest rest r to max(0, r − t) at worst. In a round-robin of eight or more teams with the best possible rest, every single withdrawal shortens it. With eight teams, at least 25 of the 28 pairs that could withdraw cause a back-to-back match in every schedule with a rest of two.",

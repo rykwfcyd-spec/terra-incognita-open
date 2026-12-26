@@ -1,7 +1,10 @@
 {
   "title": "Known: five statistical dimensions, but six hidden states",
-  "field": "hidden-states",
+  "field": "laws",
   "status": "known",
+  "basis": [
+    "proof"
+  ],
   "novelty_label": "known",
   "summary": "A record made by a process with six hidden states can be described with five statistical dimensions, yet no process with five states produces it. This answer to a question by Petkov had already been published by another author. Here are a concrete example and a proof that also covers processes out of equilibrium.",
   "claim": "A two-letter record from a six-state equilibrium process has statistical rank 5, but no five-state process gives the same record, in or out of equilibrium.",

@@ -1,7 +1,10 @@
 {
   "title": "The finer you read a two-letter record, the more hidden states it needs",
-  "field": "hidden-states",
+  "field": "laws",
   "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
   "novelty_label": "partly-known",
   "summary": "In this family of records, 24 causes always explain the link between past and future, except for rotations by multiples of half a turn. Producing the record takes 8n hidden states when the built-in rotation is the fraction p/n of a turn, and infinitely many when it is irrational. Read only at regular intervals, finitely many are enough, but finer reading needs more.",
   "claim": "For rotations other than multiples of half a turn in this family, 24 causes always explain the link between past and future. Yet a model needs exactly 8n hidden states when the built-in rotation is p/n of a turn in lowest terms, and infinitely many when it is irrational. Read at interval t, a rotation of √2−1 turns needs of order t^(−1/3) states in equilibrium.",

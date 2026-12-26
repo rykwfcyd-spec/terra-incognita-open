@@ -2,6 +2,9 @@
   "title": "With one loop, counting and memory measure the same twist; with two loops they do not",
   "field": "networks",
   "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
   "novelty_label": "no-match",
   "summary": "Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.",
   "claim": "In a graph whose loops carry shifts in Z_N, the number of services that must be observed together to tell two arrangements of shifts apart is the length of the shortest loop with total shift zero, while the number of hidden states needed to reproduce a record is N times the number of vertices plus 2. For one loop the two are proportional; for b loops the first is at most of order N^(1/b).",

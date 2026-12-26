@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show no such surplus, which points to rows copied or shifted by a day at the turn of the month.
 
-`self-checked` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+`self-checked` · `data` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
 ## Question

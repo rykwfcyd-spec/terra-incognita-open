@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** Personalized PageRank scores how close points are in a network, so a direct neighbour might be expected to score highest. Even in networks that look the same from every point, a point two steps away can score higher. The smallest such network has 12 points. With three or fewer links per point it never happens.
 
-`self-checked` · `no match found` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
+`self-checked` · `proof` · `computation` · `no match found` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
 
 The full proofs are written in Japanese.
 <!-- summary:end -->

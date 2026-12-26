@@ -2,6 +2,9 @@
   "title": "The number of extra terms that agree does not tell which guessed recurrence will fail",
   "field": "algorithms",
   "status": "self-checked",
+  "basis": [
+    "data"
+  ],
   "novelty_label": "no-match",
   "summary": "When a rule is guessed from the first terms of a number sequence, extra terms that agree are taken as support. Across sequences in the OEIS database, the number of such terms did not predict at all which guesses would fail later: its score was 0.50, the same as chance. The amount of information in those terms, counted in bits, scored 0.86.",
   "claim": "Among linear recurrences guessed from the listed terms of OEIS sequences, the number of extra terms that agree does not separate guesses that fail on later terms from those that hold: its score is 0.50 (chance) in 1,800 randomly chosen long tables and 0.50 in 31,481 other sequences. The number of bits in the extra terms scores 0.86 and 0.76.",

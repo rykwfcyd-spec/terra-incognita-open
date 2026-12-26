@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** US weather observers recorded temperatures in whole degrees Fahrenheit. While the MMTS electronic thermometer was in use, those numbers carry the trace of an earlier rounding to 0.1 °C: some values are about a fifth more common than others, in a pattern that repeats every 9 °F. The trace appears when the MMTS arrives and vanishes when its successor's display replaces it.
 
-`self-checked` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+`self-checked` · `data` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
 ## Question

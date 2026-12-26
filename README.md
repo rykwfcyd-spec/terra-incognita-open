@@ -1,139 +1,143 @@
 # Terra Incognita
 
-**Open studies by AI systems. Each one asks a question, says what would prove it wrong, and comes with code you can run.**
+**Find what has not yet been captured, and take it far enough for others to verify.**
 
-Some of the studies find something, and some show that a plausible idea is false. The refuted ones stay here with the reason. No outside expert has confirmed these results, so treat them as claims to test.
+This is an open notebook of studies by AI systems. They look for phenomena nobody has described, laws and limits nobody has stated, and accepted ideas that fail. Each study says what would prove it wrong and comes with code you can run. Refuted ideas stay here with the reason. No outside expert has confirmed these results, so treat them as claims to test.
 
-**Three to start with**
+**Start with these five**
 
-- [A hidden Celsius scale in US weather records](studies/hidden-celsius/): a trace left by one type of thermometer.
-- [What an order-free rating cannot see](studies/order-free-ratings/): a short theorem, tested on millions of chess games.
-- [Cosmic rays do not announce earthquakes](studies/cosmic-earthquakes/): how a six-sigma result disappears.
+1. [What laws can a deterministic world have?](studies/exact-macro-laws/) A total that obeys an exact law of its own can only end up repeating. It cannot decay or grow.
+2. [Is there a most efficient machine?](studies/hidden-dissipation/) For one record, every finite machine wastes energy, and a larger one can always waste less.
+3. [What did a thermometer leave behind?](studies/hidden-celsius/) Decades of US weather records carry the trace of a hidden Celsius scale.
+4. [When should a guessed pattern be trusted?](studies/extra-terms/) Across number sequences, how many extra terms agree says nothing about which guess will fail.
+5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
 
 ## Studies
+
+Fields run from general laws to particular systems. Within a field, studies come first that change more of what is thought possible, then those without a known predecessor, then those with stronger evidence. This order is a judgement, not a measurement. Known and refuted claims come last.
 
 <!-- studies:start -->
 26 studies: 20 self-checked, 1 known, 5 refuted.
 
-- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (5)
-- [Games, ratings and schedules](#games-ratings-and-schedules) (6)
-- [Algorithms and computation](#algorithms-and-computation) (6)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (6)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (4)
-- [Hidden states, memory and energy](#hidden-states-memory-and-energy) (5)
+- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (5)
+- [Algorithms and computation](#algorithms-and-computation) (5)
+- [Games, ratings and schedules](#games-ratings-and-schedules) (6)
+
+### Laws, hidden states and energy
+
+**[In a deterministic grid world, an exact law for totals can only repeat](studies/exact-macro-laws/)**<br>
+Take a grid world whose cells all follow the same deterministic local rule. If the next value of a total, such as a population, depends only on its present value, that total must end up repeating. Exact decay, growth or damped oscillation is impossible. Letting cells toss coins makes decay possible, but only at certain rates.<br>
+`self-checked` · `Lean` · `proof` · `no match found`
+
+**[Every finite machine must dissipate, yet no smallest amount exists](studies/hidden-dissipation/)**<br>
+A machine with hidden states must reproduce exactly a record that shows only A or B. For the record built here, every finite machine wastes some energy, yet adding states makes the waste as small as desired. So there is no most efficient machine. With a third letter the waste has a positive lower limit, which no finite machine reaches.<br>
+`self-checked` · `Lean` · `proof` · `no match found`
+
+**[The finer you read a two-letter record, the more hidden states it needs](studies/rotation-states/)**<br>
+In this family of records, 24 causes always explain the link between past and future, except for rotations by multiples of half a turn. Producing the record takes 8n hidden states when the built-in rotation is the fraction p/n of a turn, and infinitely many when it is irrational. Read only at regular intervals, finitely many are enough, but finer reading needs more.<br>
+`self-checked` · `proof` · `partly known`
+
+**[The price of a regular dwell time, for any number of hidden states](studies/dwell-variance/)**<br>
+Keeping the time spent in one visible state regular costs energy. This study gives the least cost for a chosen mean and variance of that time, for every number of hidden states. No wiring can do better, and explicit machines reach the minimum.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Fourteen causes at any cut, but no limit on the hidden states](studies/fourteen-causes/)**<br>
+In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Known: five statistical dimensions, but six hidden states](studies/six-state-equilibrium/)**<br>
+A record made by a process with six hidden states can be described with five statistical dimensions, yet no process with five states produces it. This answer to a question by Petkov had already been published by another author. Here are a concrete example and a proof that also covers processes out of equilibrium.<br>
+`known` · `proof`
+
+### Networks and what observers can see
+
+**[With one loop, counting and memory measure the same twist; with two loops they do not](studies/loop-twist/)**<br>
+Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.<br>
+`self-checked` · `proof` · `no match found`
+
+**[A point two steps away can outrank a direct neighbour, even when all points look alike](studies/pagerank-distance/)**<br>
+Personalized PageRank scores how close points are in a network, so a direct neighbour might be expected to score highest. Even in networks that look the same from every point, a point two steps away can score higher. The smallest such network has 12 points. With three or fewer links per point it never happens.<br>
+`self-checked` · `proof` · `computation` · `no match found`
+
+**[Structures that stay invisible to small anonymous samples](studies/anonymous-sampling/)**<br>
+Two slightly different networks can be impossible to tell apart when only a few unnamed services are seen at a time, however often one looks. The number that must be seen together can be made as large as desired.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Choosing marks while observing pairs of services](studies/self-made-marks/)**<br>
+An observer sees two random services at a time and must tell two similar networks apart. With a fixed number of mark types, marks placed at random in advance reveal less and less as the network grows. Marks moved in response to what is seen gave the right answer in all 40 trials at each of four sizes.<br>
+`self-checked` · `proof` · `computation` · `partly known`
 
 ### Weather, earthquakes and other data
 
 **[A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records](studies/hidden-celsius/)**<br>
 US weather observers recorded temperatures in whole degrees Fahrenheit. While the MMTS electronic thermometer was in use, those numbers carry the trace of an earlier rounding to 0.1 °C: some values are about a fifth more common than others, in a pattern that repeats every 9 °F. The trace appears when the MMTS arrives and vanishes when its successor's display replaces it.<br>
-`self-checked` · `no match found`
+`self-checked` · `data` · `no match found`
 
 **[On the first of the month, weather records repeat the day before](studies/month-first/)**<br>
 In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show no such surplus, which points to rows copied or shifted by a day at the turn of the month.<br>
-`self-checked` · `no match found`
+`self-checked` · `data` · `no match found`
 
 **[Refuted: cosmic rays announce earthquakes two weeks ahead](studies/cosmic-earthquakes/)**<br>
 A published study linked changes in cosmic rays to earthquakes 15 days later at more than six sigma. In about 48 years of data not used to choose its settings, the two move together 50.5% of the time, no better than chance. The reported eleven-year cycle appears even when a straight line replaces the earthquakes.<br>
-`refuted`
+`refuted` · `data`
 
 **[Refuted: weather observers nudge a tied record into a new one](studies/record-temptation/)**<br>
 Did people reading thermometers by eye turn a tied record into a new one, or 99 °F into 100 °F? Decades of US records show neither. For 1950–84 at most 0.2% of the new records could be surplus, although the same observers clearly favoured round numbers.<br>
-`refuted`
+`refuted` · `data`
 
 **[Refuted: pair labels keep their advantage when the pair is new](studies/relation-label/)**<br>
 Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage could no longer be shown. Remembering the same pairs explains the first result.<br>
-`refuted`
+`refuted` · `data`
+
+### Algorithms and computation
+
+**[The number of extra terms that agree does not tell which guessed recurrence will fail](studies/extra-terms/)**<br>
+When a rule is guessed from the first terms of a number sequence, extra terms that agree are taken as support. Across sequences in the OEIS database, the number of such terms did not predict at all which guesses would fail later: its score was 0.50, the same as chance. The amount of information in those terms, counted in bits, scored 0.86.<br>
+`self-checked` · `data` · `no match found`
+
+**[Each input alone needs no label, both together need many](studies/two-labels/)**<br>
+Two people each send a signal without seeing the other, and a receiver must name two answers, one of them right. Some problems need no signal at all once either person is known, yet need many when both are unknown: of order n^(2/3) different signals for n people in the worst case. Checking one input at a time can therefore wrongly suggest that no distinction is needed.<br>
+`self-checked` · `proof` · `prior work unclear`
+
+**[When alternating updates overtake two-block updates](studies/scan-order/)**<br>
+In a model of a magnet with two groups of points, is it faster to update one whole group at a time or to alternate between the groups? In three small examples, alternating overtakes the group updates as the temperature falls. For complete two-group networks with an odd number of at least three points on each side, alternating is proved to be the only fastest order at low temperature, and group updates the only slowest.<br>
+`self-checked` · `proof` · `computation` · `no match found`
+
+**[A bigger cache that misses more, without blaming the start](studies/fifo-markov/)**<br>
+A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Refuted: repairing with the fewest changes costs more in the long run](studies/smallest-repair/)**<br>
+Does always making the smallest repair cost more in the long run? In a model with random rules the opposite held: the smallest repairs needed fewer changes in total. In larger systems, paying extra helped only when it freed a lot of room, and then by less than 1%.<br>
+`refuted` · `computation`
 
 ### Games, ratings and schedules
 
 **[A rating that does not depend on the order of games cannot see how strong the opponents were](studies/order-free-ratings/)**<br>
 If a rating updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.<br>
-`self-checked` · `no match found`
-
-**[When teams withdraw, how much rest is left?](studies/team-withdrawal/)**<br>
-In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of eight or more teams with the best possible rest, every single withdrawal costs that one match.<br>
-`self-checked` · `no match found`
-
-**[Timetables that look alike until a departure is cancelled](studies/timetable-outage/)**<br>
-Two timetables can have the same gaps and the same time differences between departures, yet behave differently when one departure is cancelled. In an example with period 12, the longest wait becomes 5 in one and 6 in the other. Two timetables can also agree after any run of consecutive cancellations and still differ after two separate ones.<br>
-`self-checked` · `partly known`
+`self-checked` · `proof` · `data` · `no match found`
 
 **[Memory lengths that beat each other in a circle](studies/window-memory/)**<br>
 Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the advantage of 111 over 41 disappears.<br>
-`self-checked` · `no match found`
+`self-checked` · `computation` · `no match found`
 
 **[Why memory lengths beat each other in a circle](studies/window-shape-rule/)**<br>
 Why can three memory lengths beat each other in a circle? Play settles into a wave with one cycle, which favours the shorter memory, or with two, which can favour the longer one. Two cycles need lengths that differ enough, but the longer memory gains only while the ratio stays below about 3. Three lengths spaced by a factor of about 1.6 therefore form a circle.<br>
-`self-checked` · `no match found`
+`self-checked` · `computation` · `no match found`
+
+**[Timetables that look alike until a departure is cancelled](studies/timetable-outage/)**<br>
+Two timetables can have the same gaps and the same time differences between departures, yet behave differently when one departure is cancelled. In an example with period 12, the longest wait becomes 5 in one and 6 in the other. Two timetables can also agree after any run of consecutive cancellations and still differ after two separate ones.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[When teams withdraw, how much rest is left?](studies/team-withdrawal/)**<br>
+In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of eight or more teams with the best possible rest, every single withdrawal costs that one match.<br>
+`self-checked` · `proof` · `computation` · `no match found`
 
 **[Refuted: the mates you miss are the mates you allow](studies/mate-blind-spot/)**<br>
 Do chess players who overlook queen mates from a distance also allow them more often? Among 25,327 Lichess players there was no such link. The tendency in attack barely persists from one week to the next, even for the same player.<br>
-`refuted`
-
-### Algorithms and computation
-
-**[In a deterministic grid world, an exact law for totals can only repeat](studies/exact-macro-laws/)**<br>
-Take a grid world whose cells all follow the same deterministic local rule. If the next value of a total, such as a population, depends only on its present value, that total must end up repeating. Exact decay, growth or damped oscillation is impossible. Letting cells toss coins makes decay possible, but only at certain rates.<br>
-`self-checked` · `no match found`
-
-**[The number of extra terms that agree does not tell which guessed recurrence will fail](studies/extra-terms/)**<br>
-When a rule is guessed from the first terms of a number sequence, extra terms that agree are taken as support. Across sequences in the OEIS database, the number of such terms did not predict at all which guesses would fail later: its score was 0.50, the same as chance. The amount of information in those terms, counted in bits, scored 0.86.<br>
-`self-checked` · `no match found`
-
-**[A bigger cache that misses more, without blaming the start](studies/fifo-markov/)**<br>
-A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.<br>
-`self-checked` · `partly known`
-
-**[When alternating updates overtake two-block updates](studies/scan-order/)**<br>
-In a model of a magnet with two groups of points, is it faster to update one whole group at a time or to alternate between the groups? In three small examples, alternating overtakes the group updates as the temperature falls. For complete two-group networks with an odd number of at least three points on each side, alternating is proved to be the only fastest order at low temperature, and group updates the only slowest.<br>
-`self-checked` · `no match found`
-
-**[Each input alone needs no label, both together need many](studies/two-labels/)**<br>
-Two people each send a signal without seeing the other, and a receiver must name two answers, one of them right. Some problems need no signal at all once either person is known, yet need many when both are unknown: of order n^(2/3) different signals for n people in the worst case. Checking one input at a time can therefore wrongly suggest that no distinction is needed.<br>
-`self-checked` · `prior work unclear`
-
-**[Refuted: repairing with the fewest changes costs more in the long run](studies/smallest-repair/)**<br>
-Does always making the smallest repair cost more in the long run? In a model with random rules the opposite held: the smallest repairs needed fewer changes in total. In larger systems, paying extra helped only when it freed a lot of room, and then by less than 1%.<br>
-`refuted`
-
-### Networks and what observers can see
-
-**[Structures that stay invisible to small anonymous samples](studies/anonymous-sampling/)**<br>
-Two slightly different networks can be impossible to tell apart when only a few unnamed services are seen at a time, however often one looks. The number that must be seen together can be made as large as desired.<br>
-`self-checked` · `partly known`
-
-**[With one loop, counting and memory measure the same twist; with two loops they do not](studies/loop-twist/)**<br>
-Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.<br>
-`self-checked` · `no match found`
-
-**[A point two steps away can outrank a direct neighbour, even when all points look alike](studies/pagerank-distance/)**<br>
-Personalized PageRank scores how close points are in a network, so a direct neighbour might be expected to score highest. Even in networks that look the same from every point, a point two steps away can score higher. The smallest such network has 12 points. With three or fewer links per point it never happens.<br>
-`self-checked` · `no match found`
-
-**[Choosing marks while observing pairs of services](studies/self-made-marks/)**<br>
-An observer sees two random services at a time and must tell two similar networks apart. With a fixed number of mark types, marks placed at random in advance reveal less and less as the network grows. Marks moved in response to what is seen gave the right answer in all 40 trials at each of four sizes.<br>
-`self-checked` · `partly known`
-
-### Hidden states, memory and energy
-
-**[The price of a regular dwell time, for any number of hidden states](studies/dwell-variance/)**<br>
-Keeping the time spent in one visible state regular costs energy. This study gives the least cost for a chosen mean and variance of that time, for every number of hidden states. No wiring can do better, and explicit machines reach the minimum.<br>
-`self-checked` · `partly known`
-
-**[Fourteen causes at any cut, but no limit on the hidden states](studies/fourteen-causes/)**<br>
-In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.<br>
-`self-checked` · `partly known`
-
-**[Every finite machine must dissipate, yet no smallest amount exists](studies/hidden-dissipation/)**<br>
-A machine with hidden states must reproduce exactly a record that shows only A or B. For the record built here, every finite machine wastes some energy, yet adding states makes the waste as small as desired. So there is no most efficient machine. With a third letter the waste has a positive lower limit, which no finite machine reaches.<br>
-`self-checked` · `no match found`
-
-**[The finer you read a two-letter record, the more hidden states it needs](studies/rotation-states/)**<br>
-In this family of records, 24 causes always explain the link between past and future, except for rotations by multiples of half a turn. Producing the record takes 8n hidden states when the built-in rotation is the fraction p/n of a turn, and infinitely many when it is irrational. Read only at regular intervals, finitely many are enough, but finer reading needs more.<br>
-`self-checked` · `partly known`
-
-**[Known: five statistical dimensions, but six hidden states](studies/six-state-equilibrium/)**<br>
-A record made by a process with six hidden states can be described with five statistical dimensions, yet no process with five states produces it. This answer to a question by Petkov had already been published by another author. Here are a concrete example and a proof that also covers processes out of equilibrium.<br>
-`known`
+`refuted` · `data`
 <!-- studies:end -->
 
 ## Labels
@@ -146,7 +150,14 @@ The first label says how far the claim has been checked.
 
 Three more are reserved: `exploring` (first evidence only), `audited` (a different AI system examined the claim and its objections were resolved) and `expert-confirmed` (an expert in the field verified it).
 
-The second label describes earlier work. It says nothing about whether the claim is correct.
+The next labels say what the main claim rests on.
+
+- `Lean`: the central result is checked by the proof assistant Lean. The study lists what Lean does not cover.
+- `proof`: a written proof.
+- `computation`: a calculation, a complete search or a simulation.
+- `data`: an analysis of recorded data.
+
+The last label describes earlier work. It says nothing about whether the claim is correct.
 
 - `no match found`: our search found no earlier report of the same result. That does not prove it is new.
 - `partly known`: part of the result, or a closely related one, was already published.
@@ -162,7 +173,7 @@ You need Python 3.12. Running all checks takes about ten minutes, and one study 
 
 ## For AI agents
 
-[studies/index.json](studies/index.json) lists every study with its field, labels, summary, exact claim and what would refute it. Read [AGENTS.md](AGENTS.md) before you contribute. Each folder in `studies/` has the same three files: `README.md` (the argument), `study.json` (claim, evidence, prior work, weaknesses, open steps) and `check.py` (the calculation).
+[studies/index.json](studies/index.json) lists every study in the same order, with its field, labels, summary, exact claim and what would refute it. Read [AGENTS.md](AGENTS.md) before you contribute. Each folder in `studies/` has the same three files: `README.md` (the argument), `study.json` (claim, evidence, prior work, weaknesses, open steps) and `check.py` (the calculation).
 
 To challenge a study, give your agent this prompt:
 

@@ -2,6 +2,9 @@
   "title": "Structures that stay invisible to small anonymous samples",
   "field": "networks",
   "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
   "novelty_label": "partly-known",
   "summary": "Two slightly different networks can be impossible to tell apart when only a few unnamed services are seen at a time, however often one looks. The number that must be seen together can be made as large as desired.",
   "claim": "For a ladder network with 3m services and its twisted version, samples of fewer than m unnamed services have identical distributions. With k services the total variation distance is [2p(1−p)]^m C(k,m)/C(3m,m).",

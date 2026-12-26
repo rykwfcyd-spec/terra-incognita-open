@@ -13,9 +13,10 @@ from pathlib import Path
 from evidence import number_problems, text_problems
 
 ROOT = Path(__file__).resolve().parent.parent
-FIELDS = {"data": "Weather, earthquakes and other data", "games": "Games, ratings and schedules",
-          "algorithms": "Algorithms and computation", "networks": "Networks and what observers can see",
-          "hidden-states": "Hidden states, memory and energy"}
+FIELDS = {"laws": "Laws, hidden states and energy", "networks": "Networks and what observers can see",
+          "data": "Weather, earthquakes and other data", "algorithms": "Algorithms and computation",
+          "games": "Games, ratings and schedules"}
+BASIS = {"lean": "Lean", "proof": "proof", "computation": "computation", "data": "data"}
 STATUS = ("expert-confirmed", "audited", "self-checked", "exploring", "known", "refuted")
 NOVELTY = {"no-match": "no match found", "partly-known": "partly known", "known": "known",
            "unclear": "prior work unclear", "not-applicable": None}
@@ -37,18 +38,30 @@ def load():
             bad.append("novelty_label")
         if m.get("field") not in FIELDS:
             bad.append("field")
+        basis = m.get("basis")
+        if not isinstance(basis, list) or not basis or basis != [b for b in BASIS if b in basis]:
+            bad.append("basis")
+        elif "lean" in basis and not any((d / "lean").rglob("*.lean")):
+            bad.append("basis (no Lean files)")
         if bad:
             sys.exit(f"{d.name}: missing or invalid: {', '.join(bad)}")
         problems += [f"{d.name}: {p}" for p in text_problems(d, m)]
         out[d.name] = m
     if problems:
         sys.exit("\n".join(problems))
-    return out
+    order = json.loads((ROOT / "studies" / "order.json").read_text(encoding="utf-8"))
+    if len(set(order)) != len(order) or set(order) - set(out):
+        sys.exit("studies/order.json: repeated or unknown study")
+    # A study that is not listed yet comes last in its field, but before the known and refuted ones.
+    rank = {n: i for i, n in enumerate(order)}
+    fields = list(FIELDS)
+    return dict(sorted(out.items(), key=lambda x: (fields.index(x[1]["field"]), max(STATUS.index(x[1]["status"]) - 3, 0),
+                                                   rank.get(x[0], len(order)), x[0])))
 
 
 def labels(m):
     novelty = NOVELTY[m["novelty_label"]]
-    return f"`{m['status']}`" + (f" · `{novelty}`" if novelty and novelty != m["status"] else "")
+    return f"`{m['status']}` · " + " · ".join(f"`{BASIS[b]}`" for b in m["basis"]) + (f" · `{novelty}`" if novelty and novelty != m["status"] else "")
 
 
 def anchor(heading):
@@ -58,8 +71,7 @@ def anchor(heading):
 def study_list(studies):
     counts = [f"{n} {s}" for s in STATUS if (n := sum(m["status"] == s for m in studies.values()))]
     out = [f"{len(studies)} studies: {', '.join(counts)}."]
-    groups = {f: sorted((n for n, m in studies.items() if m["field"] == f), key=lambda n: (STATUS.index(studies[n]["status"]), n))
-              for f in FIELDS}
+    groups = {f: [n for n, m in studies.items() if m["field"] == f] for f in FIELDS}
     out.append("\n".join(f"- [{FIELDS[f]}]({anchor(FIELDS[f])}) ({len(names)})" for f, names in groups.items() if names))
     for f, names in groups.items():
         if names:
@@ -75,7 +87,7 @@ def study_header(folder, m):
 
 
 def index(studies):
-    keys = ("title", "field", "status", "novelty_label", "summary", "claim", "refuted_if")
+    keys = ("title", "field", "status", "basis", "novelty_label", "summary", "claim", "refuted_if")
     return json.dumps([{"name": n, "path": f"studies/{n}/", **{k: m[k] for k in keys}} for n, m in studies.items()], ensure_ascii=False, indent=1) + "\n"
 
 

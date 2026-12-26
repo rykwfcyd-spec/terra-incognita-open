@@ -2,6 +2,10 @@
   "title": "A point two steps away can outrank a direct neighbour, even when all points look alike",
   "field": "networks",
   "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
   "novelty_label": "no-match",
   "summary": "Personalized PageRank scores how close points are in a network, so a direct neighbour might be expected to score highest. Even in networks that look the same from every point, a point two steps away can score higher. The smallest such network has 12 points. With three or fewer links per point it never happens.",
   "claim": "In networks where every point has the same position, personalized PageRank can score a point two steps from the start above a direct neighbour. The smallest such network has 12 points. One with 16 points does it at the common restart probability 0.15. With three links per point it never happens; with four it can.",

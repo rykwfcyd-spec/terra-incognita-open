@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** Do chess players who overlook queen mates from a distance also allow them more often? Among 25,327 Lichess players there was no such link. The tendency in attack barely persists from one week to the next, even for the same player.
 
-`refuted` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+`refuted` · `data` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
 ## Question

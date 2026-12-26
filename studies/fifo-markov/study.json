@@ -2,6 +2,10 @@
   "title": "A bigger cache that misses more, without blaming the start",
   "field": "algorithms",
   "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
   "novelty_label": "partly-known",
   "summary": "A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.",
   "claim": "For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache. For such streams the ratio of the two miss rates, for sizes k + 1 and k, has no upper limit.",

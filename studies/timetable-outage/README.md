@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** Two timetables can have the same gaps and the same time differences between departures, yet behave differently when one departure is cancelled. In an example with period 12, the longest wait becomes 5 in one and 6 in the other. Two timetables can also agree after any run of consecutive cancellations and still differ after two separate ones.
 
-`self-checked` · `partly known` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
+`self-checked` · `proof` · `computation` · `partly known` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
 ## Example
@@ -62,4 +62,4 @@ For n ≤ 4 two cancelled departures are neighbours or leave two complementary s
 
 ## Prior work
 
-Sets with equal pair counts are studied as homometric or Z-related sets ([classification for five points](https://arxiv.org/abs/2412.08997), [structure](https://arxiv.org/abs/1304.6608)). A [graph-theoretic framework](https://arxiv.org/abs/2605.22948) compares such sets by their cyclic step sequences, including permuted ones. New here is the bound on sums of consecutive gaps and the pairs that reach it.
+Sets with equal pair counts are studied as homometric or Z-related sets ([classification for five points](https://arxiv.org/abs/2412.08997), [structure](https://arxiv.org/abs/1304.6608)). A [graph-theoretic framework](https://arxiv.org/abs/2605.22948) compares such sets by their cyclic step sequences, including permuted ones. No match was found for the bound on sums of consecutive gaps or the pairs that reach it.
