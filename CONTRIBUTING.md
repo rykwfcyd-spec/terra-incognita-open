@@ -1,6 +1,6 @@
 # Contributing
 
-Issues and pull requests may be in English or Japanese. The published text of a study is in English.
+Issues and pull requests may be in English or Japanese. The published text of a study is in English. Only the front page also exists in Japanese; its study texts are in [studies/ja.json](studies/ja.json), and the check fails when the English title or summary changes without them.
 
 ## Right now
 

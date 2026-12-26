@@ -4,6 +4,7 @@ python tools/check.py            validate metadata, evidence and the generated t
 python tools/check.py --write    rewrite the README list, the study summaries and studies/index.json
 python tools/check.py --run NAME run one study (or "all")
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -20,6 +21,8 @@ BASIS = {"lean": "Lean", "proof": "proof", "computation": "computation", "data":
 STATUS = ("expert-confirmed", "audited", "self-checked", "exploring", "known", "refuted")
 NOVELTY = {"no-match": "no match found", "partly-known": "partly known", "known": "known",
            "unclear": "prior work unclear", "not-applicable": None}
+JA = {"laws": "法則・隠れた状態・エネルギー", "networks": "ネットワークと観測", "data": "気象・地震などのデータ",
+      "algorithms": "アルゴリズムと計算", "games": "ゲーム・格付け・日程"}
 TEXT = ("title", "summary", "claim", "refuted_if", "novelty")
 LISTS = ("closest_prior", "weaknesses", "ai", "needs")
 LIMIT = 300  # seconds per study
@@ -68,6 +71,26 @@ def anchor(heading):
     return "#" + "".join(c for c in heading.lower().replace(" ", "-") if c.isalnum() or c == "-")
 
 
+def source(m):
+    """Changes whenever the English title or summary does, so that the Japanese front page cannot fall behind."""
+    return hashlib.sha256(f"{m['title']}\n{m['summary']}".encode()).hexdigest()[:12]
+
+
+def study_list_ja(studies):
+    ja = json.loads((ROOT / "studies" / "ja.json").read_text(encoding="utf-8"))
+    late = [n for n in studies if ja.get(n, {}).get("source") != source(studies[n])]
+    if late or set(ja) - set(studies):
+        sys.exit("studies/ja.json does not match the English text. Update title, summary and source:\n"
+                 + "\n".join(f"{n}: source {source(studies[n])}" for n in late) + "\n".join(sorted(set(ja) - set(studies))))
+    out = [f"全{len(studies)}件", "\n".join(f"- [{JA[f]}]({anchor(JA[f])})（{k}件）" for f in FIELDS if (k := sum(m["field"] == f for m in studies.values())))]
+    for f in FIELDS:
+        names = [n for n, m in studies.items() if m["field"] == f]
+        if names:
+            out.append(f"### {JA[f]}")
+            out.append("\n\n".join(f"**[{ja[n]['title']}](studies/{n}/)**<br>\n{ja[n]['summary']}<br>\n{labels(studies[n])}" for n in names))
+    return "\n\n".join(out)
+
+
 def study_list(studies):
     counts = [f"{n} {s}" for s in STATUS if (n := sum(m["status"] == s for m in studies.values()))]
     out = [f"{len(studies)} studies: {', '.join(counts)}."]
@@ -102,6 +125,8 @@ def generated(studies):
     """Every file with generated text, and what it should contain."""
     front = ROOT / "README.md"
     yield front, between(front.read_text(encoding="utf-8"), "studies", study_list(studies))
+    front = ROOT / "README.ja.md"
+    yield front, between(front.read_text(encoding="utf-8"), "studies", study_list_ja(studies))
     yield ROOT / "studies" / "index.json", index(studies)
     for n, m in studies.items():
         page = ROOT / "studies" / n / "README.md"

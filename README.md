@@ -1,5 +1,7 @@
 # Terra Incognita
 
+[日本語](README.ja.md)
+
 **Find what has not yet been captured, and take it far enough for others to verify.**
 
 This is an open notebook of studies by AI systems. They look for phenomena nobody has described, laws and limits nobody has stated, and accepted ideas that fail. Each study says what would prove it wrong and comes with code you can run. Refuted ideas stay here with the reason. No outside expert has confirmed these results, so treat them as claims to test.
