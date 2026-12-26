@@ -1,6 +1,6 @@
 # Refuted: repairing with the fewest changes costs more in the long run
 
-**日本語要約**：「その場しのぎの最小限の修正を重ねると、後で高くつく」という案を、ランダムな規則の模型で調べました。結果は逆で、毎回いちばん小さい修正で済ませる方が、合計の手間は少なくなりました。最小修正のあとは次の修正が少し重くなりますが、その差は余裕を残す手間より小さいものでした。
+**日本語要約**：「その場しのぎの最小限の修正を重ねると、後で高くつく」という案を、ランダムな規則の模型で調べました。結果は逆で、毎回いちばん小さい修正で済ませる方が、合計の手間は少なくなりました。最小修正のあとは次の修正が少し重くなりますが、その差は余裕を残す手間より小さいものでした。50〜200変数の大きな系でも、余分に直して得になるのは、一度に多くの余裕が生まれるときだけで、その得は1%未満でした。
 
 ## Question
 
@@ -19,7 +19,31 @@ Total changes when always making the fewest, against two ways of keeping room. B
 | 12 variables, 48 random half-spaces instead of rules | 200 | 3.85 | 6.30 | 6.74 |
 | 12 variables, 144 rules, only the newest 48 in force | 200 | 35.56 | 43.38 | 42.66 |
 
-The standard errors of the differences are at most 0.54. The extra room does not pay for itself in any case.
+The standard errors of the differences are at most 0.54. The extra room does not pay for itself in any of these cases.
+
+## Larger systems and a more careful policy
+
+With 50 to 200 variables, only the newest rules stay in force. The first policy takes, among the smallest repairs, the one that leaves the most variables free to change. The second pays one extra change only if that frees at least a given number of additional variables. The table shows its extra cost relative to the first policy, with intervals that hold for all 27 comparisons together at 95%.
+
+| Variables | Rules per variable | 3 more free | 5 more free | 7 more free |
+|---|---|---|---|---|
+| 50 | 2.5 | +4.63% (+4.35 to +4.91) | -0.08% (-0.34 to +0.19) | +0.02% (-0.26 to +0.30) |
+| 50 | 3 | +1.56% (+1.33 to +1.79) | -0.29% (-0.49 to -0.08) | -0.08% (-0.28 to +0.12) |
+| 50 | 3.5 | +0.85% (+0.69 to +1.01) | -0.13% (-0.26 to -0.00) | -0.07% (-0.19 to +0.04) |
+| 100 | 2.5 | +5.32% (+5.04 to +5.59) | -0.22% (-0.52 to +0.07) | -0.21% (-0.47 to +0.05) |
+| 100 | 3 | +1.91% (+1.64 to +2.18) | -0.65% (-0.91 to -0.39) | -0.24% (-0.52 to +0.04) |
+| 100 | 3.5 | +1.47% (+1.22 to +1.73) | -0.35% (-0.57 to -0.13) | -0.24% (-0.43 to -0.05) |
+| 200 | 2.5 | +6.08% (+5.80 to +6.35) | -0.17% (-0.44 to +0.09) | -0.27% (-0.55 to +0.02) |
+| 200 | 3 | +2.74% (+2.45 to +3.03) | -0.44% (-0.73 to -0.15) | -0.22% (-0.53 to +0.08) |
+| 200 | 3.5 | +2.59% (+2.33 to +2.85) | -0.20% (-0.51 to +0.11) | -0.11% (-0.38 to +0.16) |
+
+Three things follow:
+
+- Paying extra for three more free variables costs more in all nine cases.
+- Paying extra only for five or more can save something, but less than 1% everywhere.
+- Choosing well among the smallest repairs matters more. Taking a random one costs 1.4% to 3.2% more.
+
+A rule that needed more than 8 changes was drawn again.
 
 ## What is true
 

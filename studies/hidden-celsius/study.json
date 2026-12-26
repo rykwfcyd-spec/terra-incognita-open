@@ -1,0 +1,32 @@
+{
+  "title_en": "A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records",
+  "title_ja": "華氏の気温記録に隠れた 0.1℃ の目盛り",
+  "status": "reproduced",
+  "claim_en": "Whole-degree Fahrenheit records of the US cooperative network carry a pattern of period 9 °F, left by a pass through steps of 0.1 °C, while the electronic thermometer MMTS was in use. It appears when MMTS arrives and vanishes when the NIMBUS display replaces it.",
+  "claim_ja": "米国の協力観測網が華氏の整数で残した気温には、電子温度計 MMTS の期間だけ、0.1℃ 刻みを一度通った 9°F 周期の跡がある。跡は MMTS の導入で現れ、表示器 NIMBUS への交換で消える。",
+  "refuted_if": "On stations not used to form the claim, the mean size of the pattern lies outside 0.40 to 0.56 for MMTS or outside ±0.05 for glass thermometers or NIMBUS, or the pattern survives the swap from MMTS to NIMBUS.",
+  "evidence": {
+    "The pattern": ["check:pattern", "check:period"],
+    "It follows the instrument": ["check:instruments", "check:swaps"],
+    "Three positions of the pattern": ["check:below_zero"],
+    "What it does to averages": ["check:shift"]
+  },
+  "novelty_label": "no-match",
+  "novelty": "no earlier description of the 9 °F pattern in the cooperative network or its link to MMTS turned up in three searches of the literature on GHCN-Daily, MMTS and digit preference",
+  "closest_prior": [
+    "Rhines, Tingley, McKinnon and Huybers (2015), Decoding the precision of historical temperature observations, QJRMS",
+    "Quayle, Easterling, Karl and Hughes (1991), Effects of recent thermometer changes in the cooperative station network"
+  ],
+  "weaknesses": [
+    "The 0.1 °C step is inferred from the values. A design document of the MMTS display would settle it directly.",
+    "Two predictions made before the history was read were wrong: the median size for MMTS was expected to be at least 0.7 (it is 0.51), and stations shifted by 80° were expected to read at least 0.3 °F lower (the change is −0.01 °F).",
+    "The test below 0 °F was designed after the three positions had been seen; on held-out stations only the signs for 80° were predicted. The size for a reader who drops the decimal (+0.28 ± 0.21) and both sizes for 160° cannot be told from zero there."
+  ],
+  "ai": [
+    "Claude (question, analysis, held-out test, text and script)"
+  ],
+  "needs": [
+    "The MMTS operating or maintenance manual, or a reading from a working unit",
+    "The cause of the different sizes between stations"
+  ]
+}

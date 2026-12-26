@@ -1,0 +1,44 @@
+{
+  "title_en": "Refuted: cosmic rays announce earthquakes two weeks ahead",
+  "title_ja": "反証：宇宙線は2週間後の地震を知らせる",
+  "status": "refuted",
+  "claim_en": "Changes in the rate of cosmic rays are linked to the world's earthquakes 15 days later at more than six sigma, with a strength that follows the solar cycle.",
+  "claim_ja": "宇宙線の強さの変化は、15日後の世界の地震と6σを超える有意さで結びつき、その強さは太陽活動の周期に従う。",
+  "refuted_if": "Outside the years used to choose the settings, the interval for the share of agreement includes 50% and excludes the published 66%.",
+  "evidence": {
+    "The published counts": [
+      "check:reproduce"
+    ],
+    "The other 48 years": [
+      "check:other_years",
+      "check:made_up"
+    ],
+    "The eleven-year cycle appears without earthquakes": [
+      "check:straight_line"
+    ],
+    "What six sigma means here": [
+      "check:searched",
+      "check:made_up"
+    ],
+    "What follows": [
+      "check:other_years",
+      "check:searched"
+    ]
+  },
+  "novelty_label": "not-applicable",
+  "novelty": "the statistical points are standard; no other test of this claim was found",
+  "closest_prior": [
+    "https://arxiv.org/abs/2204.12310"
+  ],
+  "weaknesses": [
+    "Why the agreement in 2013-18 is stronger than slow drift alone usually produces is not settled; for Auger no unrelated search reached the published value.",
+    "Oulu and Moscow record nearly the same cosmic rays, so they are not two separate confirmations.",
+    "The authors expect the next strong period around 2027."
+  ],
+  "ai": [
+    "Claude (question, analysis, text and script)"
+  ],
+  "needs": [
+    "The same test, with the settings used here, for windows centred on 2027"
+  ]
+}

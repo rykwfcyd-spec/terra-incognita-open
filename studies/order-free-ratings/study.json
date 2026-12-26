@@ -1,0 +1,36 @@
+{
+  "title_en": "A rating that does not depend on the order of games cannot see how strong the opponents were",
+  "title_ja": "対局の順番によらない格付けは、相手の強さを見られない",
+  "status": "reproduced",
+  "claim_en": "If a rating updates only the two players of each game and its result does not depend on the order of the games, then a player's final state is determined by the results of the player's own games and the initial states. If players up to distance k are updated, exactly the games within distance k can matter.",
+  "claim_ja": "対局した二人だけを更新し、結果が対局の順番によらない格付けでは、選手の最終状態は自分の対局の結果と初期状態だけで決まる。距離 k までの選手を更新するなら、影響しうるのはちょうど距離 k 以内の対局である。",
+  "refuted_if": "A rule that updates only the two players gives the same result in every order and still depends on a game in which the player took no part, or a step of the proof fails.",
+  "evidence": {
+    "Theorem": [
+      "argument",
+      "check:all_orders"
+    ],
+    "Real games": [
+      "check:lichess"
+    ],
+    "What follows": [
+      "argument"
+    ]
+  },
+  "novelty_label": "no-match",
+  "novelty": "no match found for the theorem; the order dependence of Elo is known",
+  "closest_prior": [
+    "https://arxiv.org/abs/2209.03950",
+    "https://arxiv.org/abs/2311.17295"
+  ],
+  "weaknesses": [
+    "The proof is short; its content lies in the statement.",
+    "The Lichess rating used for comparison is itself computed game by game, with a different formula and more history."
+  ],
+  "ai": [
+    "Claude (question, proof, analysis, text and script)"
+  ],
+  "needs": [
+    "A bound on the credit for opponents in terms of the average, not the largest, dependence on the order"
+  ]
+}

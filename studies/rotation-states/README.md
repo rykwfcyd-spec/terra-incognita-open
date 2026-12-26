@@ -34,7 +34,9 @@ Assume that θ is not a multiple of half a turn.
 
 5. For θ = √2 − 1 turns, let C(t, s) be the infimum of the Shannon entropy of the stationary hidden state among finite or countable models read at interval t with entropy production at most s per unit time (for t = 0, continuous-time models with a finite mean jump rate). Models need not be in equilibrium. Then C(t, s) is of order log(1/(t + s)) as t + s → 0. See [rotation-entropy](proofs/rotation-entropy.md).
 
-Result 4 has a version for every irrational angle α = θ/2π: the order is min{m ≥ 3 : ‖mα‖ ≤ t m²}, where ‖·‖ is the distance to the nearest integer. Models outside equilibrium are bounded less sharply, with a possible logarithmic loss.
+Result 4 has a version for every irrational angle α = θ/2π: the order is min{m ≥ 3 : ‖mα‖ ≤ t m²}, where ‖·‖ is the distance to the nearest integer. Models outside equilibrium are bounded less sharply for this record, with a possible logarithmic loss.
+
+6. The logarithm is not a general price for allowing models outside equilibrium. A longer ring with twelve layers, in which the phase is redrawn four steps away from the layers used to single out one round, needs a number of states of the order in result 4 in all discrete-time models, in equilibrium or not. For √2 − 1 turns this is t^(−1/3). See [rotation-log-free](proofs/rotation-log-free.md).
 
 Result 5 says that time resolution and dissipation act together. Either coarse reading or enough dissipation allows a small memory; making both small forces it to grow.
 
@@ -61,7 +63,7 @@ Result 5 says that time resolution and dissipation act together. Either coarse r
 
 ## What the script checks
 
-`python studies/rotation-states/check.py` (about 10 seconds):
+`python studies/rotation-states/check.py` (about 30 seconds):
 
 - For 2/5, 3/8 and 1/7 of a turn: detailed balance of the 8n-state model, rank 24 by singular values, agreement of 400 random observation probabilities, and that the eight loop operations rotate correctly and are pairwise disjoint.
 - For √2 − 1 turns: driven models with η = 1, 0.5, 0.25, cut off far out in k. Probabilities agree with the record to 10⁻¹¹ or better, entropy production is positive and below the bound, and the state entropy rises.
@@ -73,9 +75,11 @@ Result 5 says that time resolution and dissipation act together. Either coarse r
   - At t = 0.01, m = 41 and m·t^(1/3) = 8.8.
   - At t = 0.003, m = 70 and m·t^(1/3) = 10.1.
 
-These m belong to our construction. They are upper bounds, not computed minima.
+- For the ring with twelve layers of result 6: one round built from readings at interval t differs from the exact rotation by 10.45 t at t = 0.01 and by 8.75 t at t = 0.0003. With a logarithmic loss the factor would grow as t falls.
 
-**Not checked by computation:** the lower bounds in 2, 4 and 5 and the non-existence statements in 2 and 3. No finite calculation can settle them. They rest on the written proofs.
+The m listed above belong to our construction. They are upper bounds, not computed minima.
+
+**Not checked by computation:** the lower bounds in 2, 4, 5 and 6 and the non-existence statements in 2 and 3. No finite calculation can settle them. They rest on the written proofs.
 
 ## Limits
 

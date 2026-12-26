@@ -1,0 +1,42 @@
+# With one loop, counting and memory measure the same twist; with two loops they do not
+
+**日本語要約**　どの一部分を見ても同じなのに、輪を一周したときだけ「ずれ」が残る仕組みがあります。このずれを外から見つけるには、いくつの部品を同時に観測すればよいでしょうか。また、このずれを含む記録を再現する機械には、いくつの内部状態が要るでしょうか。輪が1本なら、二つの答えは比例します。輪が2本以上あると分かれ、必要な観測数は状態数よりはるかに小さくなります。証明の全文は日本語で [proofs](proofs/loop-twist.md) にあります。
+
+## Setting
+
+Take a connected simple graph B with b independent loops. Give each edge a shift in Z_N and replace each vertex by N copies, its *phases*; walking along an edge changes the phase by its shift. The result is a cover G of B. A closed walk of B closes in G only if its shifts add up to zero. Let λ be the length of the shortest closed walk that goes round the loops of B on balance and has total shift zero.
+
+- **Counting.** The vertices of G are servers and its edges are services. Servers fail independently with probability p. A service stops only if both its servers have failed. We pick k services at random and learn how many of them stopped, without names.
+- **Memory.** A Markov chain in equilibrium walks on G. We see the vertex of B but not the phase. Only at one vertex does the phase influence which of two marks appears.
+
+## Results
+
+1. **Counting is decided by λ.** Take two covers of the same B with the same N but different shifts, and let L be the smaller of their λ. For k < L the two give exactly the same distribution. For k = L the total variation distance is |c − c′|·(2p(1−p))^L / (2·C(E, L)). Here E is the number of services, and c and c′ count the cycles of length L that go round on balance.
+2. **Memory is decided by N.** If the shifts generate Z_N and N ≥ 3, every stationary finite Markov chain that reproduces the record exactly, in equilibrium or not, has at least N|B| + 2 states, and this number suffices.
+3. **One loop.** For a cycle B, λ = N|B|. The two costs agree up to the 2 marks.
+4. **Several loops.** λ is at most a constant times N^(1/b), and the exponent cannot be improved. The ratio of memory to counting grows without bound as soon as b ≥ 2.
+
+## Example
+
+Join two loops of length 3 at one vertex and choose the second shift as well as possible:
+
+| N | largest number of services needed | hidden states needed |
+|---|---|---|
+| 5 | 9 | 27 |
+| 13 | 15 | 67 |
+| 41 | 27 | 207 |
+| 145 | 51 | 727 |
+
+For N = 13, the second shifts 1 and 2 differ first at 6 services, 2 and 3 at 9, and 3 and 5 at 12. Shifts 3 and 4 give isomorphic graphs and never differ.
+
+## Why they separate
+
+Counting finds a difference as soon as one shortest closed walk lies in the sample. Memory has to keep all phases apart. With one loop, the only way to close is to pass through every phase, so both costs are the same. A second loop offers shortcuts that close after a few phases.
+
+## Prior work
+
+- That shortest cycles of such covers are given by shifts that add up to zero, and that commuting shifts limit their length, is known from the study of voltage graphs, for example [Exoo](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1n2/pdf).
+- The proof of result 1 applies the [loop expansion of Chertkov and Chernyak](https://arxiv.org/abs/cond-mat/0603189) to covers.
+- [Zhang and co-authors](https://arxiv.org/abs/2607.27132) determine the memory needed in decision processes whose visible steps permute hidden modes. Result 2 allows every chain that reproduces the law of the record as a competitor.
+- [Churilov](https://arxiv.org/abs/2610.13951) treats the smallest linear completion of such dynamics.
+- [anonymous-sampling](../anonymous-sampling/) and [rotation-states](../rotation-states/) contain the two questions separately, for other systems.

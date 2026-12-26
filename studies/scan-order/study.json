@@ -3,10 +3,10 @@
   "title_ja": "温度を下げると交互更新が一括更新を上回る例",
   "status": "reproduced",
   "novelty_label": "no-match",
-  "novelty": "a related mechanism is known; no report found of the same temperature crossings",
-  "claim_en": "In numerical calculations for the Ising model on K33, K44 and the cube, alternating updates overtake two-block updates near inverse temperatures 0.419, 0.301 and 0.492, respectively.",
-  "claim_ja": "小さなイジング模型の数値計算では、K33、K44、立方体でそれぞれ逆温度が約0.419、0.301、0.492のところで、交互更新の方が一括更新より速くなった。",
-  "refuted_if": "A direct calculation of the sweep eigenvalues fails to reproduce the change in sign of the gap difference near a reported crossing for the specified orders.",
+  "novelty": "a related mechanism is known; no report found of the same temperature crossings or of the cold-limit formula",
+  "claim_en": "In numerical calculations for the Ising model on K33, K44 and the cube, alternating updates overtake two-block updates near inverse temperatures 0.419, 0.301 and 0.492, respectively. On K_{m,m} with odd m ≥ 3, the alternating order is the only fastest and the two-block order the only slowest of all update orders in the cold limit; their ratio grows like m/3.",
+  "claim_ja": "小さなイジング模型の数値計算では、K33、K44、立方体でそれぞれ逆温度が約0.419、0.301、0.492のところで、交互更新の方が一括更新より速くなった。各組が奇数 m 個（3以上）の完全二部グラフでは、低温の極限で、交互更新が全ての更新順の中で唯一最も速く、一括更新が唯一最も遅い。比は m/3 の程度で増える。",
+  "refuted_if": "A direct calculation of the sweep eigenvalues fails to reproduce the change in sign of the gap difference near a reported crossing for the specified orders. For the cold limit: an update order on K_{m,m} with odd m whose limiting ratio differs from the stated mean.",
   "evidence": {
     "Where the spectral gaps cross": [
       "check:turn",
@@ -15,6 +15,11 @@
     ],
     "Passage times at lower temperatures": [
       "check:crossing_time"
+    ],
+    "The cold limit for every order": [
+      "proofs/cold-limit.md",
+      "check:cold_limit",
+      "check:cold_rates"
     ]
   },
   "closest_prior": [
@@ -23,16 +28,16 @@
     "https://arxiv.org/abs/2410.11136"
   ],
   "weaknesses": [
-    "Networks with up to 10 spins only.",
+    "Temperature crossings are computed for networks with up to 10 spins only.",
     "In the cold all these orders are exponentially slow, so the gain has little practical use; cluster methods are the usual remedy.",
-    "At low temperatures the script estimates rates from mean passage times. It establishes no exact spectral-gap limit."
+    "The theorem covers complete bipartite networks with an odd number of points per side. On other networks the ranking can differ."
   ],
   "ai": [
     "Gemini (question, first results, extensions)",
-    "Claude (independent code, prior work, narrowing)",
+    "Claude (independent code, prior work, narrowing, cold-limit theorem)",
     "Codex (distinction between spectral gaps and passage rates in the text and output)"
   ],
   "needs": [
-    "A proof relating low-temperature passage rates to the spectral gaps for these update orders"
+    "The cold limit for even m"
   ]
 }

@@ -213,9 +213,46 @@ def sampling():
         print(f"   t {t}: {m} phases, {8*m} states, phases * t^(1/3) = {m * t**(1/3):.2f}")
 
 
+def twelve_layers():
+    """A longer ring in which one round is reproduced up to order t, without a logarithm (proofs/rotation-log-free.md)."""
+    print("4. twelve layers read at interval t: loss of the loop operation divided by t")
+    H = np.diag(np.repeat(-np.array([4, 5, 8, 12, 4, 10, 9, 4, 10, 7, 11, 6.]), 3))
+    H[24:27, 24:27] += P3
+    for i in range(12):
+        j = (i + 1) % 12
+        block = (2 if i == 3 else 1) * turn(TAU * ALPHA if i == 11 else 0)
+        H[3*i:3*i+3, 3*j:3*j+3] += block
+        H[3*j:3*j+3, 3*i:3*i+3] += block.T
+    e, U = np.linalg.eigh(H)
+    assert np.all(U[::3, -1] * np.sign(U[0, -1]) > 0)
+    layer = np.repeat(np.arange(12), 3)
+    same = (layer[:, None] - layer) % 2 == 0
+    even, power = np.diag(layer % 2 == 0).astype(float), np.linalg.matrix_power
+    target = np.zeros((36, 36))
+    target[:3, :3] = turn(TAU * ALPHA)
+    out = []
+    for t in (.01, .003, .001, .0003):
+        B = (U * np.exp(t * e)) @ U.T
+        W, F = B * same, B * ~same / t
+        K = power(W * np.exp(4 * t), int(np.ceil(4 * np.log(1 / t) / t)))
+        D = []
+        for i, s in ((0, 1), (4, 0)):
+            X = even @ K @ F @ power(W, round(s / t)) @ F @ even @ K
+            Y = power(X / X[3*i, 3*i], int(np.ceil(8 * np.log(1 / t))))
+            D.append(Y / Y[3*i, 3*i])
+        T = D[0] @ power(F, 4) @ D[1] @ power(F, 3) @ (np.eye(36) - even) @ K @ power(F, 5) @ D[0]
+        T /= T[0, 0]
+        z = np.linalg.eigvals(T)
+        z = min(z / max(abs(z)), key=lambda x: abs(x - np.exp(1j * TAU * ALPHA)))
+        out.append((np.linalg.norm(T - target) / t, (1 - abs(z)) / t, abs(np.angle(z * np.exp(-1j * TAU * ALPHA))) / t))
+        print(f"   t = {t}: error {out[-1][0]:.2f} t, loss of size {out[-1][1]:.2f} t, error of angle {out[-1][2]:.2f} t")
+    assert all(np.diff([x[k] for x in out]).max() < 0 for k in range(3))
+
+
 if __name__ == "__main__":
     finite()
     print("2. angle sqrt2-1, all times: countable models that are driven")
     runs = [countable(eta, K) for eta, K in [(1, 25), (.5, 45), (.25, 80)]]
     assert all(a[0] > b[0] and a[1] < b[1] for a, b in zip(runs, runs[1:]))
     sampling()
+    twelve_layers()

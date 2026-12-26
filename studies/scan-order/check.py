@@ -1,5 +1,7 @@
 """Update order in Gibbs sampling of small Ising models: full transition matrices in floating point. Needs numpy."""
-from itertools import permutations, product
+from fractions import Fraction
+from itertools import combinations, permutations, product
+from math import comb
 
 import numpy as np
 
@@ -84,6 +86,73 @@ def classes(n, edges, beta):
     return dict(sorted(out.items()))
 
 
+def limit(word):
+    """Mean number of places where a chosen B is followed by a chosen A, for k + 1 random points of each side (m = 2k + 1)."""
+    m = len(word) // 2
+    k, total = m // 2, 0
+    for p in (p for p in range(2 * m) if word[p] == "B"):
+        i = j = 0
+        for y in (word + word)[p + 1:p + 2 * m]:
+            if y == "A":
+                total += comb(m - 1 - i, k) * comb(m - 1 - j, k)
+                i += 1
+            else:
+                j += 1
+    return Fraction(total, comb(m, k) ** 2)
+
+
+def alternating_limit(m):
+    k = m // 2
+    return Fraction(m * sum(comb(j, k) ** 2 for j in range(k, 2 * k + 1)), comb(m, k) ** 2)
+
+
+def by_choice(word):
+    """The same mean by listing all choices."""
+    m = len(word) // 2
+    side = {c: [p for p in range(2 * m) if word[p] == c] for c in "AB"}
+    count = total = 0
+    for u in combinations(side["A"], m // 2 + 1):
+        for v in combinations(side["B"], m // 2 + 1):
+            s = "".join(word[p] for p in sorted(u + v))
+            total += (s + s[0]).count("BA")
+            count += 1
+    return Fraction(total, count)
+
+
+def words(m):
+    """Every cyclic order of m letters A and m letters B, starting with A."""
+    for c in combinations(range(1, 2 * m), m - 1):
+        yield "".join("A" if i == 0 or i in c else "B" for i in range(2 * m))
+
+
+def cold_limit():
+    for m in (3, 5, 7, 9):
+        two, alt = "A" * m + "B" * m, "AB" * m
+        turns = lambda w: {w[i:] + w[:i] for i in range(2 * m)}
+        value = {w: limit(w) for w in words(m)}
+        assert limit(alt) == alternating_limit(m) == max(value.values()) and min(value.values()) == 1
+        assert {w for w, x in value.items() if x == limit(alt)} <= turns(alt) and {w for w, x in value.items() if x == 1} <= turns(two)
+        if m <= 5:
+            assert all(by_choice(w) == x for w, x in value.items())
+        print(f"K{m}{m}, cold limit over all {len(value)} orders: two-block slowest (1), alternating fastest ({limit(alt)} = {float(limit(alt)):.3f})")
+    for m in (101, 1001):
+        print(f"m = {m}: alternating limit minus m/3 = {float(alternating_limit(m) - Fraction(m, 3)):.4f} (16/27 = {16 / 27:.4f})")
+        assert abs(alternating_limit(m) - Fraction(m, 3) - Fraction(16, 27)) < Fraction(1, m)
+
+
+def cold_rates():
+    """The limit against passage times from the full transition matrix, for random orders."""
+    rng, worst = np.random.default_rng(1), 0
+    for m, beta, number in ((3, 6, 20), (5, 5, 4)):
+        model = Model(2 * m, complete(m), beta)
+        block = crossing_time(model.scan(range(2 * m)))
+        for _ in range(number):
+            o = rng.permutation(2 * m)
+            worst = max(worst, abs(block / crossing_time(model.scan(o)) / float(limit("".join("A" if i < m else "B" for i in o))) - 1))
+    print(f"24 random orders on K33 and K55: passage rates agree with the limit to {worst:.1e}")
+    assert worst < 1e-3
+
+
 if __name__ == "__main__":
     block = {m: list(range(2 * m)) for m in (3, 4, 5)}
     alt = {m: [x for i in range(m) for x in (i, m + i)] for m in block}
@@ -108,4 +177,6 @@ if __name__ == "__main__":
             c = [2 / crossing_time(model.scan(o)) * np.exp(beta * energy) for o in (block[m], alt[m])]
             print(f"K{m}{m} beta {beta}: (2 / mean passage time) x exp({energy} beta) = {c[0]:.4f} two-block, {c[1]:.4f} alternating, ratio {c[1] / c[0]:.5f}", flush=True)
         assert np.allclose(c, expect, rtol=1e-3)
+    cold_limit()
+    cold_rates()
     print("OK")
