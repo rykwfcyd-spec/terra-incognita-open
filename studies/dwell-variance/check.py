@@ -1,6 +1,6 @@
 """The formula for the least dissipation at a given dwell-time variance. Needs numpy and scipy.
 
-Optimal rings are rebuilt and measured; random chains of any shape try to beat the bound.
+Optimal chains are rebuilt and measured; random chains of any shape try to beat the bound.
 The proof covers all chains; the random search is only an attempt to refute it.
 """
 import math
@@ -38,7 +38,7 @@ if __name__ == "__main__":
         stats, cost = measure(Q, pi, size)
         assert abs(pi @ Q).max() < 1e-10 and abs(cost - value) < 1e-10
         assert all(abs(m - t) < 1e-9 and abs(v - b[0]) < 1e-9 for (m, v), t, b in zip(stats, (1., 2.), spec))
-        print(f"(variance, states) {spec}: least cost per change of letter {value:.6f}, reached by a ring")
+        print(f"(variance, states) {spec}: least cost per change of letter {value:.6f}, reached by a {'ring' if max(v for v, _ in spec) <= 1 else 'chain with a two-state mixture'}")
 
     rng = np.random.default_rng(0)
     worst, used = math.inf, 0

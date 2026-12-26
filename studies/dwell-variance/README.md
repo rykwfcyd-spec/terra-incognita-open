@@ -1,6 +1,6 @@
 # The price of a regular dwell time, for any number of hidden states
 
-**日本語要約**：外から二つの記号だけが見える機械で、一方の記号にとどまる時間をそろえるには、散逸が必要です。平均と分散を指定したときの最小の散逸を、隠れた状態の数ごとに一変数の式で求めました。どんな結線の機械もこの値を下回れず、一本の環がちょうど達成します。状態数を制限しない場合の下限は、同じ式が別の人の証明として2026年12月25日に公開されており、新しい部分は状態数ごとの式と構成に限られます。証明の全文は[日本語](proofs/dwell-precision.md)です。
+**日本語要約**：外から二つの記号だけが見える機械で、一方の記号にとどまる時間をそろえるには、散逸が必要です。平均と分散を指定したときの最小の散逸を、隠れた状態の数ごとに一変数の式で求めました。どんな結線の機械もこの値を下回れず、どちらの分散も平均の二乗以下なら一本の環がちょうど達成します。分散がそれを超える記号には、互いに直接つながらない2状態の混合を使います。状態数を制限しない場合の下限は、同じ式が別の人の証明として2026年12月25日に公開されており、一致する先行研究が見つからなかったのは、状態数ごとの式、それを達成する構成、二つの記号の同時指定です。証明の全文は[日本語](proofs/dwell-precision.md)です。
 
 ## Setting
 
@@ -18,7 +18,7 @@ If some letter has v < 1, and every such letter has v > 1/n, the least Λ is
 
 taken where r² > h and W < k·r. If a letter has v ≤ 1/n and v < 1, no machine with finite dissipation exists. Without a limit on the number of states, cost(r) is replaced by W(r); this value is approached and not reached.
 
-Here r measures how one-sided the flow across the changes of letter is. The minimum is reached by a ring in which each letter with v < 1 occupies one line of states.
+Here r measures how one-sided the flow across the changes of letter is. If neither v exceeds 1, the minimum is reached by a ring in which each letter with v < 1 occupies one line of states and each letter with v = 1 occupies one state. A letter with v > 1 instead uses a mixture of two exponential stays: two states with no direct link. If the other letter has v < 1, each of them is joined to both ends of its line, so the chain branches and is not a single ring. If both letters have v ≥ 1, a chain in detailed balance reaches cost zero.
 
 **Two consequences.** For one letter with unlimited states, Λ = 1/v + 2·log(1/v) + log 2 + o(1) as v → 0. For n states near the limit v → 1/n,
 
@@ -28,13 +28,13 @@ For n = 2 the constant is 3/2, below the 2^(2/3) in formula S51 of [Skinner and 
 
 ## Why it works
 
-The mean remaining time in the current letter is a function x on the hidden states. Its equations tie the variance to the flows: a small variance needs x to fall along a net internal flow. Split that net flow into paths from entry to exit. The total sent is at most r and each path has at most n−1 steps. Convexity of artanh then gives the cost, and equal steps in a ring give equality.
+The mean remaining time in the current letter is a function x on the hidden states. Its equations tie the variance to the flows: a small variance needs x to fall along a net internal flow. Split that net flow into paths from entry to exit. The total sent is at most r and each path has at most n−1 steps. Convexity of artanh then gives the cost, and equal steps along each line give equality. The two states of a letter with v > 1 have no transitions between them, so they add no internal cost.
 
 ## What the script checks
 
 `python studies/dwell-variance/check.py`
 
-- Optimal rings for five prescriptions, with their means, variances and cost measured from the generator.
+- Optimal chains for five prescriptions, two of them with v > 1, with their means, variances and cost measured from the generator.
 - Random chains of up to eight states, none of which falls below the formula.
 - The three-state ring with constant 3/2.
 
@@ -47,4 +47,4 @@ The mean remaining time in the current letter is a function x on the hidden stat
 - [Qian](https://github.com/OpenRSI-Foundation/physics-commons/issues/7388) published, on 25 December 2026, a lower bound whose internal part equals 2W(r) per visit. For one letter and unlimited states the lower bound is the same. Qian's version also uses the initial density of the stay and is then stronger.
 - The boundary part 4r·artanh r per visit also appears in an [anonymous preprint](https://zenodo.org/records/23721621) of October 2026.
 
-New here are the formula for a fixed number of states, the rings that reach it, and the joint statement for both letters.
+No match was found for the formula at a fixed number of states, the chains that reach it, or the joint statement for both letters.

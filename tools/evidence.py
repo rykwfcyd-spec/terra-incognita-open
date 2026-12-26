@@ -47,6 +47,8 @@ def text_problems(folder, meta):
         text = f.read_text(encoding="utf-8")
         if f.name == "study.json":
             text = re.sub(r'"ai": \[.*?\]', "", text, flags=re.S)
+            # tools/check.py validates the status; `audited` and `expert-confirmed` are names, not remarks.
+            text = re.sub(r'"status": "[^"]*"', "", text)
         text = re.sub(r"\]\([^)]*\)", "]", text)
         out += [f"{f.name}: remove '{m.group(0)}'" for m in BANNED.finditer(text)]
     return out
