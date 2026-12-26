@@ -1,4 +1,4 @@
-# A time-symmetric record with a positive lower limit and no best finite machine
+# A time-symmetric record with a positive infimum and no best finite machine
 
 2026-12-24 UTC. We add one letter H to the [two-letter example](dissipation-scale.md). The distribution of the record does not change when it is played backwards. For any 0<ρ<1 and any irrational α, the least dissipation of the resulting three-letter law satisfies
 
