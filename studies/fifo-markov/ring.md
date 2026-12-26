@@ -19,7 +19,8 @@ tail in blocks of $n$ steps. The order matters. With step 1 alone, reversing
 the queue's cyclic order changes the interval from 1 to $n-1$.
 
 For step generating polynomial $P(z)$ put $A(z)=(1-P(z))/(1-z)$.
-The mean time from $x$ to 1 is
+For this cyclic group, [Zhang’s Theorem 3.6](https://arxiv.org/pdf/2302.01963#page=6)
+gives the mean time from $x$ to 1
 
 $$
 h(x)=\sum_{z^n=1, z\ne1}\frac{1-z^{x-1}}{1-P(z)}.
@@ -43,6 +44,8 @@ $$
 H=\frac1{1+p}+\frac{np}{1-(-p)^n}.
 $$
 
+This is [Tanaka's Theorem 2.2](https://arxiv.org/pdf/2310.16571v3#page=3)
+with $N=n$, $\ell=1$ and his probability of step 1 equal to $1-p$.
 For $p=c/n$ with fixed positive $c$, the miss rate tends to $1/(1+c)$.
 Dropping the exponentially small term gives $(1+p)/(1+c+cp)$, so the
 coefficient of $n^{-m}$ for $m\ge1$ is $(-1)^{m-1}c^{2m-1}/(1+c)^{m+1}$.
@@ -164,7 +167,7 @@ terms again erase bounded rounding errors.
 
 For $i=0,\ldots,6$ assign step $i+2$ weight $\binom6i/400$ in X for
 even $i$ and in Y for odd $i$, with zero on the other parity.
-Use $\beta=9/10$. The sixth finite difference of every polynomial of
+Use $\beta=9/10$. The [sixth finite difference](https://dlmf.nist.gov/26.8.E6) of every polynomial of
 degree at most five vanishes, so the two laws agree through moment five.
 Here $p=32/400$, $d=1/400$, $e=-6/400$. Equations (2) and (3) give
 $L_0=0$, $L_1=30.7546875$, $L_2=-73.81125$ exactly. For every sufficiently

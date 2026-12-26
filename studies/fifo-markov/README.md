@@ -25,7 +25,7 @@ Keep all but one page in a FIFO cache. Arrange the missing page and the queue in
 
 Suppose requests move forward by short steps or occasionally jump a third of the way around the ring, rounded down. Compare two step distributions that agree through their fifth moment. Can those moments tell us which stream misses more often?
 
-For short steps up to 7, the moments determine every step probability once the long jump is fixed. Allow step 8 and the answer changes. There are two streams with identical moments through order five for which the first misses more often on $3S+1$ pages and less often on $3S+2$ pages for every sufficiently large $S$. For example, the ranking reverses between 28 and 29 pages with a long jump of 9. The cache grows with the ring. The two request laws stay fixed between those sizes.
+Fix the probabilities of step 1 and of the long jump. For the six remaining steps 2 through 7, total mass and the first five moments determine all six probabilities. Allow step 8 and the answer changes. There are two streams with identical moments through order five for which the first misses more often on $3S+1$ pages and less often on $3S+2$ pages for every sufficiently large $S$. For example, the ranking reverses between 28 and 29 pages with a long jump of 9. The cache grows with the ring. The two request laws stay fixed between those sizes.
 
 The gap is of order $1/n^4$ for these two remainders. Three long jumps cover $3S$ pages. The one or two pages left over make the probabilities of short steps 2 and 3 matter separately. The [proof and counterexamples](ring.md) give the exact limits, including why the split disappears for jumps of a quarter of the ring. This comparison fixes the cyclic queue order and varies the request stream. The seven-page example above fixes the stream and varies the cache capacity.
 
@@ -33,4 +33,8 @@ The gap is of order $1/n^4$ for these two remainders. Three long jumps cover $3S
 
 ## Prior work
 
-[Fornai and Iványi](https://arxiv.org/abs/1003.1336) show that the ratio is unbounded when the initial caches may be chosen, using a plain cycle. [Zhang](https://arxiv.org/abs/2302.01963) gives general hitting-time formulas for random walks on groups. The ring calculation derives the cyclic case directly and uses it to compare the fourth-order terms of two miss rates.
+[Fornai and Iványi](https://arxiv.org/abs/1003.1336) show that the ratio is unbounded when the initial caches may be chosen, using a plain cycle.
+
+[Zhang](https://arxiv.org/pdf/2302.01963#page=6) gives the hitting-time formula on finite abelian groups. [Tanaka](https://arxiv.org/pdf/2310.16571v3#page=3) gives the exact answer for steps 1 and 2. The [finite-difference identity](https://dlmf.nist.gov/26.8.E6) supplies distributions with matching moments.
+
+The ring comparison asks when rounding a long jump changes the fourth-order difference in miss rates. With the short-step mass and its first two moments fixed, the three limits are not all equal exactly when the two laws assign different probabilities to step 2 or step 3. This criterion yields the ranking reversal above.

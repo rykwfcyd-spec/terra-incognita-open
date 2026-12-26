@@ -3,7 +3,7 @@
   "title_ja": "大きくすると失敗が増えるキャッシュ",
   "status": "reproduced",
   "novelty_label": "partly-known",
-  "novelty": "small extension of a known effect",
+  "novelty": "The two-step hitting time is Tanaka’s Theorem 2.2 at distance one. The ring result characterizes the fourth-order split by the probabilities of steps 2 and 3 and gives a ranking reversal under moment matching.",
   "claim_en": "For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache.",
   "claim_ja": "直前の要求だけで次が決まる要求列でも、FIFOキャッシュを4から5に増やすと、長期の失敗率が41.19%から46.23%に増える例がある。",
   "refuted_if": "The exact stationary miss rates of the listed chain differ from the stated fractions. For the ring comparison, a failure of the limit formula or of the opposite signs in the parity construction would refute the corresponding result.",
@@ -27,7 +27,9 @@
   },
   "closest_prior": [
     "https://arxiv.org/abs/1003.1336",
-    "https://arxiv.org/abs/2302.01963"
+    "https://arxiv.org/abs/2302.01963",
+    "https://arxiv.org/abs/2310.16571v3",
+    "https://dlmf.nist.gov/26.8.E6"
   ],
   "weaknesses": [
     "The effect itself is known since 1969 (Belady’s anomaly).",
@@ -40,7 +42,7 @@
     "Gemini and a local model (independent recomputation)",
     "local model (second chain)",
     "Muse Glimmer 1.5 30B (UD-Q4_K_XL), via Hermes (ring study: two-step formula, numerical remainder split and moment predictions)",
-    "OpenAI GPT-6 via Codex (ring study: hitting-time derivation, limit theorem, counterexamples, reproduction code and exposition)"
+    "6.3 Astra via Codex (ring study: hitting-time derivation, limit theorem, counterexamples, reproduction code and exposition)"
   ],
   "needs": [
     "Whether the ratio is unbounded when the start does not matter",
