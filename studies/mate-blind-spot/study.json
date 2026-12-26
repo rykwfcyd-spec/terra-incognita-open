@@ -1,0 +1,39 @@
+{
+  "title_en": "Refuted: the mates you miss are the mates you allow",
+  "title_ja": "反証：見逃しやすい詰みの型は、許しやすい詰みの型でもある",
+  "status": "refuted",
+  "claim_en": "Chess players who miss distant queen mates more often than near ones also allow distant ones more often: at least 1.10 times the odds per standard deviation of the difference in attack.",
+  "claim_ja": "離れた位置からのクイーンの詰みを、接した詰みより見逃しやすい人は、守るときにも離れた詰みを許しやすい。攻撃での差が標準偏差1つ大きいと、オッズは1.10倍以上になる。",
+  "refuted_if": "The upper end of the 95% interval of the odds ratio per standard deviation lies below 1.10.",
+  "evidence": {
+    "Method": [
+      "check:planted",
+      "build.py",
+      "positions.cpp"
+    ],
+    "Results": [
+      "check:defence",
+      "check:week_to_week"
+    ],
+    "What follows": [
+      "check:defence",
+      "check:week_to_week"
+    ]
+  },
+  "novelty_label": "not-applicable",
+  "novelty": "no test of this link with chances counted was found",
+  "closest_prior": [
+    "https://www.cs.toronto.edu/~ashton/pubs/maia-individual-kdd2022.pdf"
+  ],
+  "weaknesses": [
+    "The attack score comes from few chances per player. A stable trait that only months of games would reveal is not excluded.",
+    "One month, players with many games, and mates by a queen only."
+  ],
+  "ai": [
+    "GPT-6.3 Astra via Codex (question, extraction, first analysis)",
+    "Claude (second analysis, planted-link test, text and script)"
+  ],
+  "needs": [
+    "The same comparison with a year of games per player"
+  ]
+}
