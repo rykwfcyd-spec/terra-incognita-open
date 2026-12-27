@@ -6,7 +6,7 @@
 
 Moreover Vₘ−V∞=Θ(m⁻⁶) for α=√2−1. For a general irrational number, the least number of states that brings the excess to s or below is Θ(Aα(√s)), as in the previous note. For ρ=1/2, for example, the infimum is (log 3)/2. The relative entropy between the observed record and its reversal is 0.
 
-This is a proposed construction for type (ii) in [Section 6 of Aznagulov](https://arxiv.org/pdf/2609.14623). A positive infimum does not require adding an independent component that shows the direction of time in the observations. We bound the cost that entering and leaving H requires, and the cost of the hidden motion between visits to H, on different edges of the same machine.
+This is a proposed construction for type (ii) in [Section 6 of Aznagulov](https://arxiv.org/pdf/2609.14623). A positive infimum does not require adding an independent component that shows the direction of time in the observations. We give lower bounds for the cost that entering and leaving H requires and for the cost of the hidden motion between visits to H, using different edges of the same machine.
 
 ## 1. Construction of the law
 
