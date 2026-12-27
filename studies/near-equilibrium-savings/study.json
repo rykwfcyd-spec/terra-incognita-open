@@ -1,0 +1,59 @@
+{
+  "title": "What extra hidden states are worth close to equilibrium",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "Take a hidden clock that needs only a little energy. This study computes exactly how much energy extra hidden states can save, to the first order at which they save anything. Machines that come close to the best possible must all behave alike inside: the hidden exit rate follows one particular random process.",
+  "claim": "For the two-rate clock with traffic τ and a small net flow r, a best finite machine exists for small r exactly when τ > 3/2. For τ < 3/2 the unlimited infimum lies below the three-state cost by C(τ)·r⁴ to leading order, with s = √(1+2τ) and C = s⁶(2−s)²/(6τ³(2s−1)²). For τ < 3/2, machines within o(r⁴) of the infimum have scaled hidden exit rates that converge to a stationary Jacobi diffusion, and with n B states the remaining gap at order r⁴ falls like 1/n² with an explicit constant.",
+  "novelty": "no match found for the threshold 3/2, the fourth-order saving or the forced internal process",
+  "refuted_if": "For some τ below 3/2 the fourth-order coefficient differs, near-optimal machines have another limiting exit-rate process, a best finite machine exists for small r at some τ up to 3/2, or a step in one of the proofs fails.",
+  "evidence": {
+    "The threshold": [
+      "proofs/threshold.md",
+      "proofs/threshold-dual.md",
+      "check:check"
+    ],
+    "The saving": [
+      "proofs/quartic.md",
+      "quartic.py"
+    ],
+    "What a near-best machine looks like inside": [
+      "proofs/profile.md",
+      "proofs/dynamics.md",
+      "dynamics.py"
+    ],
+    "The price of few states": [
+      "proofs/size.md",
+      "check:direct",
+      "check:grid"
+    ],
+    "Why it works": [
+      "proofs/quartic.md",
+      "proofs/profile.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/2609.14623",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/7388",
+    "https://arxiv.org/abs/1007.3662",
+    "https://doi.org/10.1111/j.1467-9469.2007.00592.x",
+    "https://www.numdam.org/article/PS_2008__12__127_0.pdf"
+  ],
+  "weaknesses": [
+    "All statements are limits for small r at a fixed τ. For a fixed r the threshold is given by the test in when-finite-is-enough and is above 3/2.",
+    "The limits in r and in the number of states are taken one after the other.",
+    "The proofs are in Japanese; the English text is a summary."
+  ],
+  "ai": [
+    "GPT-6.3 Astra via Codex (question, proofs, code)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of all scripts, prior work, this write-up)"
+  ],
+  "needs": [
+    "The next term of the saving, where machines with unseen decay rates may do better",
+    "Uniform estimates when r becomes small while the number of states grows"
+  ]
+}

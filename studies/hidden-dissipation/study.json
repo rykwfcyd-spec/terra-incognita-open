@@ -34,7 +34,7 @@
   "weaknesses": [
     "For general rotations, the number of states needed for a given dissipation is derived on paper only.",
     "The section on fixed state counts in the first note uses a theorem from an unrefereed preprint; the sixth-power result does not need it.",
-    "The records are constructed for the purpose. The specific renewal record in Aznagulov's paper is not settled.",
+    "The records are constructed for the purpose. The specific renewal record in Aznagulov's paper is treated in no-cheapest-machine.",
     "The constant in the sixth-power law is not determined.",
     "The proofs are in Japanese; the English text is a summary."
   ],
@@ -44,8 +44,6 @@
   ],
   "needs": [
     "A Lean proof of the number of states needed for general rotations",
-    "Earlier work with the same statement for a complete record",
-    "Whether a positive infimum can be missed with only two letters",
-    "Whether the infimum is reached for Aznagulov's renewal record"
+    "Earlier work with the same statement for a complete record"
   ]
 }

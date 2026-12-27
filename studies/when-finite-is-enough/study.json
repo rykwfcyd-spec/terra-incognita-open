@@ -1,0 +1,63 @@
+{
+  "title": "When does a best finite machine exist? An exact test for hidden clocks",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "To produce a random waiting time, a hidden machine may have to waste energy, and sometimes more hidden states always help a little more. For waiting times with two decay rates, this study gives a formula that tells whether three states are already the best possible. With more decay rates it shows what every best machine must look like.",
+  "claim": "Let A be exponential and let B have a law with two decay rates that forces dissipation, described by 0 < r < 1 and τ > r. An explicit function F(r, τ) decides attainment: if F ≥ 0 a three-state machine has the least dissipation among all finite machines, and if F < 0 no finite machine is best. For any finite number of decay rates, a best finite machine exists only if the rates are real and the signs of their coefficients in the survival function of B pair off in a unique last-in-first-out order; it then needs exactly one B state per rate.",
+  "novelty": "no match found for the criterion, the pairing rule or the cubic law below the threshold",
+  "refuted_if": "A machine beats the three-state cost at some r and τ with F ≥ 0, a finite machine is best at some point with F < 0, a best machine violates the pairing rule, or a step in one of the proofs fails.",
+  "evidence": {
+    "Two decay rates": [
+      "proofs/criterion.md",
+      "proofs/fast-clock.md",
+      "check:concavity",
+      "check:threshold",
+      "check:compare"
+    ],
+    "Just below the threshold": [
+      "proofs/below-threshold.md",
+      "proofs/allocation.md",
+      "onset.py",
+      "check:steps"
+    ],
+    "More decay rates": [
+      "proofs/no-cancellation.md",
+      "proofs/state-count.md",
+      "proofs/pairing.md",
+      "proofs/slow-state.md",
+      "jordan.py",
+      "stack.py",
+      "slow.py"
+    ],
+    "Why it works": [
+      "proofs/criterion.md",
+      "proofs/no-cancellation.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/2609.14623",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/7388",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/7582",
+    "https://www.engineering.uwaterloo.ca/~q7he/Z_PDF_PS_Published/2010_PHD_JAP_Mark_Peter_Hanqin_Qiming.pdf",
+    "https://link.springer.com/article/10.1007/s10985-022-09547-7"
+  ],
+  "weaknesses": [
+    "For three or more decay rates the conditions are necessary. An example shows that they are not sufficient.",
+    "For a pair with one slower balanced state below the threshold c†, optimality is proved among three-state B parts near the original one, not among all machines.",
+    "The proofs are in Japanese; the English text is a summary."
+  ],
+  "ai": [
+    "GPT-6.3 Astra via Codex (question, proofs, code)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of all scripts, separate optimisation in grid.py, prior work, this write-up)"
+  ],
+  "needs": [
+    "A test for three or more decay rates that is both necessary and sufficient",
+    "Whether the candidate is the best of all machines when the third rate lies below c†",
+    "The least dissipation where no finite machine is best"
+  ]
+}

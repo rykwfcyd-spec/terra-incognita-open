@@ -1,0 +1,52 @@
+{
+  "title": "A two-letter record with a positive energy cost that no finite machine can reach",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "A known two-letter record looks the same forwards and backwards, yet every hidden machine that produces it must waste a minimum of energy. Is there a best machine? No. For each finite machine there is another one that produces exactly the same record and wastes less, although the waste never falls below a positive limit.",
+  "claim": "For the renewal record P_q of Aznagulov and every q between 0 and 1, every finite irreducible machine that reproduces the record exactly can be replaced by another with strictly lower dissipation. The infimum is positive and not reached, and machines approaching it need unboundedly many states. For q = 1/20, restricting every hidden state to the two decay rates visible in the record raises the infimum from below 2.72684 to above 2.72732.",
+  "novelty": "Aznagulov's paper lists nonattainment for this record as open, and Chen lists both questions answered here; no match found for an answer",
+  "refuted_if": "A finite machine for P_q reaches the infimum for some q between 0 and 1, the 97-state machine does not reproduce the record or costs 2.72684 or more, the certificate for two decay rates fails on an interval, or a step in one of the proofs fails.",
+  "evidence": {
+    "Results": [
+      "proofs/no-finite-optimum.md",
+      "proofs/two-rates.md",
+      "proofs/unseen-decay.md",
+      "check:witness",
+      "check:prove",
+      "check:case"
+    ],
+    "Why no machine is best": [
+      "proofs/contact.md",
+      "proofs/components.md",
+      "proofs/boundary.md",
+      "proofs/no-finite-optimum.md",
+      "check:residual"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/2609.14623",
+    "https://zenodo.org/records/23721621",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/7388",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/7582",
+    "https://www.tandfonline.com/doi/abs/10.1080/15326349908807134"
+  ],
+  "weaknesses": [
+    "The exact value of the infimum is not known; for q = 1/20 it lies between 2.62623 and 2.72684.",
+    "The statement that the number of states must diverge uses the theorem on fixed state counts in Aznagulov's preprint. The strict improvement itself does not.",
+    "The proofs are in Japanese; the English text is a summary."
+  ],
+  "ai": [
+    "GPT-6.3 Astra via Codex (question, proofs, code)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of all scripts, prior work, this write-up)"
+  ],
+  "needs": [
+    "The exact infimum for P_q",
+    "A Lean proof of the improvement step",
+    "How fast the cost approaches the infimum as states are added, for a fixed q"
+  ]
+}

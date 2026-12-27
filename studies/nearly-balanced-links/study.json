@@ -1,0 +1,56 @@
+{
+  "title": "Nearly balanced links do not mean nearly no waste",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "Inside a hidden machine, every single link may carry almost equal traffic in both directions. The machine can still waste as much energy as before: the waste moves into the number of internal steps. If the speed of the machine is limited as well, the least waste rises, and this study gives the rate at which it rises.",
+  "claim": "Let the flow ratio on every internal link of B be within exp(±δ). For any realisable renewal record with an exponential letter, the least dissipation is the same for every δ > 0, and unless B is a mixture of exponentials the least mean number of internal steps per visit is asymptotic to 2V₀/δ², with V₀ the least internal dissipation. If exit rates are also at most R, then for a class of two-rate clocks the least cost tends to the unrestricted one exactly when Rδ² → ∞, with an excess of order 1/(Rδ²).",
+  "novelty": "no match found for the invariance under a cap on link bias, or for the excess when bias and speed are both limited",
+  "refuted_if": "A record needs more dissipation when link bias is capped at some δ > 0, the least number of steps has another leading term, or an excess of another order occurs for the stated clocks.",
+  "evidence": {
+    "A cap on bias costs nothing": [
+      "proofs/activity.md",
+      "check:subdivision",
+      "check:witness"
+    ],
+    "A cap on bias and speed costs a definite amount": [
+      "proofs/rate.md",
+      "check:build",
+      "check:midpoint"
+    ],
+    "Unseen decay rates help": [
+      "proofs/unseen-advantage.md",
+      "check:certify",
+      "check:run"
+    ],
+    "Why it works": [
+      "proofs/activity.md",
+      "proofs/rate.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/1112.4745",
+    "https://arxiv.org/abs/1802.06554",
+    "https://arxiv.org/abs/2110.13050",
+    "https://arxiv.org/abs/2609.14623",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/7582"
+  ],
+  "weaknesses": [
+    "The cap applies to the stationary flow ratio on links inside B, not to the links between A and B.",
+    "The result with limited speed is proved for clocks with τ ≥ 20 and τ − 1 ≥ 5/r + 5r/√(1−r²).",
+    "For limited bias and speed, the exact leading constant is known only for machines restricted to the two visible decay rates.",
+    "The proofs are in Japanese; the English text is a summary."
+  ],
+  "ai": [
+    "GPT-6.3 Astra via Codex (question, proofs, code)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of all scripts, prior work, this write-up)"
+  ],
+  "needs": [
+    "The exact constant of the 1/(Rδ²) excess without the restriction on decay rates",
+    "The same limits when the links between A and B are capped too"
+  ]
+}
