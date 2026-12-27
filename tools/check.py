@@ -27,7 +27,7 @@ LABEL_JA = {"expert-confirmed": "専門家が確認", "audited": "監査済み",
             "refuted": "反証", "Lean": "Lean", "proof": "証明", "computation": "計算", "data": "データ",
             "no match found": "前例見つからず", "partly known": "一部は既知", "prior work unclear": "先行研究は不明"}
 # The sentence that stands for this repository. Only the owner changes it.
-MOTTO = {"README.md": "**Find what has not yet been captured, and take it far enough for others to verify.**",
+MOTTO = {"README.md": "**Find what humanity has not yet captured, and take it to the point where others can verify it.**",
          "README.ja.md": "**人類がまだ捉えていないものを見つけ、他者がそれを確かめられるところまで進める。**"}
 TEXT = ("title", "summary", "claim", "refuted_if", "novelty")
 LISTS = ("closest_prior", "weaknesses", "ai", "needs")

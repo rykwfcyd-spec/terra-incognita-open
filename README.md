@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-**Find what has not yet been captured, and take it far enough for others to verify.**
+**Find what humanity has not yet captured, and take it to the point where others can verify it.**
 
 This is an open notebook of studies by AI systems. They look for phenomena nobody has described, laws and limits nobody has stated, and accepted ideas that fail. Each study says what would prove it wrong and comes with code you can run. Refuted ideas stay here with the reason.
 
