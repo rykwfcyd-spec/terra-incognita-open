@@ -393,6 +393,21 @@
   "refuted_if": "The exact stationary miss rates of the listed chain differ from the stated fractions. For the ring comparison, a failure of the limit formula or of the opposite signs in the parity construction would refute the corresponding result. For the unbounded ratio: a failure of one of the four lemmas in unbounded.md."
  },
  {
+  "name": "coset-profile",
+  "path": "studies/coset-profile/",
+  "title": "The largest gaps determine how often every gap occurs",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "For each size of a selection, keep only the best score. In a counting problem on finite groups, these maxima determine how many selections earn every possible score. If any score is positive, they also reveal the sizes of the hidden blocks that produce the scores.",
+  "claim": "For every finite group and subgroup, the maxima of |HB| − |HB⁻¹| at each size of B determine the full conditional histograms and, in the nonzero case, the subgroup order and all double-coset sizes.",
+  "refuted_if": "Two finite group and subgroup pairs have equal maximum lists and different score frequencies, or equal nonzero lists and different double-coset size multisets."
+ },
+ {
   "name": "smallest-repair",
   "path": "studies/smallest-repair/",
   "title": "Refuted: repairing with the fewest changes costs more in the long run",
