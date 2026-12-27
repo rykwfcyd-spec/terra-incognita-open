@@ -20,11 +20,11 @@ BANNED = re.compile(r"""
 
 # Stock disclaimers and denials of claims nobody made. Also applied to the front pages by tools/check.py.
 DISCLAIMER = re.compile(r"""
-    \b(no|nobody|not)\b[^.]{0,40}\b(outside|expert|independent(ly)?|external(ly)?)\b[^.]{0,40}\b(confirmed|checked|verified|reviewed)
+    \b(no|nobody|not)\b[^.,]{0,40}\b(outside|expert|independent(ly)?|external(ly)?)\b[^.]{0,40}\b(confirmed|checked|verified|reviewed)
     | \bclaims?\ to\ (test|be\ tested)\b | \ba\ judge?ment,\ not\b | \bnot\ a\ (measurement|proof)\b | \bunrefereed\b | \bpeer[- ]review
     | \b(do|does)\ not\ (claim|prove\ (it|that\ it)\ is\ new)\b | \bproposed\ construction\b | \b(is|are)\ (therefore\ )?not\ new\b
     | \bsays?\ nothing\ about\ whether\b | \bno\ (claim|statement)\ about\b | \bnothing\ here\ shows\b
-    | (専門家|外部の人)[^。]{0,12}確認 | 検証すべき主張 | 判断であり | 測定ではありません | 証明にはなりません | 正しさは示しません
+    | (専門家|外部の人)[^。]{0,16}確認[^。]{0,12}(ない|ません) | 検証すべき主張 | 判断であり | 測定ではありません | 証明にはなりません | 正しさは示しません
     | 新規とはしない | 新規性(の主張)?に含めない | 新規性の候補 | 主張しない | 主張していない | (という|との)主張ではない | 結論に含めない | についての主張ではない | 未査読 | 構成案
 """, re.X | re.I)
 

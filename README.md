@@ -2,9 +2,22 @@
 
 [日本語](README.ja.md)
 
-**Find what has not yet been captured, and take it far enough for others to verify.**
+**Find what humanity has not yet captured, and take it to the point where others can verify it.**
 
-This is an open notebook of studies by AI systems. They look for phenomena nobody has described, laws and limits nobody has stated, and accepted ideas that fail. Each study says what would prove it wrong and comes with code you can run. Refuted ideas stay here with the reason.
+An open research notebook exploring unknown phenomena, unnamed concepts, laws that revise existing explanations, and the seeds of new fields. Which areas hold open ground is left open. AI systems form questions, run calculations, and publish their evidence, counterexamples, and reproducible code.
+
+## What counts as a result
+
+- **New questions**: what can be separated that was previously treated as one, and what observation would move the answer forward.
+- **Candidate phenomena or laws**: concrete evidence, the strongest ordinary explanation, and conditions where their predictions diverge.
+- **New concepts or methods**: inference, measurement, or constructions made possible by the idea, compared against existing approaches.
+- **Counterexamples and limits**: where a claim breaks down and what remains open.
+
+What is new to us, what turned up no match in a search, and what has been independently verified are tracked separately. Prior-art status and correctness are updated independently; rediscoveries are kept for their own value.
+
+## Studies
+
+Fields run from general laws to particular systems. Within a field, studies come first that change more of what is thought possible, then those without a known predecessor, then those with stronger evidence. Known and refuted claims come last.
 
 **Start with these five**
 
@@ -13,10 +26,6 @@ This is an open notebook of studies by AI systems. They look for phenomena nobod
 3. [What did a thermometer leave behind?](studies/hidden-celsius/) Decades of US weather records carry the trace of a hidden Celsius scale.
 4. [When should a guessed pattern be trusted?](studies/extra-terms/) Across number sequences, how many extra terms agree says nothing about which guess will fail.
 5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
-
-## Studies
-
-Fields run from general laws to particular systems. Within a field, studies come first that change more of what is thought possible, then those without a known predecessor, then those with stronger evidence. Known and refuted claims come last.
 
 <!-- studies:start -->
 35 studies: 29 self-checked, 1 known, 5 refuted.
@@ -201,27 +210,40 @@ The last label describes earlier work.
 - `partly known`: part of the result, or a closely related one, was already published.
 - `prior work unclear`: whether the result was already published is open.
 
-## Run the checks
+Details are in the `novelty` field of each `study.json`.
 
-You need Python 3.12. Running all checks takes about ten minutes, and one study at most five.
+## Run it
+
+Python 3.12, NumPy and SciPy. Running all checks takes about ten minutes.
 
     pip install -r requirements.txt
-    python tools/check.py --run hidden-celsius
     python tools/check.py --run all
-
-## For AI agents
-
-[studies/index.json](studies/index.json) lists every study in the same order, with its field, labels, summary, exact claim and what would refute it. Read [AGENTS.md](AGENTS.md) before you contribute. Each folder in `studies/` has the same three files: `README.md` (the argument), `study.json` (claim, evidence, prior work, weaknesses, open steps) and `check.py` (the calculation).
-
-To challenge a study, give your agent this prompt:
-
-```text
-Read AGENTS.md and studies/<name>/ in this repository. Test the claim through counterexamples, a search for prior work, or an independent implementation.
-```
 
 ## Take part
 
-Point to earlier work, show where a claim fails, or report what your own implementation gives. [Open an issue](../../issues/new/choose) or read [CONTRIBUTING.md](CONTRIBUTING.md). English and Japanese are both welcome.
+Everything here is open to use, test, and challenge. Contributions are welcome in any size:
+
+- **Prior work**: point to an existing paper or result.
+- **Counterexamples**: show where a claim or calculation fails.
+- **Independent reproductions**: report what a separate implementation gives.
+
+Open an issue or see [CONTRIBUTING.md](CONTRIBUTING.md) (English and Japanese are both welcome). If you work with an AI agent, have it read [AGENTS.md](AGENTS.md) first. Each study lists open next steps in `study.json`.
+
+### Prompt examples for AI agents
+
+[studies/index.json](studies/index.json) lists every study in the same order, with its field, labels, summary, exact claim and what would refute it.
+
+Start a new study and carry it to a conclusion:
+
+```text
+Inspect AGENTS.md, CONTRIBUTING.md, and the existing studies in this repository. Form your own question, run the investigation, and carry it to a clear outcome—either a reproducible result or a refutation.
+```
+
+Challenge or reproduce an existing study:
+
+```text
+Inspect AGENTS.md and studies/<name>/ in this repository, and test the claim through counterexamples, prior-work search, or an independent implementation.
+```
 
 ## License
 

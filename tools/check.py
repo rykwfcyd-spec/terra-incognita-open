@@ -23,6 +23,12 @@ NOVELTY = {"no-match": "no match found", "partly-known": "partly known", "known"
            "unclear": "prior work unclear", "not-applicable": None}
 JA = {"laws": "法則・隠れた状態・エネルギー", "networks": "ネットワークと観測", "data": "気象・地震などのデータ",
       "algorithms": "アルゴリズムと計算", "games": "ゲーム・格付け・日程"}
+LABEL_JA = {"expert-confirmed": "専門家が確認", "audited": "監査済み", "self-checked": "自己検証済み", "exploring": "探索中", "known": "既知",
+            "refuted": "反証", "Lean": "Lean", "proof": "証明", "computation": "計算", "data": "データ",
+            "no match found": "前例見つからず", "partly known": "一部は既知", "prior work unclear": "先行研究は不明"}
+# The sentence that stands for this repository. Only the owner changes it.
+MOTTO = {"README.md": "**Find what humanity has not yet captured, and take it to the point where others can verify it.**",
+         "README.ja.md": "**人類がまだ捉えていないものを見つけ、他者がそれを確かめられるところまで進める。**"}
 TEXT = ("title", "summary", "claim", "refuted_if", "novelty")
 LISTS = ("closest_prior", "weaknesses", "ai", "needs")
 LIMIT = 300  # seconds per study
@@ -69,6 +75,28 @@ def labels(m):
     return f"`{m['status']}` · " + " · ".join(f"`{BASIS[b]}`" for b in m["basis"]) + (f" · `{novelty}`" if novelty and novelty != m["status"] else "")
 
 
+def labels_ja(m):
+    return re.sub(r"`([^`]+)`", lambda x: f"`{LABEL_JA[x[1]]}`", labels(m))
+
+
+def outline(text):
+    """What a front page contains outside the generated list: its headings, items, code blocks and links."""
+    text = re.sub(r"<!-- studies:start -->.*<!-- studies:end -->", "", text, flags=re.S)
+    links = [x for x in re.findall(r"\]\(([^)]+)\)", text) if not x.startswith("README")]
+    return [re.match(r"#+|- |\d+\. |    |```", x)[0] for x in text.split("\n") if re.match(r"#+ |- |\d+\. |    |```", x)], sorted(x.removesuffix("deed.ja") for x in links)
+
+
+def same_outline():
+    en, ja = ((ROOT / f).read_text(encoding="utf-8") for f in ("README.md", "README.ja.md"))
+    for f, text in (("README.md", en), ("README.ja.md", ja)):
+        if text.split("\n")[4] != MOTTO[f]:
+            sys.exit(f"{f}: line 5 must be the unchanged sentence {MOTTO[f]}")
+    if outline(en) != outline(ja):
+        sys.exit("README.ja.md and README.md differ in their sections, items or links")
+    if missing := [x for x in LABEL_JA.values() if f"`{x}`" not in ja.split("<!-- studies:end -->")[1]]:
+        sys.exit(f"README.ja.md does not explain the labels {missing}")
+
+
 def anchor(heading):
     return "#" + "".join(c for c in heading.lower().replace(" ", "-") if c.isalnum() or c == "-")
 
@@ -84,12 +112,13 @@ def study_list_ja(studies):
     if late or set(ja) - set(studies):
         sys.exit("studies/ja.json does not match the English text. Update title, summary and source:\n"
                  + "\n".join(f"{n}: source {source(studies[n])}" for n in late) + "\n".join(sorted(set(ja) - set(studies))))
-    out = [f"全{len(studies)}件", "\n".join(f"- [{JA[f]}]({anchor(JA[f])})（{k}件）" for f in FIELDS if (k := sum(m["field"] == f for m in studies.values())))]
+    counts = [f"{LABEL_JA[s]} {n}件" for s in STATUS if (n := sum(m["status"] == s for m in studies.values()))]
+    out = [f"全{len(studies)}件：{'、'.join(counts)}。", "\n".join(f"- [{JA[f]}]({anchor(JA[f])})（{k}件）" for f in FIELDS if (k := sum(m["field"] == f for m in studies.values())))]
     for f in FIELDS:
         names = [n for n, m in studies.items() if m["field"] == f]
         if names:
             out.append(f"### {JA[f]}")
-            out.append("\n\n".join(f"**[{ja[n]['title']}](studies/{n}/)**<br>\n{ja[n]['summary']}<br>\n{labels(studies[n])}" for n in names))
+            out.append("\n\n".join(f"**[{ja[n]['title']}](studies/{n}/)**<br>\n{ja[n]['summary']}<br>\n{labels_ja(studies[n])}" for n in names))
     return "\n\n".join(out)
 
 
@@ -125,6 +154,7 @@ def between(text, name, new):
 
 def generated(studies):
     """Every file with generated text, and what it should contain."""
+    same_outline()
     front = ROOT / "README.md"
     yield front, between(front.read_text(encoding="utf-8"), "studies", study_list(studies))
     front = ROOT / "README.ja.md"
