@@ -1,0 +1,50 @@
+{
+  "title": "A clock close to the least dissipation has only one possible stay distribution",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "A hidden machine keeps the time spent in one visible state regular, and this costs energy. When the cost comes close to the least possible for the chosen mean and variance, the whole distribution of that time is forced, whatever the wiring. A second result: two independent regular clocks can be made together for less than the sum of their separate minimum costs.",
+  "claim": "For a prescribed mean and a variance v between 0 and 1 (in units of the squared mean), every sequence of machines whose dissipation tends to the minimum has the same limiting stay distribution, and the distance is at most a constant times the square root of the excess. That distribution has no rational Laplace transform, so every fixed phase-type law with v < 1 costs strictly more. For two letters with independent stays and v = 1/4 each, a 75-state machine costs less than 13.931 per change of letter, below twice the one-letter minimum, which exceeds 13.996.",
+  "novelty": "no match found for the forced distribution or for the failure of additivity with independent stays; the minimum cost itself is treated in dwell-variance",
+  "refuted_if": "Two sequences of machines approach the minimum with different stay distributions for the same v below 1, the 75-state machine does not have independent stays or costs 13.931 or more, or a step in one of the proofs fails.",
+  "evidence": {
+    "The forced distribution": [
+      "proofs/distribution.md",
+      "check:rational_ring",
+      "check:solve_path"
+    ],
+    "Independent clocks are not additive": [
+      "proofs/independence.md",
+      "check:full_chain",
+      "check:lower_separate"
+    ],
+    "Why it works": [
+      "proofs/distribution.md",
+      "proofs/independence.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/2105.08681",
+    "https://arxiv.org/abs/2305.15392",
+    "https://arxiv.org/abs/2611.24898",
+    "https://arxiv.org/abs/2609.14623",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/7388"
+  ],
+  "weaknesses": [
+    "The constants depend on the variance and on the point where the Laplace transform is read.",
+    "The independent example settles one variance, 1/4; the size of the saving at other variances is not computed.",
+    "The proofs are in Japanese; the English text is a summary."
+  ],
+  "ai": [
+    "GPT-6.3 Astra via Codex (question, proofs, code)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of all scripts, prior work, this write-up)"
+  ],
+  "needs": [
+    "The exact least cost of two independent regular clocks",
+    "The least cost of one fixed phase-type law with variance below 1"
+  ]
+}

@@ -30,6 +30,36 @@
   "refuted_if": "A finite equilibrium machine reproduces the two-letter record, a finite machine reaches the stated infimum for the three-letter record, the least dissipation for √2−1 has another order in m, or a step in one of the proofs fails."
  },
  {
+  "name": "no-cheapest-machine",
+  "path": "studies/no-cheapest-machine/",
+  "title": "A two-letter record with a positive energy cost that no finite machine can reach",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "A known two-letter record looks the same forwards and backwards, yet every hidden machine that produces it must waste a minimum of energy. Is there a best machine? No. For each finite machine there is another one that produces exactly the same record and wastes less, although the waste never falls below a positive limit.",
+  "claim": "For the renewal record P_q of Aznagulov and every q between 0 and 1, every finite irreducible machine that reproduces the record exactly can be replaced by another with strictly lower dissipation. The infimum is positive and not reached, and machines approaching it need unboundedly many states. For q = 1/20, restricting every hidden state to the two decay rates visible in the record raises the infimum from below 2.72684 to above 2.72732.",
+  "refuted_if": "A finite machine for P_q reaches the infimum for some q between 0 and 1, the 97-state machine does not reproduce the record or costs 2.72684 or more, the certificate for two decay rates fails on an interval, or a step in one of the proofs fails."
+ },
+ {
+  "name": "when-finite-is-enough",
+  "path": "studies/when-finite-is-enough/",
+  "title": "When does a best finite machine exist? An exact test for hidden clocks",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "To produce a random waiting time, a hidden machine may have to waste energy, and sometimes more hidden states always help a little more. For waiting times with two decay rates, this study gives a formula that tells whether three states are already the best possible. With more decay rates it shows what every best machine must look like.",
+  "claim": "Let A be exponential and let B have a law with two decay rates that forces dissipation, described by 0 < r < 1 and τ > r. An explicit function F(r, τ) decides attainment: if F ≥ 0 a three-state machine has the least dissipation among all finite machines, and if F < 0 no finite machine is best. For any finite number of decay rates, a best finite machine exists only if the rates are real and the signs of their coefficients in the survival function of B pair off in a unique last-in-first-out order; it then needs exactly one B state per rate.",
+  "refuted_if": "A machine beats the three-state cost at some r and τ with F ≥ 0, a finite machine is best at some point with F < 0, a best machine violates the pairing rule, or a step in one of the proofs fails."
+ },
+ {
   "name": "rotation-states",
   "path": "studies/rotation-states/",
   "title": "The finer you read a two-letter record, the more hidden states it needs",
@@ -57,6 +87,96 @@
   "summary": "Keeping the time spent in one visible state regular costs energy. This study gives the least cost for a chosen mean and variance of that time, for every number of hidden states. No wiring can do better, and explicit machines reach the minimum.",
   "claim": "For a hidden Markov machine showing two letters, the least dissipation at a prescribed mean and variance of the dwell time in each letter is the minimum of an explicit function of one variable. The formula holds for every number of hidden states per letter and is reached by a single ring when neither variance exceeds the squared mean. A letter with a larger variance instead uses a mixture of two states with no direct link.",
   "refuted_if": "A finite machine has less dissipation than the formula at its own dwell-time means, variances and state counts, or the stated construction does not reach it."
+ },
+ {
+  "name": "forced-stay-times",
+  "path": "studies/forced-stay-times/",
+  "title": "A clock close to the least dissipation has only one possible stay distribution",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "A hidden machine keeps the time spent in one visible state regular, and this costs energy. When the cost comes close to the least possible for the chosen mean and variance, the whole distribution of that time is forced, whatever the wiring. A second result: two independent regular clocks can be made together for less than the sum of their separate minimum costs.",
+  "claim": "For a prescribed mean and a variance v between 0 and 1 (in units of the squared mean), every sequence of machines whose dissipation tends to the minimum has the same limiting stay distribution, and the distance is at most a constant times the square root of the excess. That distribution has no rational Laplace transform, so every fixed phase-type law with v < 1 costs strictly more. For two letters with independent stays and v = 1/4 each, a 75-state machine costs less than 13.931 per change of letter, below twice the one-letter minimum, which exceeds 13.996.",
+  "refuted_if": "Two sequences of machines approach the minimum with different stay distributions for the same v below 1, the 75-state machine does not have independent stays or costs 13.931 or more, or a step in one of the proofs fails."
+ },
+ {
+  "name": "nearly-balanced-links",
+  "path": "studies/nearly-balanced-links/",
+  "title": "Nearly balanced links do not mean nearly no waste",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "Inside a hidden machine, every single link may carry almost equal traffic in both directions. The machine can still waste as much energy as before: the waste moves into the number of internal steps. If the speed of the machine is limited as well, the least waste rises, and this study gives the rate at which it rises.",
+  "claim": "Let the flow ratio on every internal link of B be within exp(±δ). For any realisable renewal record with an exponential letter, the least dissipation is the same for every δ > 0, and unless B is a mixture of exponentials the least mean number of internal steps per visit is asymptotic to 2V₀/δ², with V₀ the least internal dissipation. If exit rates are also at most R, then for a class of two-rate clocks the least cost tends to the unrestricted one exactly when Rδ² → ∞, with an excess of order 1/(Rδ²).",
+  "refuted_if": "A record needs more dissipation when link bias is capped at some δ > 0, the least number of steps has another leading term, or an excess of another order occurs for the stated clocks."
+ },
+ {
+  "name": "cost-without-counting",
+  "path": "studies/cost-without-counting/",
+  "title": "The least energy behind a record, computed without choosing the number of hidden states",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "How much energy must be wasted to produce a given record, if the hidden machine may have any number of states? This study turns the question into one linear optimisation problem that depends only on the record. It also shows that hidden decay rates which cancel in the record can all be replaced by a single one chosen in advance, at almost no extra cost.",
+  "claim": "For every stationary ergodic record with finitely many letters that some finite machine with finite dissipation produces, the infimum of dissipation over all finite machines equals the maximum of an explicit countable dual problem, and this maximum is reached. For renewal records with one exponential letter, all decay rates absent from the record can be replaced by one prescribed rate faster than the slowest visible one, with arbitrarily small extra dissipation, and the dual becomes a single monotonicity condition.",
+  "refuted_if": "A record has an infimum different from the dual maximum, a machine's cost cannot be approached with one prescribed extra decay rate, or a step in one of the proofs fails."
+ },
+ {
+  "name": "near-equilibrium-savings",
+  "path": "studies/near-equilibrium-savings/",
+  "title": "What extra hidden states are worth close to equilibrium",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "Take a hidden clock that needs only a little energy. This study computes exactly how much energy extra hidden states can save, to the first order at which they save anything. Machines that come close to the best possible must all behave alike inside: the hidden exit rate follows one particular random process.",
+  "claim": "For the two-rate clock with traffic τ and a small net flow r, a best finite machine exists for small r exactly when τ > 3/2. For τ < 3/2 the unlimited infimum lies below the three-state cost by C(τ)·r⁴ to leading order, with s = √(1+2τ) and C = s⁶(2−s)²/(6τ³(2s−1)²). For τ < 3/2, machines within o(r⁴) of the infimum have scaled hidden exit rates that converge to a stationary Jacobi diffusion, and with n B states the remaining gap at order r⁴ falls like 1/n² with an explicit constant.",
+  "refuted_if": "For some τ below 3/2 the fourth-order coefficient differs, near-optimal machines have another limiting exit-rate process, a best finite machine exists for small r at some τ up to 3/2, or a step in one of the proofs fails."
+ },
+ {
+  "name": "early-exit-bound",
+  "path": "studies/early-exit-bound/",
+  "title": "Which single statistic of a waiting time reveals the most hidden dissipation?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the chance of an immediate exit raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.",
+  "claim": "Adding the density f at time zero to the mean and the variance v < 1 leaves the least dissipation unchanged exactly when f is at least (1 − r²)/v, with r the optimal boundary bias. For the renewal record P_q with q = 1/20, prescribing mean, variance, f and visit frequency gives an infimum between 2.56167 and 2.56184. Replacing the variance by E exp(−sT) at any one s > 0 allows machines below 2.56184, while E exp(T) forces more than 2.62623.",
+  "refuted_if": "A machine with the prescribed statistics has dissipation outside the stated intervals, the threshold for f fails for some v below 1, or an entry of the two certificates violates its inequality."
+ },
+ {
+  "name": "equilibrium-test",
+  "path": "studies/equilibrium-test/",
+  "title": "Could an equilibrium machine have made this record? A test for any number of hidden states",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Some records look the same forwards and backwards but still cannot come from a machine in equilibrium. This study gives a test that decides the question from the record alone, even if the machine may have infinitely many hidden states. When the test fails, it also gives a lower limit on the energy that every finite machine must waste.",
+  "claim": "A stationary finite-letter record, continuous in probability, has an equilibrium realisation (possibly with infinitely many hidden states) if and only if it passes every member of an explicit sequence of finite linear programmes on trees, with explicit error bounds at each stage. If a window of length T misses the programme by total variation ρ, every finite machine dissipates at least 8ρ²/T. For records with a finite-dimensional symmetric description, non-existence is equivalent to one certificate made of a symmetric matrix and a strongly monotone polynomial vector field.",
+  "refuted_if": "A record passes all programmes but has no equilibrium realisation, an equilibrium record fails one, a finite machine dissipates less than 8ρ²/T, or a record without equilibrium realisation admits no certificate."
  },
  {
   "name": "fourteen-causes",

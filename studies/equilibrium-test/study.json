@@ -1,0 +1,53 @@
+{
+  "title": "Could an equilibrium machine have made this record? A test for any number of hidden states",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Some records look the same forwards and backwards but still cannot come from a machine in equilibrium. This study gives a test that decides the question from the record alone, even if the machine may have infinitely many hidden states. When the test fails, it also gives a lower limit on the energy that every finite machine must waste.",
+  "claim": "A stationary finite-letter record, continuous in probability, has an equilibrium realisation (possibly with infinitely many hidden states) if and only if it passes every member of an explicit sequence of finite linear programmes on trees, with explicit error bounds at each stage. If a window of length T misses the programme by total variation ρ, every finite machine dissipates at least 8ρ²/T. For records with a finite-dimensional symmetric description, non-existence is equivalent to one certificate made of a symmetric matrix and a strongly monotone polynomial vector field.",
+  "novelty": "the tree characterisation in discrete time is due to Aldous and monotone fields as obstructions to Petkov; no match found for the finite error bounds in continuous time and the complete certificate",
+  "refuted_if": "A record passes all programmes but has no equilibrium realisation, an equilibrium record fails one, a finite machine dissipates less than 8ρ²/T, or a record without equilibrium realisation admits no certificate.",
+  "evidence": {
+    "The test": [
+      "proofs/trees.md",
+      "check:tree_bound"
+    ],
+    "A lower limit on waste": [
+      "proofs/trees.md",
+      "check:waste"
+    ],
+    "One certificate": [
+      "proofs/tension.md",
+      "check:tension"
+    ],
+    "Why it works": [
+      "proofs/trees.md",
+      "proofs/tension.md"
+    ]
+  },
+  "closest_prior": [
+    "https://www.stat.berkeley.edu/~aldous/Papers/me22.pdf",
+    "https://hexagonmath.org/2611.00658v1",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/1111",
+    "https://arxiv.org/abs/1810.12421",
+    "https://arxiv.org/abs/1305.2692"
+  ],
+  "weaknesses": [
+    "The tree programmes grow very fast with window length and precision.",
+    "Passing all of them allows infinitely many hidden states; a finite equilibrium machine need not exist.",
+    "The bound 8ρ²/T needs exact probabilities; it makes no allowance for errors in estimated data.",
+    "The proofs are in Japanese; the English text is a summary."
+  ],
+  "ai": [
+    "GPT-6.3 Astra via Codex (question, proofs, code)",
+    "Claude Opus 5.6 (reading of the proofs, check.py, prior work, this write-up)"
+  ],
+  "needs": [
+    "A reduction of the tree programmes to a size that can be solved for real data",
+    "A worked certificate for a record without equilibrium realisation"
+  ]
+}
