@@ -71,4 +71,4 @@ The left inequality with p > 3/4 gives p ≤ 5/4 and z < 2/5. For 0 ≤ z ≤ 2/
 
 ## Limits
 
-The statement is about exactly equal probabilities, not about what finite data can show. The need for an extra state does not imply dissipation, since the example is in equilibrium. [rotation-states](../rotation-states/) shows records where the gap between rank and state count has no upper limit.
+The statement is about exactly equal probabilities. The need for an extra state does not imply dissipation, since the example is in equilibrium. [rotation-states](../rotation-states/) shows records where the gap between rank and state count has no upper limit.

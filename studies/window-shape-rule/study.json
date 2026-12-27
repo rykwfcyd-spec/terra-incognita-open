@@ -41,8 +41,7 @@
   "weaknesses": [
     "Six of the 16 recorded predictions missed, one of them only partly; see the table.",
     "Which wave a random start reaches is measured, not derived; the lower limit of the ratio is near 2.2 for length 41 and below 2.06 for length 101.",
-    "The stability rule is about small shifts of an evenly spaced wave. Unevenly spaced waves can survive where it does not.",
-    "Linearising switching times is a standard method."
+    "The stability rule is about small shifts of an evenly spaced wave. Unevenly spaced waves can survive where it does not."
   ],
   "ai": [
     "Claude (derivation, predictions, code)"
@@ -50,6 +49,6 @@
   "needs": [
     "Why random starts prefer one cycle below a ratio near 2.2",
     "An independent check of the derivation",
-    "A read of the relay-control literature by someone who knows it"
+    "Prior work in the relay-control literature"
   ]
 }

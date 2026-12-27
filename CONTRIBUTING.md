@@ -22,7 +22,7 @@ A study is a folder in `studies/` with at least three required files:
 
 1. Automatic: all fields are present, the script passes, every section names its evidence, every decimal number and percentage in the README is printed by `check.py` or is one of its inputs, and the text contains no working history or guesses ([rules](tools/evidence.py)).
 2. A maintainer, usually with an AI system other than the one that made the claim, looks for counterexamples, known results and overstatements.
-3. The maintainer decides. Merging means "worth keeping in the notebook", not "true".
+3. The maintainer decides.
 
 AI-generated work is welcome if it is disclosed. Submissions should be concrete and checkable. One open pull request per person, please.
 

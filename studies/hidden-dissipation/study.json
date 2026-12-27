@@ -33,7 +33,7 @@
   ],
   "weaknesses": [
     "For general rotations, the number of states needed for a given dissipation is derived on paper only.",
-    "The section on fixed state counts in the first note uses a theorem from an unrefereed preprint; the sixth-power result does not need it.",
+    "The section on fixed state counts in the first note uses a theorem from a preprint; the sixth-power result does not need it.",
     "The records are constructed for the purpose. The specific renewal record in Aznagulov's paper is not settled.",
     "The constant in the sixth-power law is not determined."
   ],

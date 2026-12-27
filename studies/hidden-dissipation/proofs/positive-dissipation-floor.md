@@ -6,7 +6,7 @@
 
 Moreover Vₘ−V∞=Θ(m⁻⁶) for α=√2−1. For a general irrational number, the least number of states that brings the excess to s or below is Θ(Aα(√s)), as in the previous note. For ρ=1/2, for example, the infimum is (log 3)/2. The relative entropy between the observed record and its reversal is 0.
 
-This is a proposed construction for type (ii) in [Section 6 of Aznagulov](https://arxiv.org/pdf/2609.14623). A positive infimum does not require adding an independent component that shows the direction of time in the observations. We give lower bounds for the cost that entering and leaving H requires and for the cost of the hidden motion between visits to H, using different edges of the same machine.
+This is a construction for type (ii) in [Section 6 of Aznagulov](https://arxiv.org/pdf/2609.14623). A positive infimum does not require adding an independent component that shows the direction of time in the observations. We give lower bounds for the cost that entering and leaving H requires and for the cost of the hidden motion between visits to H, using different edges of the same machine.
 
 ## 1. Construction of the law
 
@@ -127,7 +127,7 @@ So the states inside X alone must number at least c Aα(√s), and the whole mac
 
 ## Prior work and scope of the proof
 
-[Formulas A28 and A29 in the authors' version of Skinner and Dunkel](https://math.mit.edu/~dunkel/Papers/2020SkDu_EPR.pdf) give the cost of a symmetric three-letter round trip that uses two opposite flows. [Section 9 of Petkov](https://hexagonmath.org/pdf/2611.00657v1) treats the optimal cost for round-trip counts, including the asymmetric case, and attributes this symmetric special case to earlier work. The value of the boundary cost here agrees with theirs: set the probability that the two neighbours of H differ to (1+ρ²)/2 and match the frequencies. We therefore do not claim the value itself as new. Section 2 is a short derivation of the required bound from the boundary edges alone, in the setting of this note, where the colours on both sides may be split into hidden states in any way.
+[Formulas A28 and A29 in the authors' version of Skinner and Dunkel](https://math.mit.edu/~dunkel/Papers/2020SkDu_EPR.pdf) give the cost of a symmetric three-letter round trip that uses two opposite flows. [Section 9 of Petkov](https://hexagonmath.org/pdf/2611.00657v1) treats the optimal cost for round-trip counts, including the asymmetric case, and attributes this symmetric special case to earlier work. The value of the boundary cost here agrees with theirs: set the probability that the two neighbours of H differ to (1+ρ²)/2 and match the frequencies. Section 2 is a short derivation of the required bound from the boundary edges alone, in the setting of this note, where the colours on both sides may be split into hidden states in any way.
 
 The technique of splitting into forward and backward martingales has [precedents for additive functionals of stationary processes](https://www.sciencedirect.com/science/article/pii/S0246020399800089). The estimate for the cut-off logarithmic flow in Section 4 is proved here directly. The two-letter sensor of [Dobrynin and Stroujkova](https://arxiv.org/abs/2611.24898) also gives a positive lower bound on dissipation from a time-symmetric record. What this note adds is to show, for one fixed path law, the value of the infimum, that no finite machine attains it, and the order of the excess in the number of states.
 

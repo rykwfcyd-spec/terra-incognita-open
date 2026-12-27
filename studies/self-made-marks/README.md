@@ -45,7 +45,7 @@ An observer who marks while looking separates all 29 pairs, with the same two va
 ## Limits
 
 - The procedure for the ladder was written with knowledge of the ladder.
-- It needs many rounds, and nothing here shows that fewer would not do.
+- It needs many rounds. Whether fewer suffice is open.
 
 ## Predictions
 
