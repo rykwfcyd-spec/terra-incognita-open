@@ -408,6 +408,21 @@
   "refuted_if": "Two finite group and subgroup pairs have equal maximum lists and different score frequencies, or equal nonzero lists and different double-coset size multisets."
  },
  {
+  "name": "folded-progressions",
+  "path": "studies/folded-progressions/",
+  "title": "When two identical halves cost a point",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Choose positions on a circle so that no three distinct points form an arithmetic progression. Folding the circle in half turns the choice into a set of same-half and different-half constraints. Among half-lengths 3 through 32 only three allow a gain over copying, and every winning pattern has a triangle or a wheel of forced choices.",
+  "claim": "Each feasible folded support S has maximum 2|S| minus the number of forced singles. Strict gain requires a nonbipartite conflict graph. Through half-length 32 the winning graphs are triangles at 16 and 20 and wheels at 24.",
+  "refuted_if": "A feasible support violates the cycle test, a consistent support fails to attain the formula, or a winning support in the stated range has another graph."
+ },
+ {
   "name": "smallest-repair",
   "path": "studies/smallest-repair/",
   "title": "Refuted: repairing with the fewest changes costs more in the long run",

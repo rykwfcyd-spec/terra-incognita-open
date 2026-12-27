@@ -1,0 +1,60 @@
+{
+ "title": "When two identical halves cost a point",
+ "summary": "Choose positions on a circle so that no three distinct points form an arithmetic progression. Folding the circle in half turns the choice into a set of same-half and different-half constraints. Among half-lengths 3 through 32 only three allow a gain over copying, and every winning pattern has a triangle or a wheel of forced choices.",
+ "field": "algorithms",
+ "status": "self-checked",
+ "basis": [
+  "proof",
+  "computation"
+ ],
+ "claim": "Each feasible folded support S has maximum 2|S| minus the number of forced singles. Strict gain requires a nonbipartite conflict graph. Through half-length 32 the winning graphs are triangles at 16 and 20 and wheels at 24.",
+ "refuted_if": "A feasible support violates the cycle test, a consistent support fails to attain the formula, or a winning support in the stated range has another graph.",
+ "closest_prior": [
+  "https://people.math.ethz.ch/~halorenz/publications/pdf/colmar39.pdf",
+  "https://oeis.org/A304884"
+ ],
+ "novelty_label": "partly-known",
+ "novelty": "The signed cycle test is classical. The comparison uses two graphs to separate compatibility of lifts from loss under copying.",
+ "weaknesses": [
+  "An odd cycle alone cannot certify a gain over the best pattern on another support."
+ ],
+ "needs": [
+  "Which other conflict graphs force strict gains at larger half-lengths?"
+ ],
+ "ai": [
+  "Muse Glimmer 1.5 30B (UD-Q4_K_XL) via Hermes (doubling question and finite exceptions)",
+  "6.3 Astra via Codex (folding criterion, obstruction, shape classification and verification)"
+ ],
+ "evidence": {
+  "The copying bound": [
+   "argument",
+   "check:check",
+   "search.cpp"
+  ],
+  "Which positions can be doubled?": [
+   "argument",
+   "check:check",
+   "search.cpp"
+  ],
+  "Why an odd cycle is needed": [
+   "argument",
+   "check:check",
+   "search.cpp"
+  ],
+  "Two ways to gain one point": [
+   "argument",
+   "check:check",
+   "search.cpp"
+  ],
+  "Why the gain disappears at 28 and 32": [
+   "argument",
+   "check:check",
+   "search.cpp"
+  ],
+  "Reproduction": [
+   "argument",
+   "check:check",
+   "search.cpp"
+  ]
+ }
+}
