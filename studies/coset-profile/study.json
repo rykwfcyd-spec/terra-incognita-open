@@ -1,0 +1,53 @@
+{
+  "title": "The largest gaps determine how often every gap occurs",
+  "summary": "For each size of a selection, keep only the best score. In a counting problem on finite groups, these maxima determine how many selections earn every possible score. If any score is positive, they also reveal the sizes of the hidden blocks that produce the scores.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For every finite group and subgroup, the maxima of |HB| − |HB⁻¹| at each size of B determine the full conditional histograms and, in the nonzero case, the subgroup order and all double-coset sizes.",
+  "refuted_if": "Two finite group and subgroup pairs have equal maximum lists and different score frequencies, or equal nonzero lists and different double-coset size multisets.",
+  "novelty_label": "partly-known",
+  "novelty": "The complete bipartite components are known. The inverse step recovers their widths from the run lengths of the normalized maxima and hence gives every score frequency.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1304.6111",
+    "https://doi.org/10.1515/jgth-2024-0030",
+    "https://arxiv.org/abs/2610.12912"
+  ],
+  "weaknesses": [
+    "For a normal subgroup all scores vanish regardless of the subgroup order."
+  ],
+  "needs": [
+    "Which partitions of a fixed index can arise as the recovered widths of a finite group action?"
+  ],
+  "ai": [
+    "Muse Glimmer 1.5 30B (UD-Q4_K_XL) via Hermes (subgroup comparison in groups of orders eight and twelve)",
+    "6.3 Astra via Codex (fixed-size maxima, inverse theorem, counting proof, enumeration and text)"
+  ],
+  "evidence": {
+    "What survives when we keep only the maximum?": [
+      "argument"
+    ],
+    "The boards inside the group": [
+      "argument"
+    ],
+    "Reading the boards from the scores": [
+      "argument"
+    ],
+    "An example with eight tokens": [
+      "argument",
+      "check:check"
+    ],
+    "From maxima to frequencies": [
+      "argument",
+      "check:histogram"
+    ],
+    "What the script checks": [
+      "check:check",
+      "check:recover",
+      "check:predict"
+    ]
+  }
+}

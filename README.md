@@ -28,12 +28,12 @@ Fields run from general laws to particular systems. Within a field, studies come
 5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
 
 <!-- studies:start -->
-34 studies: 28 self-checked, 1 known, 5 refuted.
+35 studies: 29 self-checked, 1 known, 5 refuted.
 
 - [Laws, hidden states and energy](#laws-hidden-states-and-energy) (14)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (4)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (5)
-- [Algorithms and computation](#algorithms-and-computation) (5)
+- [Algorithms and computation](#algorithms-and-computation) (6)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
 ### Laws, hidden states and energy
@@ -150,6 +150,10 @@ In a model of a magnet with two groups of points, is it faster to update one who
 
 **[A bigger cache that misses more, without blaming the start](studies/fifo-markov/)**<br>
 A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[The largest gaps determine how often every gap occurs](studies/coset-profile/)**<br>
+For each size of a selection, keep only the best score. In a counting problem on finite groups, these maxima determine how many selections earn every possible score. If any score is positive, they also reveal the sizes of the hidden blocks that produce the scores.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[Refuted: repairing with the fewest changes costs more in the long run](studies/smallest-repair/)**<br>
