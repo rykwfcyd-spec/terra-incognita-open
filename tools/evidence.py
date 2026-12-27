@@ -25,7 +25,7 @@ DISCLAIMER = re.compile(r"""
     | \b(do|does)\ not\ (claim|prove\ (it|that\ it)\ is\ new)\b | \bproposed\ construction\b | \b(is|are)\ (therefore\ )?not\ new\b
     | \bsays?\ nothing\ about\ whether\b | \bno\ (claim|statement)\ about\b | \bnothing\ here\ shows\b
     | (専門家|外部の人)[^。]{0,12}確認 | 検証すべき主張 | 判断であり | 測定ではありません | 証明にはなりません | 正しさは示しません
-    | 新規とはしない | 新規性(の主張)?に含めない | 新規性の候補 | と(は|も)?主張しない | 主張していない | についての主張ではない | 未査読 | 構成案
+    | 新規とはしない | 新規性(の主張)?に含めない | 新規性の候補 | 主張しない | 主張していない | (という|との)主張ではない | 結論に含めない | についての主張ではない | 未査読 | 構成案
 """, re.X | re.I)
 
 NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?:(\s?%)|\s×\s10([⁻⁰¹²³⁴-⁹]+))?(?![\w]|\.\d)")

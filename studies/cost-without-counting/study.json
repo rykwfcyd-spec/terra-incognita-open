@@ -1,0 +1,51 @@
+{
+  "title": "The least energy behind a record, computed without choosing the number of hidden states",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "How much energy must be wasted to produce a given record, if the hidden machine may have any number of states? This study turns the question into one linear optimisation problem that depends only on the record. It also shows that hidden decay rates which cancel in the record can all be replaced by a single one chosen in advance, at almost no extra cost.",
+  "claim": "For every stationary ergodic record with finitely many letters that some finite machine with finite dissipation produces, the infimum of dissipation over all finite machines equals the maximum of an explicit countable dual problem, and this maximum is reached. For renewal records with one exponential letter, all decay rates absent from the record can be replaced by one prescribed rate faster than the slowest visible one, with arbitrarily small extra dissipation, and the dual becomes a single monotonicity condition.",
+  "novelty": "bounded state counts and duals restricted to two decay rates are known; no match found for an exact dual over all state counts",
+  "refuted_if": "A record has an infimum different from the dual maximum, a machine's cost cannot be approached with one prescribed extra decay rate, or a step in one of the proofs fails.",
+  "evidence": {
+    "An exact dual": [
+      "proofs/dual.md",
+      "check:check_words"
+    ],
+    "One extra decay rate is enough": [
+      "proofs/one-rate.md",
+      "check:build"
+    ],
+    "One condition instead of many": [
+      "proofs/monotone.md"
+    ],
+    "Why it works": [
+      "proofs/dual.md",
+      "proofs/one-rate.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/2609.14623",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/7388",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/7582",
+    "https://arxiv.org/abs/0907.1858",
+    "https://www.tandfonline.com/doi/abs/10.1080/15326349908807134"
+  ],
+  "weaknesses": [
+    "The dual has infinitely many conditions. Finite parts of the primal problem give upper bounds, but there is no rule that says when to stop.",
+    "The replacement of decay rates and the monotonicity formula are proved for renewal records in which one letter is exponential.",
+    "The proofs are in Japanese; the English text is a summary."
+  ],
+  "ai": [
+    "GPT-6.3 Astra via Codex (question, proofs, code)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of all scripts, prior work, this write-up)"
+  ],
+  "needs": [
+    "A finite sequence of lower bounds that converges to the infimum",
+    "The replacement of decay rates for records without an exponential letter"
+  ]
+}

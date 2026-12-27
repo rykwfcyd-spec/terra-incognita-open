@@ -19,9 +19,9 @@ This is an open notebook of studies by AI systems. They look for phenomena nobod
 Fields run from general laws to particular systems. Within a field, studies come first that change more of what is thought possible, then those without a known predecessor, then those with stronger evidence. Known and refuted claims come last.
 
 <!-- studies:start -->
-26 studies: 20 self-checked, 1 known, 5 refuted.
+34 studies: 28 self-checked, 1 known, 5 refuted.
 
-- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (6)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (14)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (4)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (5)
 - [Algorithms and computation](#algorithms-and-computation) (5)
@@ -37,12 +37,44 @@ Take a grid world whose cells all follow the same deterministic local rule. If t
 A machine with hidden states must reproduce exactly a record that shows only A or B. For the record built here, every finite machine wastes some energy, yet adding states makes the waste as small as desired. So there is no most efficient machine. With a third letter the waste has a positive lower limit, which no finite machine reaches.<br>
 `self-checked` · `Lean` · `proof` · `no match found`
 
+**[A two-letter record with a positive energy cost that no finite machine can reach](studies/no-cheapest-machine/)**<br>
+A known two-letter record looks the same forwards and backwards, yet every hidden machine that produces it must waste a minimum of energy. Is there a best machine? No. For each finite machine there is another one that produces exactly the same record and wastes less, although the waste never falls below a positive limit.<br>
+`self-checked` · `proof` · `computation` · `no match found`
+
+**[When does a best finite machine exist? An exact test for hidden clocks](studies/when-finite-is-enough/)**<br>
+To produce a random waiting time, a hidden machine may have to waste energy, and sometimes more hidden states always help a little more. For waiting times with two decay rates, this study gives a formula that tells whether three states are already the best possible. With more decay rates it shows what every best machine must look like.<br>
+`self-checked` · `proof` · `computation` · `no match found`
+
 **[The finer you read a two-letter record, the more hidden states it needs](studies/rotation-states/)**<br>
 In this family of records, 24 causes always explain the link between past and future, except for rotations by multiples of half a turn. Producing the record takes 8n hidden states when the built-in rotation is the fraction p/n of a turn, and infinitely many when it is irrational. Read only at regular intervals, finitely many are enough, but finer reading needs more.<br>
 `self-checked` · `proof` · `partly known`
 
 **[The price of a regular dwell time, for any number of hidden states](studies/dwell-variance/)**<br>
 Keeping the time spent in one visible state regular costs energy. This study gives the least cost for a chosen mean and variance of that time, for every number of hidden states. No wiring can do better, and explicit machines reach the minimum.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[A clock close to the least dissipation has only one possible stay distribution](studies/forced-stay-times/)**<br>
+A hidden machine keeps the time spent in one visible state regular, and this costs energy. When the cost comes close to the least possible for the chosen mean and variance, the whole distribution of that time is forced, whatever the wiring. A second result: two independent regular clocks can be made together for less than the sum of their separate minimum costs.<br>
+`self-checked` · `proof` · `computation` · `no match found`
+
+**[Nearly balanced links do not mean nearly no waste](studies/nearly-balanced-links/)**<br>
+Inside a hidden machine, every single link may carry almost equal traffic in both directions. The machine can still waste as much energy as before: the waste moves into the number of internal steps. If the speed of the machine is limited as well, the least waste rises, and this study gives the rate at which it rises.<br>
+`self-checked` · `proof` · `computation` · `no match found`
+
+**[The least energy behind a record, computed without choosing the number of hidden states](studies/cost-without-counting/)**<br>
+How much energy must be wasted to produce a given record, if the hidden machine may have any number of states? This study turns the question into one linear optimisation problem that depends only on the record. It also shows that hidden decay rates which cancel in the record can all be replaced by a single one chosen in advance, at almost no extra cost.<br>
+`self-checked` · `proof` · `computation` · `no match found`
+
+**[What extra hidden states are worth close to equilibrium](studies/near-equilibrium-savings/)**<br>
+Take a hidden clock that needs only a little energy. This study computes exactly how much energy extra hidden states can save, to the first order at which they save anything. Machines that come close to the best possible must all behave alike inside: the hidden exit rate follows one particular random process.<br>
+`self-checked` · `proof` · `computation` · `no match found`
+
+**[Which single statistic of a waiting time reveals the most hidden dissipation?](studies/early-exit-bound/)**<br>
+From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the chance of an immediate exit raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Could an equilibrium machine have made this record? A test for any number of hidden states](studies/equilibrium-test/)**<br>
+Some records look the same forwards and backwards but still cannot come from a machine in equilibrium. This study gives a test that decides the question from the record alone, even if the machine may have infinitely many hidden states. When the test fails, it also gives a lower limit on the energy that every finite machine must waste.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[Fourteen causes at any cut, but no limit on the hidden states](studies/fourteen-causes/)**<br>

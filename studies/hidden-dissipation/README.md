@@ -68,4 +68,4 @@ Some steps differ from the written proofs; the [Lean notes](lean/README.md) list
 
 - The records are constructed for the purpose.
 - Exact equality of all probabilities is required.
-- The renewal record of Aznagulov's paper remains open.
+- The renewal record of Aznagulov's paper is treated in [another study](../no-cheapest-machine/): its infimum is positive and no finite machine reaches it.
