@@ -42,7 +42,7 @@
   ],
   "weaknesses": [
     "The effect itself is known since 1969 (Belady’s anomaly).",
-    "The seven-page chains were found by search and say nothing about how common the effect is.",
+    "The seven-page chains were found by search. How common the effect is among such chains is open.",
     "1% uniform noise removes the effect in the seven-page chains.",
     "The ring theorem assumes clockwise queue order and one missing page. It gives no miss rate for two missing pages.",
     "The large ratios need a cache one page smaller than the ring; a cache that holds the whole ring does not miss there."

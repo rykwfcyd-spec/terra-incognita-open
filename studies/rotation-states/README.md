@@ -90,9 +90,9 @@ The m listed above belong to our construction. They are upper bounds, not comput
 ## Limits
 
 - One constructed family of records.
-- All statements require exactly equal probabilities. They say nothing about how much data would reveal the difference.
+- All statements require exactly equal probabilities.
 - The constants in 4 and 5 are not determined.
-- Entropy production is counted from the microscopic flows of the model. No statement about heat is made.
+- Entropy production is counted from the microscopic flows of the model.
 
 ## Prior work
 

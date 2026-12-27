@@ -28,7 +28,6 @@
     "https://arxiv.org/abs/2311.17295"
   ],
   "weaknesses": [
-    "The proof is short; its content lies in the statement.",
     "The Lichess rating used for comparison is itself computed game by game, with a different formula and more history."
   ],
   "ai": [

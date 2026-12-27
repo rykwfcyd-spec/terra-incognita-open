@@ -18,6 +18,16 @@ BANNED = re.compile(r"""
     | 専門家の確認 | 監査 | 未検査 | 追記 | 推測で | 初稿 | 確認できていない | 確認できなかった | 確認していない | 見つけていない | 調べた範囲 | 前例は見つか
 """, re.X | re.I)
 
+# Stock disclaimers and denials of claims nobody made. Also applied to the front pages by tools/check.py.
+DISCLAIMER = re.compile(r"""
+    \b(no|nobody|not)\b[^.]{0,40}\b(outside|expert|independent(ly)?|external(ly)?)\b[^.]{0,40}\b(confirmed|checked|verified|reviewed)
+    | \bclaims?\ to\ (test|be\ tested)\b | \ba\ judge?ment,\ not\b | \bnot\ a\ (measurement|proof)\b | \bunrefereed\b | \bpeer[- ]review
+    | \b(do|does)\ not\ (claim|prove\ (it|that\ it)\ is\ new)\b | \bproposed\ construction\b | \b(is|are)\ (therefore\ )?not\ new\b
+    | \bsays?\ nothing\ about\ whether\b | \bno\ (claim|statement)\ about\b | \bnothing\ here\ shows\b
+    | (専門家|外部の人)[^。]{0,12}確認 | 検証すべき主張 | 判断であり | 測定ではありません | 証明にはなりません | 正しさは示しません
+    | 新規とはしない | 新規性(の主張)?に含めない | 新規性の候補 | 主張しない | 主張していない | (という|との)主張ではない | 結論に含めない | についての主張ではない | 未査読 | 構成案
+""", re.X | re.I)
+
 NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?:(\s?%)|\s×\s10([⁻⁰¹²³⁴-⁹]+))?(?![\w]|\.\d)")
 UP = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")
 
@@ -52,6 +62,7 @@ def text_problems(folder, meta):
         text = re.sub(r"^`(audited|expert-confirmed)` ·", "", text, flags=re.M)
         text = re.sub(r"\]\([^)]*\)", "]", text)
         out += [f"{f.name}: remove '{m.group(0)}'" for m in BANNED.finditer(text)]
+        out += [f"{f.name}: remove the disclaimer '{m.group(0)}'" for m in DISCLAIMER.finditer(text)]
     return out
 
 

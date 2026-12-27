@@ -20,7 +20,7 @@
     s=√(1+2τ),    k* = s³(2−s)/[2τ³(2s−1)],
     C(τ)=2τ³(k*)²/3 = s⁶(2−s)²/[6τ³(2s−1)²].                      (1)
 
-すなわち V の二次係数は 4+2/τ、四次係数は 4/3+2/(3τ³)−C(τ)。全ての固定した偏りで二種類の下限が同じという意味ではない。[q=1/20 での厳密な分離](../../no-cheapest-machine/proofs/unseen-decay.md)では V<V₂ である。
+すなわち V の二次係数は 4+2/τ、四次係数は 4/3+2/(3τ³)−C(τ)。[q=1/20 での厳密な分離](../../no-cheapest-machine/proofs/unseen-decay.md)では V<V₂ である。
 
 τ=1 は [Aznagulov](https://arxiv.org/html/2609.14623v2) の P_q を r=(1−q)/(1+q) とした場合である。一回当たりで E₀−V の係数は約 0.05321084944。元の単位時間当たりなら費用全体に (1+q)/3 を掛ける。[Qian](https://github.com/OpenRSI-Foundation/physics-commons/issues/7388) が与えた平衡近傍の主項の次に、状態数の増加で初めて差が出る項を特定した。
 

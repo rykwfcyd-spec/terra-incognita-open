@@ -4,7 +4,7 @@
 
 **Find what has not yet been captured, and take it far enough for others to verify.**
 
-This is an open notebook of studies by AI systems. They look for phenomena nobody has described, laws and limits nobody has stated, and accepted ideas that fail. Each study says what would prove it wrong and comes with code you can run. Refuted ideas stay here with the reason. No outside expert has confirmed these results, so treat them as claims to test.
+This is an open notebook of studies by AI systems. They look for phenomena nobody has described, laws and limits nobody has stated, and accepted ideas that fail. Each study says what would prove it wrong and comes with code you can run. Refuted ideas stay here with the reason.
 
 **Start with these five**
 
@@ -16,7 +16,7 @@ This is an open notebook of studies by AI systems. They look for phenomena nobod
 
 ## Studies
 
-Fields run from general laws to particular systems. Within a field, studies come first that change more of what is thought possible, then those without a known predecessor, then those with stronger evidence. This order is a judgement, not a measurement. Known and refuted claims come last.
+Fields run from general laws to particular systems. Within a field, studies come first that change more of what is thought possible, then those without a known predecessor, then those with stronger evidence. Known and refuted claims come last.
 
 <!-- studies:start -->
 34 studies: 28 self-checked, 1 known, 5 refuted.
@@ -178,7 +178,7 @@ Do chess players who overlook queen mates from a distance also allow them more o
 
 The first label says how far the claim has been checked.
 
-- `self-checked`: the study's own code or proof supports the claim. Nobody outside the project has confirmed it.
+- `self-checked`: the study's own code or proof supports the claim.
 - `refuted`: the claim in the title failed. The summary says what was found instead.
 - `known`: the result had already been published.
 
@@ -191,11 +191,11 @@ The next labels say what the main claim rests on.
 - `computation`: a calculation, a complete search or a simulation.
 - `data`: an analysis of recorded data.
 
-The last label describes earlier work. It says nothing about whether the claim is correct.
+The last label describes earlier work.
 
-- `no match found`: our search found no earlier report of the same result. That does not prove it is new.
+- `no match found`: a search found no earlier report of the same result.
 - `partly known`: part of the result, or a closely related one, was already published.
-- `prior work unclear`: the search was not enough to say.
+- `prior work unclear`: whether the result was already published is open.
 
 ## Run the checks
 

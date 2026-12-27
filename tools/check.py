@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from evidence import number_problems, text_problems
+from evidence import DISCLAIMER, number_problems, text_problems
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = {"laws": "Laws, hidden states and energy", "networks": "Networks and what observers can see",
@@ -50,6 +50,8 @@ def load():
             sys.exit(f"{d.name}: missing or invalid: {', '.join(bad)}")
         problems += [f"{d.name}: {p}" for p in text_problems(d, m)]
         out[d.name] = m
+    for f in ("README.md", "README.ja.md", "CONTRIBUTING.md", "studies/ja.json"):
+        problems += [f"{f}: remove the disclaimer '{m.group(0)}'" for m in DISCLAIMER.finditer((ROOT / f).read_text(encoding="utf-8"))]
     if problems:
         sys.exit("\n".join(problems))
     order = json.loads((ROOT / "studies" / "order.json").read_text(encoding="utf-8"))

@@ -34,8 +34,7 @@
     "https://arxiv.org/abs/2605.22948"
   ],
   "weaknesses": [
-    "The general bound concerns the worst choice of cancellations, not a typical one.",
-    "Uses the known hexachord theorem."
+    "The general bound concerns the worst choice of cancellations, not a typical one."
   ],
   "ai": [
     "OpenAI model via Codex (question and proof)",

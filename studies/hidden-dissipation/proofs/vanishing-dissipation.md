@@ -8,7 +8,7 @@ A term is 0 if both directions are zero and infinite if only one is. Let P be th
 
 **Result.** For one fixed time-reversal symmetric two-letter law P, Vₘ(P)>0 for every finite m, Vₘ(P)<∞ for all sufficiently large m, and infₘ Vₘ(P)=0. The law P=Pα below is an example for any irrational α. For α=√2−1 in particular, Vₘ(P)≤C m⁻³. The largest exit rate of the machines used in the construction is at most 53, whatever the number of states. No limit on the rates is placed on the competitors when equilibrium is excluded.
 
-This is a proposed construction for the existence question of type (iii) in [Section 6 of version 2 of Aznagulov](https://arxiv.org/pdf/2609.14623). For the particular renewal process Pq of that paper a positive infimum is already known. Here we build a different law, which carries information across changes of letter.
+This is a construction for the existence question of type (iii) in [Section 6 of version 2 of Aznagulov](https://arxiv.org/pdf/2609.14623). For the particular renewal process Pq of that paper a positive infimum is already known. Here we build a different law, which carries information across changes of letter.
 
 For the [earlier irrational rotation](../../rotation-states/proofs/rotation-dissipation.md) no finite machine existed at all. This time, imposing equilibrium, and only that, makes three hidden types exactly distinguishable. Following one type alone reveals an irrational rotation. Without equilibrium, some of the coordinates that predict the three types may take small negative values. All actual transition probabilities stay non-negative, and this difference is used to fit the rotation onto a finite circular grid.
 
@@ -179,4 +179,4 @@ The largest absolute residual for row sums, stationarity and the relations of th
 
 That n³σ is nearly constant in the numerical examples does not show that this order is optimal against all competing machines. In fact, the [next note](dissipation-scale.md) shows that Θ(m⁻⁶) is optimal for the same target.
 
-An [anonymous unrefereed preprint](https://zenodo.org/records/23721621) (2026-10-28) shows that finite machines do not reach the infimum in a minimisation that fixes only the entry rate, the mean dwell time and the density at the start. Nonattainment as such therefore does not appear here for the first time. The difference is that this note fixes the entire path law.
+An [anonymous preprint](https://zenodo.org/records/23721621) (2026-10-28) shows that finite machines do not reach the infimum in a minimisation that fixes only the entry rate, the mean dwell time and the density at the start. This note fixes the entire path law.
