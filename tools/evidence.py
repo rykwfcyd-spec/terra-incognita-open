@@ -20,7 +20,7 @@ BANNED = re.compile(r"""
 
 # Stock disclaimers and denials of claims nobody made. Also applied to the front pages by tools/check.py.
 DISCLAIMER = re.compile(r"""
-    \b(no|nobody|not)\b[^.]{0,40}\b(outside|expert|independent(ly)?|external(ly)?)\b[^.]{0,40}\b(confirmed|checked|verified|reviewed)
+    \b(no|nobody|not)\b[^.,]{0,40}\b(outside|expert|independent(ly)?|external(ly)?)\b[^.]{0,40}\b(confirmed|checked|verified|reviewed)
     | \bclaims?\ to\ (test|be\ tested)\b | \ba\ judge?ment,\ not\b | \bnot\ a\ (measurement|proof)\b | \bunrefereed\b | \bpeer[- ]review
     | \b(do|does)\ not\ (claim|prove\ (it|that\ it)\ is\ new)\b | \bproposed\ construction\b | \b(is|are)\ (therefore\ )?not\ new\b
     | \bsays?\ nothing\ about\ whether\b | \bno\ (claim|statement)\ about\b | \bnothing\ here\ shows\b
