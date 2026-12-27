@@ -1,134 +1,134 @@
-# 下限が正でも、最良の有限機械が存在しない時間反転対称な記録
+# A time-symmetric record with a positive infimum and no best finite machine
 
-2026-12-24 UTC。[二値の例](dissipation-scale.md)に一つの記号 H を加える。記録は逆に再生しても分布が変わらない。任意の 0<ρ<1 と無理数 α で、こうして作る三記号の法則の最小散逸は
+2026-12-24 UTC. We add one letter H to the [two-letter example](dissipation-scale.md). The distribution of the record does not change when it is played backwards. For any 0<ρ<1 and any irrational α, the least dissipation of the resulting three-letter law satisfies
 
-    V∞ = infₘ Vₘ = 2ρ artanh ρ > 0,       全ての有限 m で Vₘ > V∞.
+    V∞ = infₘ Vₘ = 2ρ artanh ρ > 0,       Vₘ > V∞ for every finite m.
 
-さらに α=√2−1 では Vₘ−V∞=Θ(m⁻⁶)。一般の無理数で超過分を s 以下にする最少状態数は前稿と同じ Θ(Aα(√s))。たとえば ρ=1/2 とすれば下限は (log 3)/2。観測自体の正逆の相対エントロピーは 0 である。
+Moreover Vₘ−V∞=Θ(m⁻⁶) for α=√2−1. For a general irrational number, the least number of states that brings the excess to s or below is Θ(Aα(√s)), as in the previous note. For ρ=1/2, for example, the infimum is (log 3)/2. The relative entropy between the observed record and its reversal is 0.
 
-これは [Aznagulov の第 6 節](https://arxiv.org/pdf/2609.14623) の類型 (ii) の構成案である。正の下限を作るために、観測に時間の向きが出る成分を独立に付加する必要はない。H への進入と退出に必須な費用と、H を訪れない間の隠れた動きの費用に、同じ機械の別々の辺で下限を与える。
+This is a proposed construction for type (ii) in [Section 6 of Aznagulov](https://arxiv.org/pdf/2609.14623). A positive infimum does not require adding an independent component that shows the direction of time in the observations. We give lower bounds for the cost that entering and leaving H requires and for the cost of the hidden motion between visits to H, using different edges of the same machine.
 
-## 1　法則の構成
+## 1. Construction of the law
 
-[前々稿](vanishing-dissipation.md)の二値法則 Pα の色を ±1 と表し、その定常確率を p₊,p₋ とする。X を Pα の任意の定常実現、μ をその定常分布、b(x) を状態 x の色とする。
+Write the colours of the two-letter law Pα from the [first note](vanishing-dissipation.md) as ±1, with stationary probabilities p₊,p₋. Let X be any stationary realisation of Pα, μ its stationary distribution, and b(x) the colour of state x.
 
     λ_b = 1/(2p_b).
 
-二値の目標の元の状態と待機場所は必ず違う色で、質量比は dᵥ/2∈[1,53/2]。従って各 p_b≥2/55、Λ=max λ_b≤55/4 である。
+In the two-letter target, an original state and its waiting place always have different colours, and the ratio of their masses is dᵥ/2∈[1,53/2]. Hence each p_b≥2/55 and Λ=max λ_b≤55/4.
 
-X の中の率は保ち、観測記号 H を持つ二状態 Hτ（τ=±1）を加える。X との間に次の率を置く。連続な X の場合、二行目は率測度である。
+Keep the rates within X and add two states Hτ (τ=±1) that show the letter H. Between them and X use the following rates. If X is continuous, the second line is a measure of rates.
 
     x → Hτ     λ_{b(x)} (1+ρτ b(x))/2,
     Hτ → dx    λ_{b(x)} (1−ρτ b(x)) μ(dx).
 
-H 同士の移動はない。∫λ_b dμ=1、∫bλ_b dμ=0 なので Hτ の退出率は 1。定常質量は X 側が μ/2、Hτ がそれぞれ 1/4 である。流入の H 二状態の合計と流出の合計が各 x で一致する。有限の X であれば全ての辺は両方向に許され、追加した機械は既約である（有限の散逸の実現を使う）。
+There are no moves between the H states. Since ∫λ_b dμ=1 and ∫bλ_b dμ=0, the exit rate of Hτ is 1. The stationary masses are μ/2 on X and 1/4 on each Hτ. At each x the total inflow from the two H states equals the total outflow to them. If X is finite, every edge is allowed in both directions, and the enlarged machine is irreducible (use a realisation with finite dissipation).
 
-**観測法則は X の選び方に依存しない。** X 内にとどまる経路の重みは、元の定常記録に exp(−∫λ_b dt) を掛けるもの。H の出入りは両端の色と τ だけの因子を付け、H から出るときはその色で条件付けた定常分布から出発し直す。固定時間内に現れる各区間の積を取って τ を足し、切替時刻を積分すれば全ての観測確率が定まる。これは Pα のみに依存する。連続状態の平衡実現を X に使えば、定常時間反転で H₊ と H₋ を交換した機械になる。両者の記号は同じなので観測法則は時間反転対称である。散逸の定義では全状態を時間反転で固定する。
+**The observed law does not depend on the choice of X.** The weight of a path that stays in X is that of the original stationary record multiplied by exp(−∫λ_b dt). Entering and leaving H contributes factors that depend only on the colours at the two ends and on τ, and after leaving H the path restarts from the stationary distribution conditioned on that colour. Take the product over the intervals that occur in a fixed time, sum over τ and integrate over the switching times. This gives all observation probabilities, and they depend only on Pα. If the equilibrium realisation with continuous states is used for X, stationary time reversal gives the machine with H₊ and H₋ exchanged. Both show the same letter, so the observed law is time-reversal symmetric. In the definition of dissipation all states are held fixed under time reversal.
 
-H 訪問の頻度は単位時間当たり r=1/2。定常な訪問の直前と直後の色を B,C とすると、τ を条件に独立で、平均はそれぞれ ρτ と −ρτ だから
+H is visited r=1/2 times per unit time. Let B and C be the colours just before and just after a stationary visit. Given τ they are independent with means ρτ and −ρτ, so
 
     E[BC] = −ρ².                                              (1)
 
-各 H 境界辺の正逆流量は共通の因子に 1±ρτ b を掛けたもの。従って構成された有限機械の散逸は
+The forward and backward flows on each edge at the boundary of H are a common factor times 1±ρτ b. The dissipation of the constructed finite machine is therefore
 
     2ρ artanh ρ + σ(X)/2.                                    (2)
 
-[前稿の機械](dissipation-scale.md)を使えば主張した上限が出る。
+The [machines of the previous note](dissipation-scale.md) give the claimed upper bound.
 
-## 2　H の境界辺だけで必要な費用
+## 2. The cost required on the boundary edges of H alone
 
-同じ観測を生む任意の有限候補を取る。X はここから候補の ±1 状態全体を指し、H の隠れ状態数も内部の動きも制限しない。定常流を使い、x∈X と h∈H の間の各辺 e ごとに
+Take any finite candidate that produces the same observations. From here on, X denotes all states of the candidate with letters ±1. Neither the number of hidden states of H nor the motion inside H is restricted. With the stationary flows, put for each edge e between x∈X and h∈H
 
     aₑ=F_{xh},   bₑ=F_{hx},   mₑ=(aₑ+bₑ)/2,   dₑ=(aₑ−bₑ)/(aₑ+bₑ).
 
-両方向ゼロを省き、無限の散逸なら下限は自明。Σmₑ=r。h から次に出たときの色の平均を fₕ とする。定常分布を π、H 内の生成行列の主部分を Q_HH（退出を対角に含む）として
+Omit edges with zero flow in both directions; if the dissipation is infinite, the bound is trivial. Then Σmₑ=r. Let fₕ be the mean of the colour at the next exit from h. With the stationary distribution π and the principal part Q_HH of the generator on H (exits included in the diagonal),
 
     M=−diag(π_H) Q_HH,    (Mf)ₕ=Σ_{e∋h} bₑ b(x).
 
-後者は最初の跳躍で条件付けた方程式である。定常性と二乗の展開により
+The second equation comes from conditioning on the first jump. Stationarity and expansion of the squares give
 
     fᵀMf = Σₑ mₑ fₕ² + (1/2) Σ_{h,k∈H, h≠k} F_{hk}(fₕ−fₖ)².
 
-従って進入時の流れで (1) を計算すると
+Computing (1) with the flow at entry therefore gives
 
     −rρ² = Σₑ aₑ b(x) fₕ
           = fᵀMf + 2 Σₑ mₑ dₑ b(x) fₕ
           ≥ −Σₑ mₑ dₑ².
 
-各辺の散逸は 4mₑ dₑ artanh dₑ。u↦√u artanh √u は [0,1) で増加かつ凸である。級数 u+u²/3+u³/5+… から分かる。よって Jensen の不等式から
+The dissipation of each edge is 4mₑ dₑ artanh dₑ. The function u↦√u artanh √u is increasing and convex on [0,1), as the series u+u²/3+u³/5+… shows. Jensen's inequality then gives
 
     σ_{X,H} ≥ 4rρ artanh ρ = 2ρ artanh ρ.                   (3)
 
-ここで数えたのは X と H をまたぐ辺だけである。H 内で起きる散逸も X 内で起きる散逸も (3) の支払いには使っていない。
+Only edges between X and H are counted here. Neither dissipation inside H nor dissipation inside X is used to pay for (3).
 
-## 3　有限の機械では等号にならない短い証明
+## 3. A short proof that no finite machine attains equality
 
-もし全散逸が (3) の右辺なら、X 内の辺は全て釣り合う。定常分布を X に条件付けた πˣ で
+If the whole dissipation equals the right side of (3), all edges inside X are balanced. With πˣ the stationary distribution conditioned on X,
 
     K=Q_XX + diag(λ_b)
 
-は自己随伴。観測された経路が H を訪れないという条件を課し、重み exp(∫λ_b dt) を掛けると、構成から元の Pα が正確に戻る。この操作は観測された情報だけでできる。候補では、跳躍間の対角の指数に λ_b を足せばよいので K の半群を使うのと同じである。
+is self-adjoint. Impose the condition that the observed path does not visit H, and multiply by the weight exp(∫λ_b dt). By construction this returns exactly the original Pα. The operation uses observed information only. For the candidate it amounts to adding λ_b to the diagonal exponents between jumps, that is, to using the semigroup of K.
 
-従って ⟨1,exp(tK)1⟩_{πˣ}=1 が全ての t≥0 で成立する。二階微分すると ‖K1‖²=0。非対角は非負なので K は有限の平衡生成行列であり、X の色を読めば Pα を厳密に実現する。これは前々稿の定理に反する。したがって極限値に達する有限機械は存在しない。次節では、固定状態数で極限にどこまで近づけるかも示す。
+Hence ⟨1,exp(tK)1⟩_{πˣ}=1 for all t≥0. Differentiating twice gives ‖K1‖²=0. The off-diagonal entries are non-negative, so K is a finite equilibrium generator, and reading the colours of X realises Pα exactly. This contradicts the theorem of the first note. So no finite machine attains the limiting value. The next section shows how close a fixed number of states can come to it.
 
-## 4　X 内の散逸だけで正逆経路を比べる
+## 4. Comparing forward and backward paths by the dissipation inside X alone
 
-全散逸が (3) の右辺を高々 s だけ上回るとする。X 内の辺の散逸 σₓ は s 以下。境界に正の散逸があるので、機械全体の正逆の相対エントロピーをそのまま上から抑える方法では s が出ない。次の局所的な評価を使う。
+Suppose the whole dissipation exceeds the right side of (3) by at most s. The dissipation σₓ of the edges inside X is then at most s. The boundary dissipates a positive amount, so bounding the relative entropy between the forward and backward paths of the whole machine does not give s. We use the following local estimate instead.
 
-### 補題
+### Lemma
 
-任意の定常有限連鎖と任意の両方向を含む辺集合 D で、区間 [0,t] の該当跳躍について
+For any stationary finite chain and any set D of edges that contains both directions of each of its edges, put
 
     L_D = Σ_{i→j∈D} log(Fᵢⱼ/Fⱼᵢ)
 
-と置く。σ_D が有限なら、絶対定数 C について
+over the jumps of this kind in the interval [0,t]. If σ_D is finite, then with an absolute constant C
 
     E min(1,L_D²) ≤ C t σ_D.                                 (4)
 
-**証明。** 辺の対数を [−1,1] に切ったものを hᵢⱼ とし、D の外では 0 とする。h は反対称。切った値が元と異なる跳躍が一度でも起きる確率は C t σ_D 以下である。|log(a/b)|≥1 で a+b≤C(a−b)log(a/b) だからである。また全ての正の a,b で
+**Proof.** Let hᵢⱼ be the logarithm for the edge cut off to [−1,1], and 0 outside D. Then h is antisymmetric. The probability that at least one jump occurs at which the cut-off value differs from the original is at most C t σ_D, because a+b≤C(a−b)log(a/b) whenever |log(a/b)|≥1. Also, for all positive a,b,
 
     (a+b) min(1,log²(a/b)) ≤ C(a−b)log(a/b).
 
-これは |a−b|/(a+b)=tanh(|log(a/b)|/2) から従う。
+This follows from |a−b|/(a+b)=tanh(|log(a/b)|/2).
 
-切った和を Y とする。定常順方向と定常逆方向それぞれで補償した跳躍和を同じ経路上で書くと
+Let Y be the cut-off sum. Write the compensated jump sums for the stationary forward and the stationary backward direction on the same path:
 
     M₊=Y−∫ Σⱼ Q_{Xᵤj} h_{Xᵤj} du,
     M₋=−Y−∫ Σⱼ Q†_{Xᵤj} h_{Xᵤj} du.
 
-ここで Xᵤ は全連鎖の時刻 u の状態、積分は 0 から t まで。各々は対応する向きでマルチンゲールの終値である。二乗平均は各向きの流量と h² の積の和の t 倍なので、ともに C t σ_D 以下。一方
+Here Xᵤ is the state of the whole chain at time u, and the integrals run from 0 to t. Each is the final value of a martingale in the corresponding direction. Its mean square is t times the sum of the products of the flows in that direction and h², so both are at most C t σ_D. On the other hand
 
     2Y=M₊−M₋+∫ Σⱼ (Q_{Xᵤj}−Q†_{Xᵤj}) h_{Xᵤj} du.
 
-最後の被積分関数は点ごとに非負で積分の期待値は 2tσ_D 以下。min(1,x²)≤|x| と上の二乗平均を用い、切り捨てが起きた確率を加えると (4) が出る。
+The last integrand is non-negative at every point, and the expected value of the integral is at most 2tσ_D. Using min(1,x²)≤|x| and the mean squares above, and adding the probability that something was cut off, we obtain (4).
 
-### H に触れない経路への適用
+### Application to paths that do not touch H
 
-正逆の定常経路測度を P⁺,P⁻ とする。この段落だけ P は隠れた経路に使う。H を訪れない区間では対数密度比が X 内の辺に対する L_D に一致する。正逆の算術平均に対する幾何平均の密度は 1/cosh(L_D/2)。従って両測度の差を H を訪れない経路に限って積分すると、(4) と反転対称性から C t σₓ 以下である。ここで差は算術平均と幾何平均の差で、1−1/cosh(v/2)≤C min(1,v²) を用いた。
+Let P⁺,P⁻ be the forward and backward stationary path measures; in this paragraph only, P refers to hidden paths. On intervals that do not visit H, the logarithm of the density ratio equals L_D for the edges inside X. The density of the geometric mean relative to the arithmetic mean of the two directions is 1/cosh(L_D/2). By (4) and the symmetry under reversal, the integral of the difference of the two over paths that do not visit H is at most C t σₓ. The difference here is that between the arithmetic and the geometric mean, and we used 1−1/cosh(v/2)≤C min(1,v²).
 
-X の初期条件付けの係数 2 と exp(∫λ_b dt) を掛ける。正逆の算術平均の観測法則は元の Pα。幾何平均側の作用素は πˣ について自己随伴で
+Multiply by the factor 2 for conditioning the start on X and by exp(∫λ_b dt). The observed law of the arithmetic mean of the two directions is the original Pα. The operator for the geometric mean is self-adjoint with respect to πˣ:
 
     Gᵢⱼ=√(Qᵢⱼ Q†ᵢⱼ)   (i≠j, i,j∈X),
     Gᵢᵢ=Qᵢᵢ+λ_{b(i)}.
 
-よって G による任意の色経路事象の質量は Pα 以下で、差は高々
+So the mass that G gives to any event of the colour path is at most that of Pα, and the difference is at most
 
     C t exp(Λt) s.                                           (5)
 
-### 前稿の下限へつなぐ
+### Connection with the lower bound of the previous note
 
-[前稿第 2 節以降](dissipation-scale.md)の手法は (5) の下でそのまま適用できる。変更が関係する点を明記する。
+The method of the [previous note, from Section 2 on](dissipation-scale.md), applies unchanged under (5). These are the points affected by the change.
 
-- G の行和は Λ 以下なので、時間 t の作用素や区間条件の行和は exp(Λt) 以下。固定時間では一様有界。積分パラメータ a=100 は Λ より大きく、exp(−at) での積分と一次モーメントは有限である。従って同稿の (1),(2) の誤差は O(s), O₂(√s) のまま。
-- 同色部分 L では、色が変わらない事象について G の値が目標以下であることから最大固有値は −1 以下。これは (5) の誤差の大きさを使わない。パラメータ 0 での逆行列の評価も残る。
-- 以後の区分、三種類、回転の復元には、これらの評価、非負性、自己随伴性だけが必要である。候補側の質量を πˣ とすればよい。
+- The row sums of G are at most Λ, so the row sums of the operators and interval conditions for time t are at most exp(Λt). They are uniformly bounded for fixed times. The integration parameter a=100 is larger than Λ, so the integral against exp(−at) and its first moment are finite. The errors in (1) and (2) of that note therefore remain O(s) and O₂(√s).
+- For the part L between equal colours, the largest eigenvalue is at most −1, because on the event that the colour does not change the value for G is at most that of the target. This does not use the size of the error in (5). The estimate for the inverse at parameter 0 also remains.
+- The subsequent recovery of the classes, the three types and the rotation needs only these estimates, non-negativity and self-adjointness. Take πˣ as the mass on the candidate.
 
-従って X 内の状態数だけで少なくとも c Aα(√s) が必要になる。全体にそれ以上の状態が必要なのは明らか。これで (2) と同じ次数の下限となり、固定 m での正の超過分も証明された。
+So the states inside X alone must number at least c Aα(√s), and the whole machine clearly needs at least as many. This gives a lower bound of the same order as (2), and also proves that the excess is positive for each fixed m.
 
-## 先行研究と証明の範囲
+## Prior work and scope of the proof
 
-[Skinner と Dunkel の著者稿の式 A28、A29](https://math.mit.edu/~dunkel/Papers/2020SkDu_EPR.pdf)は三記号の対称な往復について二つの逆向きの流れを使う費用を求めている。[Petkov の第 9 節](https://hexagonmath.org/pdf/2611.00657v1)は非対称の場合を含む往復回数の最適費用を扱い、この対称な特殊例を先行研究に帰している。ここでの境界費用の値もそれと一致する。H の両隣が異なる確率を (1+ρ²)/2 とし、頻度をそろえればよい。従って値そのものを新規とはしない。第 2 節は、両側の色の内部も任意に分割しうる本稿で、境界の辺だけを使って必要な下限を出す短い導出である。
+[Formulas A28 and A29 in the authors' version of Skinner and Dunkel](https://math.mit.edu/~dunkel/Papers/2020SkDu_EPR.pdf) give the cost of a symmetric three-letter round trip that uses two opposite flows. [Section 9 of Petkov](https://hexagonmath.org/pdf/2611.00657v1) treats the optimal cost for round-trip counts, including the asymmetric case, and attributes this symmetric special case to earlier work. The value of the boundary cost here agrees with theirs: set the probability that the two neighbours of H differ to (1+ρ²)/2 and match the frequencies. We therefore do not claim the value itself as new. Section 2 is a short derivation of the required bound from the boundary edges alone, in the setting of this note, where the colours on both sides may be split into hidden states in any way.
 
-正逆のマルチンゲールに分ける技法には[定常過程の加法汎関数に関する先例](https://www.sciencedirect.com/science/article/pii/S0246020399800089)がある。第 4 節の切った対数流量の評価は本稿で直接証明した。[Dobrynin と Stroujkova](https://arxiv.org/abs/2611.24898)の二値センサーも時間対称な記録から正の散逸下限を示す。今回の差分は固定した経路法則について、下限の値、全有限機械での非達成、状態数による超過分の次数を同時に示した点にある。
+The technique of splitting into forward and backward martingales has [precedents for additive functionals of stationary processes](https://www.sciencedirect.com/science/article/pii/S0246020399800089). The estimate for the cut-off logarithmic flow in Section 4 is proved here directly. The two-letter sensor of [Dobrynin and Stroujkova](https://arxiv.org/abs/2611.24898) also gives a positive lower bound on dissipation from a time-symmetric record. What this note adds is to show, for one fixed path law, the value of the infimum, that no finite machine attains it, and the order of the excess in the number of states.
 
-本稿の目標は三記号である。正の下限での非達成が二記号でも可能か、Aznagulov の特定の更新過程で非達成が起こるかは、ここでの結論に含めない。
+The target of this note has three letters. Whether a positive infimum can remain unattained with two letters, and whether that happens for the particular renewal process of Aznagulov, is not part of the conclusion.

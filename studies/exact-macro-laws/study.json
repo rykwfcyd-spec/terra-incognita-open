@@ -42,8 +42,7 @@
   "weaknesses": [
     "Lean covers result 1; results 2 to 6 are proved in the text.",
     "The laws must hold for every configuration. Averages over random initial configurations can decay exactly.",
-    "For a fixed radius of the rule, how fast the least error falls with the width of the window is open.",
-    "The proofs are in Japanese; the English text is a summary."
+    "For a fixed radius of the rule, how fast the least error falls with the width of the window is open."
   ],
   "ai": [
     "Claude Opus 5.6 (question, proofs, Lean formalisation, searches, text)"
