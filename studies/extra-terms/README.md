@@ -6,6 +6,8 @@
 `self-checked` · `data` · `no match found` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Share of guesses that fail in five groups of sequences. Sorted by the number of extra terms the groups differ little; sorted by bits, most failures fall into the group with the fewest bits.](figure.svg)
+
 ## Question
 
 A linear recurrence of order L is fixed by 2L terms of a sequence. If it also reproduces further terms, these *extra terms* count as support. Suppose we have guesses for many sequences. Does the number of extra terms tell which of them will fail later?

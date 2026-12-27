@@ -14,6 +14,7 @@ A study is a folder in `studies/` with at least three required files:
 - `study.json`: a `title`, a `summary` for readers outside the field (two to four plain sentences; for a refuted claim, what was found), the exact `claim`, a `field` (`laws`, `networks`, `data`, `algorithms` or `games`), a `status`, a `basis` (any of `lean`, `proof`, `computation`, `data`, in this order: what the main claim rests on; [labels](README.md#labels)), **what would refute it**, closest prior work, a `novelty_label` (`no-match`, `partly-known`, `known`, `unclear` or `not-applicable`), weaknesses, AI systems used, what is needed next, and `evidence`: for each README section that states a result, where it is shown (`check:function`, a file in the study, or `argument` if the section itself proves it)
 - `README.md`: the argument, readable without the code
 - `check.py`: reproduces the stated results, fails if they do not hold, and finishes within 5 minutes without network access, secrets or files outside its folder
+- `figure.svg` (optional): one figure below the summary, drawn from the data or the calculation by a function in [tools/figures.py](tools/figures.py)
 
 `tools/check.py --write` copies the summary and labels into the front page, the top of the study and [studies/index.json](studies/index.json). Do not edit those parts by hand. A new study appears last in its field; a maintainer places it in [studies/order.json](studies/order.json). Run `python tools/check.py --write` and `python tools/check.py --run NAME` before opening a pull request.
 
