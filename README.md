@@ -28,12 +28,12 @@ Fields run from general laws to particular systems. Within a field, studies come
 5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
 
 <!-- studies:start -->
-35 studies: 29 self-checked, 1 known, 5 refuted.
+36 studies: 30 self-checked, 1 known, 5 refuted.
 
 - [Laws, hidden states and energy](#laws-hidden-states-and-energy) (14)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (4)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (5)
-- [Algorithms and computation](#algorithms-and-computation) (6)
+- [Algorithms and computation](#algorithms-and-computation) (7)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
 ### Laws, hidden states and energy
@@ -154,6 +154,10 @@ A larger cache can miss more often, an effect known since 1969 as Belady's anoma
 
 **[The largest gaps determine how often every gap occurs](studies/coset-profile/)**<br>
 For each size of a selection, keep only the best score. In a counting problem on finite groups, these maxima determine how many selections earn every possible score. If any score is positive, they also reveal the sizes of the hidden blocks that produce the scores.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[When two identical halves cost a point](studies/folded-progressions/)**<br>
+Choose positions on a circle so that no three distinct points form an arithmetic progression. Folding the circle in half turns the choice into a set of same-half and different-half constraints. Among half-lengths 3 through 32 only three allow a gain over copying, and every winning pattern has a triangle or a wheel of forced choices.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[Refuted: repairing with the fewest changes costs more in the long run](studies/smallest-repair/)**<br>
