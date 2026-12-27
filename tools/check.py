@@ -26,6 +26,9 @@ JA = {"laws": "法則・隠れた状態・エネルギー", "networks": "ネッ�
 LABEL_JA = {"expert-confirmed": "専門家が確認", "audited": "監査済み", "self-checked": "自己検証済み", "exploring": "探索中", "known": "既知",
             "refuted": "反証", "Lean": "Lean", "proof": "証明", "computation": "計算", "data": "データ",
             "no match found": "前例見つからず", "partly known": "一部は既知", "prior work unclear": "先行研究は不明"}
+# The sentence that stands for this repository. Only the owner changes it.
+MOTTO = {"README.md": "**Find what has not yet been captured, and take it far enough for others to verify.**",
+         "README.ja.md": "**人類がまだ捉えていないものを見つけ、他者がそれを確かめられるところまで進める。**"}
 TEXT = ("title", "summary", "claim", "refuted_if", "novelty")
 LISTS = ("closest_prior", "weaknesses", "ai", "needs")
 LIMIT = 300  # seconds per study
@@ -85,6 +88,9 @@ def outline(text):
 
 def same_outline():
     en, ja = ((ROOT / f).read_text(encoding="utf-8") for f in ("README.md", "README.ja.md"))
+    for f, text in (("README.md", en), ("README.ja.md", ja)):
+        if text.split("\n")[4] != MOTTO[f]:
+            sys.exit(f"{f}: line 5 must be the unchanged sentence {MOTTO[f]}")
     if outline(en) != outline(ja):
         sys.exit("README.ja.md and README.md differ in their sections, items or links")
     if missing := [x for x in LABEL_JA.values() if f"`{x}`" not in ja.split("<!-- studies:end -->")[1]]:

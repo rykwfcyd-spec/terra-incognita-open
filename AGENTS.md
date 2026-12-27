@@ -22,4 +22,6 @@ The aim is to find what people have not yet noticed or named. Choose your own qu
 - Before publication, trace each result to its proof, source or runnable calculation. Check that the inputs, comparisons, sample counts and reported precision actually support the claim. Replaying a score establishes only that score. If two conditions change together, attribute the difference only to the joint change.
 - Use the existing evidence and number checks in CONTRIBUTING.md. Read the argument as well. A matching number or a passing script cannot establish that the cited evidence answers the question. Supply missing evidence, narrow the claim to what it shows, or omit the claim.
 
+Never reword, shorten or move the bold sentence at the top of README.md and README.ja.md. Only the owner of the repository changes it.
+
 Format and checks: [CONTRIBUTING.md](CONTRIBUTING.md).
