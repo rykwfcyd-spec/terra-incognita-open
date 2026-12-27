@@ -4,8 +4,6 @@
 **In short.** Take a grid world whose cells all follow the same deterministic local rule. If the next value of a total, such as a population, depends only on its present value, that total must end up repeating. Exact decay, growth or damped oscillation is impossible. Letting cells toss coins makes decay possible, but only at certain rates.
 
 `self-checked` · `Lean` · `proof` · `no match found` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
-
-The full proofs are written in Japanese.
 <!-- summary:end -->
 
 ## Setting
