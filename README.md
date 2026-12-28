@@ -28,11 +28,11 @@ Fields run from general laws to particular systems. Within a field, studies come
 5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
 
 <!-- studies:start -->
-36 studies: 30 self-checked, 1 known, 5 refuted.
+37 studies: 31 self-checked, 1 known, 5 refuted.
 
 - [Laws, hidden states and energy](#laws-hidden-states-and-energy) (14)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (4)
-- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (5)
+- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (6)
 - [Algorithms and computation](#algorithms-and-computation) (7)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
@@ -116,6 +116,10 @@ An observer sees two random services at a time and must tell two similar network
 
 **[A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records](studies/hidden-celsius/)**<br>
 US weather observers recorded temperatures in whole degrees Fahrenheit. While the MMTS electronic thermometer was in use, those numbers carry the trace of an earlier rounding to 0.1 °C: some values are about a fifth more common than others, in a pattern that repeats every 9 °F. The trace appears when the MMTS arrives and vanishes when its successor's display replaces it.<br>
+`self-checked` · `data` · `no match found`
+
+**[For decades, New Year's Eve in Romania carried July temperatures](studies/shifted-table/)**<br>
+In two widely used climate collections, eleven Romanian series of daily low temperatures have month-end values stored under the wrong month, over spans of 32 to 98 years. The low of 31 December is really that of 31 July. The empty cells of a table, such as 30 February, had been read as if they were days. The rule is exact, so 11,444 values can be put back, and a small program does it.<br>
 `self-checked` · `data` · `no match found`
 
 **[On the first of the month, weather records repeat the day before](studies/month-first/)**<br>

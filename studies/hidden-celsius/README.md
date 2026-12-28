@@ -75,6 +75,10 @@ The link to the instrument is thus confirmed on separate stations. What moves th
 
 With the prescribed reading, passing through 0.1 °C shifts the mean by 0.01 °F. Dropping the decimal would shift it by −0.49 °F, always rounding up by +0.41 °F. At 67 stations whose pattern moved between no shift and 80°, the difference to neighbouring stations changed by −0.01 °F (95% interval −0.20 to +0.20). The shifted stations are therefore not all of one kind. The pattern alone does not license a correction of the mean.
 
+## Station table
+
+[periods.csv](periods.csv) lists 12,823 periods at 7,172 stations: station, instrument, first and last day counted, size of the pattern, its standard error and, for MMTS, the position. The first six months after a change of instrument and the last three months before the next are left out. `size` is measured at the unshifted position, so it is low or negative at stations with position 80 or 160. An empty position means that the pattern is too weak to place. The table tells which instrument a run of values fits; as the section above shows, it does not give a correction.
+
 ## Prior work
 
 [Rhines and co-authors (2015)](https://phuybers.sites.fas.harvard.edu/Doc/Rhines_QJRMS2015.pdf) recover the original units and precision of GHCN-Daily values from their distribution. Reading the history of a record from its digits is their idea. Their list of precisions does not contain whole °F reached through 0.1 °C, and they do not discuss MMTS. The difference in mean temperature between MMTS and glass thermometers has been studied since [Quayle and co-authors (1991)](https://www.ncei.noaa.gov/pub/data/ushcn/papers/quayle-etal1991.pdf).

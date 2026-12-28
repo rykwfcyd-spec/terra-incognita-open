@@ -23,6 +23,10 @@
     ],
     "What it does to averages": [
       "check:shift"
+    ],
+    "Station table": [
+      "check:table",
+      "periods.csv"
     ]
   },
   "novelty": "no earlier description of the 9 °F pattern in the cooperative network or its link to MMTS turned up in three searches of the literature on GHCN-Daily, MMTS and digit preference",
