@@ -16,7 +16,7 @@
     "C. Koen (2006), The Nyquist frequency for irregularly spaced time-series: a calculation formula, MNRAS 371, 1390-1394",
     "A. Cosse and L. Demanet, Rank-one matrix completion",
     "T. Gadrich and G. Katriel (2017), Estimating defect rates from two inspectors without matching (arXiv:1707.00114)",
-    "HiSPARC cosmic-ray array public data (stations 501, 502, 503, 504)"
+    "HiSPARC cosmic-ray array public data (stations 501, 510, 512, 513)"
   ],
   "weaknesses": [
     "The uniform separation theorem assumes independent Poisson event detection given the true event time and known efficiency intervals [a_i, b_i].",

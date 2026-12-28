@@ -193,21 +193,6 @@
   "refuted_if": "A model with fewer than 2n+8 states gives all probabilities of the record for some n, a test needs a shorter time than order n^4, or a step in one of the proofs fails."
  },
  {
-  "name": "binned-count-limits",
-  "path": "studies/binned-count-limits/",
-  "title": "Toeplitz diffusion test, timing jitter, and binned-count recovery limits",
-  "field": "laws",
-  "status": "self-checked",
-  "basis": [
-   "proof",
-   "computation"
-  ],
-  "novelty_label": "partly-known",
-  "summary": "A single Toeplitz matrix built from second differences of harmonic decay rates decides when an equilibrium two-color record forces hidden diffusion: the matrix must be singular and the all-ones vector must lie in its range, fixing the diffusion coefficient at 1/(e* T^+ e). On a single long record, ruling out equilibrium chains of jump rate A at error delta requires observation time of order (A/delta)^5 (1 + log(1/delta)) and timing precision of order (delta/A)^(11/4). Compressing switches into bin counts of width b adds a term b (A/delta)^(11/2), and bounding same-color flow asymmetry by K leaves an inverse-recovery modulus of order epsilon + min(1, A/log n)/log n with n = min(m, log(m/epsilon), log(1/K)).",
-  "claim": "For the forced-diffusion two-color family: (1) equilibrium realizability is equivalent to T >= 0 for the second-difference Toeplitz matrix T; when T is singular, hidden diffusion is forced iff e_m in im(T) with unique coefficient D = 1/(e_m* T^+ e_m), and the minimum pure-jump rate is c* = min{c : c e_{m+1} e_{m+1}* - Lambda >= 0}; (2) for A >= 1 and small delta, minimax single-record detection time is Theta((A/delta)^5 (1 + log(1/delta))), timing-jitter tolerance preserving this order is Theta((delta/A)^(11/4)), and binned switch-count detection time at bin width b is Theta(((A/delta)^5 + b (A/delta)^(11/2))(1 + log(1/delta))) with dissipation threshold delta min(M^-9, M^-11/b), M = (A/delta)^(1/4); (3) under same-color flow asymmetry kappa^0 <= K and m-bin joint-count TV error <= epsilon, the worst-case [0, T] path TV distance is Theta(epsilon + min(1, A/log n)/log n) with n = min(m, log(m/epsilon), log(1/K)).",
-  "refuted_if": "A singular Toeplitz matrix T with e_m not in im(T) forces positive diffusion, a positive-definite T prevents pure-jump or non-Markov phase mixtures, or a stationary pure-jump candidate beats the stated detection-time, timing-jitter, or binned-count inverse recovery orders."
- },
- {
   "name": "collective-law",
   "path": "studies/collective-law/",
   "title": "Predicting future population counts when individual identities are hidden",
@@ -218,24 +203,9 @@
    "computation"
   ],
   "novelty_label": "no-match",
-  "summary": "When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13. Even when two histories match both the current count and the next-day conditional mean, a total variation gap of 0.000623124/sqrt(n) remains. Over a horizon h ~ a T with T = t log n, predicting the joint future law requires strictly more log-symbols at order T^2 than predicting means if and only if Delta(a) > 1/(2t), with second-order excess g^2 / [log(1/g) + log log(1/g) + O(1)] near the threshold.",
-  "claim": "For independent heterogeneous two-state individuals with fair redraws and aggregate-count observations: (1) two individuals with retention rates 3/4 and 1/4 at current count 1 yield next-step means 15/13 and 11/13 after previous counts 2 and 0, with minimax total variation 1/13; (2) for n = 16L^2 individuals, two integer histories with equal current count and O(1/n) next-mean gap retain lim_{n->inf} sqrt(n) TV(P_A, P_B) = phi(1) D = 0.000623124195; (3) for T = t log n (1/2 < t < 1) and horizon h/T -> a, the minimum log-symbol count L_n for the joint future law exceeds the mean-prediction leading term W(a) T^2 at order T^2 iff Delta(a) > c = 1/(2t), with threshold asymptotics g^2 / [log(1/g) + log log(1/g) + O(1)] as g = Delta(a) - c -> 0+ and upper-bound attainment limsup L_n / T^2 = S(a, c) iff ||pi||_inf <= 2a.",
-  "refuted_if": "A count-only predictor achieves error below 1/13 in the two-person example, the equal-mean two-history TV shrinks faster than 1/sqrt(n), or the global 1-bit turn interval bounds fail."
- },
- {
-  "name": "diffusion-scaling",
-  "path": "studies/diffusion-scaling/",
-  "title": "Sharp jump-rate scaling for finite approximations of forced diffusion",
-  "field": "laws",
-  "status": "self-checked",
-  "basis": [
-   "proof",
-   "computation"
-  ],
-  "novelty_label": "no-match",
-  "summary": "The 46-dimensional two-color signal of forced-diffusion requires a hidden circle Brownian motion at equilibrium, so finite jump chains must raise their jump rate as error and dissipation vanish. Matching 91 sampled times with error and dissipation summing to delta requires and achieves mean jump rate and maximum exit rate of order delta^(-4/13). Matching full switch-time paths over a fixed window with total-variation error xi and dissipation s requires order min(s^(-4/9), xi^(-4/11)), crossing over at xi = s^(11/9). Matching all sampled strings (C_0, C_h, ..., C_{nh}) at any fixed spacing h > 0 with exact zero error and dissipation s still needs only order s^(-4/13).",
-  "claim": "For the 46-dimensional forced-diffusion two-color target: (1) keeping 91-time total-variation error plus dissipation <= delta forces and allows stationary mean jump rate A and max exit rate B of order delta^(-4/13) (and s^(-4/13) at zero 91-time error with dissipation s > 0); (2) keeping fixed-horizon full-path total-variation error <= xi and dissipation <= s forces and allows A and B of order min(s^(-4/9), xi^(-4/11)), with Hellinger equilibrium exponent delta^(-2/5); (3) realizing the complete fixed-spacing sampled law (C_0, C_h, ..., C_{nh}) for every n >= 1 simultaneously with the irrational rotation at dissipation s has optimal scaling A_h(s) ~ B_h(s) ~_h s^(-4/13).",
-  "refuted_if": "A family of finite Markov chains realizes the 91-time or all-grid sampled law at dissipation s with mean jump rate o(s^(-4/13)), realizes the full path law within error xi and dissipation s at rate o(min(s^(-4/9), xi^(-4/11))), or violates the auxiliary-angle lift contraction |1 + exp(i k alpha)|/2 < 1."
+  "summary": "When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13, and for general groups the worst-case total variation over every horizon scales as min(1, sqrt(I(k))). Even when two histories match both today's count and tomorrow's conditional mean, a total variation gap of 0.000623124/sqrt(n) remains.",
+  "claim": "For independent heterogeneous two-state individuals with retention probabilities r_i in [0, 1 - delta] and fair redraws under aggregate-count observations: (1) two individuals with retention rates 3/4 and 1/4 at current count 1 yield next-step means 15/13 and 11/13 after previous counts 2 and 0, forcing minimax total variation error 1/13; (2) for general groups g of size n_g, current count k_g, weight w_g = k_g(n_g - k_g)/n_g^2, and retention variance V_g, with I(k) = sum_g n_g w_g^2 V_g^2, every horizon h >= 1 satisfies c min(1, sqrt(I(k))) <= TV(P_+^1, P_-^1) <= sup_{a,b at k} TV(P_a^h, P_b^h) <= C min(1, sqrt(I(k))); (3) for n = 16 L^2 individuals, two histories matching today's count n/2 and tomorrow's conditional normalized mean to O(1/n) retain lim_{n->inf} sqrt(n) TV(P_A, P_B) = phi(1) D = 0.000623124195.",
+  "refuted_if": "A count-only predictor achieves error below 1/13 in the two-person example, the worst-case TV across histories violates the sqrt(I(k)) scaling in either direction, or exact finite-n distributions in the equal-mean two-history family fail to approach 0.000623124195/sqrt(n)."
  },
  {
   "name": "finite-motion",
@@ -308,6 +278,21 @@
   "summary": "How often must a hidden machine jump to reproduce a color signal? For a class of signals, the lowest possible mean jump rate at equilibrium equals the best limiting rate of finite machines that match a fixed set of readings ever more closely as their dissipation vanishes. A brief flash between readings explains why fitting the samples alone gives no such guarantee for a particular machine.",
   "claim": "For a finite-dimensional symmetric target, the least equilibrium jump activity equals the best limiting activity of finite machines fitting one fixed spanning grid with vanishing error and dissipation.",
   "refuted_if": "A gap between any two values in Theorem 3 for a target satisfying (1), or an unattained finite minimum on standard Borel spaces, refutes the activity claim. In particular a sequence with vanishing grid error and dissipation and with limiting activity below one for the rate-one flip would suffice. The interpolation and path statements would fail if a qualifying sequence violated the stated orders in Proposition 1a, (B1), (C1), (K1), (L3) or (M2), or if matching the no-switch probability at one duration failed to give path convergence under Theorem C. In the specified rotation experiment, a smaller stationary tail than (14), errors below order m^(-6) at equilibrium for the specified quadratic irrational, or a different testing order under (22) or (A2) would refute the respective bounds. For the discrete experiments, a violation of Theorem 6 or (F1) at the charged step length, or a failure of sampled cancellation, stochasticity or the cost bounds in Appendices G–J, would contradict those results. A gap in (N1) at any positive exponent, including below one, or failure of the tightness criterion in Theorem R would contradict the jump-count statement. For Theorem S a faster tail in one exact equilibrium jump realization than (O2) or (O3), or a qualifying approximation with bounded moments at the stated critical exponent, would suffice. For the two-budget class, a failure of closure, of (37) or of the limiting risks in (39) would refute the respective statement. A sufficient smaller number of freely spaced times than the one proved minimal under the positivity hypothesis of Theorem P would also refute that comparison. The finite witnesses require the exact word, sign and flow identities or numerical enclosures specified in their proofs."
+ },
+ {
+  "name": "toeplitz-diffusion-test",
+  "path": "studies/toeplitz-diffusion-test/",
+  "title": "A Toeplitz matrix test for hidden diffusion and minimum jump rate",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "In a family of two-color equilibrium signals governed by the first m harmonic decay rates of a hidden circle phase, a single m-by-m Toeplitz matrix built from second differences of those rates decides what every equilibrium machine must do. An equilibrium realization exists if and only if the matrix is positive semidefinite. When it is singular, hidden diffusion is forced if and only if the all-ones vector lies in its range, fixing the diffusion coefficient at 1/(e* T^+ e); otherwise pure jumps suffice, and a second Toeplitz matrix gives the exact minimum pure-jump rate.",
+  "claim": "For the r = 18m + 10 two-color family parameterized by harmonic decay rates lambda_0 = 0, lambda_1 = 1, lambda_2, ..., lambda_m (m >= 2), let h_j = (lambda_{j+1} - 2 lambda_j + lambda_{|j-1|})/2, T = (h_{|j-k|})_{0 <= j, k < m}, and Lambda = (lambda_{|j-k|})_{0 <= j, k <= m}. Then: (1) an equilibrium realization exists iff T >= 0; (2) when T is singular, the conditional phase law inside every center is uniquely determined in all equilibrium realizations without minimizing cost, and hidden diffusion is forced iff e_m in im(T), with unique diffusion coefficient D = 1/(e_m* T^+ e_m) (whereas singular T with e_m not in im(T), e.g. m = 2, lambda = (0, 1, 0), gives D = 0); (3) when T > 0, both pure-jump (D = 0) and diffusive (D > 0 up to 1/(e_m* T^-1 e_m)) realizations exist, and mixing them breaks phase-only Markovianity; (4) the minimum pure-jump phase rate is c* = min{c : c e_{m+1} e_{m+1}* - Lambda >= 0}, yielding global minimum mean jump rate A* = [6 + (4/5) c*] / Z_0.",
+  "refuted_if": "An equilibrium realization violates T >= 0, a singular T with e_m not in im(T) forces positive diffusion, a positive-definite T forbids either pure jumps or non-Markov phase mixtures, or a pure-jump equilibrium realization achieves center phase rate below c*."
  },
  {
   "name": "six-state-equilibrium",
@@ -640,9 +625,9 @@
    "computation"
   ],
   "novelty_label": "partly-known",
-  "summary": "In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread, refuting Lemma 2 of Dover (2024) whose published threshold is 9. Replacing the threshold with Q^(r-1) via the subfield overlap bound repairs both conclusions of Proposition 6. In addition, an unweighted projective point set of a rank-(n-1) linear set over any finite field determines its subspace uniquely whenever a single multivariable determinant is irreducible, and in general determines the exact irreducible factor containing Y_0.",
-  "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves Proposition 6 for all Q > 2 and r >= 3. (2) For every prime power q and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have identical unweighted projective point sets L_U = L_V if and only if their multivariable determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0.",
-  "refuted_if": "T fails to form a regular spread or shares fewer than 10 subspaces with A_I, two distinct regular spreads share more than Q^k + 1 subspaces (k largest proper divisor of r), or two subspaces over GF(q^n) have equal unweighted point sets with distinct factors J_U != J_V."
+  "summary": "In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread, refuting Lemma 2 of Dover (2024) whose published threshold is 9. Replacing the threshold with Q^(r-1) via the subfield overlap bound repairs both conclusions of Proposition 6. In addition, an unweighted projective point set of a rank-(n-1) linear set over any finite field determines the exact normalized irreducible factor J_U of its multivariable determinant containing Y_0, recovering the subspace uniquely up to simultaneous scaling whenever |L_U| = 1 or the determinant is irreducible (in particular for every prime degree n).",
+  "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves both conclusions of Proposition 6 (preservation of the axes and the family of norm surfaces) for all Q > 2 and r >= 3. (2) For every prime power q and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have identical unweighted projective point sets L_U = L_V if and only if their multivariable determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0; for |L_U| > 1, D_U is reducible iff U contains an (n/d - 1)-dimensional subspace over a proper intermediate field GF(q^d).",
+  "refuted_if": "T fails to form a regular spread or shares fewer than 10 subspaces with A_I, two distinct regular spreads share more than Q^k + 1 subspaces (k largest proper divisor of r), two subspaces over GF(q^n) have equal unweighted point sets with distinct factors J_U != J_V, or any of the 10 finite-field moment cases in window.py fails to reduce to 1."
  },
  {
   "name": "sum-gaps",

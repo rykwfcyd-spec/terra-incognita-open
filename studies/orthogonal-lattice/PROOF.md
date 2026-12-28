@@ -24,7 +24,16 @@ For odd n = 2m + 1, duplicating every run preserves all column multiplicities, g
 
 ### Theorem 1B (Dual atoms D(2^(2m)))
 
-Choose r_j arbitrarily with sum_{j > m/2}^{m-1} r_j 2^j ≤ q/2 and r_j = 0 for j ≤ m/2. Every resulting tight type is a dual atom: any proper one-column parent of level 2^ℓ (2 ≤ ℓ < 2m) must expand into columns whose largest exponent s satisfies s < ℓ, while any column outside the expansion must satisfy j + ℓ ≤ 2m. Since every column in the construction has exponent > m/2, either ℓ ≤ m (so no two columns of exponent > m/2 can fit inside a 2^ℓ-run expansion when the remaining columns force a degree-of-freedom mismatch with multiplicity q − 1) or ℓ > m (forcing all columns with j > 2m − ℓ into the expansion, which is impossible because every exponent exceeds m/2 and c_m ≥ q/2 + 1). Restricting to m/2 < j ≤ m − ceil(log₂(4m)) gives at least floor(q / (2m 2^j)) choices for each r_j, so
+Choose r_j arbitrarily with sum_{j > m/2}^{m-1} r_j 2^j ≤ q/2 and r_j = 0 for j ≤ m/2. Every resulting tight type is a dual atom. Because the parameter set is tight (sum (s_i − 1) = N − 1), no proper parent can lead to it by deleting columns or shrinking a column's level count (both strictly decrease degrees of freedom); the last nontrivial step from any proper parent must therefore expand a single column of level S = 2^ℓ (2 ≤ ℓ < 2m) into at least two columns of the type.
+
+- If ℓ ≤ m, then because every column in the construction has exponent j > m/2, any two columns inside the expansion have level product 2^{j_1 + j_2} > 2^m = q ≥ 2^ℓ, violating the strength-two divisibility condition inside the 2^ℓ-run replacement array.
+- If ℓ > m, then no q-level column can remain outside the expansion (since 2^ℓ q > q^2 = N violates pairwise divisibility in the parent). Hence all c_m ≥ q + 1 − sum_{j > m/2} (2^j − 1) r_j ≥ q/2 + 1 columns of level q must lie inside the 2^ℓ-run expansion. By Rao's bound on that expansion,
+
+      2^ℓ − 1 ≥ c_m (q − 1) ≥ (q/2 + 1)(q − 1) = q^2/2 + q/2 − 1 > q^2/2 − 1,
+
+  which forces 2^ℓ > q^2/2 and hence 2^ℓ = q^2 = N, contradicting ℓ < 2m.
+
+Restricting to m/2 < j ≤ m − ceil(log₂(4m)) (at most m/2 exponents) and allowing 0 ≤ r_j ≤ floor(q / (2m 2^j)) satisfies sum r_j 2^j ≤ q/4 ≤ q/2 and gives 1 + floor(q / (2m 2^j)) > q / (2m 2^j) choices per j, so
 
     log₂ D(2^(2m)) ≥ sum_{j = floor(m/2)+1}^{m - ceil(log2(4m))} (m − j − log₂(2m)) = m²/8 − O(m log m) = n²/32 − O(n log n).
 
@@ -54,7 +63,7 @@ so ln ln T(N) ≤ ln tau(M) + O(ln L). Splitting primes of M at Y = L / (ln L)^3
 
 where F_l is the post-jump value. Hence min_l F_l ≤ 1/2 + int w − 1/6 = int w + 1/3, and every jump lies at a multiple of 1/B.
 
-**Application.** Fix η > 0 and any valid type on N = 2^n runs with freedom at most (2/3 − η)N. Let v = max(ceil(n/2), max_i j_i), k = n − v, Q = 2^v, A = 2^k, and V = X × GF(Q) where X ⊂ GF(Q) is a k-dimensional GF(2)-subspace. Use {0} × GF(Q) for the unique column of exponent v if present. For large k, apply the batching lemma with B = Q − 1 to columns with j > floor(k/3) (each coset of size Q h / A supplies Q − 1 subspaces of dimension ≥ j after intersecting with V), consuming at most 1/3 + (1 + o(1)) W_L / N of the Q slopes. Pack columns with j ≤ floor(k/3) into the remaining k-dimensional slopes via standard partial spreads, wasting at most 2^(2j) points per slope and consuming (1 + o(1)) W_S / N + o(1) of the slopes. For bounded k ≥ 2, partition the second coordinate into D-dimensional subspaces (D = lcm(1, ..., k)) and embed each into X, achieving freedom (A − 1)Q − O_k(1) ≥ (3/4)N − O_k(1).
+**Application.** Fix η > 0 and any valid type on N = 2^n runs with freedom at most (2/3 − η)N. Let v = max(ceil(n/2), max_i j_i), k = n − v, Q = 2^v, A = 2^k, and V = X × GF(Q) where X ⊂ GF(Q) is a k-dimensional GF(2)-subspace. Use {0} × GF(Q) for the unique column of exponent v if present. For large k, apply the batching lemma with B = Q − 1 to columns with j > floor(k/3) (each coset of size Q h / A supplies Q − 1 subspaces of dimension ≥ j after intersecting with V), consuming at most 1/3 + (1 + o(1)) W_L / N of the Q slopes. Pack columns with j ≤ floor(k/3) into the remaining k-dimensional slopes via standard partial spreads, wasting at most 2^(2j) points per slope and consuming (1 + o(1)) W_S / N + o(1) of the slopes. For bounded k ≥ 2, partition the second coordinate into D-dimensional subspaces (D = lcm(1, ..., k), leaving < 2^(2D) unused points), dedicate each D-dimensional block to a single exponent j ≤ k by partitioning it into j-dimensional subspaces U over GF(2^j) (valid since j | D), and for each U take a GF(2)-linear injection e : U → X ≅ GF(A) to form the A − 1 pairwise disjoint j-dimensional subspaces {(a e(y), y) : y ∈ U} (a ∈ GF(A)\{0}), achieving freedom (A − 1)Q − O_k(1) ≥ (3/4)N − O_k(1).
 
 ### Upper bound: liminf B(2^n) / 2^n ≤ √2 − 1/2
 

@@ -48,6 +48,8 @@
     "Why equilibrium matters": [
       "PROOF.md",
       "check:reverse_split",
+      "check:linked_reversal",
+      "check:same_law",
       "check:exp_bounds",
       "check:conditional"
     ],
@@ -149,7 +151,7 @@
     "Exact joint probabilities are assumed. The rational bounds on the decimal readout check the stated examples with exact conditional probabilities. The state count is sensitive to small errors. A six-state equilibrium chain is within total variation distance 0.000281 of the 19-reading law at unit spacing. The least distance over all models with at most nine states is positive and its value is undetermined here.",
     "Nineteen suffices for the pentagon at every positive spacing. The nine-sample certificate uses spacing one. The shortest window remains undetermined here. The state minimum concerns the constructed law.",
     "The chronological and reflected calculations and the two window sizes use the same pentagon generator and masses. They check the exponential series, placement of words and reconstruction. They give no empirical test of a physical model.",
-    "The state map is defined up to stationary null sets. Whole spells use the finite factor's right-continuous version.",
+    "The state map is defined up to stationary null sets. Whole spells use the finite factor's right-continuous version. Ordinary detailed balance fixes hidden state labels under time reversal; allowing a state-exchanging reversal admits an irreducible 22-state chain with the same color law at all times and no ten-state factor.",
     "For Rydén the comparison uses the published abstract and the review by Ephraim and Mark. For Larget the conditions and theorem numbering refer to the author manuscript. For Bruno and Pearson on transformations preserving detailed balance it uses the published abstract.",
     "The MIR comparison uses the Methods and Results in the main article by Bruno, Yang and Pearson. Its supplementary derivations were unavailable.",
     "Asagiri's original submission on the trace test was unavailable. The comparison uses Chen's Section 5 and the published review of that submission. The trace formula is derived here."

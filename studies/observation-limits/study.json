@@ -130,7 +130,7 @@
     "Order four uses all quadruples on a longer schedule, with no optimality claim on 67 sites. Pattern minimality fixes a single eleven-site design. Four specific omission laws cannot extend to continuous-time equilibrium. The other counterexamples are used only for sampled candidates.",
     "The prediction bounds have design-dependent constants. The exact score is approximated by dyadic weights with a certified error. Input errors must be bounded separately. No finite-data confidence level follows from this test. Telling the target from the 110-state chain with error sum 1/10 takes more than 1.39e47 independent records of the eleven readings. The exact score-overlap threshold permits independent bounded entry errors. A consistent-process counterexample applies at the stated tolerance without giving the sharp threshold under that additional constraint.",
     "The arithmetic certificates check finite claims. The realization, interpolation, and heat-law arguments require the written proof.",
-    "Arveson’s discrete-time counterexamples are cited through Mitter's account. The original article was unavailable in full. The comparison to Rydén uses the definition in the abstract. The comparison to Petkov refers to version 1 of a manuscript."
+    "The comparison to Rydén uses the definition in the abstract. The comparison to Petkov refers to version 1 of a manuscript."
   ],
   "ai": [
     "GPT-6 via Codex (self-contained proof, exact rational triple check, rank and coefficient bounds, angular quadrature and finite realization, finite-precision intervals, certificate replay, prior-work comparison and bilingual text)",

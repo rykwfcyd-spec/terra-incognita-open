@@ -28,9 +28,9 @@ Fields run from general laws to particular systems. Within a field, studies come
 5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
 
 <!-- studies:start -->
-53 studies: 46 self-checked, 2 known, 5 refuted.
+52 studies: 45 self-checked, 2 known, 5 refuted.
 
-- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (22)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (21)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (4)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (7)
 - [Algorithms and computation](#algorithms-and-computation) (14)
@@ -90,16 +90,8 @@ Some records look the same forwards and backwards but still cannot come from a m
 In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.<br>
 `self-checked` · `proof` · `partly known`
 
-**[Toeplitz diffusion test, timing jitter, and binned-count recovery limits](studies/binned-count-limits/)**<br>
-A single Toeplitz matrix built from second differences of harmonic decay rates decides when an equilibrium two-color record forces hidden diffusion: the matrix must be singular and the all-ones vector must lie in its range, fixing the diffusion coefficient at 1/(e* T^+ e). On a single long record, ruling out equilibrium chains of jump rate A at error delta requires observation time of order (A/delta)^5 (1 + log(1/delta)) and timing precision of order (delta/A)^(11/4). Compressing switches into bin counts of width b adds a term b (A/delta)^(11/2), and bounding same-color flow asymmetry by K leaves an inverse-recovery modulus of order epsilon + min(1, A/log n)/log n with n = min(m, log(m/epsilon), log(1/K)).<br>
-`self-checked` · `proof` · `computation` · `partly known`
-
 **[Predicting future population counts when individual identities are hidden](studies/collective-law/)**<br>
-When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13. Even when two histories match both the current count and the next-day conditional mean, a total variation gap of 0.000623124/sqrt(n) remains. Over a horizon h ~ a T with T = t log n, predicting the joint future law requires strictly more log-symbols at order T^2 than predicting means if and only if Delta(a) > 1/(2t), with second-order excess g^2 / [log(1/g) + log log(1/g) + O(1)] near the threshold.<br>
-`self-checked` · `proof` · `computation` · `no match found`
-
-**[Sharp jump-rate scaling for finite approximations of forced diffusion](studies/diffusion-scaling/)**<br>
-The 46-dimensional two-color signal of forced-diffusion requires a hidden circle Brownian motion at equilibrium, so finite jump chains must raise their jump rate as error and dissipation vanish. Matching 91 sampled times with error and dissipation summing to delta requires and achieves mean jump rate and maximum exit rate of order delta^(-4/13). Matching full switch-time paths over a fixed window with total-variation error xi and dissipation s requires order min(s^(-4/9), xi^(-4/11)), crossing over at xi = s^(11/9). Matching all sampled strings (C_0, C_h, ..., C_{nh}) at any fixed spacing h > 0 with exact zero error and dissipation s still needs only order s^(-4/13).<br>
+When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13, and for general groups the worst-case total variation over every horizon scales as min(1, sqrt(I(k))). Even when two histories match both today's count and tomorrow's conditional mean, a total variation gap of 0.000623124/sqrt(n) remains.<br>
 `self-checked` · `proof` · `computation` · `no match found`
 
 **[How a two-color record can force a prescribed finite motion](studies/finite-motion/)**<br>
@@ -121,6 +113,10 @@ A finite equilibrium machine matches the colors of a diffusing particle at every
 **[What a stationary record costs to generate](studies/resource-tradeoffs/)**<br>
 How often must a hidden machine jump to reproduce a color signal? For a class of signals, the lowest possible mean jump rate at equilibrium equals the best limiting rate of finite machines that match a fixed set of readings ever more closely as their dissipation vanishes. A brief flash between readings explains why fitting the samples alone gives no such guarantee for a particular machine.<br>
 `self-checked` · `proof` · `partly known`
+
+**[A Toeplitz matrix test for hidden diffusion and minimum jump rate](studies/toeplitz-diffusion-test/)**<br>
+In a family of two-color equilibrium signals governed by the first m harmonic decay rates of a hidden circle phase, a single m-by-m Toeplitz matrix built from second differences of those rates decides what every equilibrium machine must do. An equilibrium realization exists if and only if the matrix is positive semidefinite. When it is singular, hidden diffusion is forced if and only if the all-ones vector lies in its range, fixing the diffusion coefficient at 1/(e* T^+ e); otherwise pure jumps suffice, and a second Toeplitz matrix gives the exact minimum pure-jump rate.<br>
+`self-checked` · `proof` · `computation` · `partly known`
 
 **[Known: five statistical dimensions, but six hidden states](studies/six-state-equilibrium/)**<br>
 A record made by a process with six hidden states can be described with five statistical dimensions, yet no process with five states produces it. This answer to a question by Petkov had already been published by another author. Here are a concrete example and a proof that also covers processes out of equilibrium.<br>
@@ -217,7 +213,7 @@ Two of n people each send a label using only their identity and b independent fa
 `self-checked` · `proof` · `computation` · `prior work unclear`
 
 **[A counterexample to Dover's Andre-spread threshold and weight-free representation recovery](studies/spread-overlap/)**<br>
-In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread, refuting Lemma 2 of Dover (2024) whose published threshold is 9. Replacing the threshold with Q^(r-1) via the subfield overlap bound repairs both conclusions of Proposition 6. In addition, an unweighted projective point set of a rank-(n-1) linear set over any finite field determines its subspace uniquely whenever a single multivariable determinant is irreducible, and in general determines the exact irreducible factor containing Y_0.<br>
+In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread, refuting Lemma 2 of Dover (2024) whose published threshold is 9. Replacing the threshold with Q^(r-1) via the subfield overlap bound repairs both conclusions of Proposition 6. In addition, an unweighted projective point set of a rank-(n-1) linear set over any finite field determines the exact normalized irreducible factor J_U of its multivariable determinant containing Y_0, recovering the subspace uniquely up to simultaneous scaling whenever |L_U| = 1 or the determinant is irreducible (in particular for every prime degree n).<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[How much room does a surplus of sums need?](studies/sum-gaps/)**<br>

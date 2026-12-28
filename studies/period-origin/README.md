@@ -49,7 +49,7 @@ Because two observed days share a residue modulo d only when d divides one of th
 
 | Candidate period d | 3-station marginals γ | 4-station joint γ |
 | --- | --- | --- |
-| d = 1, 2, 11 | 0.008673 | 0.008925 |
+| d = 1, 2, 11, 22 | 0.008673 | 0.008925 |
 | d = 3 | 0.004187 | 0.004323 |
 | d = 4, 8, 16 | 0.004200 | 0.004312 |
 | d = 5, 15 | 0.004167 | 0.004291 |

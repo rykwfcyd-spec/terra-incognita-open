@@ -17,7 +17,7 @@
     "V. Astore and F. Zullo (2026), Scattered linear sets and maximum sum-rank distance codes (arXiv:2610.23633)"
   ],
   "weaknesses": [
-    "The bundled script checks the complete 16,956-orbit census table and verifies explicit constructions directly; re-running the full C++ neighbor search across all 61,920,684 normalized presentations takes longer than the 5-minute script limit.",
+    "The Python check directly verifies the 82-point construction and 531,360-map affine-orbit obstruction, both 244-point maximal packing types and their stabilizers, the PG(1, 729) two-block witness, all invariants of the 16,956-orbit census table plus direct block/stabilizer verification on 36 sampled rows, and the Burnside slice counts; re-running the full C++ neighbor search across all 61,920,684 normalized presentations (bundled in cpp/) takes longer than the 5-minute script limit.",
     "The 5,594,259 lower bound classifies the two unswitched configurations and two-step Andre slices; it does not classify all 59,049-row arrays outside these families."
   ],
   "ai": [
@@ -25,23 +25,28 @@
     "Gemini via Antigravity (English packaging and verification)"
   ],
   "needs": [
-    "Independent re-execution of the C++ exhaustive neighbor search at PG(1, 729)",
+    "Independent re-execution of the bundled C++ exhaustive neighbor search (cpp/) at PG(1, 729)",
     "Determining which larger prime powers q >= 5 admit Suen partitions"
   ],
   "evidence": {
     "Partitions at 82 and 244 points": [
       "PROOF.md",
       "check:partition82",
-      "check:certificate243"
+      "check:certificate243",
+      "check:two_packings_243"
     ],
     "Disproof of Suen's conjecture at 730 points": [
       "PROOF.md",
       "counts.csv.xz",
+      "cpp/classes.cpp",
+      "cpp/neighbours.cpp",
+      "cpp/recheck_neighbours.cpp",
       "check:ternary_six_pair",
       "check:verify_ternary_six"
     ],
     "5,594,259 non-isomorphic 59,049-row orthogonal arrays": [
       "PROOF.md",
+      "check:two_packings_243",
       "check:cross_counts"
     ]
   }

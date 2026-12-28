@@ -300,7 +300,7 @@ Indeed $e^{tQ_x}b=S_x e^{tQ_1}b$. The transformation fixes the mean of the two r
 
 ## 6. What the past and future determine more generally
 
-The mechanism in (7) extends to a general stationary reversible Markov semigroup on a standard Borel state space. Work in the real space $L^2(\pi)$ and assume strong continuity. Each color acts by an orthogonal multiplication projection $E_a$. For a future word $u$, let $g_u$ be its conditional probability as a function of the hidden present. Include the empty word $g_\emptyset=\mathbf1$ and allow a nonnegative delay before the initial reading.
+The mechanism in (7) extends to a general stationary reversible Markov semigroup on a standard Borel state space. Work in the real space $L^2(\pi)$. Each color acts by an orthogonal multiplication projection $E_a$. For a future word $u$, let $g_u$ be its conditional probability as a function of the hidden present. Include the empty word $g_\emptyset=\mathbf1$ and allow a nonnegative delay before the initial reading.
 
 Given a pair of words $u,v$, place the time reflection of $u$ to the left of the origin and $v$ to the right. Repeated specifications at zero either agree or give the empty event. Reversibility and conditional independence give
 
@@ -563,4 +563,5 @@ The [offline calculation](check.py) takes no external input. The script first ev
 - The first two derivatives of conditional red survival come from powers of the red block. The corresponding endpoint calculation uses the full generator. The script computes both and compares the survival curvature with the forward and reverse rate product.
 - For the different law in Section 6, a sixth three-state calculation checks detailed balance, the action of the generator on the displayed vectors, the color means and the leading coefficient of the difference between the two blue-red-blue probabilities. Section 6 derives agreement of all pair laws and failure of triple agreement from those identities.
 - The fifteen-state example uses the nonuniform generator above. The script checks symmetry, the lift, the two different lists of rates into blue and the common variance.
+- For the six-state state-reversing counterexample (`exchanged_copies()`), the script checks irreducibility, the exchange involution $\widetilde Q^* = R \widetilde Q R$, exact intertwining with $Q_1$, and the red-to-blue exit-rate variance $17/8$.
 - Rational flow ratios give the logarithm arguments exactly. The divergence in (6), the conclusion for all words, and the universal statement in Section 5 follow from the arguments above.

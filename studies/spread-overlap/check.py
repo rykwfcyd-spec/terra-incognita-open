@@ -1,7 +1,10 @@
-"""Verify the PG(7,3) counterexample to Dover Lemma 2 and the exhaustive GF(16)/GF(64) support uniqueness check."""
+"""Verify the PG(7,3) counterexample to Dover Lemma 2, GF(16)/GF(64) support uniqueness, and the 10-case even-degree binary certificate."""
 
 from collections import Counter, defaultdict
 from itertools import product
+import subprocess
+import sys
+from pathlib import Path
 
 
 def dover_counterexample():
@@ -123,16 +126,21 @@ def compare_binary(n, modulus):
 
     histogram = Counter()
     collision = None
+    reducible_collisions = 0
     for key, reps in group.items():
         size = sum(z for _, _, z in reps)
         types = tuple(sorted(set(intermediate(b) for b, _, _ in reps)))
         histogram[key.bit_count(), size, types] += 1
-        if size > 1 and () in types and collision is None:
-            collision = (key, reps)
+        if size > 1:
+            if () in types and collision is None:
+                collision = (key, reps)
+            else:
+                reducible_collisions += 1
 
     total_norm = sum(map(len, group.values()))
     assert collision is None
-    print(f"GF({q}) n={n}: normalized={total_norm}, supports={len(group)}, irreducible collisions=0")
+    print(f"GF({q}) n={n}: normalized={total_norm}, supports={len(group)}, "
+          f"irreducible collisions=0, reducible collision orbits={reducible_collisions}")
     return total_norm, len(group)
 
 
@@ -143,9 +151,20 @@ def even_support():
     assert (n6, s6) == (266305, 266215)
 
 
+def binary_even_certificate():
+    # Execute the bundled 10-case finite-field ideal certificate (window.py).
+    script = Path(__file__).with_name("window.py")
+    res = subprocess.run([sys.executable, "-B", "-X", "utf8", str(script)],
+                         capture_output=True, text=True, encoding="utf-8", check=True)
+    lines = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
+    assert len(lines) == 10
+    print(f"window.py binary even-degree certificate: {len(lines)} finite-field cases certified")
+
+
 def main():
     dover_counterexample()
     even_support()
+    binary_even_certificate()
 
 
 if __name__ == "__main__":

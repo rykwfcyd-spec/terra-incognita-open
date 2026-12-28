@@ -4,7 +4,15 @@
 
 Let k detectors independently detect each Poisson event at time t with unknown efficiencies p_i(t) ∈ [a_i, b_i] ⊂ (0, 1]. Set m_i = (a_i + b_i)/2, δ_i = (b_i − a_i)/2, r_i = δ_i/m_i = (b_i − a_i)/(b_i + a_i), r = prod_{i=1}^k r_i, and R = (1 + r)/(1 − r).
 
-**Impossibility when L ≤ R² l a.e.** Let H = P/b (integer b ≥ 2), L(t) = max_{0 ≤ j < b} λ(t + jH), and l(t) = min_{0 ≤ j < b} λ(t + jH). Set g(t) = L(t)/R, extended H-periodically. Then L(t)/R ≤ g(t) ≤ R l(t), so at almost every t, λ(t)/g(t) ∈ [1/R, R]. Because the set of achievable efficiency-weighted multinomial intensity profiles across subsets S ⊂ {1, ..., k} scales by exactly [1/R, R] while preserving all observed subset rates (via convex combinations of vertex efficiencies {a_i, b_i}^k), there exist admissible efficiency functions p_i^(0)(t), p_i^(1)(t) ∈ [a_i, b_i] making the observed marked Poisson processes under (g, p^(0)) and (λ, p^(1)) identically distributed. Hence the sum of worst-case errors is at least 1 for every sample size.
+**Impossibility when L ≤ R² l a.e.** Let H = P/b (integer b ≥ 2), L(t) = max_{0 ≤ j < b} λ(t + jH), and l(t) = min_{0 ≤ j < b} λ(t + jH). Set g(t) = L(t)/R, extended H-periodically. Then L(t)/R ≤ g(t) ≤ R l(t), so λ(t)/g(t) ∈ [1/R, R] almost everywhere.
+
+For any fixed t, let V = ⊗_{i=1}^k [[1 − a_i, 1 − b_i], [a_i, b_i]] map nonnegative vertex-efficiency weights x ∈ R^{2^k}_≥0 (at corners {a_i, b_i}^k) to observed subset intensities (including ∅). Since V is invertible and only ∅ is unobserved, two vertex-weight vectors produce identical non-empty subset intensities iff their difference is a multiple of
+
+    d = V⁻¹ e_∅ = ⊗_{i=1}^k (b_i, −a_i) / (b_i − a_i),
+
+which satisfies sum d = 1 and sum |d| = 1/r. Splitting d = d⁺ − d⁻ gives total masses P_+ = (1/r + 1)/2 and P_- = (1/r − 1)/2 with ratio P_+ / P_- = R. Whenever two target intensities satisfy U_1 / U_2 ∈ [1/R, R], adding a common nonnegative vertex allocation makes two relaxed vertex-weight profiles x^(0)(t), x^(1)(t) yield identical non-empty subset intensities at every t.
+
+Note that deterministic independent functions p_i(t) cannot directly realize a non-product mixture at a single time (for k ≥ 2, (λ p_1)(λ p_2)/(λ p_1 p_2) = λ uniquely recovers λ from the infinite-sample law). Instead, for any finite sample of n cycles, partition the period into K subintervals of equal total source mass Λ/K and independently draw one random corner efficiency vector in each subinterval (according to the normalized vertex profile), fixing the resulting piecewise-constant deterministic function p_i(t) across all n cycles. Conditioning on the event that no subinterval receives two or more events across all n cycles — whose complement has probability at most n² Λ² / (2K) — every event sees an independent corner draw, so the n-cycle marginal under this Bayes prior differs from the relaxed Poisson process by at most n² Λ² / (2K) in total variation. Letting K → ∞ drives the total variation between the two priors to 0, so by Le Cam's inequality the sum of worst-case type-I and type-II errors is at least 1 for every finite n.
 
 **Uniform test when L > R² l on a positive-measure set.** Define the subset score w(S) = 1 − prod_{i ∈ S} (1 − 1/m_i). For any efficiency vector p ∈ prod [a_i, b_i],
 
@@ -24,10 +32,10 @@ uniformly over all p_i(t) ∈ [a_i, b_i]. Conditioning on the Poisson count N in
 
 Let I_1 = [1/4 − 1/64, 1/4 + 1/64] and I_2 = [3/4 − 1/64, 3/4 + 1/64] on the unit circle, with timing error at most 1/32 per detector and efficiency range [a, c] for each of k detectors. Under H_1, the source rate is constant L M on I_1, L N on I_2 (M > N > 0), and 0 outside. Under H_0, the source is any 1/b-periodic rate (b ≥ 2).
 
-For a single interval, two intensities U_1 ≥ U_2 can match all coincidence rates of order ≤ j across k detectors with efficiencies in [a, c] if and only if U_1/U_2 ≤ R_j, where R_1 = c/a > R_2 > ... > R_k > 1 is the sharp extreme-point ratio from the alternating-sign degree-j polynomial on [a, c]^k. Specifically, for symmetric efficiency [a, c], matching all moments up to degree j gives R_j = (1 + ρ_j)/(1 − ρ_j) with ρ_j solving the signed moment boundary; for a = 1/3, c = 2/3, k = 3:
-- R_1 = 2,
-- R_2 = 7/6 (from matching 1-way and 2-way rates across the 3 detectors),
-- R_3 = 14/13 (from matching all 1-, 2-, and 3-way rates, since r = ((1/3)/(1))³ = 1/27, R_3 = (1 + 1/27)/(1 − 1/27) = 28/26 = 14/13).
+For a single interval, two intensities U_1 ≥ U_2 can match all coincidence rates of order ≤ j across k detectors with efficiencies in [a, c] if and only if U_1/U_2 ≤ R_j, where R_1 = c/a > R_2 > ... > R_k > 1 is the sharp extreme-point ratio from the alternating-sign degree-j polynomial on {a, c}^k. For k = 3 and [a, c] = [1/3, 2/3]:
+- R_1 = c/a = 2.
+- R_2 = 7/6: writing s ∈ {0, 1, 2, 3} for the number of detectors at c = 2/3 (so average 1-way and 2-way rates are P_1(s) = (3 + s)/9 and P_2(s) = (3 + 2s + s(s−1)/3)/27), the dual polynomial 1 − (54/13) P_1(s) + (54/13) P_2(s) = (1 − 3s + s²)/13 takes values (+1/13, −1/13, −1/13, +1/13) on s = 0, 1, 2, 3, proving R_2 ≤ (1 + 1/13)/(1 − 1/13) = 7/6; conversely, placing mass 2/3 on s = 0 and 1/2 on s = 3 (total 7/6) vs mass 1/3 on each of the three s = 2 vertices (total 1) matches P_1 = 5/9 and P_2 = 8/27 identically (`check.py:matching_loss_witness`).
+- R_3 = 14/13 (from r = ((c − a)/(c + a))³ = (1/3)³ = 1/27 and R_3 = (1 + 1/27)/(1 − 1/27) = 14/13).
 
 Suppose R_d² < M/N ≤ R_(d−1)².
 

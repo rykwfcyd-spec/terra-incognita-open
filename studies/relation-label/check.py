@@ -91,8 +91,8 @@ def bound_sensor_labels(m):
     u = u - u.mean()
     u /= np.linalg.norm(u)
     margin = 1e-6
-    r = values[-2] + margin
-    gap = values[-1] - values[-2]
+    r = max(values[-2], -values[0]) + margin
+    gap = max(0.0, values[-1] - (r - margin))
     for mat in (r * np.eye(n) - r_mat + gap * np.outer(u, u), r * np.eye(n) + r_mat):
         root = np.linalg.cholesky(mat - 0.5 * margin * np.eye(n))
         assert np.linalg.norm(mat - root @ root.T - 0.5 * margin * np.eye(n)) < 1e-9

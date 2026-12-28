@@ -1,6 +1,6 @@
 {
   "title": "Predicting future population counts when individual identities are hidden",
-  "summary": "When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13. Even when two histories match both the current count and the next-day conditional mean, a total variation gap of 0.000623124/sqrt(n) remains. Over a horizon h ~ a T with T = t log n, predicting the joint future law requires strictly more log-symbols at order T^2 than predicting means if and only if Delta(a) > 1/(2t), with second-order excess g^2 / [log(1/g) + log log(1/g) + O(1)] near the threshold.",
+  "summary": "When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13, and for general groups the worst-case total variation over every horizon scales as min(1, sqrt(I(k))). Even when two histories match both today's count and tomorrow's conditional mean, a total variation gap of 0.000623124/sqrt(n) remains.",
   "field": "laws",
   "status": "self-checked",
   "basis": [
@@ -8,24 +8,23 @@
     "computation"
   ],
   "novelty_label": "no-match",
-  "claim": "For independent heterogeneous two-state individuals with fair redraws and aggregate-count observations: (1) two individuals with retention rates 3/4 and 1/4 at current count 1 yield next-step means 15/13 and 11/13 after previous counts 2 and 0, with minimax total variation 1/13; (2) for n = 16L^2 individuals, two integer histories with equal current count and O(1/n) next-mean gap retain lim_{n->inf} sqrt(n) TV(P_A, P_B) = phi(1) D = 0.000623124195; (3) for T = t log n (1/2 < t < 1) and horizon h/T -> a, the minimum log-symbol count L_n for the joint future law exceeds the mean-prediction leading term W(a) T^2 at order T^2 iff Delta(a) > c = 1/(2t), with threshold asymptotics g^2 / [log(1/g) + log log(1/g) + O(1)] as g = Delta(a) - c -> 0+ and upper-bound attainment limsup L_n / T^2 = S(a, c) iff ||pi||_inf <= 2a.",
-  "refuted_if": "A count-only predictor achieves error below 1/13 in the two-person example, the equal-mean two-history TV shrinks faster than 1/sqrt(n), or the global 1-bit turn interval bounds fail.",
-  "novelty": "Exact lumpability describes when an aggregate chain is Markov, without giving finite-horizon error scales or symbol-complexity phase transitions. Here we determine exact finite-population minimax TV bounds, the equal-mean residual covariance TV, the exact Delta(a) > 1/(2t) joint-vs-mean complexity threshold with second-order logarithmic asymptotics, and the exact density condition ||pi||_inf <= 2a for attaining the single-measure potential bound S(a, c).",
+  "claim": "For independent heterogeneous two-state individuals with retention probabilities r_i in [0, 1 - delta] and fair redraws under aggregate-count observations: (1) two individuals with retention rates 3/4 and 1/4 at current count 1 yield next-step means 15/13 and 11/13 after previous counts 2 and 0, forcing minimax total variation error 1/13; (2) for general groups g of size n_g, current count k_g, weight w_g = k_g(n_g - k_g)/n_g^2, and retention variance V_g, with I(k) = sum_g n_g w_g^2 V_g^2, every horizon h >= 1 satisfies c min(1, sqrt(I(k))) <= TV(P_+^1, P_-^1) <= sup_{a,b at k} TV(P_a^h, P_b^h) <= C min(1, sqrt(I(k))); (3) for n = 16 L^2 individuals, two histories matching today's count n/2 and tomorrow's conditional normalized mean to O(1/n) retain lim_{n->inf} sqrt(n) TV(P_A, P_B) = phi(1) D = 0.000623124195.",
+  "refuted_if": "A count-only predictor achieves error below 1/13 in the two-person example, the worst-case TV across histories violates the sqrt(I(k)) scaling in either direction, or exact finite-n distributions in the equal-mean two-history family fail to approach 0.000623124195/sqrt(n).",
+  "novelty": "Exact lumpability (Kemeny and Snell 1960; Buchholz 1994) determines when an aggregate chain is strictly Markov, without giving quantitative minimax total-variation error scales when lumpability fails. Here we establish matching horizon-uniform minimax TV bounds of order min(1, sqrt(I(k))) and an explicit equal-mean family with a persistent 0.000623124195/sqrt(n) covariance TV gap.",
   "closest_prior": [
     "J. G. Kemeny and J. L. Snell (1960), Finite Markov Chains (exact lumpability of Markov chains)",
     "P. Buchholz (1994), Exact and ordinary lumpability in finite Markov chains, J. Appl. Probab. 31, 59-75"
   ],
   "weaknesses": [
-    "The asymptotic log-symbol phase transition requires independent two-state individuals with retention spectrum dense in an interval K and horizon scaling h/T -> a.",
-    "The exact finite-horizon variational coefficient outside ||pi||_inf <= 2a involves a second circle measure chi and is proved in the three-branch regime rather than closed form for all parameters."
+    "Individuals are assumed independent with fair Bernoulli(1/2) redraws and retention bounded away from 1 by a fixed delta > 0.",
+    "Constants c and C in the general-group scaling depend on delta and are not optimized."
   ],
   "ai": [
-    "6.3 Astra via Codex (minimax bounds, asymptotic potential theory, and interval arithmetic verification)",
-    "Gemini via Antigravity (English packaging and exact finite-population verification)"
+    "6.3 Astra via Codex (minimax scaling proof, exchange-semigroup Hellinger bound, and equal-mean construction)",
+    "Gemini via Antigravity (English packaging and exact finite-n DP/FFT verification)"
   ],
   "needs": [
-    "Extending the aggregate prediction phase transition to interacting or multi-state populations",
-    "Closed-form evaluation of the two-measure bound S_2 across the full (a, c) plane"
+    "Extending the minimax TV scaling to unequal redraw probabilities or interacting populations"
   ],
   "evidence": {
     "Hidden individual identities force a minimax error": [
@@ -34,11 +33,8 @@
     ],
     "Matching the next-day mean still leaves a 1/sqrt(n) gap": [
       "PROOF.md",
-      "check:equal_mean_gap"
-    ],
-    "Phase transition between predicting means and joint laws": [
-      "PROOF.md",
-      "check:interval_turn_bounds"
+      "check:equal_mean_gap",
+      "check:finite_n_dp"
     ]
   }
 }

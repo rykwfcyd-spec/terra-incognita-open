@@ -1,25 +1,22 @@
-"""Verify the two-person 1/13 minimax TV, the equal-mean 1/sqrt(n) TV gap, and the 98-digit global turn interval bounds."""
+"""Verify the two-person 1/13 minimax TV, the equal-mean asymptotic constant, and exact finite-n DP/FFT distributions."""
 
 from fractions import Fraction as F
-from functools import lru_cache
-from math import exp, isqrt, pi, sqrt
+from math import exp, lgamma, log, pi, sqrt
+import numpy as np
 
 
 def two_person_minimax():
-    # Two individuals with retention rates 3/4 and 1/4, fair redraw (p = 1/2).
     r1, r2 = F(3, 4), F(1, 4)
     p1 = r1 + (1 - r1) * F(1, 2)  # 7/8
     p2 = r2 + (1 - r2) * F(1, 2)  # 5/8
     q1, q2 = 1 - p1, 1 - p2       # 1/8, 3/8
 
-    # Given S(0) = 2 and S(1) = 1:
-    w10 = p1 * q2  # (1, 0)
-    w01 = q1 * p2  # (0, 1)
+    w10 = p1 * q2
+    w01 = q1 * p2
     post10 = w10 / (w10 + w01)
     post01 = w01 / (w10 + w01)
     assert post10 == F(21, 26) and post01 == F(5, 26)
 
-    # Next-step distribution from (1, 0): P(X1'=1)=p1, P(X2'=1)=q2.
     dist10 = (q1 * p2, p1 * p2 + q1 * q2, p1 * q2)
     dist01 = (p1 * q2, p1 * p2 + q1 * q2, q1 * p2)
     p_plus = tuple(post10 * a + post01 * b for a, b in zip(dist10, dist01))
@@ -38,7 +35,6 @@ def two_person_minimax():
 
 def equal_mean_gap():
     y_star = (-95 + sqrt(3649)) / 48
-    # Verify root of g(y) = sum_{s in {1/4, 3/4}} s^2 (y + s)/(1 + y*s) = 0.
     g_val = sum((s**2) * (y_star + s) / (1 + y_star * s) for s in (0.25, 0.75))
     assert abs(g_val) < 1e-15
     yest_frac = (1 + y_star) / 2
@@ -51,165 +47,150 @@ def equal_mean_gap():
     assert abs(tv_coeff - 0.000623124195) < 1e-11
     print(f"y_* = {y_star:.10f}, yesterday_frac = {yest_frac:.9f}")
     print(f"D = {d_val:.14f}, phi(1) = {phi1:.12f}, sqrt(n)*TV -> {tv_coeff:.12f}")
+    return tv_coeff
 
 
-def interval_turn_bounds():
-    G = 10000
-    B = 10**98
-    ERR = 10**30
-    TAIL = 14 * G
+def _log_binom_pmf(m, p):
+    lg_m = lgamma(m + 1)
+    lp, lq = log(p), log(1.0 - p)
+    return np.array([lg_m - lgamma(i + 1) - lgamma(m - i + 1) + i * lp + (m - i) * lq for i in range(m + 1)])
 
-    def index(a):
-        i, _, f = str(a).partition(".")
-        return (-1 if i.startswith("-") else 1) * (abs(int(i)) * G + int(f.ljust(4, "0")))
 
-    def arctan(q):
-        return sum((-1)**i * (B // ((2 * i + 1) * q**(2 * i + 1))) for i in range(100))
+def _group_joint_marginal(m, s, start_all_one, tilt=0.0):
+    p_stay = (1.0 + s) / 2.0
+    p_flip = (1.0 - s) / 2.0
+    if start_all_one:
+        p11, p10 = p_stay * p_stay, p_stay * p_flip
+        p01, p00 = p_flip * p_flip, p_flip * p_stay
+    else:
+        p11, p10 = 0.5 * p_stay, 0.5 * p_flip
+        p01, p00 = 0.5 * p_flip, 0.5 * p_stay
+    eh = exp(tilt)
+    z_norm = p00 + p01 + eh * (p10 + p11)
+    sz = 1
+    while sz <= m:
+        sz *= 2
+    g = np.zeros((sz, sz), dtype=float)
+    g[0, 0] = p00 / z_norm
+    g[0, 1] = p01 / z_norm
+    g[1, 0] = (eh * p10) / z_norm
+    g[1, 1] = (eh * p11) / z_norm
+    G = np.fft.rfft2(g)
+    out = np.fft.irfft2(G ** m, s=(sz, sz))[:m + 1, :m + 1]
+    return np.maximum(out, 0.0)
 
-    PI = 16 * arctan(5) - 4 * arctan(239)
-    DENS = [isqrt(B**3 // (2 * PI))]
-    RIGHT = [B // 2]
-    for j in range(TAIL):
-        z, y = 0, DENS[-1]
-        new, step = y, y // G
-        for k in range(1, 23):
-            z, y = y, -(j * y + z) // (k * G * G)
-            new += y
-            step += y // (G * (k + 1))
-        DENS.append(new)
-        RIGHT.append(RIGHT[-1] - step)
 
-    def pdf(i):
-        return DENS[abs(i)]
+def _posterior_k1_k2(L, k_prev_target, start_all_one, log_b0_now):
+    """Exact posterior P(k1, k2 | S(-1) = k_prev_target, S(0) = n/2)."""
+    n = 16 * L * L
+    m = 4 * L
+    m0 = n - 2 * m
+    half = n // 2
+    q_prev = k_prev_target / n
+    tilt = log(q_prev / (1.0 - q_prev))
+    log_b0_prev = _log_binom_pmf(m0, q_prev)
 
-    def q(i):
-        return RIGHT[i] if i >= 0 else B - RIGHT[-i]
+    J1 = _group_joint_marginal(m, 0.25, start_all_one, tilt=tilt)
+    J2 = _group_joint_marginal(m, 0.75, start_all_one, tilt=tilt)
 
-    def bin_mass(i, j):
-        return q(i) - q(j)
+    idx = k_prev_target - np.arange(m + 1)[:, None] - np.arange(m + 1)[None, :]
+    valid = (idx >= 0) & (idx <= m0)
+    lb_prev = np.where(valid, log_b0_prev[np.clip(idx, 0, m0)], -np.inf)
+    B_prev = np.where(valid, np.exp(lb_prev - np.max(lb_prev)), 0.0)
 
-    def flo(a, b):
-        return a * B // b
+    idx0 = half - np.arange(m + 1)[:, None] - np.arange(m + 1)[None, :]
+    valid0 = (idx0 >= 0) & (idx0 <= m0)
+    lb_now = np.where(valid0, log_b0_now[np.clip(idx0, 0, m0)], -np.inf)
+    B_now = np.where(valid0, np.exp(lb_now - np.max(lb_now)), 0.0)
 
-    def cei(a, b):
-        return -((-a * B) // b)
+    post = (J1.T @ B_prev @ J2) * B_now
+    post = np.maximum(post, 0.0)
+    post /= post.sum()
+    ks = np.arange(m + 1, dtype=float)
+    mean_shift = 0.25 * (float(post.sum(axis=1) @ ks) - m / 2.0) + 0.75 * (float(post.sum(axis=0) @ ks) - m / 2.0)
+    return post, mean_shift
 
-    def times(a, b):
-        return a * b // B
 
-    def uptimes(a, b):
-        return -((-a * b) // B)
+def _pmf_from_posterior(L, post):
+    n = 16 * L * L
+    m = 4 * L
+    m0 = n - 2 * m
+    fft_n = 1
+    while fft_n <= n:
+        fft_n *= 2
+    freqs = np.arange(fft_n // 2 + 1, dtype=float)
+    z = np.exp(-2j * np.pi * freqs / fft_n)
+    c0 = (0.5 + 0.5 * z) ** m0
+    a1 = 0.625 + 0.375 * z
+    a2 = 0.875 + 0.125 * z
+    active = np.abs(c0) > 1e-18
+    cf = np.zeros(len(z), dtype=complex)
+    za = z[active]
+    r1 = (0.375 + 0.625 * za) / (0.625 + 0.375 * za)
+    r2 = (0.125 + 0.875 * za) / (0.875 + 0.125 * za)
+    ks = np.arange(m + 1)[:, None]
+    V1 = r1[None, :] ** ks
+    V2 = r2[None, :] ** ks
+    mix = np.sum(V1 * (post @ V2), axis=0)
+    cf[active] = c0[active] * (a1[active] ** m) * (a2[active] ** m) * mix
+    pmf = np.fft.irfft(cf, n=fft_n)[:n + 1]
+    pmf = np.maximum(pmf, 0.0)
+    pmf /= pmf.sum()
+    return pmf
 
-    def frac(s):
-        return index(s) * (B // G)
 
-    def jlo(i):
-        return flo((pdf(i) - ERR)**2, (q(i) + ERR) * (B - q(i) + ERR))
+def finite_n_dp():
+    y_star = (-95 + sqrt(3649)) / 48
+    tv_limit = (exp(-0.5) / sqrt(2 * pi)) * sum(
+        (s**2) * (s * (y_star + s) / (1 + y_star * s))**2 for s in (0.25, 0.75)
+    )
+    results = {}
+    for L in (16, 32, 64):
+        n = 16 * L * L
+        m = 4 * L
+        log_b0_now = _log_binom_pmf(n - 2 * m, 0.5)
+        post_A, shift_A = _posterior_k1_k2(L, n // 2, False, log_b0_now)
+        assert abs(shift_A) < 1e-11
+        pmf_A = _pmf_from_posterior(L, post_A)
 
-    def jhi(i):
-        return cei((pdf(i) + ERR)**2, (q(i) - ERR) * (B - q(i) - ERR))
-
-    def uhigh(d):
-        return min(jhi(0), B - flo((pdf(d) - ERR)**2 * G**2, (pdf(0) + ERR)**2 * (G**2 + d * d)))
-
-    def radius(s, d):
-        lo, hi = s, s + G
-        target = RIGHT[s]
-        assert RIGHT[hi] + RIGHT[hi + 2 * d] < target - 3 * ERR
+        # Bisection on k_prev in [0.05*n, 0.35*n] to find adjacent integers bracketing mean_shift = 0.
+        lo, hi = int(0.05 * n), int(0.35 * n)
+        p_lo, s_lo = _posterior_k1_k2(L, lo, True, log_b0_now)
+        p_hi, s_hi = _posterior_k1_k2(L, hi, True, log_b0_now)
+        assert s_lo < 0 < s_hi
         while hi - lo > 1:
-            v = (lo + hi) // 2
-            a = RIGHT[v] + RIGHT[v + 2 * d] - target
-            if a > 3 * ERR:
-                lo = v
-            elif a < -3 * ERR:
-                hi = v
+            mid = (lo + hi) // 2
+            p_mid, s_mid = _posterior_k1_k2(L, mid, True, log_b0_now)
+            if s_mid <= 0:
+                lo, p_lo, s_lo = mid, p_mid, s_mid
             else:
-                assert RIGHT[v - 1] + RIGHT[v - 1 + 2 * d] >= target + 3 * ERR
-                assert RIGHT[v + 1] + RIGHT[v + 1 + 2 * d] <= target - 3 * ERR
-                return v - 1, v + 1
-        return lo, hi
+                hi, p_hi, s_hi = mid, p_mid, s_mid
 
-    def gap(s, d):
-        if d == 0:
-            return jlo(s)
-        lo, hi = radius(s, d)
-        rem = DENS[s] - DENS[lo] + DENS[hi + 2 * d] - 3 * ERR
-        return max(0, flo((DENS[s] - ERR) * rem, (RIGHT[s] + ERR) * (B - RIGHT[s] + ERR)))
+        alpha = -s_lo / (s_hi - s_lo)
+        post_B = (1.0 - alpha) * p_lo + alpha * p_hi
+        pmf_B = _pmf_from_posterior(L, post_B)
+        mean_B = float(np.dot(np.arange(n + 1), pmf_B))
+        assert abs(mean_B - n / 2) < 1e-9
 
-    @lru_cache(None)
-    def cap(m, h):
-        return sum(uptimes(uhigh(i + h), bin_mass(m + i, m + i + h) + 2 * ERR)
-                   for i in range(0, G, h)) + uptimes(jhi(0), q(m + G) + ERR)
+        tv = 0.5 * float(np.sum(np.abs(pmf_A - pmf_B)))
+        scaled_tv = sqrt(n) * tv
+        xs = np.arange(n + 1) - n / 2
+        var_A = float(np.dot(xs**2, pmf_A))
+        var_B = float(np.dot(xs**2, pmf_B))
+        scaled_dvar = 4.0 * (var_A - var_B) / sqrt(n)
+        results[L] = (scaled_tv, scaled_dvar)
+        print(f"L={L:2d} (n={n:5d}): k_prev={lo}/{hi}, sqrt(n)*TV={scaled_tv:.7f}, sqrt(n)*dVar={scaled_dvar:.7f}")
 
-    @lru_cache(None)
-    def loss(a, m, h):
-        return sum(times(gap(a + i + h, max(m - i, 0)), bin_mass(i, i + h) - 2 * ERR)
-                   for i in range(0, 4 * G, h))
-
-    def shift(a):
-        return times(frac("0.32"), B - cei(pdf(1000 * a // 1415) + ERR, pdf(0) - ERR))
-
-    def check_coarse(a0, a1, m0, m1, limit, h=100):
-        target = shift(a0) * 100 // 216 if limit is None else limit
-        if cap(m0, h) < target or cap(m0, h) - loss(a1, m1, h) < target:
-            return 1
-        if max(a1 - a0, m1 - m0) > 2 * h:
-            if a1 - a0 >= m1 - m0:
-                a = (a0 + a1) // 2
-                return check_coarse(a0, a, m0, m1, limit, h) + check_coarse(a, a1, m0, m1, limit, h)
-            m = (m0 + m1) // 2
-            return check_coarse(a0, a1, m0, m, limit, h) + check_coarse(a0, a1, m, m1, limit, h)
-        assert h > 1
-        return check_coarse(a0, a1, m0, m1, limit, {100: 25, 25: 5, 5: 1}[h])
-
-    # Small turn
-    h, M = 50, 7400
-    upper = [uhigh(i) for i in range(7 * G + 1)]
-    low = [jlo(i) for i in range(6 * G + 1)]
-    small_vals = []
-    for t in range(0, G, h):
-        d = -2 * uptimes(upper[0] + B, q(6 * G) + ERR)
-        for w in range(0, 6 * G, h):
-            x = t * w // G
-            y = ((t + h) * (w + h) + G - 1) // G
-            p = bin_mass(w, w + h)
-            d += 2 * times(p - 2 * ERR, low[y])
-            d -= uptimes(p + 2 * ERR, upper[y + M] + upper[max(abs(x - M), abs(y - M))])
-        small_vals.append(d)
-    st = min(small_vals)
-    assert st > 0
-
-    # Large center
-    h2 = 100
-    lc = -2 * (q(6 * G) + ERR)
-    for w in range(0, 6 * G, h2):
-        p = bin_mass(w, w + h2)
-        lc += 2 * times(p - 2 * ERR, jlo(w + h2))
-        lc -= 2 * uptimes(p + 2 * ERR, jhi(max(2 * G - w - h2, 0)))
-    assert lc > 0 and q(40000) + ERR < frac("0.0001")
-
-    # Front
-    fr = 0
-    for i in range(5000, 18000, 50):
-        s0, s = 1200 + i, 1200 + i + 50
-        d = 20000 - i - 50
-        lo, hi = radius(s0, d)
-        eta = flo(pdf(hi) - pdf(lo + 2 * d) - 2 * ERR, pdf(s0) + ERR)
-        fr += times(times(times(bin_mass(i, i + 50) - 2 * ERR, jlo(s)), eta), B * i // G)
-    assert fr > frac("0.09")
-
-    c_shift = check_coarse(1200, 20000, 7400, 40000, None)
-    c_later = check_coarse(0, 1200, 20000, 40000, frac("0.0006"))
-    c_early = check_coarse(0, 1200, 7400, 20000, -frac("0.0008"))
-    assert (c_shift, c_later, c_early) == (490, 51, 16)
-    print(f"interval bounds: small_turn={st * 10**8 // B / 1e8:.8f}, large_center={lc * 10**8 // B / 1e8:.8f}, front={fr * 10**8 // B / 1e8:.8f}")
-    print(f"certified cells: shift={c_shift}, later={c_later}, early={c_early}")
+    assert results[16][0] > results[32][0] > results[64][0] > tv_limit
+    rich = 2 * results[64][0] - results[32][0]
+    assert abs(rich - tv_limit) / tv_limit < 0.05
+    print(f"Richardson extrapolation (L=32,64): {rich:.7f} (theoretical limit {tv_limit:.7f})")
 
 
 def main():
     two_person_minimax()
     equal_mean_gap()
-    interval_turn_bounds()
+    finite_n_dp()
 
 
 if __name__ == "__main__":

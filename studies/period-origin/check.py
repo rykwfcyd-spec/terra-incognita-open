@@ -22,20 +22,42 @@ def matching_loss_witness():
     # k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1.
     a, c = F(1, 3), F(2, 3)
     M, N = F(5, 4), F(1, 1)
-    # R_3 from r = ((c-a)/(c+a))^3 = (1/3)^3 = 1/27.
     r3 = ((c - a) / (c + a)) ** 3
     R3 = (1 + r3) / (1 - r3)
-    # R_2 = 7/6 for k=3 detectors in [1/3, 2/3]: check extreme-point identity.
-    # For symmetric efficiencies on 3 detectors, 2-way moments match when U_+/U_- <= 7/6:
-    # (with p = (2/3, 2/3, 2/3) vs mixture of 1/3 and 2/3).
-    R2 = F(7, 6)
-    C_half = F(9, 8)
     assert R3 == F(14, 13)
+
+    # Derive and certify R_2 = 7/6 via exact primal and dual witnesses over {a, c}^3.
+    # For a vertex with s detectors at c and (3-s) at a:
+    def p1_avg(s):
+        return (s * c + (3 - s) * a) / 3
+
+    def p2_avg(s):
+        # Average over the 3 unordered pairs of detectors.
+        n_cc = s * (s - 1) // 2
+        n_ca = s * (3 - s)
+        n_aa = (3 - s) * (2 - s) // 2
+        return (n_cc * c * c + n_ca * c * a + n_aa * a * a) / 3
+
+    # Dual certificate: 1 - (54/13) P1(s) + (54/13) P2(s) in {-1/13, +1/13} for all s = 0..3.
+    dual_vals = [1 - F(54, 13) * p1_avg(s) + F(54, 13) * p2_avg(s) for s in range(4)]
+    assert dual_vals == [F(1, 13), F(-1, 13), F(-1, 13), F(1, 13)]
+    R2_upper = (1 + F(1, 13)) / (1 - F(1, 13))
+
+    # Primal certificate: mass 2/3 at s=0 and 1/2 at s=3 (total 7/6) vs mass 1 at s=2 (total 1).
+    w_hi = {0: F(2, 3), 3: F(1, 2)}
+    w_lo = {2: F(1, 1)}
+    assert sum(w_hi.values()) == F(7, 6) and sum(w_lo.values()) == F(1, 1)
+    assert sum(w * p1_avg(s) for s, w in w_hi.items()) == sum(w * p1_avg(s) for s, w in w_lo.items()) == F(5, 9)
+    assert sum(w * p2_avg(s) for s, w in w_hi.items()) == sum(w * p2_avg(s) for s, w in w_lo.items()) == F(8, 27)
+    R2 = sum(w_hi.values()) / sum(w_lo.values())
+    assert R2 == R2_upper == F(7, 6)
+
+    C_half = F(9, 8)
     assert R3 * R3 < M / N <= R2 * R2
     assert M / R2 <= C_half <= R2 * N
     assert (M + N) / 2 == C_half
     print(f"matching loss (k=d=3): R3={R3} (R3^2={R3*R3}={float(R3*R3):.6f}), "
-          f"M/N={float(M/N):.2f}, R2={R2} (R2^2={R2*R2}={float(R2*R2):.6f}), C={C_half}")
+          f"M/N={float(M/N):.2f}, R2={R2} (certified primal+dual, R2^2={R2*R2}={float(R2*R2):.6f}), C={C_half}")
 
 
 def vertex_transform(lo, hi):
