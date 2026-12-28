@@ -1,0 +1,45 @@
+{
+  "title": "Toeplitz diffusion test, timing jitter, and binned-count recovery limits",
+  "summary": "A single Toeplitz matrix built from second differences of harmonic decay rates decides when an equilibrium two-color record forces hidden diffusion: the matrix must be singular and the all-ones vector must lie in its range, fixing the diffusion coefficient at 1/(e* T^+ e). On a single long record, ruling out equilibrium chains of jump rate A at error delta requires observation time of order (A/delta)^5 (1 + log(1/delta)) and timing precision of order (delta/A)^(11/4). Compressing switches into bin counts of width b adds a term b (A/delta)^(11/2), and bounding same-color flow asymmetry by K leaves an inverse-recovery modulus of order epsilon + min(1, A/log n)/log n with n = min(m, log(m/epsilon), log(1/K)).",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "claim": "For the forced-diffusion two-color family: (1) equilibrium realizability is equivalent to T >= 0 for the second-difference Toeplitz matrix T; when T is singular, hidden diffusion is forced iff e_m in im(T) with unique coefficient D = 1/(e_m* T^+ e_m), and the minimum pure-jump rate is c* = min{c : c e_{m+1} e_{m+1}* - Lambda >= 0}; (2) for A >= 1 and small delta, minimax single-record detection time is Theta((A/delta)^5 (1 + log(1/delta))), timing-jitter tolerance preserving this order is Theta((delta/A)^(11/4)), and binned switch-count detection time at bin width b is Theta(((A/delta)^5 + b (A/delta)^(11/2))(1 + log(1/delta))) with dissipation threshold delta min(M^-9, M^-11/b), M = (A/delta)^(1/4); (3) under same-color flow asymmetry kappa^0 <= K and m-bin joint-count TV error <= epsilon, the worst-case [0, T] path TV distance is Theta(epsilon + min(1, A/log n)/log n) with n = min(m, log(m/epsilon), log(1/K)).",
+  "refuted_if": "A singular Toeplitz matrix T with e_m not in im(T) forces positive diffusion, a positive-definite T prevents pure-jump or non-Markov phase mixtures, or a stationary pure-jump candidate beats the stated detection-time, timing-jitter, or binned-count inverse recovery orders.",
+  "novelty": "Finite Toeplitz Vandermonde decomposition (Yang and Xie 2016) and Levy-process generators (Hunt's theorem) are classical. Here we derive the Toeplitz criterion directly from observed words without assuming independent increments, exhibit the singular non-diffusive counterexample (m = 2, lambda_2 = 0), and prove matching upper and lower bounds for detection time, timing jitter, binned switch counts, and asymmetric-flow inverse recovery.",
+  "closest_prior": [
+    "Z. Yang and L. Xie (2016), Vandermonde decomposition of multilevel Toeplitz matrices (arXiv:1605.02431)",
+    "D. Applebaum (2009), Levy Processes and Stochastic Calculus (Hunt's theorem)",
+    "Forced-diffusion and resource-tradeoffs studies in this repository"
+  ],
+  "weaknesses": [
+    "Detection-time and binned-count moduli hold up to constants depending on the target and window length T; explicit constants are not optimized.",
+    "The inverse-recovery lower bound at exact all-length count matching (epsilon = 0, m = infinity) uses a continuous standard-Borel construction rather than finite states."
+  ],
+  "ai": [
+    "6.3 Astra via Codex (Toeplitz criterion, detection-time, timing-jitter, and binned-count inverse proofs)",
+    "Gemini via Antigravity (English packaging and Toeplitz/scaling numerical verification)"
+  ],
+  "needs": [
+    "Determining the optimal detection time when timing jitter strictly exceeds (delta/A)^(11/4)",
+    "Deciding whether exact all-length binned-count matching with K > 0 admits finite-state lower-bound witnesses"
+  ],
+  "evidence": {
+    "Two Toeplitz matrices decide diffusion and minimum jump rate": [
+      "PROOF.md",
+      "check:toeplitz_regimes"
+    ],
+    "Single-record detection time, timing jitter, and binned counts": [
+      "PROOF.md",
+      "check:detection_and_jitter"
+    ],
+    "Inverse recovery under bounded same-color flow asymmetry": [
+      "PROOF.md",
+      "check:asymmetry_modulus"
+    ]
+  }
+}

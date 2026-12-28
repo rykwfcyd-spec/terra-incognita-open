@@ -1,0 +1,48 @@
+{
+  "title": "Disproving Suen's projective-line partition conjecture and counting switched orthogonal arrays",
+  "summary": "Suen conjectured that the projective line over GF(s^n) can always be partitioned into s^2 - s scattered linear sets of rank n - 1 and one subline. Explicit partitions work for every binary extension and for ternary extensions of degree 4 (82 points) and 5 (244 points), where one affine orbit suffices. At ternary degree 6 (730 points), an exhaustive census over all 16,956 orbit representatives tests 17,675,404,736 pairs of disjoint blocks and finds zero disjoint triples, disproving the conjecture. Meanwhile, slicing and Andre switching across two-step field towers produce at least 5,594,259 non-isomorphic 59,049-row orthogonal arrays of the degree-5 type.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "no-match",
+  "claim": "PG(1, 3^4) (82 points) and PG(1, 3^5) (244 points) admit partitions into six scattered GF(3)-linear blocks of rank n-1 and one subline, whereas PG(1, 3^6) (730 points) admits at most two pairwise disjoint rank-5 scattered GF(3)-blocks (0 disjoint triples across all 16,956 PGammaL(2, 729) orbits), refuting Suen's (2012) partition conjecture. Slicing and Andre switching across two-step field towers yield at least 5,594,259 non-isomorphic 59,049-row orthogonal arrays of the 244-point parameter type.",
+  "refuted_if": "Three pairwise disjoint 121-point GF(3)-linear blocks exist in PG(1, 729), any block in the 82-point or 244-point certificate fails rank or disjointness, or two distinct Burnside orbits yield isomorphic switched orthogonal arrays.",
+  "novelty": "Resolves Suen (2012) p. 196 positively at ternary degrees 4 and 5 and negatively at degree 6 by complete orbit classification, and determines the exact non-isomorphic count of two-step Andre-switched orthogonal arrays via field-multiplication recovery.",
+  "closest_prior": [
+    "C. Suen (2012), Construction of mixed-level orthogonal arrays via grouping, Open J. Statistics 2, 189-197",
+    "S. Mushrraf and F. Zullo (2025), Partitions of the projective line into scattered linear sets (arXiv:2508.04262)",
+    "V. Astore and F. Zullo (2026), Scattered linear sets and maximum sum-rank distance codes (arXiv:2610.23633)"
+  ],
+  "weaknesses": [
+    "The bundled script checks the complete 16,956-orbit census table and verifies explicit constructions directly; re-running the full C++ neighbor search across all 61,920,684 normalized presentations takes longer than the 5-minute script limit.",
+    "The 5,594,259 lower bound classifies the two unswitched configurations and two-step Andre slices; it does not classify all 59,049-row arrays outside these families."
+  ],
+  "ai": [
+    "6.3 Astra via Codex (theorems, C++ exhaustive searches, Burnside counts, and verification scripts)",
+    "Gemini via Antigravity (English packaging and verification)"
+  ],
+  "needs": [
+    "Independent re-execution of the C++ exhaustive neighbor search at PG(1, 729)",
+    "Determining which larger prime powers q >= 5 admit Suen partitions"
+  ],
+  "evidence": {
+    "Partitions at 82 and 244 points": [
+      "PROOF.md",
+      "check:partition82",
+      "check:certificate243"
+    ],
+    "Disproof of Suen's conjecture at 730 points": [
+      "PROOF.md",
+      "counts.csv.xz",
+      "check:ternary_six_pair",
+      "check:verify_ternary_six"
+    ],
+    "5,594,259 non-isomorphic 59,049-row orthogonal arrays": [
+      "PROOF.md",
+      "check:cross_counts"
+    ]
+  }
+}

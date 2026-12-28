@@ -1,0 +1,123 @@
+{
+  "title": "Can two colors force a hidden Brownian motion?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A lamp shows only red or blue. For one pattern of probabilities, every machine in equilibrium must have a hidden angle that moves like Brownian motion on a circle during certain stretches of constant color. Outside equilibrium, a machine that only jumps among finitely many states gives exactly the same probabilities at all times.",
+  "claim": "One stationary binary law has reflected rank 46. At any positive spacing, its joint distribution at 91 consecutive times forces Brownian motion on a circle conditional on no color change starting in any of four regions of every stationary continuous-time equilibrium Markov realization with deterministic colors. A finite chain with reciprocal edges and positive finite entropy production realizes the entire law. Every such finite realization of the entire law has at least 56 states and past and future prediction spans each of dimension greater than 46. With one-way edges a finite realization can have future span of dimension 46, at infinite entropy production. If all 14 locations are reported separately, no finite stationary chain reproduces the finer law at all times. With no common bound on size or jump rate, irreducible finite chains with reciprocal edges reproduce the entire law with entropy production rates tending to zero. No such chain attains zero, even for the given block alone. At fixed spacing, any sequence of finite stationary chains with both the 91-time error and the entropy production rate tending to zero requires both the state count and the stationary mean jump rate to diverge.",
+  "novelty": "The window length is Chen's formula at rank 46 with two active labels. Petkov uses the reflected isometry, fixed-spacing interpolation and saturation of a radius bound on an inscribed polygon. The selector and irrational rotation occur in related Terra Incognita studies. Here two leaf inequalities and the equilibrium second moments identify the second harmonic as the square of one unit complex coordinate. Its conditional diffusion in all equilibrium realizations coexists with one exact finite realization with reciprocal edges outside equilibrium. An unattained zero infimum is already known for a different two-color law. The construction here preserves both prescribed harmonic decays at every finite size in the sequence.",
+  "refuted_if": "The stated past–future matrix has rank other than 46 at some positive spacing, a matching equilibrium process under Section 1 lacks the stated conditional laws or disagrees between samples, a finite chain with reciprocal edges matching this law at all times has fewer than 56 states or has a one-sided conditional word span of dimension 46, the convex combinations in Appendix C fail to realize the required generator action, the reversible meshes of Section 7 fail the fixed-duration path error bound, a finite stationary chain matches all 14 location reports jointly for every list of times, the finite construction fails feasibility, reciprocity, stationarity after normalization, positive finite entropy production or equality of even one word probability, a sequence of finite chains keeps the number of occupied states or the mean jump rate bounded as the 91-time error and entropy production both vanish at a fixed spacing, or a fixed positive lower bound on the entropy production of all exact finite chains contradicts the sequence of Appendix A.",
+  "evidence": {
+    "What information suffices?": [
+      "PROOF.md",
+      "check:reference",
+      "check:span"
+    ],
+    "The lamp": [
+      "PROOF.md",
+      "check:reference",
+      "check:span"
+    ],
+    "Why diffusion follows": [
+      "PROOF.md",
+      "check:harmonics",
+      "check:reference",
+      "check:mesh_approximation"
+    ],
+    "What changes without equilibrium?": [
+      "PROOF.md",
+      "check:finite_action",
+      "check:feasibility",
+      "check:cycle_ratio",
+      "check:span",
+      "check:direct_sum",
+      "check:small_dissipation",
+      "check:return_walks",
+      "check:return_flags",
+      "check:harmonics",
+      "check:flag_multipliers",
+      "check:directed_action"
+    ],
+    "Prior work": [
+      "PROOF.md",
+      "check:conditional_ranks",
+      "check:small_dissipation"
+    ],
+    "What the script checks": [
+      "PROOF.md",
+      "check"
+    ]
+  },
+  "closest_prior": [
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#1-extrapolating-a-short-block",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/1009",
+    "https://github.com/fykuang02/PC-90064/blob/v1/README.md#factorization-and-exact-minimum",
+    "https://github.com/fykuang02/PC-90064/blob/v1/README.md#input-the-intrinsic-symmetric-representation",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=4",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=5",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=12",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=17",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=19",
+    "https://arxiv.org/pdf/1605.02431v3#page=4",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/hidden-dissipation/proofs/vanishing-dissipation.md#L123-L154",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/rotation-states/proofs/rotation-dissipation.md#L1-L32",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/equilibrium-test/proofs/tension.md#L3-L39",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/equilibrium-test/proofs/trees.md#L24-L44",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/near-equilibrium-savings/proofs/dynamics.md#L1-L29",
+    "https://arxiv.org/pdf/1101.3712#page=17",
+    "https://lmcs.episciences.org/908/pdf#page=5",
+    "https://arxiv.org/pdf/1605.03502#page=5",
+    "https://arxiv.org/pdf/1610.01524v2#page=20",
+    "https://arxiv.org/pdf/1802.09679#page=22",
+    "https://arxiv.org/pdf/1802.09679#page=27",
+    "https://eprints.whiterose.ac.uk/id/eprint/9794/1/Applebaum_Levy_Processes.pdf#page=10",
+    "https://arxiv.org/pdf/math/0606784#page=49",
+    "https://ir.library.osaka-u.ac.jp/repo/ouka/all/9037/ojm35_03_14.pdf#page=17",
+    "https://www.jmlr.org/papers/volume16/thon15a/thon15a.pdf#page=13",
+    "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/c5799916-b434-4186-94ab-717cb74db946/content#page=20",
+    "https://www.ai.rug.nl/minds/uploads/addendumProbClock.pdf#page=1",
+    "https://petersen.web.unc.edu/wp-content/uploads/sites/17054/2018/04/06Jan2010.pdf#page=38",
+    "https://www.numdam.org/item/AIHPB_1975__11_1_1_0.pdf#page=20",
+    "https://arxiv.org/pdf/2611.24898#page=4",
+    "https://arxiv.org/pdf/2209.11225v2#page=5",
+    "https://arxiv.org/pdf/2609.14623v2#page=4",
+    "https://arxiv.org/pdf/2609.14623v2#page=8",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/hidden-dissipation/proofs/vanishing-dissipation.md#L1-L13",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/hidden-dissipation/proofs/vanishing-dissipation.md#L103-L121",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/rotation-states/proofs/rotation-dissipation.md#L43-L75",
+    "https://larspeterhansen.org/wp-content/uploads/2016/10/Spectral-Methods-for-Identifying-Scalar-Diffusions.pdf#page=17",
+    "https://arxiv.org/pdf/0906.0259v2#page=6",
+    "https://arxiv.org/pdf/0906.0259v2#page=2",
+    "https://arxiv.org/pdf/0809.0916#page=2",
+    "https://arxiv.org/pdf/2106.09429#page=11",
+    "https://www.mathnet.ru/eng/im3595",
+    "https://www.mathnet.ru/php/getFT.phtml?jrnid=im&option_lang=eng&paperid=3595&what=fullt#page=18",
+    "https://people.smp.uq.edu.au/YoniNazarathy/AMSIschool2016/CommaultMocanu_forAssignment.pdf#page=10",
+    "https://www.zib.de/userpage/donati/stochastics2023/03/references/Pawula1967.pdf#page=2",
+    "https://arxiv.org/pdf/2203.01332v1#page=11",
+    "https://arxiv.org/pdf/2603.28047v1#page=1",
+    "https://arxiv.org/pdf/2603.28047v1#page=8",
+    "https://arxiv.org/pdf/2609.14623v2#page=10",
+    "https://www.columbia.edu/~ww2040/3106F13/CTMCnotes121312.pdf#page=17"
+  ],
+  "weaknesses": [
+    "The conclusion uses a complete joint probability distribution, exact equality, stationary time-homogeneous Markov dynamics on standard Borel spaces, deterministic observation, a fixed clock and self-adjointness without a hidden-state involution. If reversal may exchange states, an irreducible finite chain on 524300 states has the same law.",
+    "Survival uses a countable dense set of times. The conclusion specifies conditional finite-dimensional laws up to stationary null sets, with no assertion about exceptional versions at uncountably many times.",
+    "The 91-time window and 262150-state construction give sufficient bounds. The 56-state lower bound assumes reciprocal edges and agreement for all finite sets of times. The arguments do not determine either minimum. Appendix C concerns the dimension of future predictions when one-way edges are allowed. Its choice of a finite net is by existence, without a state-count bound. The path approximation estimate fixes the duration and concerns only the observed colors. The script verifies finite algebra and rational margins. The universal conclusions require the written proof.",
+    "The comparisons with Heller's criterion, Dynkin's criterion, Lévy's characterization, Hunt's formula and the rotation obstruction of Fox, Rubin, Dharmadhikari and Nadkarni use the accounts by Boyle and Petersen, Pitman and Tang, Pitman and Yor, Applebaum and Fanizza et al., respectively. The original works were not compared directly. The two corollaries after Theorem 5.4 of Fliess give equivalent statements. Appendix C uses the finite cone and uniformization formulations. Only the abstract of van den Hof's Realization of continuous-time positive linear systems was accessible. The comparison to Pawula uses his 1967 Physical Review paper. The full text of his 1965 thesis was inaccessible. Theorem 5.1 of Kuwae was checked in the indexed text of the Osaka University copy. Direct access to the full PDF was unavailable.",
+    "The length formula and the generator factorization are compared at the linked revisions of Chen and Kuang. The comparison with symmetric Markov extensions is in Section 7 of the foundations study and uses Arveson's Theorem 2.3.13 and the discussion around it.",
+    "The explicit finite chain and the asymptotic family are separate constructions. Appendix A gives existence for all sufficiently large even grid sizes without optimizing rates or giving the smallest admissible grid size. The fixed-count corollary of Aznagulov is for exact continuous path laws. PC-90064 states the fixed-count baseline without accompanying proof files. Section 11 proves the needed implication directly for this example."
+  ],
+  "ai": [
+    "GPT-6 via Codex (proof synthesis, exact finite certificate, offline calculation, literature comparison and bilingual text)",
+    "Codex source studies on circle diffusion and finite realizations with reciprocal edges (model versions unspecified)"
+  ],
+  "needs": [
+    "Independent review of the order arguments in Section 5, the action on the additional functions in Sections 8–11, the uniform estimates in Appendix A, the lifting of positive matrices in Appendix B and the convex closure in Appendix C, together with comparison to other positive realization results for reversible processes."
+  ],
+  "title_ja": "赤と青だけで、隠れたブラウン運動まで分かるか",
+  "summary_ja": "赤と青しか見えないランプでも、色列の確率から内部の動きが決まる例があります。平衡なら、ある条件で同じ色が続く間に、隠れた角度が円周上のブラウン運動に従う必要があります。平衡の条件を外すと、有限個の状態の間を跳ぶだけの装置で、どの時刻を選んでも同じ確率を作れます。"
+}

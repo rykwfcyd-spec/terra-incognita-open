@@ -1,0 +1,43 @@
+{
+  "title": "A counterexample to Dover's Andre-spread threshold and weight-free representation recovery",
+  "summary": "In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread, refuting Lemma 2 of Dover (2024) whose published threshold is 9. Replacing the threshold with Q^(r-1) via the subfield overlap bound repairs both conclusions of Proposition 6. In addition, an unweighted projective point set of a rank-(n-1) linear set over any finite field determines its subspace uniquely whenever a single multivariable determinant is irreducible, and in general determines the exact irreducible factor containing Y_0.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves Proposition 6 for all Q > 2 and r >= 3. (2) For every prime power q and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have identical unweighted projective point sets L_U = L_V if and only if their multivariable determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0.",
+  "refuted_if": "T fails to form a regular spread or shares fewer than 10 subspaces with A_I, two distinct regular spreads share more than Q^k + 1 subspaces (k largest proper divisor of r), or two subspaces over GF(q^n) have equal unweighted point sets with distinct factors J_U != J_V.",
+  "novelty": "Alderson and Mellinger (2008) noted the subfield overlap bound Q^k + 1 for two regular spreads. Here we construct an explicit PG(7, 3) counterexample to Dover (2024) Lemma 2, give a repaired proof of Proposition 6 using threshold Q^(r-1), and prove the exact multivariable determinant factor characterization of unweighted linear-set equality over every prime power q (including characteristic 2).",
+  "closest_prior": [
+    "J. M. Dover (2024), Computational Enumeration of Andre Planes, JCMCC 120 (arXiv:2105.07439)",
+    "T. L. Alderson and K. E. Mellinger (2008), Geometric constructions of optimal optical orthogonal codes, Adv. Math. Commun. / Innov. Incidence Geom. 8, 3-20"
+  ],
+  "weaknesses": [
+    "Only Lemma 2 and Proposition 6 of Dover (2024) are examined here; the numerical plane counts tabulated in that paper are outside this check.",
+    "The exhaustive support-collision verification covers all binary representations for n = 4 and n = 6; larger degrees rely on the algebraic proof."
+  ],
+  "ai": [
+    "6.3 Astra via Codex (counterexample, repaired proof, determinant factor theorem, and verification scripts)",
+    "Gemini via Antigravity (English packaging and verification)"
+  ],
+  "needs": [
+    "Checking whether any tabulated plane counts in Dover (2024) relied on the unpatched threshold at composite degrees"
+  ],
+  "given": {
+    "4.1": "Lemma 4.1 in Dover (arXiv:2105.07439)",
+    "2.6": "Theorem 2.6 in Alderson and Mellinger (2008)"
+  },
+  "evidence": {
+    "Counterexample to Dover Lemma 2 and repair of Proposition 6": [
+      "PROOF.md",
+      "check:dover_counterexample"
+    ],
+    "Weight-free projective representation uniqueness": [
+      "PROOF.md",
+      "check:even_support"
+    ]
+  }
+}

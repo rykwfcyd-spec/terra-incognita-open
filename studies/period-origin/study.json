@@ -1,0 +1,46 @@
+{
+  "title": "Which clock made an observed period?",
+  "summary": "A wave in a recorded series does not by itself decide whether the period belongs to the source or the instrument. Under unknown detector efficiencies in [a_i, b_i], a source intensity can be separated uniformly from every shorter period if and only if its peak-to-trough ratio exceeds R^2; for two detectors in [1/2, 1], any sine wave of relative amplitude 9/41 or below is indistinguishable from constant rate. Dropping event matching across k >= 3 detectors flips the error exponent from growing like L to decaying like L^(2-k). Exact rational separation on four days of four-station HiSPARC cosmic-ray counts shows that adding the fourth station reverses the feasibility threshold ordering between 3-day and 4-day periods.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation",
+    "data"
+  ],
+  "novelty_label": "partly-known",
+  "claim": "(1) With k matched Poisson detectors of unknown time-varying efficiencies in [a_i, b_i], uniform separation of a periodic rate lambda from all H-periodic alternatives holds iff ess sup_j lambda(t+jH) > R^2 ess inf_j lambda(t+jH) on a set of positive measure, where r = prod (b_i-a_i)/(b_i+a_i) and R = (1+r)/(1-r); for two detectors in [1/2, 1], R = 5/4 and the sharp sinusoidal amplitude threshold is 9/41. (2) Without cross-detector event matching, the error exponent for rejecting all short periods decays as L^(2-d) when R_d^2 < M/N <= R_(d-1)^2 (e.g. L^(-1) for k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1), whereas matched detection grows as L. (3) On four days (days 0, 7, 16, 22) of four-station HiSPARC counts (707,705 non-empty detections), exact rational dual-simplex separation determines the minimum composition total-variation threshold for every positive integer period d, showing that at gamma = 0.00419 three-station marginals allow d = 3 (0.004187) and reject d = 4 (0.004200), whereas joint four-station counts reject both and allow d = 4 (0.004312) before d = 3 (0.004323).",
+  "refuted_if": "A uniform test separates a sinusoidal wave of amplitude <= 9/41 from constant rate under two [1/2, 1] detectors, an unmatched test attains positive error exponent growing with L under (1), or any exact rational simplex threshold for the HiSPARC four-day table admits a smaller feasible composition shift.",
+  "novelty": "Aliasing under irregular sampling (Koen 2006) and rank-one completion for shifted clocks (Cosse and Demanet) are established. Here we prove the exact R^2 uniform separation boundary for unknown time-varying efficiencies, the matching-loss reversal from exponent L to L^(2-d) for unmatched multi-detector counts, and exact rational multi-station composition thresholds reversing period orderings on four-day HiSPARC records.",
+  "closest_prior": [
+    "C. Koen (2006), The Nyquist frequency for irregularly spaced time-series: a calculation formula, MNRAS 371, 1390-1394",
+    "A. Cosse and L. Demanet, Rank-one matrix completion",
+    "T. Gadrich and G. Katriel (2017), Estimating defect rates from two inspectors without matching (arXiv:1707.00114)",
+    "HiSPARC cosmic-ray array public data (stations 501, 502, 503, 504)"
+  ],
+  "weaknesses": [
+    "The uniform separation theorem assumes independent Poisson event detection given the true event time and known efficiency intervals [a_i, b_i].",
+    "The bundled script checks the exact rational thresholds on the aggregated four-day HiSPARC non-empty pattern table; raw timestamp-level event parsing is outside the self-contained check."
+  ],
+  "ai": [
+    "6.3 Astra via Codex (identifiability proofs, matching-loss theorem, HiSPARC analysis, and exact rational solver)",
+    "Gemini via Antigravity (English packaging and verification)"
+  ],
+  "needs": [
+    "Testing whether timing-correlated shower dependencies further separate candidate periods beyond four-station coincidence counts"
+  ],
+  "evidence": {
+    "Uniform separation boundary under unknown detector efficiency": [
+      "PROOF.md",
+      "check:uniform_threshold"
+    ],
+    "Dropping event matching reverses the error exponent": [
+      "PROOF.md",
+      "check:matching_loss_witness"
+    ],
+    "Exact rational period thresholds on four-station HiSPARC data": [
+      "PROOF.md",
+      "check:hisparc_thresholds"
+    ]
+  }
+}

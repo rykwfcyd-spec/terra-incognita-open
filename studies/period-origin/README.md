@@ -1,0 +1,60 @@
+# Which clock made an observed period?
+
+<!-- summary:start -->
+**In short.** A wave in a recorded series does not by itself decide whether the period belongs to the source or the instrument. Under unknown detector efficiencies in [a_i, b_i], a source intensity can be separated uniformly from every shorter period if and only if its peak-to-trough ratio exceeds R^2; for two detectors in [1/2, 1], any sine wave of relative amplitude 9/41 or below is indistinguishable from constant rate. Dropping event matching across k >= 3 detectors flips the error exponent from growing like L to decaying like L^(2-k). Exact rational separation on four days of four-station HiSPARC cosmic-ray counts shows that adding the fourth station reverses the feasibility threshold ordering between 3-day and 4-day periods.
+
+`self-checked` · `proof` · `computation` · `data` · `partly known` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+<!-- summary:end -->
+
+[Full proof](PROOF.md) · [Verification script](check.py)
+
+## Setting
+
+When an observed record oscillates with period P, the period may belong to the underlying physical source, to the sampling clock, or to time-varying detector efficiencies. With a single record, aliasing, rounding, and value-dependent missingness all admit distinct explanations with identical distributions. With shifted clocks of the same instrument, separating source rate from detector efficiency reduces to graph connectivity across shared phases.
+
+Here we study multi-detector Poisson records whose efficiencies p_i(t) are unknown functions bounded inside known intervals [a_i, b_i] ⊂ (0, 1], and determine (1) the sharp uniform separation threshold against all shorter periods, (2) the cost of losing event-level matching across detectors, and (3) exact rational composition thresholds on four days of four-station HiSPARC cosmic-ray data.
+
+## Uniform separation boundary under unknown detector efficiency
+
+Consider k matched detectors recording a P-periodic Poisson source of rate λ(t), with unknown efficiencies p_i(t) ∈ [a_i, b_i]. Define
+
+    r = prod_{i=1}^k (b_i − a_i)/(b_i + a_i),     R = (1 + r)/(1 − r).
+
+To test λ against all H-periodic alternatives (H = P/b, integer b ≥ 2) uniformly over all allowed efficiency functions p_i(t), let L(t) = max_j λ(t + jH) and l(t) = min_j λ(t + jH).
+
+**Theorem.** Uniform separation with both worst-case errors tending to zero holds if and only if L(t) > R² l(t) on a set of positive measure. Whenever L(t) ≤ R² l(t) almost everywhere, the sum of worst-case type-I and type-II errors is at least 1 for every finite number of cycles (achieved by the H-periodic rate g = L/R). On the positive side, scoring each observed detection subset S by w(S) = 1 − prod_{i ∈ S}(1 − 2/(a_i + b_i)) separates λ uniformly without knowing λ's waveform or total intensity.
+
+For two detectors with efficiencies in [1/2, 1], r = 1/9, R = 5/4, and R² = 25/16. Testing a sine wave λ(t) = C(1 + δ cos(2πt/P)) against all constant or half-period rates requires (1 + δ)/(1 − δ) > 25/16, giving the sharp threshold
+
+    δ > 9/41 ≈ 0.219512.
+
+At δ ≤ 9/41, no finite number of cycles can uniformly rule out a constant source (`check.py:uniform_threshold`).
+
+## Dropping event matching reverses the error exponent
+
+Suppose each detector outputs its own list of detection times per cycle (with timing error up to 1/32 of a cycle), and we compare keeping event-level correspondence across detectors against discarding which detections came from the same event. For k detectors with common efficiency range [a, c], let R_j be the sharp ratio for matching all j-way coincidence rates simultaneously.
+
+Consider a source concentrated on two short intervals I₁, I₂ (width 1/32, half a cycle apart) with intensities L M and L N satisfying R_d² < M/N ≤ R_(d−1)² for some 2 ≤ d ≤ k, tested against all shorter-period alternatives (including constant rate).
+
+- **With matching:** the error exponent per cycle grows linearly as Θ(L), so even a single cycle (n = 1) suffices as L → ∞.
+- **Without matching:** the error exponent **decays** as Θ(L^(2−d)), and uniform separation over n cycles holds if and only if n L^(2−d) → ∞.
+
+For k = d = 3, a = 1/3, c = 2/3, M = 5/4, and N = 1, we have R₂ = 7/6 and R₃ = 14/13, so R₃² = 196/169 ≈ 1.159763 < 1.25 < 49/36 ≈ 1.361111 = R₂². A half-period alternative with equal intensity 9L/8 on both intervals matches the total rate and all pairwise coincidences, forcing the unmatched error exponent to shrink as 1/L (`check.py:matching_loss_witness`).
+
+## Exact rational period thresholds on four-station HiSPARC data
+
+On four days spaced at offsets (0, 7, 16, 22), four HiSPARC cosmic-ray stations recorded 707,705 non-empty coincidence patterns across the 15 non-empty station subsets (163,253, 176,903, 176,611 and 190,938 events per day). Under independent station detection efficiencies in [1/100, 9/10] per shower type, we ask for the smallest total-variation shift γ in shower-type composition across days that allows a candidate minimal period d ≥ 1 to reproduce the observed counts.
+
+Because two observed days share a residue modulo d only when d divides one of the pairwise gaps {6, 7, 9, 15, 16, 22}, solving the exact rational dual simplex over every divisor of these gaps plus the collision-free representative d = 23 determines the sharp threshold γ(d) for **every positive integer period d** (`check.py:hisparc_thresholds`). Comparing full four-station counts against all three-station marginals reveals a threshold-order reversal:
+
+| Candidate period d | 3-station marginals γ | 4-station joint γ |
+| --- | --- | --- |
+| d = 1, 2, 11 | 0.008673 | 0.008925 |
+| d = 3 | 0.004187 | 0.004323 |
+| d = 4, 8, 16 | 0.004200 | 0.004312 |
+| d = 5, 15 | 0.004167 | 0.004291 |
+| d = 6 | 0.004123 | 0.004253 |
+| d = 7 | 0.004272 | 0.004382 |
+| d = 9, 23 (all other d) | 0.000822 | 0.000894 |
+
+At γ = 0.00419, three-station marginals admit period d = 3 (0.0041865) while rejecting d = 4 (0.0041999). Adding the fourth station rejects both at 0.00419 and reverses their order: d = 4 becomes feasible at 0.0043123 before d = 3 at 0.0043233.

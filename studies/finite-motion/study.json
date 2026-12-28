@@ -1,0 +1,166 @@
+{
+  "title": "How a two-color record can force a prescribed finite motion",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.",
+  "claim": "For any m-state reversible continuous-time chain with positive stationary masses, a common positive entry rate to private waiting states and distinct positive return rates produce a stationary binary law of minimum state count 2m among finite state-emitting hidden Markov models. At any fixed positive spacing the joint law of 4m−1 consecutive samples forces the entire constructed chain as a measurable Markov factor in every stationary time-homogeneous reversible continuous-time Markov realization with deterministic colors on a standard Borel space and a strongly continuous transition semigroup on stationary L². In the specified pentagon at unit spacing, nine consecutive samples suffice for both conclusions.",
+  "novelty": "The pairing of red and blue states fits the MIR form of Bruno, Yang and Pearson. Chen's formula gives 4m−1 samples for two colors at rank 2m. Chen also uses the same Vandermonde argument on a diagonal color block. Once the selectors are proved, Kuang's factorization gives the equilibrium minimum in the irreducible examples. The construction here retains an arbitrary prescribed reversible motion under one color and uses distinct private waiting rates to force that motion in every qualifying realization. The nine-sample calculation applies the same span criterion at spacing one.",
+  "refuted_if": "A qualifying equilibrium model with exactly the stipulated joint law has no measurable color-respecting factor intertwining its transitions with the constructed chain, or a state-emitting hidden Markov model with fewer than 2m states matches that law. A singular selected word matrix would invalidate the explicit nineteen-sample calculation. A singular row Gram matrix of the four-letter words would defeat the span calculation at nine samples. A singular five-word principal Gram matrix in one color would defeat the stronger assertion that every selection of five works. The nonreversible comparison requires exact agreement of all stationary color laws and some red state whose rate of entering blue differs from the prescribed common rate. The discrete comparison would fail if the conjugate step were not stochastic, changed a stationary word probability or admitted the required state map. Its positive self-adjoint root for a step of length 1/64 must have an entry below −1/50000.",
+  "evidence": {
+    "The pentagon": [
+      "PROOF.md",
+      "check:pentagon",
+      "check:sampled_law",
+      "check:observable_rank",
+      "check:complete_records",
+      "check:shorter_window",
+      "check:nine_events",
+      "check:positive_determinant",
+      "check:signed_step"
+    ],
+    "What the color law forces": [
+      "PROOF.md",
+      "check:sampled_law",
+      "check:selectors"
+    ],
+    "How the waiting states are separated": [
+      "PROOF.md",
+      "check:selectors",
+      "check:nine_events",
+      "check:reconstruct"
+    ],
+    "Why the return rates matter": [
+      "PROOF.md",
+      "check:common_rate",
+      "check:blue_spells"
+    ],
+    "Why continuous time matters": [
+      "PROOF.md",
+      "check:discrete_rotation",
+      "check:exp_bounds",
+      "check:sampled_law"
+    ],
+    "Why equilibrium matters": [
+      "PROOF.md",
+      "check:reverse_split",
+      "check:exp_bounds",
+      "check:conditional"
+    ],
+    "How close a smaller model can come": [
+      "PROOF.md",
+      "check:smaller_equilibrium",
+      "check:next_nine",
+      "check:exp_bounds"
+    ],
+    "Reproducing the example": [
+      "PROOF.md",
+      "check:sampled_law",
+      "check:observable_rank",
+      "check:complete_records",
+      "check:reverse_split",
+      "check:common_rate",
+      "check:selectors",
+      "check:reflected_words",
+      "check:event",
+      "check:blue_spells",
+      "check:determinant_bounds",
+      "check:exp_bounds",
+      "check:rounded",
+      "check:shorter_window",
+      "check:nine_events",
+      "check:positive_determinant",
+      "check:block_bounds",
+      "check:discrete_rotation",
+      "check:signed_step",
+      "check:replay_events",
+      "check:reconstruct",
+      "check:diagonalize",
+      "check:spectral",
+      "check:frozen_events",
+      "check:conditional",
+      "check:check_parts"
+    ],
+    "Prior work": [
+      "PROOF.md",
+      "check:sampled_law",
+      "check:selectors",
+      "check:cone_factorization",
+      "check:nine_events",
+      "check:blue_spells"
+    ]
+  },
+  "closest_prior": [
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#1-extrapolating-a-short-block",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#results",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#2-a-symmetric-representation-with-positive-fractional-time-words",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#labels-with-a-single-direction-of-incoming-transitions",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#arbitrarily-large-conditional-ranks-with-one-incoming-direction",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#5-relation-to-earlier-results-and-remaining-scope",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/1227",
+    "https://github.com/fykuang02/PC-90064/blob/e83ee16f0572f6a0c8faa8e602e8c9d3884b89c5/README.md#factorization-and-exact-minimum",
+    "https://github.com/fykuang02/PC-90064/blob/e83ee16f0572f6a0c8faa8e602e8c9d3884b89c5/README.md#a-direct-block-test",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/1009",
+    "https://github.com/QingyunQian/OpenProblemHunter/blob/5c720eba028e118766236a500a5cc1a7a7327ecf/verifiers/PC-090064/verify.py#L131-L163",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/hidden-dissipation/proofs/vanishing-dissipation.md#L136-L154",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=12",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=17",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=18",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=19",
+    "https://arxiv.org/pdf/0708.3412#page=14",
+    "https://arxiv.org/pdf/1101.3712#page=8",
+    "https://arxiv.org/pdf/1101.3712#page=15",
+    "https://arxiv.org/pdf/1101.3712#page=16",
+    "https://arxiv.org/pdf/1101.3712#page=17",
+    "https://arxiv.org/pdf/1605.03502#page=5",
+    "https://proceedings.mlr.press/v37/weiss15.pdf#page=4",
+    "https://pubmed.ncbi.nlm.nih.gov/17147480/",
+    "https://www.pnas.org/doi/10.1073/pnas.0409110102",
+    "https://nvlpubs.nist.gov/nistpubs/jres/090/jresv90n6p517_A1b.pdf#page=3",
+    "https://arxiv.org/pdf/q-bio/0703013#page=17",
+    "https://nvlpubs.nist.gov/nistpubs/jres/090/jresv90n6p517_A1b.pdf#page=2",
+    "https://doi.org/10.2307/3215346",
+    "https://doi.org/10.1239/jap/1032192850",
+    "https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=4",
+    "https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=6",
+    "https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=7",
+    "https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=8",
+    "https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=9",
+    "https://napl.gmu.edu/pubs/JPapers/EphraimMark-FnT-2013.pdf#page=46",
+    "https://www.dais.unive.it/~srossi/Papers/acta16.pdf#page=15",
+    "https://www.researchgate.net/profile/James-Ledoux/publication/222531625_Markov_Property_for_a_Function_of_a_Markov_chain_a_linear_algebra_approach/links/5f8b63d3299bf1b53e2f15b8/Markov-Property-for-a-Function-of-a-Markov-chain-a-linear-algebra-approach.pdf#page=14",
+    "https://www.researchgate.net/profile/James-Ledoux/publication/222531625_Markov_Property_for_a_Function_of_a_Markov_chain_a_linear_algebra_approach/links/5f8b63d3299bf1b53e2f15b8/Markov-Property-for-a-Function-of-a-Markov-chain-a-linear-algebra-approach.pdf#page=19",
+    "https://arxiv.org/pdf/2103.09964#page=7",
+    "https://hexagonmath.org/pdf/2612.07033v1#page=6",
+    "https://hexagonmath.org/pdf/2612.07033v1#page=9",
+    "https://arxiv.org/pdf/2107.00494#page=6",
+    "https://arxiv.org/pdf/2107.00494#page=8",
+    "https://arxiv.org/pdf/0811.4413#page=4",
+    "https://arxiv.org/pdf/0811.4413#page=6",
+    "https://proceedings.mlr.press/v80/huang18c/huang18c.pdf#page=4",
+    "https://github.com/ipitchford/hidden-dissipation-floor/blob/v1.1.0-candidate/PAPER.tex#L416-L431",
+    "https://arxiv.org/pdf/q-bio/0501029#page=7"
+  ],
+  "weaknesses": [
+    "Exact joint probabilities are assumed. The rational bounds on the decimal readout check the stated examples with exact conditional probabilities. The state count is sensitive to small errors. A six-state equilibrium chain is within total variation distance 0.000281 of the 19-reading law at unit spacing. The least distance over all models with at most nine states is positive and its value is undetermined here.",
+    "Nineteen suffices for the pentagon at every positive spacing. The nine-sample certificate uses spacing one. The shortest window remains undetermined here. The state minimum concerns the constructed law.",
+    "The chronological and reflected calculations and the two window sizes use the same pentagon generator and masses. They check the exponential series, placement of words and reconstruction. They give no empirical test of a physical model.",
+    "The state map is defined up to stationary null sets. Whole spells use the finite factor's right-continuous version.",
+    "For Rydén the comparison uses the published abstract and the review by Ephraim and Mark. For Larget the conditions and theorem numbering refer to the author manuscript. For Bruno and Pearson on transformations preserving detailed balance it uses the published abstract.",
+    "The MIR comparison uses the Methods and Results in the main article by Bruno, Yang and Pearson. Its supplementary derivations were unavailable.",
+    "Asagiri's original submission on the trace test was unavailable. The comparison uses Chen's Section 5 and the published review of that submission. The trace formula is derived here."
+  ],
+  "ai": [
+    "GPT-6 via Codex (self-contained proof, rational selector, reconstruction from color probabilities and rational verification of the numerical readout, 19-sample and nine-sample certificates, explicit split rates and discrete orthogonal counterexample on the pentagon, literature comparisons and bilingual text)",
+    "Codex source studies on the finite waiting-room construction, interpolation, within-color orthogonal changes and the general splitting and time reversal argument (model versions unspecified)"
+  ],
+  "needs": [
+    "Independent mathematical review of the arbitrary-state factor conclusion and comparison with identifiability results for aggregated continuous-time Markov chains."
+  ],
+  "title_ja": "二色の記録から、指定した有限の運動をどう取り出せるか",
+  "summary_ja": "五角形の上を歩く間はランプが赤く光り、各頂点の専用の部屋に入ると青く光ります。入る率は共通で、戻る率は部屋ごとに異なります。状態ごとに色が決まる連続時間の平衡モデルなら、どの正の間隔でも、連続19時点の色の同時分布が正確に一致すると10状態の連鎖全体を取り出せます。各状態の定常確率が正の任意の有限可逆連鎖にも、大きさに応じて時点数を変えて同じ構成を使えます。"
+}

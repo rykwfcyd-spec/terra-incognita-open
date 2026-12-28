@@ -193,6 +193,123 @@
   "refuted_if": "A model with fewer than 2n+8 states gives all probabilities of the record for some n, a test needs a shorter time than order n^4, or a step in one of the proofs fails."
  },
  {
+  "name": "binned-count-limits",
+  "path": "studies/binned-count-limits/",
+  "title": "Toeplitz diffusion test, timing jitter, and binned-count recovery limits",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A single Toeplitz matrix built from second differences of harmonic decay rates decides when an equilibrium two-color record forces hidden diffusion: the matrix must be singular and the all-ones vector must lie in its range, fixing the diffusion coefficient at 1/(e* T^+ e). On a single long record, ruling out equilibrium chains of jump rate A at error delta requires observation time of order (A/delta)^5 (1 + log(1/delta)) and timing precision of order (delta/A)^(11/4). Compressing switches into bin counts of width b adds a term b (A/delta)^(11/2), and bounding same-color flow asymmetry by K leaves an inverse-recovery modulus of order epsilon + min(1, A/log n)/log n with n = min(m, log(m/epsilon), log(1/K)).",
+  "claim": "For the forced-diffusion two-color family: (1) equilibrium realizability is equivalent to T >= 0 for the second-difference Toeplitz matrix T; when T is singular, hidden diffusion is forced iff e_m in im(T) with unique coefficient D = 1/(e_m* T^+ e_m), and the minimum pure-jump rate is c* = min{c : c e_{m+1} e_{m+1}* - Lambda >= 0}; (2) for A >= 1 and small delta, minimax single-record detection time is Theta((A/delta)^5 (1 + log(1/delta))), timing-jitter tolerance preserving this order is Theta((delta/A)^(11/4)), and binned switch-count detection time at bin width b is Theta(((A/delta)^5 + b (A/delta)^(11/2))(1 + log(1/delta))) with dissipation threshold delta min(M^-9, M^-11/b), M = (A/delta)^(1/4); (3) under same-color flow asymmetry kappa^0 <= K and m-bin joint-count TV error <= epsilon, the worst-case [0, T] path TV distance is Theta(epsilon + min(1, A/log n)/log n) with n = min(m, log(m/epsilon), log(1/K)).",
+  "refuted_if": "A singular Toeplitz matrix T with e_m not in im(T) forces positive diffusion, a positive-definite T prevents pure-jump or non-Markov phase mixtures, or a stationary pure-jump candidate beats the stated detection-time, timing-jitter, or binned-count inverse recovery orders."
+ },
+ {
+  "name": "collective-law",
+  "path": "studies/collective-law/",
+  "title": "Predicting future population counts when individual identities are hidden",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13. Even when two histories match both the current count and the next-day conditional mean, a total variation gap of 0.000623124/sqrt(n) remains. Over a horizon h ~ a T with T = t log n, predicting the joint future law requires strictly more log-symbols at order T^2 than predicting means if and only if Delta(a) > 1/(2t), with second-order excess g^2 / [log(1/g) + log log(1/g) + O(1)] near the threshold.",
+  "claim": "For independent heterogeneous two-state individuals with fair redraws and aggregate-count observations: (1) two individuals with retention rates 3/4 and 1/4 at current count 1 yield next-step means 15/13 and 11/13 after previous counts 2 and 0, with minimax total variation 1/13; (2) for n = 16L^2 individuals, two integer histories with equal current count and O(1/n) next-mean gap retain lim_{n->inf} sqrt(n) TV(P_A, P_B) = phi(1) D = 0.000623124195; (3) for T = t log n (1/2 < t < 1) and horizon h/T -> a, the minimum log-symbol count L_n for the joint future law exceeds the mean-prediction leading term W(a) T^2 at order T^2 iff Delta(a) > c = 1/(2t), with threshold asymptotics g^2 / [log(1/g) + log log(1/g) + O(1)] as g = Delta(a) - c -> 0+ and upper-bound attainment limsup L_n / T^2 = S(a, c) iff ||pi||_inf <= 2a.",
+  "refuted_if": "A count-only predictor achieves error below 1/13 in the two-person example, the equal-mean two-history TV shrinks faster than 1/sqrt(n), or the global 1-bit turn interval bounds fail."
+ },
+ {
+  "name": "diffusion-scaling",
+  "path": "studies/diffusion-scaling/",
+  "title": "Sharp jump-rate scaling for finite approximations of forced diffusion",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "The 46-dimensional two-color signal of forced-diffusion requires a hidden circle Brownian motion at equilibrium, so finite jump chains must raise their jump rate as error and dissipation vanish. Matching 91 sampled times with error and dissipation summing to delta requires and achieves mean jump rate and maximum exit rate of order delta^(-4/13). Matching full switch-time paths over a fixed window with total-variation error xi and dissipation s requires order min(s^(-4/9), xi^(-4/11)), crossing over at xi = s^(11/9). Matching all sampled strings (C_0, C_h, ..., C_{nh}) at any fixed spacing h > 0 with exact zero error and dissipation s still needs only order s^(-4/13).",
+  "claim": "For the 46-dimensional forced-diffusion two-color target: (1) keeping 91-time total-variation error plus dissipation <= delta forces and allows stationary mean jump rate A and max exit rate B of order delta^(-4/13) (and s^(-4/13) at zero 91-time error with dissipation s > 0); (2) keeping fixed-horizon full-path total-variation error <= xi and dissipation <= s forces and allows A and B of order min(s^(-4/9), xi^(-4/11)), with Hellinger equilibrium exponent delta^(-2/5); (3) realizing the complete fixed-spacing sampled law (C_0, C_h, ..., C_{nh}) for every n >= 1 simultaneously with the irrational rotation at dissipation s has optimal scaling A_h(s) ~ B_h(s) ~_h s^(-4/13).",
+  "refuted_if": "A family of finite Markov chains realizes the 91-time or all-grid sampled law at dissipation s with mean jump rate o(s^(-4/13)), realizes the full path law within error xi and dissipation s at rate o(min(s^(-4/9), xi^(-4/11))), or violates the auxiliary-angle lift contraction |1 + exp(i k alpha)|/2 < 1."
+ },
+ {
+  "name": "finite-motion",
+  "path": "studies/finite-motion/",
+  "title": "How a two-color record can force a prescribed finite motion",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.",
+  "claim": "For any m-state reversible continuous-time chain with positive stationary masses, a common positive entry rate to private waiting states and distinct positive return rates produce a stationary binary law of minimum state count 2m among finite state-emitting hidden Markov models. At any fixed positive spacing the joint law of 4m−1 consecutive samples forces the entire constructed chain as a measurable Markov factor in every stationary time-homogeneous reversible continuous-time Markov realization with deterministic colors on a standard Borel space and a strongly continuous transition semigroup on stationary L². In the specified pentagon at unit spacing, nine consecutive samples suffice for both conclusions.",
+  "refuted_if": "A qualifying equilibrium model with exactly the stipulated joint law has no measurable color-respecting factor intertwining its transitions with the constructed chain, or a state-emitting hidden Markov model with fewer than 2m states matches that law. A singular selected word matrix would invalidate the explicit nineteen-sample calculation. A singular row Gram matrix of the four-letter words would defeat the span calculation at nine samples. A singular five-word principal Gram matrix in one color would defeat the stronger assertion that every selection of five works. The nonreversible comparison requires exact agreement of all stationary color laws and some red state whose rate of entering blue differs from the prescribed common rate. The discrete comparison would fail if the conjugate step were not stochastic, changed a stationary word probability or admitted the required state map. Its positive self-adjoint root for a step of length 1/64 must have an entry below −1/50000."
+ },
+ {
+  "name": "forced-diffusion",
+  "path": "studies/forced-diffusion/",
+  "title": "Can two colors force a hidden Brownian motion?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A lamp shows only red or blue. For one pattern of probabilities, every machine in equilibrium must have a hidden angle that moves like Brownian motion on a circle during certain stretches of constant color. Outside equilibrium, a machine that only jumps among finitely many states gives exactly the same probabilities at all times.",
+  "claim": "One stationary binary law has reflected rank 46. At any positive spacing, its joint distribution at 91 consecutive times forces Brownian motion on a circle conditional on no color change starting in any of four regions of every stationary continuous-time equilibrium Markov realization with deterministic colors. A finite chain with reciprocal edges and positive finite entropy production realizes the entire law. Every such finite realization of the entire law has at least 56 states and past and future prediction spans each of dimension greater than 46. With one-way edges a finite realization can have future span of dimension 46, at infinite entropy production. If all 14 locations are reported separately, no finite stationary chain reproduces the finer law at all times. With no common bound on size or jump rate, irreducible finite chains with reciprocal edges reproduce the entire law with entropy production rates tending to zero. No such chain attains zero, even for the given block alone. At fixed spacing, any sequence of finite stationary chains with both the 91-time error and the entropy production rate tending to zero requires both the state count and the stationary mean jump rate to diverge.",
+  "refuted_if": "The stated past–future matrix has rank other than 46 at some positive spacing, a matching equilibrium process under Section 1 lacks the stated conditional laws or disagrees between samples, a finite chain with reciprocal edges matching this law at all times has fewer than 56 states or has a one-sided conditional word span of dimension 46, the convex combinations in Appendix C fail to realize the required generator action, the reversible meshes of Section 7 fail the fixed-duration path error bound, a finite stationary chain matches all 14 location reports jointly for every list of times, the finite construction fails feasibility, reciprocity, stationarity after normalization, positive finite entropy production or equality of even one word probability, a sequence of finite chains keeps the number of occupied states or the mean jump rate bounded as the 91-time error and entropy production both vanish at a fixed spacing, or a fixed positive lower bound on the entropy production of all exact finite chains contradicts the sequence of Appendix A."
+ },
+ {
+  "name": "foundations",
+  "path": "studies/foundations/",
+  "title": "What can a two-color lamp tell us about hidden motion?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A lamp can give precisely the same color probabilities whether or not a current circulates inside the box. Even the smallest machines that produce the signal can have any finite nonnegative entropy production rate. Knowing independently that the machine is in equilibrium fixes the variance of a hidden rate.",
+  "claim": "Among stationary finite continuous-time Markov chains with deterministic colors, one binary law needs at least three hidden states, admits every finite nonnegative entropy production rate at that size with uniform stationary mass, and forces a conditional red-to-blue rate variance of one in every reversible realization.",
+  "refuted_if": "A stationary chain with fewer than three states gives the prescribed law, a stated positive generator fails to reproduce a word probability, a uniform three-state realization escapes the parametrization up to color-preserving permutations, the range of the entropy production formula misses a finite nonnegative value, a finite equilibrium candidate matching the listed pair probabilities and the one triple in Section 6 gives a different color law, the one-red-state comparison disagrees on a pair, a third color law with those complete pair data occurs at three states, a finite equilibrium realization with deterministic colors has a different conditional variance, or a color-preserving Markov factor onto the reference exists in the specified fifteen-state example."
+ },
+ {
+  "name": "observation-limits",
+  "path": "studies/observation-limits/",
+  "title": "How many times must we read a two-color signal?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A finite equilibrium machine matches the colors of a diffusing particle at every three times. On one schedule of eleven times, probabilities through order seven and nine eight-time patterns determine the whole sampled law. Nine is the minimum when reversible sampling steps with nonnegative spectrum are allowed.",
+  "claim": "For this binary signal a 110-state chain matches every triple and four readings suffice with free timing in equilibrium, while on eleven fixed sites the grid law requires exactly nine eight-site patterns beyond the lower orders against reversible steps with nonnegative spectrum.",
+  "refuted_if": "A triple violates the finite construction, a continuous-time equilibrium competitor agrees on all quadruples on some 67-site regular grid but differs at other times, a stationary reversible step of nonnegative spectrum agrees on the specified nine patterns and lower orders but differs elsewhere on the grid, some choice of eight suffices in that class, the 4,102-state sampled construction fails to reproduce a grid word, a constructed counterexample fails its stated size or probability bounds, a continuous-time equilibrium model realizes one of the four specific omission laws on the entire grid, or the claimed uniform prediction orders or the numerical bound at gap 11 fail."
+ },
+ {
+  "name": "resource-tradeoffs",
+  "path": "studies/resource-tradeoffs/",
+  "title": "What a stationary record costs to generate",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "How often must a hidden machine jump to reproduce a color signal? For a class of signals, the lowest possible mean jump rate at equilibrium equals the best limiting rate of finite machines that match a fixed set of readings ever more closely as their dissipation vanishes. A brief flash between readings explains why fitting the samples alone gives no such guarantee for a particular machine.",
+  "claim": "For a finite-dimensional symmetric target, the least equilibrium jump activity equals the best limiting activity of finite machines fitting one fixed spanning grid with vanishing error and dissipation.",
+  "refuted_if": "A gap between any two values in Theorem 3 for a target satisfying (1), or an unattained finite minimum on standard Borel spaces, refutes the activity claim. In particular a sequence with vanishing grid error and dissipation and with limiting activity below one for the rate-one flip would suffice. The interpolation and path statements would fail if a qualifying sequence violated the stated orders in Proposition 1a, (B1), (C1), (K1), (L3) or (M2), or if matching the no-switch probability at one duration failed to give path convergence under Theorem C. In the specified rotation experiment, a smaller stationary tail than (14), errors below order m^(-6) at equilibrium for the specified quadratic irrational, or a different testing order under (22) or (A2) would refute the respective bounds. For the discrete experiments, a violation of Theorem 6 or (F1) at the charged step length, or a failure of sampled cancellation, stochasticity or the cost bounds in Appendices G–J, would contradict those results. A gap in (N1) at any positive exponent, including below one, or failure of the tightness criterion in Theorem R would contradict the jump-count statement. For Theorem S a faster tail in one exact equilibrium jump realization than (O2) or (O3), or a qualifying approximation with bounded moments at the stated critical exponent, would suffice. For the two-budget class, a failure of closure, of (37) or of the limiting risks in (39) would refute the respective statement. A sufficient smaller number of freely spaced times than the one proved minimal under the positivity hypothesis of Theorem P would also refute that comparison. The finite witnesses require the exact word, sign and flow identities or numerical enclosures specified in their proofs."
+ },
+ {
   "name": "six-state-equilibrium",
   "path": "studies/six-state-equilibrium/",
   "title": "Known: five statistical dimensions, but six hidden states",
@@ -307,6 +424,22 @@
   "refuted_if": "With the same data, the interval for the surplus of repeats on day 1 at volunteer stations includes zero, or airports show a surplus of the same size."
  },
  {
+  "name": "period-origin",
+  "path": "studies/period-origin/",
+  "title": "Which clock made an observed period?",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A wave in a recorded series does not by itself decide whether the period belongs to the source or the instrument. Under unknown detector efficiencies in [a_i, b_i], a source intensity can be separated uniformly from every shorter period if and only if its peak-to-trough ratio exceeds R^2; for two detectors in [1/2, 1], any sine wave of relative amplitude 9/41 or below is indistinguishable from constant rate. Dropping event matching across k >= 3 detectors flips the error exponent from growing like L to decaying like L^(2-k). Exact rational separation on four days of four-station HiSPARC cosmic-ray counts shows that adding the fourth station reverses the feasibility threshold ordering between 3-day and 4-day periods.",
+  "claim": "(1) With k matched Poisson detectors of unknown time-varying efficiencies in [a_i, b_i], uniform separation of a periodic rate lambda from all H-periodic alternatives holds iff ess sup_j lambda(t+jH) > R^2 ess inf_j lambda(t+jH) on a set of positive measure, where r = prod (b_i-a_i)/(b_i+a_i) and R = (1+r)/(1-r); for two detectors in [1/2, 1], R = 5/4 and the sharp sinusoidal amplitude threshold is 9/41. (2) Without cross-detector event matching, the error exponent for rejecting all short periods decays as L^(2-d) when R_d^2 < M/N <= R_(d-1)^2 (e.g. L^(-1) for k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1), whereas matched detection grows as L. (3) On four days (days 0, 7, 16, 22) of four-station HiSPARC counts (707,705 non-empty detections), exact rational dual-simplex separation determines the minimum composition total-variation threshold for every positive integer period d, showing that at gamma = 0.00419 three-station marginals allow d = 3 (0.004187) and reject d = 4 (0.004200), whereas joint four-station counts reject both and allow d = 4 (0.004312) before d = 3 (0.004323).",
+  "refuted_if": "A uniform test separates a sinusoidal wave of amplitude <= 9/41 from constant rate under two [1/2, 1] detectors, an unmatched test attains positive error exponent growing with L under (1), or any exact rational simplex threshold for the HiSPARC four-day table admits a smaller feasible composition shift."
+ },
+ {
   "name": "cosmic-earthquakes",
   "path": "studies/cosmic-earthquakes/",
   "title": "Refuted: cosmic rays announce earthquakes two weeks ahead",
@@ -344,9 +477,9 @@
    "data"
   ],
   "novelty_label": "not-applicable",
-  "summary": "Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage could no longer be shown. Remembering the same pairs explains the first result.",
+  "summary": "Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage vanished in Beijing air-quality data, refuting the general claim. On the road network, a tightened spectral-support bound shows that projection through the other half still beats every binary per-sensor split on both halves, whereas additive sensor scores do not.",
   "claim": "One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used.",
-  "refuted_if": "With the history of the target pairs hidden, neither tested method beats the best labels per sensor. This happened in Beijing. For the road data only an upper bound was available, and no method exceeded it."
+  "refuted_if": "With the history of the target pairs hidden, neither tested method beats the best labels per sensor. This happened in Beijing, refuting the general claim, while on the road data projection exceeds the tightened per-sensor upper bound on both halves."
  },
  {
   "name": "extra-terms",
@@ -435,6 +568,111 @@
   "summary": "Choose positions on a circle so that no three distinct points form an arithmetic progression. Folding the circle in half turns the choice into a set of same-half and different-half constraints. Among half-lengths 3 through 32 only three allow a gain over copying, and every winning pattern has a triangle or a wheel of forced choices.",
   "claim": "Each feasible folded support S has maximum 2|S| minus the number of forced singles. Strict gain requires a nonbipartite conflict graph. Through half-length 32 the winning graphs are triangles at 16 and 20 and wheels at 24.",
   "refuted_if": "A feasible support violates the cycle test, a consistent support fails to attain the formula, or a winning support in the stated range has another graph."
+ },
+ {
+  "name": "grid-shapes",
+  "path": "studies/grid-shapes/",
+  "title": "How many grid points can avoid a parallelogram?",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "On a square grid, counting distances in parallel rows gives the exact answer. In a cube the same count overestimates the maximum. A cube with four points along each edge holds at most 14 selected points, five below the bound.",
+  "claim": "The largest subsets avoiding nondegenerate parallelograms in cubes of side 2, 3 and 4 have 5, 9 and 14 points.",
+  "refuted_if": "A valid larger set or a failed witness would refute the corresponding extremum."
+ },
+ {
+  "name": "orthogonal-lattice",
+  "path": "studies/orthogonal-lattice/",
+  "title": "How many mixed-level orthogonal array types exist?",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "For strength-two mixed-level orthogonal arrays on 2^n runs, the binary logarithm of the number of realizable column-level types grows as (3/8)n^2, and the count of dual atoms grows faster than any polynomial. Across all run counts N, the doubly logarithmic growth rate has exact upper limit (ln 2)/2, exceeding the constant 1/(2e) in an earlier proof sketch. For 2^n runs, the fraction of degrees of freedom below which every divisible type exists lies between 2/3 and sqrt(2) - 1/2.",
+  "claim": "For strength-two mixed-level orthogonal arrays, (1) log2 T(2^n) = (3/8)n^2 + O(n log n) and log2 D(2^n) >= n^2/32 - O(n log n) for even n; (2) limsup_{N->inf} (ln ln T(N))(ln ln N) / ln N = (ln 2)/2; and (3) the guaranteed realizability threshold B(2^n)/2^n satisfies 2/3 <= liminf_{n->inf} B(2^n)/2^n <= sqrt(2) - 1/2.",
+  "refuted_if": "A divisibility-valid tight family fails to realize the stated counts, a dual-atom witness admits a proper one-column parent under C1-C4, an array exists for one of the ruled-out (q, q/2) parameter sets, or the dyadic batching excess exceeds 1/3."
+ },
+ {
+  "name": "projective-partition",
+  "path": "studies/projective-partition/",
+  "title": "Disproving Suen's projective-line partition conjecture and counting switched orthogonal arrays",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "no-match",
+  "summary": "Suen conjectured that the projective line over GF(s^n) can always be partitioned into s^2 - s scattered linear sets of rank n - 1 and one subline. Explicit partitions work for every binary extension and for ternary extensions of degree 4 (82 points) and 5 (244 points), where one affine orbit suffices. At ternary degree 6 (730 points), an exhaustive census over all 16,956 orbit representatives tests 17,675,404,736 pairs of disjoint blocks and finds zero disjoint triples, disproving the conjecture. Meanwhile, slicing and Andre switching across two-step field towers produce at least 5,594,259 non-isomorphic 59,049-row orthogonal arrays of the degree-5 type.",
+  "claim": "PG(1, 3^4) (82 points) and PG(1, 3^5) (244 points) admit partitions into six scattered GF(3)-linear blocks of rank n-1 and one subline, whereas PG(1, 3^6) (730 points) admits at most two pairwise disjoint rank-5 scattered GF(3)-blocks (0 disjoint triples across all 16,956 PGammaL(2, 729) orbits), refuting Suen's (2012) partition conjecture. Slicing and Andre switching across two-step field towers yield at least 5,594,259 non-isomorphic 59,049-row orthogonal arrays of the 244-point parameter type.",
+  "refuted_if": "Three pairwise disjoint 121-point GF(3)-linear blocks exist in PG(1, 729), any block in the 82-point or 244-point certificate fails rank or disjointness, or two distinct Burnside orbits yield isomorphic switched orthogonal arrays."
+ },
+ {
+  "name": "signal-packing",
+  "path": "studies/signal-packing/",
+  "title": "Independent random bits remove the log factor in two-label communication",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "unclear",
+  "summary": "Two of n people each send a label using only their identity and b independent fair coin flips, and a deterministic receiver names two candidate answers. Even when knowing either person fixes the answer set to at most two values, allowing per-pair error at least 1/s^2 (where s = 2^b) reduces the worst-case label count to order sqrt(n), removing the sqrt(log n) gap across arbitrary group-size partitions. The construction packs variable-size blocks into O(N) points with pairwise intersection at most one via characteristic-two quadratic cosets.",
+  "claim": "For fixed s = 2^b and per-pair error bound 1/s^2 <= epsilon <= 1/2, the worst-case minimum number of labels when two of n people each see at most two answers and a deterministic receiver outputs two candidates is Theta_s(sqrt(n)). Conversely, an O_s(sqrt(n)) protocol implies the set-packing property P_2 (and is equivalent to P_1 when the receiver always retains the common answer).",
+  "refuted_if": "Two constructed blocks share two distinct points, a pair in the tested 146-player scheme fails on more than one of s^2 coin outcomes, or a family of two-answer problems requires super-sqrt(n) labels at fixed s = 2^b and error 1/s^2."
+ },
+ {
+  "name": "spread-overlap",
+  "path": "studies/spread-overlap/",
+  "title": "A counterexample to Dover's Andre-spread threshold and weight-free representation recovery",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread, refuting Lemma 2 of Dover (2024) whose published threshold is 9. Replacing the threshold with Q^(r-1) via the subfield overlap bound repairs both conclusions of Proposition 6. In addition, an unweighted projective point set of a rank-(n-1) linear set over any finite field determines its subspace uniquely whenever a single multivariable determinant is irreducible, and in general determines the exact irreducible factor containing Y_0.",
+  "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves Proposition 6 for all Q > 2 and r >= 3. (2) For every prime power q and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have identical unweighted projective point sets L_U = L_V if and only if their multivariable determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0.",
+  "refuted_if": "T fails to form a regular spread or shares fewer than 10 subspaces with A_I, two distinct regular spreads share more than Q^k + 1 subspaces (k largest proper divisor of r), or two subspaces over GF(q^n) have equal unweighted point sets with distinct factors J_U != J_V."
+ },
+ {
+  "name": "sum-gaps",
+  "path": "studies/sum-gaps/",
+  "title": "How much room does a surplus of sums need?",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Count the different sums and differences that two sets of integers produce. To get five more sums than differences, a single set needs a span of 32. Allowing the two sets to differ cuts the span to 9.",
+  "claim": "The least spans for gaps 1 to 5 on the diagonal are 14, 17, 24, 25 and 32. A subgroup admits a positive two-set gap exactly when it is not normal.",
+  "refuted_if": "A smaller diameter attaining a stated gap, a larger group gap, or a subgroup with the wrong sign criterion."
+ },
+ {
+  "name": "blocking-planes",
+  "path": "studies/blocking-planes/",
+  "title": "Meeting every line without taking a whole line",
+  "field": "algorithms",
+  "status": "known",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "known",
+  "summary": "How few points can touch every line while leaving at least one point of every line untouched? In the affine plane of order four the usual lower bound gives seven. The extra condition raises the minimum to eight.",
+  "claim": "At orders 2, 3, 4, 5 and 7 the projective minima are impossible, 6, 7, 9 and 12. The affine minima are impossible, impossible, 8, 9 and 13.",
+  "refuted_if": "A smaller admissible blocking set, or a listed witness missing or containing a line."
  },
  {
   "name": "smallest-repair",

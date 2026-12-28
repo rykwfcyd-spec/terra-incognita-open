@@ -6,10 +6,10 @@
     "data"
   ],
   "novelty_label": "not-applicable",
-  "summary": "Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage could no longer be shown. Remembering the same pairs explains the first result.",
+  "summary": "Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage vanished in Beijing air-quality data, refuting the general claim. On the road network, a tightened spectral-support bound shows that projection through the other half still beats every binary per-sensor split on both halves, whereas additive sensor scores do not.",
   "claim": "One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used.",
   "novelty": "not applicable",
-  "refuted_if": "With the history of the target pairs hidden, neither tested method beats the best labels per sensor. This happened in Beijing. For the road data only an upper bound was available, and no method exceeded it.",
+  "refuted_if": "With the history of the target pairs hidden, neither tested method beats the best labels per sensor. This happened in Beijing, refuting the general claim, while on the road data projection exceeds the tightened per-sensor upper bound on both halves.",
   "evidence": {
     "First comparison": [
       "check:analyse"
@@ -24,7 +24,7 @@
   ],
   "weaknesses": [
     "The labels per sensor were chosen with the test data, which favours them.",
-    "For the roads the comparison is with an upper bound that may not be reachable, so that part is undecided.",
+    "The coupling weight 0.08 in the tightened road upper bound was chosen after seeing the road test split; while the inequality holds for every positive weight, this is a post-hoc bound refinement on the same split rather than an independent replication.",
     "Only two ways of predicting unseen pairs were tried."
   ],
   "ai": [

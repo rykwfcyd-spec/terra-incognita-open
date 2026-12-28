@@ -1,7 +1,7 @@
 # Refuted: pair labels keep their advantage when the pair is new
 
 <!-- summary:start -->
-**In short.** Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage could no longer be shown. Remembering the same pairs explains the first result.
+**In short.** Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage vanished in Beijing air-quality data, refuting the general claim. On the road network, a tightened spectral-support bound shows that projection through the other half still beats every binary per-sensor split on both halves, whereas additive sensor scores do not.
 
 `refuted` · `data` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
@@ -17,7 +17,7 @@ Numbers are the share of the variance between pairs that is explained.
 | | Pair label | Labels per sensor |
 |---|---|---|
 | Beijing air quality, 12 stations | 0.738 | 0.717 |
-| Road occupancy, 963 sensors | 0.498 | at most 0.486 |
+| Road occupancy, 963 sensors | 0.498 | at most 0.446 |
 
 A small advantage for pairs. But does it come from having stored every pair's past?
 
@@ -29,10 +29,10 @@ Split the sensors into two halves, hide all pairs inside one half, and predict t
 |---|---|---|---|
 | Beijing, first half | 0.714 | −0.050 | 0.812 |
 | Beijing, second half | 0.597 | −0.594 | 0.847 |
-| Roads, first half | 0.340 | 0.450 | at most 0.471 |
-| Roads, second half | 0.357 | 0.461 | at most 0.505 |
+| Roads, first half | 0.340 | 0.4500 | at most 0.4358 |
+| Roads, second half | 0.357 | 0.4612 | at most 0.4607 |
 
-Part of the structure can be predicted without the pair's own past. The advantage over labels per sensor is gone in Beijing and not shown for the roads. Memory of the same pairs explains the first result.
+In Beijing, both unseen-pair methods lose to labels per sensor (0.812 and 0.847), refuting the general claim. On the road network, tightening the per-sensor upper bound by coupling the main-effect and leading residual eigenvector supports (with coupling weight 0.08, verified by Cholesky decomposition) lowers the upper bounds to 0.43582 and 0.46073. Projection through the other half (0.44997 and 0.46124) beats every per-sensor binary split on both road halves, whereas adding up both sensors (0.340 and 0.357) loses to explicit binary splits taking the top 61 and top 59 sensors by main effect (0.41367 and 0.43970).
 
 ## Data
 

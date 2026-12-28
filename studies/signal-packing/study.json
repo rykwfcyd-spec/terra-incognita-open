@@ -1,0 +1,45 @@
+{
+  "title": "Independent random bits remove the log factor in two-label communication",
+  "summary": "Two of n people each send a label using only their identity and b independent fair coin flips, and a deterministic receiver names two candidate answers. Even when knowing either person fixes the answer set to at most two values, allowing per-pair error at least 1/s^2 (where s = 2^b) reduces the worst-case label count to order sqrt(n), removing the sqrt(log n) gap across arbitrary group-size partitions. The construction packs variable-size blocks into O(N) points with pairwise intersection at most one via characteristic-two quadratic cosets.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "unclear",
+  "claim": "For fixed s = 2^b and per-pair error bound 1/s^2 <= epsilon <= 1/2, the worst-case minimum number of labels when two of n people each see at most two answers and a deterministic receiver outputs two candidates is Theta_s(sqrt(n)). Conversely, an O_s(sqrt(n)) protocol implies the set-packing property P_2 (and is equivalent to P_1 when the receiver always retains the common answer).",
+  "refuted_if": "Two constructed blocks share two distinct points, a pair in the tested 146-player scheme fails on more than one of s^2 coin outcomes, or a family of two-answer problems requires super-sqrt(n) labels at fixed s = 2^b and error 1/s^2.",
+  "novelty": "Resolves the sqrt(log n) upper-bound gap for independent randomized labels at fixed s = 2^b by pairing characteristic-two quadratic subspaces with a recursive set-packing converse. Harmonic colouring bounds in Czerwinski (2023) fix maximum degree rather than allowing cliques of size up to sqrt(N).",
+  "closest_prior": [
+    "S. Czerwinski (2023), Harmonious coloring of graphs with bounded degree (arXiv:2301.00302)",
+    "O. Heden and J. Lehmann (2012), Some necessary conditions for vector space partitions, Discrete Math. 312, 351-361 (arXiv:1101.3745)",
+    "E. M. Rains, N. J. A. Sloane and J. Stufken (2002), The lattice of N-run orthogonal arrays (arXiv:math/0205299)"
+  ],
+  "weaknesses": [
+    "The bound fixes s = 2^b; uniformity in s as s grows with n and sharp leading constants are not determined.",
+    "The converse gives P_2 rather than P_1 unless the receiver is restricted to always include the common answer."
+  ],
+  "ai": [
+    "6.3 Astra via Codex (packing lemma, converse, and verification script)",
+    "Gemini via Antigravity (English packaging and verification)"
+  ],
+  "needs": [
+    "Determining the exact dependence on s when s varies with n",
+    "Deciding whether P_2 can be tightened to P_1 without restricting the receiver"
+  ],
+  "evidence": {
+    "Packing variable-size blocks with pairwise overlap at most one": [
+      "PROOF.md",
+      "check:check_shapes",
+      "check:negative_control"
+    ],
+    "Sharp label count for independent coin flips": [
+      "PROOF.md",
+      "check:check_coins"
+    ],
+    "Necessity of the packing property": [
+      "PROOF.md"
+    ]
+  }
+}
