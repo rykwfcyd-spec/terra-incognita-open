@@ -1,10 +1,7 @@
-"""Verify the PG(7,3) counterexample to Dover Lemma 2, GF(16)/GF(64) support uniqueness, and the 10-case even-degree binary certificate."""
+"""Verify the PG(7,3) counterexample to Dover Lemma 2 and recovery from point sets over GF(16) and GF(64)."""
 
 from collections import Counter, defaultdict
 from itertools import product
-import subprocess
-import sys
-from pathlib import Path
 
 
 def dover_counterexample():
@@ -151,20 +148,9 @@ def even_support():
     assert (n6, s6) == (266305, 266215)
 
 
-def binary_even_certificate():
-    # Execute the bundled 10-case finite-field ideal certificate (window.py).
-    script = Path(__file__).with_name("window.py")
-    res = subprocess.run([sys.executable, "-B", "-X", "utf8", str(script)],
-                         capture_output=True, text=True, encoding="utf-8", check=True)
-    lines = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
-    assert len(lines) == 10
-    print(f"window.py binary even-degree certificate: {len(lines)} finite-field cases certified")
-
-
 def main():
     dover_counterexample()
     even_support()
-    binary_even_certificate()
 
 
 if __name__ == "__main__":

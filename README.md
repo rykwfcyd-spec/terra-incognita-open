@@ -28,9 +28,9 @@ Fields run from general laws to particular systems. Within a field, studies come
 5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
 
 <!-- studies:start -->
-52 studies: 45 self-checked, 2 known, 5 refuted.
+53 studies: 46 self-checked, 2 known, 5 refuted.
 
-- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (21)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (22)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (4)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (7)
 - [Algorithms and computation](#algorithms-and-computation) (14)
@@ -90,9 +90,13 @@ Some records look the same forwards and backwards but still cannot come from a m
 In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.<br>
 `self-checked` · `proof` · `partly known`
 
+**[What do all equilibrium machines behind one record share?](studies/all-equilibria/)**<br>
+Many hidden machines in equilibrium can produce the same record. We describe all of them at once through the predictions carried by their hidden states, including machines that move continuously. The description tells when a whole hidden chain must be present. Two colors never force a connected three-state chain with unequal red rates, and they can force one with four states.<br>
+`self-checked` · `proof` · `partly known`
+
 **[Predicting future population counts when individual identities are hidden](studies/collective-law/)**<br>
 When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13, and for general groups the worst-case total variation over every horizon scales as min(1, sqrt(I(k))). Even when two histories match both today's count and tomorrow's conditional mean, a total variation gap of 0.000623124/sqrt(n) remains.<br>
-`self-checked` · `proof` · `computation` · `no match found`
+`self-checked` · `proof` · `computation` · `partly known`
 
 **[How a two-color record can force a prescribed finite motion](studies/finite-motion/)**<br>
 The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.<br>
@@ -204,8 +208,8 @@ On a square grid, counting distances in parallel rows gives the exact answer. In
 For strength-two mixed-level orthogonal arrays on 2^n runs, the binary logarithm of the number of realizable column-level types grows as (3/8)n^2, and the count of dual atoms grows faster than any polynomial. Across all run counts N, the doubly logarithmic growth rate has exact upper limit (ln 2)/2, exceeding the constant 1/(2e) in an earlier proof sketch. For 2^n runs, the fraction of degrees of freedom below which every divisible type exists lies between 2/3 and sqrt(2) - 1/2.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
-**[Disproving Suen's projective-line partition conjecture and counting switched orthogonal arrays](studies/projective-partition/)**<br>
-Suen conjectured that the projective line over GF(s^n) can always be partitioned into s^2 - s scattered linear sets of rank n - 1 and one subline. Explicit partitions work for every binary extension and for ternary extensions of degree 4 (82 points) and 5 (244 points), where one affine orbit suffices. At ternary degree 6 (730 points), an exhaustive census over all 16,956 orbit representatives tests 17,675,404,736 pairs of disjoint blocks and finds zero disjoint triples, disproving the conjecture. Meanwhile, slicing and Andre switching across two-step field towers produce at least 5,594,259 non-isomorphic 59,049-row orthogonal arrays of the degree-5 type.<br>
+**[Disproving Suen's projective-line partition conjecture and counting sliced orthogonal arrays](studies/projective-partition/)**<br>
+Suen conjectured that the projective line over GF(s^n) can always be partitioned into s^2 - s scattered linear sets of rank n - 1 and one subline. Explicit partitions work for ternary extensions of degree 4 (82 points) and 5 (244 points). At ternary degree 6 (730 points), a complete search over 16,956 orbit representatives finds no three pairwise disjoint blocks where six are needed, so the conjecture is false. The partition of degree 5 also gives orthogonal arrays with 59,049 rows, and slicing Andre spreads one degree higher gives arrays with the same parameters. Together they include at least 5,594,259 non-isomorphic arrays.<br>
 `self-checked` · `proof` · `computation` · `no match found`
 
 **[Independent random bits remove the log factor in two-label communication](studies/signal-packing/)**<br>
@@ -213,7 +217,7 @@ Two of n people each send a label using only their identity and b independent fa
 `self-checked` · `proof` · `computation` · `prior work unclear`
 
 **[A counterexample to Dover's Andre-spread threshold and weight-free representation recovery](studies/spread-overlap/)**<br>
-In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread, refuting Lemma 2 of Dover (2024) whose published threshold is 9. Replacing the threshold with Q^(r-1) via the subfield overlap bound repairs both conclusions of Proposition 6. In addition, an unweighted projective point set of a rank-(n-1) linear set over any finite field determines the exact normalized irreducible factor J_U of its multivariable determinant containing Y_0, recovering the subspace uniquely up to simultaneous scaling whenever |L_U| = 1 or the determinant is irreducible (in particular for every prime degree n).<br>
+In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread. This refutes Lemma 2 of Dover (2024), whose threshold is 9. Replacing the threshold by Q^(r-1) repairs both conclusions of Proposition 6. A second result asks when the points of a rank-(n-1) linear set on the projective line over GF(q^n), without their weights, determine the subspace behind it. For q > 2 this holds up to scaling unless the subspace contains a large subspace over an intermediate field, so it always holds when n is prime.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[How much room does a surplus of sums need?](studies/sum-gaps/)**<br>

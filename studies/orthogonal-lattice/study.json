@@ -24,7 +24,8 @@
   ],
   "ai": [
     "6.3 Astra via Codex (theorems, proofs, and verification scripts)",
-    "Gemini via Antigravity (English packaging and verification)"
+    "Gemini via Antigravity (English packaging and verification)",
+    "Claude Opus 5.6 via Claude Code (small cases k = 0 and k = 1)"
   ],
   "needs": [
     "Narrowing the gap between 2/3 and sqrt(2) - 1/2 for B(2^n)/2^n",

@@ -193,6 +193,20 @@
   "refuted_if": "A model with fewer than 2n+8 states gives all probabilities of the record for some n, a test needs a shorter time than order n^4, or a step in one of the proofs fails."
  },
  {
+  "name": "all-equilibria",
+  "path": "studies/all-equilibria/",
+  "title": "What do all equilibrium machines behind one record share?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Many hidden machines in equilibrium can produce the same record. We describe all of them at once through the predictions carried by their hidden states, including machines that move continuously. The description tells when a whole hidden chain must be present. Two colors never force a connected three-state chain with unequal red rates, and they can force one with four states.",
+  "claim": "For a stationary finite-alphabet record continuous in probability, the laws of the hidden prediction vector over all equilibrium Markov realizations on standard Borel spaces are exactly the laws with the prescribed second moments that admit, at arbitrarily short times, exchangeable pairs with the prescribed conditional predictions. If the predictions span dimension r, this is equivalent to a second-moment identity and a linear inequality for every monotone vector field, and an r-state chain is a letter-preserving Markov factor of every equilibrium realization if and only if exactly one law is possible and it has r atoms. No irreducible three-state equilibrium chain with two red states of different rates into one blue state is such a factor for its two-color law.",
+  "refuted_if": "An equilibrium realization has a prediction law violating the moment identity or the inequality for a monotone field, a law satisfying both has no equilibrium realization, a three-state lamp in the stated class is a factor of every equilibrium realization of its color law, an equilibrium realization of the seven-site record lacks the seven-site chain as a factor, or an exact comparison in the script fails."
+ },
+ {
   "name": "collective-law",
   "path": "studies/collective-law/",
   "title": "Predicting future population counts when individual identities are hidden",
@@ -202,9 +216,9 @@
    "proof",
    "computation"
   ],
-  "novelty_label": "no-match",
+  "novelty_label": "partly-known",
   "summary": "When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13, and for general groups the worst-case total variation over every horizon scales as min(1, sqrt(I(k))). Even when two histories match both today's count and tomorrow's conditional mean, a total variation gap of 0.000623124/sqrt(n) remains.",
-  "claim": "For independent heterogeneous two-state individuals with retention probabilities r_i in [0, 1 - delta] and fair redraws under aggregate-count observations: (1) two individuals with retention rates 3/4 and 1/4 at current count 1 yield next-step means 15/13 and 11/13 after previous counts 2 and 0, forcing minimax total variation error 1/13; (2) for general groups g of size n_g, current count k_g, weight w_g = k_g(n_g - k_g)/n_g^2, and retention variance V_g, with I(k) = sum_g n_g w_g^2 V_g^2, every horizon h >= 1 satisfies c min(1, sqrt(I(k))) <= TV(P_+^1, P_-^1) <= sup_{a,b at k} TV(P_a^h, P_b^h) <= C min(1, sqrt(I(k))); (3) for n = 16 L^2 individuals, two histories matching today's count n/2 and tomorrow's conditional normalized mean to O(1/n) retain lim_{n->inf} sqrt(n) TV(P_A, P_B) = phi(1) D = 0.000623124195.",
+  "claim": "For independent heterogeneous two-state individuals with retention probabilities r_i in [0, 1 - delta] and fair redraws under aggregate-count observations: (1) two individuals with retention rates 3/4 and 1/4 at current count 1 yield next-step means 15/13 and 11/13 after previous counts 2 and 0, forcing minimax total variation error 1/13; (2) for count histories that start from a uniform allocation, and general groups g of size n_g, current count k_g, weight w_g = k_g(n_g - k_g)/n_g^2, and retention variance V_g, with I(k) = sum_g n_g w_g^2 V_g^2, every horizon h >= 1 satisfies c min(1, sqrt(I(k))) <= TV(P_+^1, P_-^1) <= sup_{a,b at k} TV(P_a^h, P_b^h) <= C min(1, sqrt(I(k))); (3) for n = 16 L^2 individuals, two histories matching today's count n/2 and tomorrow's conditional normalized mean to O(1/n) retain lim_{n->inf} sqrt(n) TV(P_A, P_B) = phi(1) D = 0.000623124195.",
   "refuted_if": "A count-only predictor achieves error below 1/13 in the two-person example, the worst-case TV across histories violates the sqrt(I(k)) scaling in either direction, or exact finite-n distributions in the equal-mean two-history family fail to approach 0.000623124195/sqrt(n)."
  },
  {
@@ -587,7 +601,7 @@
  {
   "name": "projective-partition",
   "path": "studies/projective-partition/",
-  "title": "Disproving Suen's projective-line partition conjecture and counting switched orthogonal arrays",
+  "title": "Disproving Suen's projective-line partition conjecture and counting sliced orthogonal arrays",
   "field": "algorithms",
   "status": "self-checked",
   "basis": [
@@ -595,9 +609,9 @@
    "computation"
   ],
   "novelty_label": "no-match",
-  "summary": "Suen conjectured that the projective line over GF(s^n) can always be partitioned into s^2 - s scattered linear sets of rank n - 1 and one subline. Explicit partitions work for every binary extension and for ternary extensions of degree 4 (82 points) and 5 (244 points), where one affine orbit suffices. At ternary degree 6 (730 points), an exhaustive census over all 16,956 orbit representatives tests 17,675,404,736 pairs of disjoint blocks and finds zero disjoint triples, disproving the conjecture. Meanwhile, slicing and Andre switching across two-step field towers produce at least 5,594,259 non-isomorphic 59,049-row orthogonal arrays of the degree-5 type.",
-  "claim": "PG(1, 3^4) (82 points) and PG(1, 3^5) (244 points) admit partitions into six scattered GF(3)-linear blocks of rank n-1 and one subline, whereas PG(1, 3^6) (730 points) admits at most two pairwise disjoint rank-5 scattered GF(3)-blocks (0 disjoint triples across all 16,956 PGammaL(2, 729) orbits), refuting Suen's (2012) partition conjecture. Slicing and Andre switching across two-step field towers yield at least 5,594,259 non-isomorphic 59,049-row orthogonal arrays of the 244-point parameter type.",
-  "refuted_if": "Three pairwise disjoint 121-point GF(3)-linear blocks exist in PG(1, 729), any block in the 82-point or 244-point certificate fails rank or disjointness, or two distinct Burnside orbits yield isomorphic switched orthogonal arrays."
+  "summary": "Suen conjectured that the projective line over GF(s^n) can always be partitioned into s^2 - s scattered linear sets of rank n - 1 and one subline. Explicit partitions work for ternary extensions of degree 4 (82 points) and 5 (244 points). At ternary degree 6 (730 points), a complete search over 16,956 orbit representatives finds no three pairwise disjoint blocks where six are needed, so the conjecture is false. The partition of degree 5 also gives orthogonal arrays with 59,049 rows, and slicing Andre spreads one degree higher gives arrays with the same parameters. Together they include at least 5,594,259 non-isomorphic arrays.",
+  "claim": "PG(1, 3^4) (82 points) and PG(1, 3^5) (244 points) admit partitions into six scattered GF(3)-linear blocks of rank n-1 and one subline, whereas PG(1, 3^6) (730 points) admits at most two pairwise disjoint rank-5 scattered GF(3)-blocks (no disjoint triple across all 16,956 PGammaL(2, 729) orbits), refuting Suen's (2012) partition conjecture. Among strength-two orthogonal arrays with 59,049 rows, 4 columns of 243 levels and 726 columns of 81 levels, the slices of Andre spreads of GF(3^6)^2 by the square of the trace-zero hyperplane form 5,594,257 isomorphism classes, and with the two arrays from packings of PG(1, 243) there are at least 5,594,259.",
+  "refuted_if": "Three pairwise disjoint 121-point GF(3)-linear blocks exist in PG(1, 729), any block in the 82-point or 244-point certificate fails rank or disjointness, or two sliced arrays whose switching functions lie in different orbits are isomorphic."
  },
  {
   "name": "signal-packing",
@@ -611,7 +625,7 @@
   ],
   "novelty_label": "unclear",
   "summary": "Two of n people each send a label using only their identity and b independent fair coin flips, and a deterministic receiver names two candidate answers. Even when knowing either person fixes the answer set to at most two values, allowing per-pair error at least 1/s^2 (where s = 2^b) reduces the worst-case label count to order sqrt(n), removing the sqrt(log n) gap across arbitrary group-size partitions. The construction packs variable-size blocks into O(N) points with pairwise intersection at most one via characteristic-two quadratic cosets.",
-  "claim": "For fixed s = 2^b and per-pair error bound 1/s^2 <= epsilon <= 1/2, the worst-case minimum number of labels when two of n people each see at most two answers and a deterministic receiver outputs two candidates is Theta_s(sqrt(n)). Conversely, an O_s(sqrt(n)) protocol implies the set-packing property P_2 (and is equivalent to P_1 when the receiver always retains the common answer).",
+  "claim": "For fixed s = 2^b and per-pair error bound 1/s^2 <= epsilon <= 1/2, the worst-case minimum number of labels when two of n people each see at most two answers and a deterministic receiver outputs two candidates is Theta_s(sqrt(n)). From any protocol with O_s(sqrt(n)) labels and error below 2/s^2, blocks of prescribed sizes can be extracted on O_s(N) points with every pair of points in at most two blocks, and in at most one if the receiver always retains the common answer.",
   "refuted_if": "Two constructed blocks share two distinct points, a pair in the tested 146-player scheme fails on more than one of s^2 coin outcomes, or a family of two-answer problems requires super-sqrt(n) labels at fixed s = 2^b and error 1/s^2."
  },
  {
@@ -625,9 +639,9 @@
    "computation"
   ],
   "novelty_label": "partly-known",
-  "summary": "In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread, refuting Lemma 2 of Dover (2024) whose published threshold is 9. Replacing the threshold with Q^(r-1) via the subfield overlap bound repairs both conclusions of Proposition 6. In addition, an unweighted projective point set of a rank-(n-1) linear set over any finite field determines the exact normalized irreducible factor J_U of its multivariable determinant containing Y_0, recovering the subspace uniquely up to simultaneous scaling whenever |L_U| = 1 or the determinant is irreducible (in particular for every prime degree n).",
-  "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves both conclusions of Proposition 6 (preservation of the axes and the family of norm surfaces) for all Q > 2 and r >= 3. (2) For every prime power q and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have identical unweighted projective point sets L_U = L_V if and only if their multivariable determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0; for |L_U| > 1, D_U is reducible iff U contains an (n/d - 1)-dimensional subspace over a proper intermediate field GF(q^d).",
-  "refuted_if": "T fails to form a regular spread or shares fewer than 10 subspaces with A_I, two distinct regular spreads share more than Q^k + 1 subspaces (k largest proper divisor of r), two subspaces over GF(q^n) have equal unweighted point sets with distinct factors J_U != J_V, or any of the 10 finite-field moment cases in window.py fails to reduce to 1."
+  "summary": "In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread. This refutes Lemma 2 of Dover (2024), whose threshold is 9. Replacing the threshold by Q^(r-1) repairs both conclusions of Proposition 6. A second result asks when the points of a rank-(n-1) linear set on the projective line over GF(q^n), without their weights, determine the subspace behind it. For q > 2 this holds up to scaling unless the subspace contains a large subspace over an intermediate field, so it always holds when n is prime.",
+  "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves both conclusions of Proposition 6 (preservation of the axes and the family of norm surfaces) for all Q > 2 and r >= 3. (2) For q > 2 and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have the same point set L_U = L_V if and only if their determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0. For every q and |L_U| > 1, D_U is reducible iff U contains an (n/d - 1)-dimensional subspace over an intermediate field GF(q^d). For q = 2 and n = 4, 6, complete enumeration shows that a subspace with irreducible D_U is determined by its point set up to scaling.",
+  "refuted_if": "T fails to form a regular spread or shares fewer than 10 subspaces with A_I, two distinct regular spreads share more than Q^k + 1 subspaces (k largest proper divisor of r), or two subspaces over GF(q^n) with q > 2 have equal point sets and distinct factors J_U != J_V."
  },
  {
   "name": "sum-gaps",

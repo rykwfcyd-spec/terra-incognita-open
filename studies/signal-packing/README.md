@@ -34,6 +34,6 @@ Distinct labels from two members of group i determine their block — and hence 
 
 `check.py` enumerates all coin pairs on 146 players partitioned into 9 groups of sizes (2, 3, 4, 5, 7, 9, 17, 34, 65) — 10,585 player pairs in total. At s = 2, 10,227 pairs have zero failures and 358 pairs have exactly one failure; at s = 4, 9,881 pairs have zero failures and 704 pairs have exactly one failure; no pair exceeds one failure.
 
-## Necessity of the packing property
+## Extracting block packings from any protocol
 
-Conversely, any O_s(√n) protocol with error bound ε ∈ [1/s², 2/s²) implies the packing property P₂ (every two distinct points lie in at most two blocks), and is equivalent to P₁ if the receiver is required to include the common answer whenever a pair lies in distinct groups. The proof extracts a high-multiplicity symbol per non-exceptional group, uses the single-failure budget to force its remaining s − 1 symbols to be distinct across members, and recurses on the remaining mass by geometrically shrinking N by a factor of 4.
+The use of packings is not special to this construction. From any protocol with O_s(√n) labels and per-pair error ε ∈ [1/s², 2/s²), a family of blocks with prescribed sizes h_i can be read off, on O_s(N) points, so that any two points lie together in at most two blocks. If the receiver always includes the common answer for pairs from different groups, they lie together in at most one block. The proof takes the most frequent label of each non-exceptional group. The single allowed failure then forces the remaining labels of its users to be distinct, and the procedure recurses on the remaining groups with N reduced by a factor of 4.

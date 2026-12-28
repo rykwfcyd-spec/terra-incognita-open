@@ -43,7 +43,9 @@ For k = d = 3, a = 1/3, c = 2/3, M = 5/4, and N = 1, we have R₂ = 7/6 and R₃
 
 ## Exact rational period thresholds on four-station HiSPARC data
 
-On four days spaced at offsets (0, 7, 16, 22), four HiSPARC cosmic-ray stations recorded 707,705 non-empty coincidence patterns across the 15 non-empty station subsets (163,253, 176,903, 176,611 and 190,938 events per day). Under independent station detection efficiencies in [1/100, 9/10] per shower type, we ask for the smallest total-variation shift γ in shower-type composition across days that allows a candidate minimal period d ≥ 1 to reproduce the observed counts.
+The [HiSPARC public database](https://docs.hisparc.nl/publicdb/data_access.html) gives event times of cosmic-ray stations under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We use stations 501, 510, 512 and 513 on 14, 21 and 30 May and 5 June 2019 (days 0, 7, 16 and 22, full days in GPS time). Events of different stations at most 2 μs apart are chained into one group. The table in `check.py` lists, for each day, the number of groups for each non-empty set of stations.
+
+Over the four days the stations recorded 707,705 groups across the 15 non-empty station subsets (163,253, 176,903, 176,611 and 190,938 per day). Under independent station detection efficiencies in [1/100, 9/10] per shower type, we ask for the smallest total-variation shift γ in shower-type composition across days that allows a candidate minimal period d ≥ 1 to reproduce the observed counts.
 
 Because two observed days share a residue modulo d only when d divides one of the pairwise gaps {6, 7, 9, 15, 16, 22}, solving the exact rational dual simplex over every divisor of these gaps plus the collision-free representative d = 23 determines the sharp threshold γ(d) for **every positive integer period d** (`check.py:hisparc_thresholds`). Comparing full four-station counts against all three-station marginals reveals a threshold-order reversal:
 

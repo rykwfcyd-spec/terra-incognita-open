@@ -1,18 +1,18 @@
 # A counterexample to Dover's Andre-spread threshold and weight-free representation recovery
 
 <!-- summary:start -->
-**In short.** In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread, refuting Lemma 2 of Dover (2024) whose published threshold is 9. Replacing the threshold with Q^(r-1) via the subfield overlap bound repairs both conclusions of Proposition 6. In addition, an unweighted projective point set of a rank-(n-1) linear set over any finite field determines the exact normalized irreducible factor J_U of its multivariable determinant containing Y_0, recovering the subspace uniquely up to simultaneous scaling whenever |L_U| = 1 or the determinant is irreducible (in particular for every prime degree n).
+**In short.** In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread. This refutes Lemma 2 of Dover (2024), whose threshold is 9. Replacing the threshold by Q^(r-1) repairs both conclusions of Proposition 6. A second result asks when the points of a rank-(n-1) linear set on the projective line over GF(q^n), without their weights, determine the subspace behind it. For q > 2 this holds up to scaling unless the subspace contains a large subspace over an intermediate field, so it always holds when n is prime.
 
 `self-checked` · `proof` · `computation` · `partly known` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
-[Full proof](PROOF.md) · [Verification script](check.py) · [Binary even-degree certificate](window.py) · [C++ reduction](moments.cpp)
+[Full proof](PROOF.md) · [Verification script](check.py)
 
 ## Setting
 
 Let L = GF(Q), K = GF(Q^r) with Q > 2 and r ≥ 3, σ(x) = x^Q, and N = N_{K/L}. Each standard regular spread D_i (i mod r) consists of the vertical axis `{0} × K` together with the graphs `y = z σ^i(x)` for z ∈ K. Given I : L× → Z/r, the André spread A_I selects the vertical axis and the graph from D_{I(N(z))} for each z ∈ K×.
 
-In [Dover (2024, JCMCC 120)](https://arxiv.org/pdf/2105.07439#page=12), Lemma 2 (Lemma 4.1 in the arXiv version) states that any regular spread sharing at least Q² subspaces with A_I must be one of the defining spreads D_i in the image of I, and Proposition 6 uses this to show that any isomorphism between non-regular André spreads preserves both (1) the pair of axes and (2) the family of norm surfaces. Separately, when a GF(q)-subspace U ⊂ GF(q^n)² of dimension n − 1 is projected onto PG(1, q^n), we ask when the unweighted point set L_U alone determines U up to simultaneous scaling.
+In [Dover (2024, JCMCC 120)](https://arxiv.org/pdf/2105.07439#page=12), Lemma 2 (Lemma 4.1 in the arXiv version) states that any regular spread sharing at least Q² subspaces with A_I must be one of the defining spreads D_i in the image of I, and Proposition 6 uses this to show that any isomorphism between non-regular André spreads preserves both (1) the pair of axes and (2) the family of norm surfaces. Separately, when a GF(q)-subspace U ⊂ GF(q^n)² of dimension n − 1 is projected onto PG(1, q^n), we ask when the point set L_U alone, without the dimension of U over each point, determines U up to simultaneous scaling.
 
 ## Counterexample to Dover Lemma 2 and repair of Proposition 6
 
@@ -31,12 +31,14 @@ Hence filtering regular spreads at threshold Q^(r−1) recovers `{D_i : i ∈ im
 
 ## Weight-free projective representation uniqueness
 
-Let K = GF(q^n), F = GF(q), n ≥ 2, and normalize an (n − 1)-dimensional F-subspace U ⊂ K² (avoiding a common exterior point ∞) as the graph of `f(x) = sum_{j=0}^{n-2} b_j x^{q^j}` over H = ker Tr_{K/F}. Form the (n − 1) × (n − 1) matrix `B_{ij} = (b_{j−i} − b_{n−1−i})^{q^i}` (indices mod n, `b_{n−1} = 0`) and the multivariable determinant
+Let F = GF(q), K = GF(q^n), and let U ⊂ K² be an (n − 1)-dimensional F-subspace. Move a point outside L_U to ∞ and scale, so that U is the graph of `f(x) = sum_{j=0}^{n-2} b_j x^{q^j}` over H = ker Tr_{K/F}. With `B_{ij} = (b_{j−i} − b_{n−1−i})^{q^i}` (indices modulo n, `b_{n−1} = 0`), form
 
-    D_U(Y) = det(diag(Y_0, ..., Y_{n−2}) − B).
+    D_U(Y) = det(diag(Y_0, ..., Y_{n−2}) − B),
 
-Let J_U be the unique irreducible factor of D_U containing Y_0, normalized so its leading multilinear monomial has coefficient 1.
+and let J_U be its irreducible factor containing Y_0, with leading coefficient 1.
 
-**Determinant Factor Theorem.** For every prime power q (including q = 2) and every n ≥ 2, two subspaces U and V have the same unweighted projective point set L_U = L_V if and only if J_U = J_V. Whenever |L_U| > 1, D_U is reducible if and only if U contains an (n/d − 1)-dimensional subspace over a proper intermediate field GF(q^d) (1 < d < n, d | n). When |L_U| = 1 (for instance U = H × {0}), D_U splits into n − 1 linear factors, yet J_U = Y_0 − b_0 still uniquely recovers U up to simultaneous scaling. In particular, for every prime degree n (and every subspace with irreducible D_U), the unweighted point set L_U uniquely determines U up to simultaneous scaling.
+- **For q > 2, the point set and the factor determine each other:** L_U = L_V if and only if J_U = J_V. The proof compares logarithmic derivatives and uses that exponents up to 2 do not carry in base q.
+- **For every q, reducibility is a subfield condition:** if L_U has more than one point, D_U is reducible if and only if U contains an (n/d − 1)-dimensional subspace over some GF(q^d) with 1 < d < n and d | n.
+- **Consequence for q > 2:** if U contains no such subspace, the point set alone determines U up to simultaneous scaling. This covers every U when n is prime.
 
-For all q > 2 (including q = 4, 8, ...), the proof is purely algebraic via logarithmic derivatives and base-q non-carrying. For q = 2 and even degree n ≥ 4, eliminating mismatched weight-1 points uses a finite computer-assisted proof: [moments.cpp](moments.cpp) reduces all binary even-degree cases to 10 finite-field representatives of degree at most 12, and [window.py](window.py) certifies `1` in the weighted-degree-≤-10 ideal of power sums up to degree 31. In `check.py`, `even_support` exhaustively tests all 17 normalized representations over GF(16) (17 distinct supports) and all 266,305 normalized representations over GF(64) (266,215 distinct supports, 0 collisions involving an irreducible determinant), and `binary_even_certificate` executes all 10 finite-field ideal certificates of `window.py` directly.
+For q = 2 the argument for the first statement does not apply. `check.py:even_support` lists all normalized subspaces for n = 4 and n = 6. The 17 subspaces over GF(16) have 17 different point sets, and the 266,305 subspaces over GF(64) have 266,215. Every coincidence involves only subspaces with reducible D_U, so in these two degrees an irreducible D_U is again enough to recover U.

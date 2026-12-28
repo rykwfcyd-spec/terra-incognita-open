@@ -5280,7 +5280,7 @@ by the computations above, where $V$ is the target space. The killed semigroups 
 
 Finally the fraction of any half-shifted auxiliary grid within radius $u$ of zero is at most $C u$, since there are no points closer than $\pi/M$. The condition $b(t)<v$ requires every $|t_j|\le C v^{1/(2m)}$ using representatives in $[-\pi,\pi]$. Thus uniformly on these grids $\Pr(b(t)<v)\le C v^\alpha$. Equation (O11) and the argument of (O10) give the required uniform count tail. This proves Theorem S. $\square$
 
-The marked version uses $O(M^{l+2})$ states. Its activity is at most $O(M^{2(1-\alpha)})$ for $\alpha<1$, $O(\log M)$ for $\alpha=1$ and $O(1)$ for $\alpha>1$, by integrating the uniform rate tail up to the cutoff $O(M^2)$ in (O11). We do not claim optimal dependence of these finite costs on the path error.
+The marked version uses $O(M^{l+2})$ states. Its activity is at most $O(M^{2(1-\alpha)})$ for $\alpha<1$, $O(\log M)$ for $\alpha=1$ and $O(1)$ for $\alpha>1$, by integrating the uniform rate tail up to the cutoff $O(M^2)$ in (O11).
 
 ### O.7. Checking dimensions and the marker with rational coefficients
 

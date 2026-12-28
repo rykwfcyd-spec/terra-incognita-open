@@ -102,7 +102,7 @@ def verify_reference_family():
             Q[half + idx_h, idx_h] += 1.0
             Q[half + idx_h, half + idx_h] -= 1.0
 
-        # 2. Within-center harmonic decay: mode k decays at rate a_i * lambda_k (same-color!).
+        # 2. Within-center harmonic decay: mode k decays at rate a_i * lambda_k, without changing the color.
         for i in range(4):
             for k in range(1, m + 1):
                 Q[c_idx(i, 2 * k - 1), c_idx(i, 2 * k - 1)] -= a[i] * lambdas[k]
@@ -133,23 +133,23 @@ def verify_reference_family():
             Q[l_idx(j), l_idx(j)] -= a[v]
             # Cosine modes k=1..m:
             # From center 0 cos(kx) to leaf j: integral cos(kx) * (b_j(x)/B_tot) / (1/2) = ck[j,k] / B_tot.
-            #Wait: action on function f: (Q f)(0, x) includes a_0 * (b_j(x)/B_tot) * (f_leaf(j) - f(0, x)).
-            # Projecting f_leaf(j) onto cos(kx) gives coefficient ck[j, k] / B_tot on center 0's cos(kx) row!
+            # (Q f)(0, x) includes a_0 * (b_j(x)/B_tot) * (f_leaf(j) - f(0, x)), so the constant f_leaf(j)
+            # contributes the coefficient ck[j, k] / B_tot to the cos(kx) row of center 0.
             for k in range(1, m + 1):
                 Q[c_idx(0, 2 * k - 1), l_idx(j)] += a[0] * ck[j, k] / B_tot
                 # Return from leaf j: (Q f)(leaf j) = a_v * (E_{b_j}[f(0, .)] - f_leaf(j)).
                 # E_{b_j}[cos(kx)] = (1/2) * ck[j, k] / c0[j].
                 Q[l_idx(j), c_idx(0, 2 * k - 1)] += a[v] * 0.5 * ck[j, k] / c0[j]
-                # Outward rate from center 0 to all leaves sums to a_0 * 1 (constant in x!):
+                # Outward rate from center 0 to all leaves sums to a_0, constant in x.
                 Q[c_idx(0, 2 * k - 1), c_idx(0, 2 * k - 1)] -= a[0] * c0[j] / B_tot
                 Q[c_idx(0, 2 * k), c_idx(0, 2 * k)] -= a[0] * c0[j] / B_tot
 
-        # Verify self-adjointness in stationary L^2(w): diag(w) @ Q is symmetric!
+        # Verify self-adjointness in stationary L^2(w): diag(w) @ Q is symmetric.
         WQ = np.diag(w) @ Q
         sym_err = np.max(np.abs(WQ - WQ.T)) / np.max(np.abs(WQ))
         assert sym_err < 1e-12
 
-        # Build same-color block L = E_0 Q E_0 + E_1 Q E_1 and recover every lambda_k!
+        # Build same-color block L = E_0 Q E_0 + E_1 Q E_1 and recover every lambda_k.
         E0 = np.diag((colors == 0).astype(float))
         E1 = np.diag((colors == 1).astype(float))
         L_blk = E0 @ Q @ E0 + E1 @ Q @ E1
@@ -237,7 +237,7 @@ def verify_toeplitz_criterion():
 
     # Vandermonde support check for singular m=4, lam=(0,1,3,5,8):
     # Kernel vector of T has roots on S^1 giving rho = (1/2) delta_1 + (1/4) delta_i + (1/4) delta_{-i}.
-    # Verify moments h_j = (1/2)*1 + (1/4)*i^j + (1/4)*(-i)^j for j=0,1,2,3!
+    # Verify moments h_j = (1/2)*1 + (1/4)*i^j + (1/4)*(-i)^j for j=0,1,2,3.
     T4, _ = build_toeplitz([0, 1, 3, 5, 8])
     h_recon = [0.5 + 0.25 * (1j ** j + (-1j) ** j).real for j in range(4)]
     assert np.max(np.abs(np.array(h_recon) - T4[0])) < 1e-12

@@ -1,4 +1,4 @@
-"""Verify the 82-point construction & affine obstruction, both 244-point packing types, PG(1,729) two-block witness & orbit census, and Burnside slice counts."""
+"""Verify the 82-point construction & affine obstruction, both 244-point packing types, PG(1,729) two-block witness & orbit census, and the counts of sliced arrays."""
 
 import csv
 import lzma
@@ -165,9 +165,7 @@ def two_packings_243():
         assert all({mul(z, mul(z, z)) for z in blk} in cfg for blk in cfg)
     s1, s2 = stab_order(first), stab_order(second)
     assert (s1, s2) == (24, 4)
-    aut1, aut2 = 59049 * 242 * 5 * s1, 59049 * 242 * 5 * s2
-    assert (aut1, aut2) == (1714782960, 285797160)
-    print(f"PG(1,243) maximal types: stabilizers=({s1}, {s2}), OA aut orders=({aut1}, {aut2})")
+    print(f"PG(1,243) six-block packings A and B: stabilizers=({s1}, {s2})")
 
 
 def _gf729():
@@ -323,21 +321,78 @@ def orbit_count(p, f, degree, lo, hi):
     return total // terms
 
 
+def slice_geometry():
+    # Slice Andre spreads of GF(3^6)^2 by H^2, H = ker(trace to GF(3)), for switching functions of both norms.
+    q, add, mul, inv = _gf729()
+
+    def power(x, k):
+        y = 1
+        while k:
+            if k & 1:
+                y = mul(y, x)
+            x = mul(x, x)
+            k >>= 1
+        return y
+
+    def trace(x):
+        s = 0
+        for i in range(6):
+            s = add(s, power(x, 3**i))
+        return s
+
+    H = [x for x in range(q) if trace(x) == 0]
+    assert len(H) == 243
+    for d in (2, 3):
+        r, Q = 6 // d, 3**d
+        norm_exp = (q - 1) // (Q - 1)
+        norms = sorted({power(x, norm_exp) for x in range(1, q)})
+        assert len(norms) == Q - 1
+        inv_norm = {x: power(inv[x], norm_exp) for x in H if x}
+        norm = {y: power(y, norm_exp) for y in H if y}
+        frob = [{x: inv[power(x, Q**i)] for x in H if x} for i in range(r)]
+        for step in (0, 1, 2):
+            index = {s: (step * k * k + k // 3 * step) % r for k, s in enumerate(norms)}
+            sizes = Counter()
+            for x in H:
+                if x:
+                    for y in H:
+                        if y:
+                            i = index[mul(norm[y], inv_norm[x])]
+                            sizes[mul(y, frob[i][x])] += 1
+            # 726 graphs meet H^2 in 80 nonzero vectors, z = 1 and z = 2 in 242.
+            assert len(sizes) == 728 and sizes[1] == sizes[2] == 242
+            assert Counter(sizes.values()) == {80: 726, 242: 2}
+            assert sum(sizes.values()) + 2 * 242 == 59048
+        print(f"d={d}: sliced columns 4 x 243 levels and 726 x 81 levels, 59048 nonzero vectors covered once")
+
+
 def cross_counts():
-    for p, expected_union in ((2, 17), (3, 5594257)):
-        degree = 6
-        ds = [d for d in range(2, degree) if degree % d == 0]
-        result = 0
-        for size in range(1, len(ds) + 1):
-            for subset in combinations(ds, size):
-                k = orbit_count(p, 1, degree, gcd(*subset), lcm(*subset))
-                print(f"p={p} D={degree} degrees={subset} classes={k}")
-                result += k if size % 2 else -k
-        assert result == expected_union
-        if p == 3:
-            print(f"p=3 D=6 union={result}, plus 2 unswitched = {result + 2}")
-        else:
-            print(f"p=2 D=6 union={result}")
+    # Norm to GF(9): enumerate the orbits of all 3^8 functions directly, and compare with Burnside's lemma.
+    seen = set()
+    orbits = 0
+    for f in product(range(3), repeat=8):
+        if f in seen:
+            continue
+        orbits += 1
+        for shift, sign, i, c in product((0, 4), (1, -1), range(2), range(3)):
+            g = [0] * 8
+            for j in range(8):
+                g[(sign * 3**i * j + shift) % 8] = (c + sign * f[j]) % 3
+            seen.add(tuple(g))
+    assert orbits == 306 and len(seen) == 3**8
+
+    result = 0
+    for size in (1, 2):
+        for subset in combinations((2, 3), size):
+            k = orbit_count(3, 1, 6, gcd(*subset), lcm(*subset))
+            print(f"degrees={subset} classes={k}")
+            result += k if size % 2 else -k
+            if subset == (2,):
+                assert k == orbits
+            if subset == (3,):
+                assert k == (2**25 + 2 * 2**9 + 2**13 + 2 * 2**5) // 6 == 5593952
+    assert result == 5594257
+    print(f"sliced arrays: {result} classes; with A and B at least {result + 2}")
 
 
 def main():
@@ -346,6 +401,7 @@ def main():
     two_packings_243()
     ternary_six_pair()
     verify_ternary_six()
+    slice_geometry()
     cross_counts()
 
 

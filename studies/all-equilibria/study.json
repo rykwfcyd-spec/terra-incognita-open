@@ -1,0 +1,66 @@
+{
+  "title": "What do all equilibrium machines behind one record share?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Many hidden machines in equilibrium can produce the same record. We describe all of them at once through the predictions carried by their hidden states, including machines that move continuously. The description tells when a whole hidden chain must be present. Two colors never force a connected three-state chain with unequal red rates, and they can force one with four states.",
+  "claim": "For a stationary finite-alphabet record continuous in probability, the laws of the hidden prediction vector over all equilibrium Markov realizations on standard Borel spaces are exactly the laws with the prescribed second moments that admit, at arbitrarily short times, exchangeable pairs with the prescribed conditional predictions. If the predictions span dimension r, this is equivalent to a second-moment identity and a linear inequality for every monotone vector field, and an r-state chain is a letter-preserving Markov factor of every equilibrium realization if and only if exactly one law is possible and it has r atoms. No irreducible three-state equilibrium chain with two red states of different rates into one blue state is such a factor for its two-color law.",
+  "novelty": "Heller characterized finite hidden realizations by polyhedral cones, and Cavalletti and Westdickenberg represented functionals nonnegative on monotone maps of Euclidean space. Petkov, Chen, Kuang and Aznagulov treat existence, size or cost of equilibrium realizations. The results here characterize the prediction laws of all equilibrium realizations of one record on arbitrary state spaces, give the matching certificates, and give a necessary and sufficient condition for a chain with as many states as independent predictions to be a factor of all of them.",
+  "refuted_if": "An equilibrium realization has a prediction law violating the moment identity or the inequality for a monotone field, a law satisfying both has no equilibrium realization, a three-state lamp in the stated class is a factor of every equilibrium realization of its color law, an equilibrium realization of the seven-site record lacks the seven-site chain as a factor, or an exact comparison in the script fails.",
+  "evidence": {
+    "One description of every machine": [
+      "PROOF.md"
+    ],
+    "Proving that a fact is shared": [
+      "PROOF.md"
+    ],
+    "When a whole chain is forced": [
+      "PROOF.md",
+      "check:path_room"
+    ],
+    "Three states are never forced": [
+      "PROOF.md",
+      "check:three_states",
+      "check:diffusing_lamp"
+    ],
+    "Why the monotone inequality is needed": [
+      "PROOF.md",
+      "check:turned_room"
+    ],
+    "Prior work": [
+      "PROOF.md"
+    ],
+    "What the script checks": [
+      "PROOF.md",
+      "check"
+    ]
+  },
+  "closest_prior": [
+    "https://doi.org/10.1214/aoms/1177700000",
+    "https://arxiv.org/abs/1305.2692",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=3",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md",
+    "https://github.com/fykuang02/PC-90064/blob/e83ee16f0572f6a0c8faa8e602e8c9d3884b89c5/README.md",
+    "https://arxiv.org/abs/2609.14623",
+    "https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-arveson/1980s/1986_Markov_operators_and_OS-positive_processes.pdf#page=60",
+    "https://doi.org/10.1512/iumj.1993.42.42045"
+  ],
+  "weaknesses": [
+    "Reversal must leave each hidden state in place.",
+    "The monotone-field form, the certificates and the factor criterion require finitely many independent predictions.",
+    "The semidefinite programs converge without a stated rate, and no finite decision procedure for uniqueness is given.",
+    "Heller (1965) is compared through Vidyasagar's survey. The books by Bouleau and Hirsch, Dal Maso, and Fukushima, Oshima and Takeda are cited for standard background."
+  ],
+  "ai": [
+    "Claude Opus 5.6 via Claude Code (theorems, proofs, exact arithmetic, literature comparison and bilingual text)"
+  ],
+  "needs": [
+    "A finite decision procedure for uniqueness of the prediction law.",
+    "An extension to reversal that exchanges hidden states."
+  ],
+  "title_ja": "一つの記録を出す全ての平衡装置は、何を共有するか",
+  "summary_ja": "同じ記録を出す平衡装置は数多くあります。隠れた状態が持つ予測に注目すると、連続に動くものまで含めて全ての装置を一度に記述できます。この記述から、隠れた連鎖全体が必ず含まれる条件が分かります。赤の率が異なり、全体がつながった三状態の連鎖は二色では決して強制されず、四状態なら強制できる例があります。"
+}

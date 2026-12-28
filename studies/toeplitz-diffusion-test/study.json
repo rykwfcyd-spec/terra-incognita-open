@@ -12,7 +12,7 @@
   "refuted_if": "An equilibrium realization violates T >= 0, a singular T with e_m not in im(T) forces positive diffusion, a positive-definite T forbids either pure jumps or non-Markov phase mixtures, or a pure-jump equilibrium realization achieves center phase rate below c*.",
   "novelty": "Caratheodory-Toeplitz Vandermonde decomposition (Yang and Xie 2016) and Levy-process generators (Hunt's theorem) are classical. Here we derive the Toeplitz criterion directly from 36m + 19 observed two-color readings without assuming independent increments, characterize forced diffusion by e_m in im(T) (exhibiting the singular non-diffusive counterexample lambda = (0, 1, 0)), and determine the exact minimum pure-jump rate via a second Toeplitz matrix.",
   "closest_prior": [
-    "Z. Yang and L. Xie (2016), Vandermonde decomposition of multilevel Toeplitz matrices (arXiv:1605.02431)",
+    "Z. Yang and L. Xie (2016), Frequency-selective Vandermonde decomposition of Toeplitz matrices with applications (arXiv:1605.02431)",
     "D. Applebaum (2009), Levy Processes and Stochastic Calculus (Hunt's theorem)",
     "Forced-diffusion and resource-tradeoffs studies in this repository"
   ],
@@ -22,7 +22,8 @@
   ],
   "ai": [
     "6.3 Astra via Codex (r = 18m + 10 family, non-circular word extraction, and Toeplitz proofs)",
-    "Gemini via Antigravity (English packaging and full generator/Toeplitz numerical verification)"
+    "Gemini via Antigravity (English packaging and full generator/Toeplitz numerical verification)",
+    "Claude Opus 5.6 via Claude Code (check of the proofs and references)"
   ],
   "needs": [
     "Characterizing minimum pure-jump rates when the hidden phase space is a higher-dimensional torus or non-abelian compact group"
