@@ -1,4 +1,10 @@
-"""Recompute every number of the README from the counts in data.npz (made by extract.py and build.py)."""
+"""Recompute every number of the README from the counts in data.npz (made by extract.py and build.py).
+
+python check.py            run the checks
+python check.py --table    write periods.csv
+"""
+import csv
+import sys
 from pathlib import Path
 import numpy as np
 from build import ERA, S
@@ -144,7 +150,35 @@ def shift():
     print(f'mean error of a value that passed through 0.1 °C: {e.mean():+.2f} °F; if the reader drops the decimal {drop:+.2f}, if the reader always rounds up {up:+.2f}')
 
 
+def rows():
+    """One row per station and instrument: the days counted, the size of the pattern, its standard error and, for MMTS, the position."""
+    m = D['warm'] @ S.T / D['warm'].sum(1)[:, None] / NORM
+    place = {s: 80 * int(v.argmax()) for s, v in zip(D['st_id'], m) if v.max() > .5}
+    for h, k, s, a, b in zip(D['seg'], D['kind'], D['seg_id'], D['seg_from'], D['seg_to']):
+        r = np.array([strength(x) for x in h])
+        w = 1 / r[:, 1] ** 2
+        yield str(s), ('MXMN', 'MMTS', 'NIMBUS')[k], int(a), int(b), (r[:, 0] * w).sum() / w.sum(), w.sum() ** -.5, place.get(s, '') if k == 1 else ''
+
+
+def table():
+    """periods.csv agrees with the counts."""
+    with open(Path(__file__).with_name('periods.csv'), encoding='utf-8') as f:
+        have = list(csv.reader(f))[1:]
+    want = list(rows())
+    assert len(have) == len(want)
+    for h, w in zip(have, want):
+        assert h[:4] == [str(x) for x in w[:4]] and h[6] == str(w[6]) and abs(float(h[4]) - w[4]) < .0011 and abs(float(h[5]) - w[5]) < .0011
+    print(f'periods.csv: {len(have)} periods at {len({h[0] for h in have})} stations; MMTS periods with a position', sum(h[6] != '' for h in have),
+          'at', len({h[0] for h in have if h[6] != ''}), 'stations')
+
+
 if __name__ == '__main__':
-    for f in (pattern, instruments, swaps, period, below_zero, shift):
+    if sys.argv[1:] == ['--table']:
+        with open(Path(__file__).with_name('periods.csv'), 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(['station', 'instrument', 'from', 'to', 'size', 'standard_error', 'position'])
+            w.writerows([*r[:4], f'{r[4]:.3f}', f'{r[5]:.3f}', r[6]] for r in rows())
+        sys.exit()
+    for f in (pattern, instruments, swaps, period, below_zero, shift, table):
         f()
     print('all checks passed')

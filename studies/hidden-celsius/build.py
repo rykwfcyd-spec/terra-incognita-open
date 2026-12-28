@@ -119,15 +119,18 @@ def main(temps, phr, stations):
     data = {names[x['sid'][a]]: x[a:b] for a, b in zip(cut[:-1], cut[1:])}
     h, late = history(phr)
     seg, kind, seg_late, swap, swap_kind, swap_late, warm, cold, st_late = ([] for _ in range(9))
+    seg_id, seg_from, seg_to, st_id = ([] for _ in range(4))
     profile = np.zeros((2, 2, 20, 9), 'i8')
     for s, l in h.items():
         if s not in data:
             continue
         p, z = data[s], late[s]
         for a, b, e in l:
-            q = between(p, months(max(a, 19600101), 6), months(min(b, 20261201), -3))
+            lo, hi = months(max(a, 19600101), 6), months(min(b, 20261201), -3)
+            q = between(p, lo, hi)
             if e in KIND and min(map(len, q)) >= 1000:
                 seg.append([hist(v) for v in q]), kind.append(KIND.index(e)), seg_late.append(z)
+                seg_id.append(s), seg_from.append(lo), seg_to.append(hi)
         for (a, b, e), (a2, b2, e2) in zip(l[:-1], l[1:]):
             if (e, e2) not in (('MXMN', 'MMTS'), ('MMTS', 'NIMBUS')) or a2 > months(b, 1):
                 continue
@@ -143,14 +146,15 @@ def main(temps, phr, stations):
         if (f >= 0).sum() >= 4000:
             warm.append(np.bincount((f[f >= 0] - 32) % 9, minlength=9))
             cold.append(np.bincount(-f[(f < 0) & (f >= -36)], minlength=37)[1:])
-            st_late.append(z)
+            st_late.append(z), st_id.append(s)
     era = np.array([[hist(q['f'][(q['min'] == 0) & (q['date'] >= a * 10000) & (q['date'] < b * 10000)].astype(int)) for a, b in ERA]
                     for q in data.values()]).sum(0)
     pos = {l[:11]: (float(l[12:20]), float(l[21:30])) for l in open(stations, encoding='utf-8') if l[:3] == 'USC'}
     moved, still = shifts(data, pos)
     np.savez_compressed('data.npz', seg=np.array(seg, 'u2'), kind=np.array(kind, 'u1'), seg_late=np.array(seg_late), swap=np.array(swap, 'u2'),
                         swap_kind=np.array(swap_kind, 'u1'), swap_late=np.array(swap_late), profile=profile, warm=np.array(warm, 'u2'),
-                        cold=np.array(cold, 'u2'), st_late=np.array(st_late), era=era, moved=moved, still=still)
+                        cold=np.array(cold, 'u2'), st_late=np.array(st_late), era=era, moved=moved, still=still,
+                        seg_id=np.array(seg_id), seg_from=np.array(seg_from, 'i4'), seg_to=np.array(seg_to, 'i4'), st_id=np.array(st_id))
 
 
 if __name__ == '__main__':

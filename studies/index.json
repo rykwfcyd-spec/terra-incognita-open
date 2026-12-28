@@ -279,6 +279,20 @@
   "refuted_if": "On stations not used to form the claim, the mean size of the pattern lies outside 0.40 to 0.56 for MMTS or outside ±0.05 for glass thermometers or NIMBUS, or the pattern survives the swap from MMTS to NIMBUS."
  },
  {
+  "name": "shifted-table",
+  "path": "studies/shifted-table/",
+  "title": "For decades, New Year's Eve in Romania carried July temperatures",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "data"
+  ],
+  "novelty_label": "no-match",
+  "summary": "In two widely used climate collections, eleven Romanian series of daily low temperatures have month-end values stored under the wrong month, over spans of 32 to 98 years. The low of 31 December is really that of 31 July. The empty cells of a table, such as 30 February, had been read as if they were days. The rule is exact, so 11,444 values can be put back, and a small program does it.",
+  "claim": "In ECA&D and GHCN-Daily, the daily minimum temperatures of eleven Romanian series (ten independent) up to 1960 or 1993 have the values of days 29 to 31 shifted to later months, exactly as when a table of days and months is read with its empty cells against a list of valid dates.",
+  "refuted_if": "In the affected years, the same source has a measured value on a date that the rule leaves empty, or the shifted lows fit the highs of the month in the file better than those of the month named by the rule."
+ },
+ {
   "name": "month-first",
   "path": "studies/month-first/",
   "title": "On the first of the month, weather records repeat the day before",
