@@ -107,13 +107,17 @@ def period():
 def below_zero():
     """Sort stations by their values at or above 0 °F, then fit the shape each way of rounding predicts below 0 °F."""
     show = {'cut': lambda n: n // 10, 'nearest': lambda n: (n + 5) // 10, 'up': lambda n: -(-n // 10)}
-    read = {'half up': lambda a: (a + 5) // 10, 'half down': lambda a: (a + 4) // 10, 'drop': lambda a: a // 10, 'always up': lambda a: -(-a // 10)}
+    magnitude = {'half away from zero': lambda a: (a + 5) // 10, 'half down': lambda a: (a + 4) // 10, 'drop': lambda a: a // 10, 'always up': lambda a: -(-a // 10)}
+
+    read = {name: (lambda t, r=r: r(abs(t)) * (1 if t >= 0 else -1))
+            for name, r in magnitude.items()}
+    read['NWS'] = lambda t: (t + 5) // 10
 
     def shape(d, r, neg):
         n = np.zeros(9)
         for k in (range(-678, -428) if neg else range(72, 322)):
             t = d(18 * k + 3200)
-            n[(r(abs(t)) * (1 if t >= 0 else -1) - 32) % 9] += 1
+            n[(r(t) - 32) % 9] += 1
         return n / n.mean() - 1
     m = D['warm'] @ S.T / D['warm'].sum(1)[:, None] / NORM
     u = -np.arange(1, 37)
@@ -136,8 +140,11 @@ def below_zero():
                 phi = max(1, ((n - e) ** 2 / e).sum() / (36 - A.shape[1]))
                 err = (phi * np.linalg.inv((A * e[:, None]).T @ A)[3, 3]) ** .5
                 print(f'{part}, position {80 * k}, {g.sum()} stations, {int(n.sum())} values below 0 °F: {" / ".join(names)}: {b[3]:+.2f} ± {err:.2f}')
-                if k == 1:
-                    assert (b[3] > 0) == ('display cut' in names[0])
+    assert read['NWS'](-35) == -3
+    print('NWS tie: -3.5 rounds to -3')
+    for neg in (False, True):
+        assert np.array_equal(shape(show['nearest'], read['NWS'], neg),
+                              shape(show['cut'], read['drop'], neg))
 
 
 def shift():
@@ -150,6 +157,17 @@ def shift():
     print(f'mean error of a value that passed through 0.1 °C: {e.mean():+.2f} °F; if the reader drops the decimal {drop:+.2f}, if the reader always rounds up {up:+.2f}')
 
 
+def boundary(code, lower):
+    """Express a numeric cutoff in archived counts as an inclusive calendar date."""
+    import calendar
+    year, md = divmod(int(code), 10000)
+    month, day = divmod(md, 100)
+    last = calendar.monthrange(year, month)[1]
+    if day <= last:
+        return int(code)
+    return year * 10000 + month * 100 + (101 if lower else last)
+
+
 def rows():
     """One row per station and instrument: the days counted, the size of the pattern, its standard error and, for MMTS, the position."""
     m = D['warm'] @ S.T / D['warm'].sum(1)[:, None] / NORM
@@ -157,7 +175,7 @@ def rows():
     for h, k, s, a, b in zip(D['seg'], D['kind'], D['seg_id'], D['seg_from'], D['seg_to']):
         r = np.array([strength(x) for x in h])
         w = 1 / r[:, 1] ** 2
-        yield str(s), ('MXMN', 'MMTS', 'NIMBUS')[k], int(a), int(b), (r[:, 0] * w).sum() / w.sum(), w.sum() ** -.5, place.get(s, '') if k == 1 else ''
+        yield str(s), ('MXMN', 'MMTS', 'NIMBUS')[k], boundary(a, True), boundary(b, False), (r[:, 0] * w).sum() / w.sum(), w.sum() ** -.5, place.get(s, '') if k == 1 else ''
 
 
 def table():

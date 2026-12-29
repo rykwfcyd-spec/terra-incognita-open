@@ -73,7 +73,7 @@ def lichess():
     own, actual, shuffled, together = (d[k] / 10 for k in ('own', 'actual', 'shuffled', 'together'))
     r = rho(own), np.mean([rho(x) for x in shuffled]), rho(actual), rho(together)
     print(f"{int(d['games'])} games, {int(d['players'])} players, {len(ref)} with at least 30 games")
-    print(f'rank correlation with the Lichess rating: own games only {r[0]:.3f}, Elo in random order {r[1]:.3f} (mean of {len(shuffled)}), Elo in the actual order {r[2]:.3f}, all games fitted together {r[3]:.3f}')
+    print(f'rank correlation with the Lichess rating: own games only {r[0]:.3f}, Elo in random order {r[1]:.3f} (mean of {len(shuffled)}), Elo in file order {r[2]:.3f}, all games fitted together {r[3]:.3f}')
     credit, sd = np.median(abs(actual - own)), np.median(shuffled.std(0, ddof=1))
     print(f'median credit for the strength of opponents {credit:.1f} points; median standard deviation between orders {sd:.1f} points')
     assert r[0] < .4 < r[1] < r[2] < .7 < .85 < r[3] and .8 < credit / sd < 1.3

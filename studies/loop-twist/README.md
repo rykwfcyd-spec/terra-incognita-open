@@ -1,7 +1,7 @@
 # With one loop, counting and memory measure the same twist; with two loops they do not
 
 <!-- summary:start -->
-**In short.** Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.
+**In short.** For a connected cover of a single cycle, the shortest winding that returns to its starting phase nearly equals the state count needed to reproduce the record. With several loops the shortest winding can be much smaller. Distinguishing two covers may take more observations than this length when their shortest cycle counts agree.
 
 `self-checked` · `proof` · `no match found` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
 
@@ -19,16 +19,16 @@ Take a connected simple graph B with b independent loops. Give each edge a shift
 
 ## Results
 
-1. **Counting is decided by λ.** Take two covers of the same B with the same N but different shifts, and let L be the smaller of their λ. For k < L the two give exactly the same distribution. For k = L the total variation distance is |c − c′|·(2p(1−p))^L / (2·C(E, L)). Here E is the number of services, and c and c′ count the cycles of length L that go round on balance.
+1. **Counting has a lower bound from λ.** Take two covers of the same B with the same N but different shifts, and let L be the smaller of their λ. For k < L the two give exactly the same distribution. For k = L the total variation distance is |c − c′|·(2p(1−p))^L / (2·C(E, L)). Here E is the number of services, and c and c′ count the cycles of length L that go round on balance.
 2. **Memory is decided by N.** If the shifts generate Z_N and N ≥ 3, every stationary finite Markov chain that reproduces the record exactly, in equilibrium or not, has at least N|B| + 2 states, and this number suffices.
-3. **One loop.** For a cycle B, λ = N|B|. The two costs agree up to the 2 marks.
-4. **Several loops.** λ is at most a constant times N^(1/b), and the exponent cannot be improved. The ratio of memory to counting grows without bound as soon as b ≥ 2.
+3. **One loop.** For a cycle B with generating shift, λ = N|B|. The two costs agree up to the 2 marks.
+4. **Several loops.** λ is at most a constant times N^(1/b), and the exponent cannot be improved. This bounds the shortest relation. If the two counts agree, the first distinguishing sample can instead grow linearly in N, even for two loops.
 
 ## Example
 
 Join two loops of length 3 at one vertex and choose the second shift as well as possible:
 
-| N | largest number of services needed | hidden states needed |
+| N | largest shortest winding length | hidden states needed |
 |---|---|---|
 | 5 | 9 | 27 |
 | 13 | 15 | 67 |
@@ -39,7 +39,7 @@ For N = 13, the second shifts 1 and 2 differ first at 6 services, 2 and 3 at 9, 
 
 ## Why they separate
 
-Counting finds a difference as soon as one shortest closed walk lies in the sample. Memory has to keep all phases apart. With one loop, the only way to close is to pass through every phase, so both costs are the same. A second loop offers shortcuts that close after a few phases.
+Counting detects a difference at the shorter length exactly when the cycle counts there differ (for nontrivial failure probability). Memory has to keep all phases apart. On a cycle with a generating shift, a winding must pass through every phase to close. This compares length with memory. Two generating shifts on that cycle give isomorphic covers. A second loop offers shortcuts that close after a few phases.
 
 ## Prior work
 

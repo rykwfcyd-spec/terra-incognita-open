@@ -6,8 +6,8 @@
     "proof"
   ],
   "novelty_label": "no-match",
-  "summary": "Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.",
-  "claim": "In a graph whose loops carry shifts in Z_N, the number of services that must be observed together to tell two arrangements of shifts apart is the length of the shortest loop with total shift zero, while the number of hidden states needed to reproduce a record is N times the number of vertices plus 2. For one loop the two are proportional; for b loops the first is at most of order N^(1/b).",
+  "summary": "For a connected cover of a single cycle, the shortest winding that returns to its starting phase nearly equals the state count needed to reproduce the record. With several loops the shortest winding can be much smaller. Distinguishing two covers may take more observations than this length when their shortest cycle counts agree.",
+  "claim": "For two covers of the same graph, the smaller shortest nonzero winding length L bounds the distinguishing sample size from below. Equality holds for 0 < p < 1 exactly when the cycle counts at L differ. The O(N^(1/b)) bound is on the shortest winding length. For generating shifts and N ≥ 3 the specified record needs N|V| + 2 states in a stationary state-emitting Markov chain.",
   "refuted_if": "Two arrangements with shortest loops of length λ and λ' can be told apart from fewer than min(λ, λ') services, a stationary finite Markov chain reproduces the record with fewer states, or a step of the proofs fails.",
   "evidence": {
     "Results": [
@@ -35,7 +35,8 @@
     "The proofs are in Japanese; the English text is a summary."
   ],
   "ai": [
-    "Claude (question, proofs, text and script)"
+    "Claude (question, proofs, text and script)",
+    "GPT-6 via Codex (counterexample for equal shortest lengths)"
   ],
   "needs": [
     "The threshold for two arrangements that agree in length and number of the shortest loops"

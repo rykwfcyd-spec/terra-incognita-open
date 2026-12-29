@@ -40,7 +40,8 @@
     "The test below 0 °F was designed after the three positions had been seen; on held-out stations only the signs for 80° were predicted. The size for a reader who drops the decimal (+0.28 ± 0.21) and both sizes for 160° cannot be told from zero there."
   ],
   "ai": [
-    "Claude (question, analysis, held-out test, text and script)"
+    "Claude (question, analysis, held-out test, text and script)",
+    "GPT-6 via Codex (signed rounding and calendar boundaries)"
   ],
   "needs": [
     "The MMTS operating or maintenance manual, or a reading from a working unit",

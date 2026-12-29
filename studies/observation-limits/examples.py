@@ -181,17 +181,18 @@ def certify_four():
     from model import BITS, S, norm
     from systems import left_inverse
 
-    q, mask, _ = generator(*rotation())
+    q, mask, one = generator(*rotation())
+    f = mask * one
     # A single red state in the inverse spectral construction cannot match
     # small-gap triples when these two derivatives differ.
-    derivative = q @ mask
+    derivative = q @ f
     assert [derivative[START[i]] for i in (0, 2)] == [-4, -64]
     q = np.array([[int((x*(S >> 16)) // 1) for x in row] for row in q],
                  dtype=object)
     assert norm(q) <= 3*S//4
     # Each multiplication propagates at most the previous error plus 48/S.
     assert (29+4)*48 < 1 << 12
-    orbit = [mask*S]
+    orbit = [f*S]
     for _ in range(29):
         orbit.append(q @ orbit[-1] >> BITS)
     colored = np.stack([mask*x for x in orbit[:19]]
@@ -201,7 +202,7 @@ def certify_four():
         evolved.append(evolved[-1] @ q.T >> BITS)
     ranks = []
     for a in (np.stack(orbit).T, colored.T, np.vstack(evolved)):
-        left_inverse(a, 1 << 12, 350)
+        left_inverse(a, 1 << 12, 430 if not ranks else 350)
         ranks.append(a.shape[1])
     assert ranks == [30, 38, 46]
     # The nonconstant modes supply distinct nodes for pair interpolation.

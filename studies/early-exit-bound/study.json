@@ -7,10 +7,10 @@
     "computation"
   ],
   "novelty_label": "partly-known",
-  "summary": "From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the chance of an immediate exit raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.",
+  "summary": "From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the exit-time density at zero raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.",
   "claim": "Adding the density f at time zero to the mean and the variance v < 1 leaves the least dissipation unchanged exactly when f is at least (1 − r²)/v, with r the optimal boundary bias. For the renewal record P_q with q = 1/20, prescribing mean, variance, f and visit frequency gives an infimum between 2.56167 and 2.56184. Replacing the variance by E exp(−sT) at any one s > 0 allows machines below 2.56184, while E exp(T) forces more than 2.62623.",
   "novelty": "the bounds from mean, variance and initial density are known separately; no match found for the exact threshold, the two-sided value and the comparison of exponential weights",
-  "refuted_if": "A machine with the prescribed statistics has dissipation outside the stated intervals, the threshold for f fails for some v below 1, or an entry of the two certificates violates its inequality.",
+  "refuted_if": "An infimum over machines with the prescribed statistics falls outside its stated bounds, the threshold for f fails for some v below 1, or an entry of the two certificates violates its inequality.",
   "evidence": {
     "When the initial density matters": [
       "proofs/onset-density.md"

@@ -6,7 +6,7 @@
     "data"
   ],
   "novelty_label": "not-applicable",
-  "summary": "A published study linked changes in cosmic rays to earthquakes 15 days later at more than six sigma. In about 48 years of data not used to choose its settings, the two move together 50.5% of the time, no better than chance. The reported eleven-year cycle appears even when a straight line replaces the earthquakes.",
+  "summary": "A published study linked cosmic-ray changes to earthquakes 15 days later. Outside the start-time scan and overlapping windows, agreement is 50.37% for Oulu and 50.76% for Moscow. Both intervals include chance and exclude the reported 66%.",
   "claim": "Changes in the rate of cosmic rays are linked to the world's earthquakes 15 days later at more than six sigma, with a strength that follows the solar cycle.",
   "refuted_if": "Outside the years used to choose the settings, the interval for the share of agreement includes 50% and excludes the published 66%.",
   "evidence": {
@@ -39,7 +39,8 @@
     "The authors expect the next strong period around 2027."
   ],
   "ai": [
-    "Claude (question, analysis, text and script)"
+    "Claude (question, analysis, text and script)",
+    "GPT-6 via Codex (scan exclusion and estimates)"
   ],
   "needs": [
     "The same test, with the settings used here, for windows centred on 2027"

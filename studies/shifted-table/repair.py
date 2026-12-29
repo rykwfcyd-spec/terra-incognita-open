@@ -3,7 +3,7 @@
 python repair.py TN_STAID000217.txt fixed.txt        a daily file of ECA&D
 python repair.py ROE00100829.dly fixed.dly           a station file of GHCN-Daily
 
-Series and years come from affected.csv. Dates whose value was lost in the table are set to missing. Everything else stays as it is.
+Series and years come from affected.csv. Dates whose value was lost in the table are set to missing. If a restored value displaces another source, both records go to OUTPUT.conflicts.csv.
 """
 import calendar
 import csv
@@ -43,7 +43,13 @@ def move(values, year):
     return out
 
 
-def eca(lines, rows):
+def record(conflicts, station, date, old, new):
+    if conflicts is None:
+        raise ValueError(f'conflicting sources at {station} {date}: supply a conflicts list')
+    conflicts.append((station, date, old, new))
+
+
+def eca(lines, rows, conflicts=None):
     """Lines of an ECA&D file. Only values of the affected source move; values that another source put in their place stay unless the right one arrives."""
     data, where = {}, {}
     for i, l in enumerate(lines):
@@ -59,15 +65,17 @@ def eca(lines, rows):
         mine = {(t // 100 % 100, t % 100): p for t, p in data.items()
                 if t // 10000 == y and int(p[1]) == int(row['SOUID']) and int(p[3]) != -9999}
         fixed = move(mine, y)
-        for t in set(mine) | set(fixed):
+        for t in sorted(set(mine) | set(fixed)):
             k = y * 10000 + t[0] * 100 + t[1]
             p = data[k]
             out[where[k]] = ','.join(p[:1] + fixed[t][1:2] + p[2:3] + fixed[t][3:] if t in fixed else p[:3] + ['-9999', '    9'])
+            if t in fixed and t not in mine and int(p[3]) != -9999:
+                record(conflicts, p[0].strip(), k, lines[where[k]], out[where[k]])
     return out
 
 
-def ghcn(lines, rows):
-    """Lines of a GHCN-Daily station file: 21 characters of heading, then 31 fields of 8 characters. Source E is ECA&D; other sources stay."""
+def ghcn(lines, rows, conflicts=None):
+    """Lines of a GHCN-Daily station file: 21 characters of heading, then 31 fields of 8 characters. Source E is ECA&D; record displaced fields from other sources."""
     row = [r for r in rows if r['GHCN'] == lines[0][:11]]
     if not row:
         sys.exit('this station is not in affected.csv')
@@ -77,7 +85,11 @@ def ghcn(lines, rows):
     for y in range(int(row['first_year']), int(row['last_year']) + 1):
         have = {(m, d): l[13 + 8 * d:21 + 8 * d] for (a, m), l in old.items() if a == y for d in range(1, 32) if l[13 + 8 * d:18 + 8 * d] != '-9999'}
         mine = {t: v for t, v in have.items() if v[7] == 'E'}
-        fixed = {t: v for t, v in have.items() if t not in mine} | move(mine, y)
+        others = {t: v for t, v in have.items() if t not in mine}
+        restored = move(mine, y)
+        for m, d in sorted(others.keys() & restored.keys()):
+            record(conflicts, row['GHCN'], y * 10000 + m * 100 + d, others[m, d], restored[m, d])
+        fixed = others | restored
         for m in {t[0] for t in mine} | {t[0] for t in fixed}:
             new[y, m] = lines[0][:11] + f'{y}{m:02d}TMIN' + ''.join(fixed.get((m, d), '-9999   ') for d in range(1, 32))
     for l in lines:
@@ -90,5 +102,16 @@ if __name__ == '__main__':
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     text = Path(sys.argv[1]).read_text(encoding='latin-1').splitlines()
-    done = (ghcn if sys.argv[1].endswith('.dly') else eca)(text, series())
-    Path(sys.argv[2]).write_text('\n'.join(done) + '\n', encoding='latin-1', newline='\n')
+    output = Path(sys.argv[2])
+    log = Path(str(output) + '.conflicts.csv')
+    if output.exists() or log.exists():
+        sys.exit('choose a new output name for the repaired file and its conflict log')
+    conflicts = []
+    done = (ghcn if Path(sys.argv[1]).suffix.lower() == '.dly' else eca)(text, series(), conflicts)
+    if conflicts:
+        with log.open('x', encoding='latin-1', newline='') as stream:
+            writer = csv.writer(stream)
+            writer.writerow(('station', 'date', 'displaced', 'restored'))
+            writer.writerows(conflicts)
+        print(f'{len(conflicts)} source conflicts saved in {log}', file=sys.stderr)
+    output.write_text('\n'.join(done) + '\n', encoding='latin-1', newline='\n')

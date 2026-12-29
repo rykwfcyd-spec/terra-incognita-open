@@ -1,7 +1,7 @@
 # Why memory lengths beat each other in a circle
 
 <!-- summary:start -->
-**In short.** Why can three memory lengths beat each other in a circle? Play settles into a wave with one cycle, which favours the shorter memory, or with two, which can favour the longer one. Two cycles need lengths that differ enough, but the longer memory gains only while the ratio stays below about 3. Three lengths spaced by a factor of about 1.6 therefore form a circle.
+**In short.** Three memory lengths can beat each other in a circle. For an existing evenly spaced two-cycle wave, weights at the centre and a quarter period away determine local stability. The longer memory’s payoff on that wave changes sign at a length ratio of 3. Which wave is reached from random starts depends on the windows.
 
 `self-checked` · `computation` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
@@ -17,7 +17,7 @@ As in [window-memory](../window-memory/): two players repeat matching pennies an
 Consider the wave with two cycles per P, that is, sign changes spaced h = P/4 apart.
 
 1. **Payoff.** It pays the longer memory (3 − r)/(1 + r), with r = (W1+1)/(W2+1). This is positive only for r < 3.
-2. **Small shifts.** Let the n-th sign change come late by a small d(n). Half of player 2's window is (W2+1)/2 < h, so it contains only the central sign change, and player 2 copies the shift. Player 1's window contains sign changes at the centre and at distance ±h, but not at ±2h. Setting its weighted sum to zero gives
+2. **Small shifts.** Assume the evenly spaced wave exists, with transverse crossings and no extra zeros. Let the n-th sign change come late by a small d(n). Half of player 2's window is (W2+1)/2 < h, so it contains only the central sign change, and player 2 copies the shift. Player 1's window contains sign changes at the centre and at distance ±h, but not at ±2h. Setting its weighted sum to zero gives
 
        a·d(n) = k(h)·[d(n−1) + d(n−3)] − k(0)·d(n−2),   a = 2k(h) − k(0).
 
@@ -61,7 +61,7 @@ With flat windows, 41 against longer memories (200 games each):
 | Games with two cycles | 0% | 10% | 20% | 48% | 69% | 88% | 99% | 100% | 96% |
 | Mean payoff of the longer | −0.19 | −0.19 | −0.18 | −0.05 | +0.03 | +0.07 | +0.02 | −0.02 | −0.12 |
 
-One cycle favours the shorter memory. The longer one therefore wins on average only for ratios in a band that ends at exactly 3. Its lower end lies between 2.10 and 2.29 for length 41, and below 2.06 for length 101. Lengths a < b < c form a circle when both steps are below this band and c/a is inside it. New triples 101/165/271 and 151/251/401 did so, and 101/183/331 (whole span 3.25) did not, as predicted. We predicted none for 101/145/209, but it is a circle too: for its outer pair (ratio 2.06) the shorter memory gets −0.034 ± 0.005 in 4000 games.
+One cycle favours the shorter memory. The two-cycle payoff changes sign exactly at 3. Other waves need not obey this cutoff. In the flat-window scan the lower end of the observed winning band lies between 2.10 and 2.29 for length 41, and below 2.06 for length 101. Lengths a < b < c form a circle when both steps are below this band and c/a is inside it. New triples 101/165/271 and 151/251/401 did so, and 101/183/331 (whole span 3.25) did not, as predicted. We predicted none for 101/145/209, but it is a circle too: for its outer pair (ratio 2.06) the shorter memory gets −0.034 ± 0.005 in 4000 games.
 
 With falling windows the two-cycle wave is unstable, and the circle disappears.
 

@@ -1,7 +1,7 @@
 # Which single statistic of a waiting time reveals the most hidden dissipation?
 
 <!-- summary:start -->
-**In short.** From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the chance of an immediate exit raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.
+**In short.** From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the exit-time density at zero raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.
 
 `self-checked` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 
@@ -10,7 +10,7 @@ The full proofs are written in Japanese.
 
 ## Setting
 
-A machine is a stationary, irreducible Markov chain in continuous time with finitely many hidden states, each showing letter A or B. No state changes its name under time reversal. Its dissipation is the entropy production rate: the sum over pairs of states of (F − F′)·log(F/F′), with F and F′ the stationary flows in the two directions and natural logarithms. A visit to B lasts a random time T, measured in units of its mean. Let v be the variance of T and f its probability density at time zero. A large f means that many visits end at once.
+A machine is a stationary, irreducible Markov chain in continuous time with finitely many hidden states, each showing letter A or B. No state changes its name under time reversal. Its dissipation is the entropy production rate: the sum over pairs of states of (F − F′)·log(F/F′), with F and F′ the stationary flows in the two directions and natural logarithms. A visit to B lasts a random time T, measured in units of its mean. Let v be the variance of T and f its probability density at time zero. A large f means that a large fraction of visits end per unit time near zero.
 
 ## When the initial density matters
 
@@ -28,7 +28,7 @@ For q = 1/20, take only the mean, variance and f of B and the frequency of visit
 
     2.56167 < infimum < 2.56184.
 
-The bound from the same statistics in earlier work is 2.4703. The upper side is a machine with 95 states. The lower side is a table of 160 intervals, checked in exact fractions, that covers every machine.
+The bound from the same statistics in earlier work is 2.4703. The upper side is a machine with 95 states. The lower side is a table of 240 intervals, checked in exact fractions, that covers every machine.
 
 ## Long waits say more than short ones
 

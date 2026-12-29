@@ -15,9 +15,9 @@ Some checkmates in one move put the queen next to the king, others deliver mate 
 All rated games of April 2017 on Lichess with clock times. A position counts if exactly one move gives mate and the queen itself gives the check. *Near* means that the queen stands next to the king.
 
 - **Attack, 1–14 April.** For each player, the rate of missed mates minus the rate expected from other players in similar positions, distant minus near. This is the attack score.
-- **Defence, 15–21 April.** The player has a move that allows such a mate and others that do not. Positions with a distant threat are paired with positions with a near threat of the same player, in order of time. Pairs in which exactly one of the two went wrong tell which kind is harder for this player.
+- **Defence, 15–21 April.** Eligibility uses the rest of April from the 15th onward. Only the first week of that period supplies the paired positions. The player has a move that allows such a mate and others that do not. Positions with a distant threat are paired with positions with a near threat of the same player, in order of time. Pairs in which exactly one of the two went wrong tell which kind is harder for this player.
 
-A logistic model of these pairs contains the attack score, both ratings, clock, time control, material, the places of the kings, the number of legal and of losing moves, and the number of attacking chances. The comparison is within players, so general strength cancels. The link was expected to be an odds ratio of at least 1.10 per standard deviation of the attack score. With a link of 1.10 planted in made-up outcomes, all of ten 95% intervals lie above 1.
+A logistic model of these pairs contains the attack score, both ratings, clock, time control, material, the places of the kings, the number of legal and of losing moves, and the number of attacking chances. The comparison is within players, so general strength cancels. The link was expected to be an odds ratio of at least 1.10 per standard deviation of the observed attack score. Measurement error could attenuate a relationship with latent ability. With a link of 1.10 planted in made-up outcomes, all of ten 95% intervals lie above 1.
 
 ## Results
 

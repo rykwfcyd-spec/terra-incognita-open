@@ -53,7 +53,8 @@
   ],
   "ai": [
     "GPT-6.3 Astra via Codex (question, proofs, code)",
-    "Claude Opus 5.6 (reading of the proofs, rerun of all scripts, separate optimisation in grid.py, prior work, this write-up)"
+    "Claude Opus 5.6 (reading of the proofs, rerun of all scripts, separate optimisation in grid.py, prior work, this write-up)",
+    "GPT-6 via Codex (four-state counterexample)"
   ],
   "needs": [
     "A test for three or more decay rates that is both necessary and sufficient",

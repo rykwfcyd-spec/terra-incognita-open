@@ -22,7 +22,8 @@
   "ai": [
     "6.3 Astra via Codex (counterexample, repaired proof, determinant factor theorem, and verification scripts)",
     "Gemini via Antigravity (English packaging and verification)",
-    "Claude Opus 5.6 via Claude Code (reducibility criterion written out in full and restriction of the factor theorem to q > 2)"
+    "Claude Opus 5.6 via Claude Code (reducibility criterion written out in full and restriction of the factor theorem to q > 2)",
+    "GPT-6 via Codex (axis and normalization corrections)"
   ],
   "needs": [
     "Checking whether any tabulated plane counts in Dover (2024) relied on the original threshold at composite degrees",

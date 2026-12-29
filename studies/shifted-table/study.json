@@ -6,7 +6,7 @@
     "data"
   ],
   "novelty_label": "no-match",
-  "summary": "In two widely used climate collections, eleven Romanian series of daily low temperatures have month-end values stored under the wrong month, over spans of 32 to 98 years. The low of 31 December is really that of 31 July. The empty cells of a table, such as 30 February, had been read as if they were days. The rule is exact, so 11,444 values can be put back, and a small program does it.",
+  "summary": "In eleven Romanian series of daily lows, the value filed under 31 December fits 31 July. Reading empty calendar cells against a list of valid dates explains the month-end shifts. The rule maps 11,444 values to new dates. The repair program records both sources when they conflict.",
   "claim": "In ECA&D and GHCN-Daily, the daily minimum temperatures of eleven Romanian series (ten independent) up to 1960 or 1993 have the values of days 29 to 31 shifted to later months, exactly as when a table of days and months is read with its empty cells against a list of valid dates.",
   "refuted_if": "In the affected years, the same source has a measured value on a date that the rule leaves empty, or the shifted lows fit the highs of the month in the file better than those of the month named by the rule.",
   "evidence": {
@@ -48,7 +48,8 @@
     "The effect on gridded data and on published trends is not measured here."
   ],
   "ai": [
-    "Claude (question, analysis, text and scripts)"
+    "Claude (question, analysis, text and scripts)",
+    "GPT-6 via Codex (conflict preservation)"
   ],
   "needs": [
     "The original Romanian tables, which would also give back the lost days",

@@ -8,7 +8,7 @@
 
 ## Prior work
 
-[Petkov](https://hexagonmath.org/2611.00658v1) (preprint, November 2026) asks whether a two-letter equilibrium record whose statistics have dimensions 3 and 2 on the two letters can always be produced by five states. Z. He, [A six-state obstruction to exact five-state binary equilibrium compression](https://doi.org/10.5281/zenodo.24799163) (Zenodo, 2026), answers no; according to its abstract it excludes every five-state model with detailed balance. The argument below also covers models without detailed balance.
+[Petkov](https://hexagonmath.org/2611.00658v1) (preprint, November 2026) asks whether a two-letter equilibrium record whose statistics have dimensions 3 and 2 on the two letters can always be produced by five states. Z. He, [A six-state obstruction to exact five-state binary equilibrium compression](https://api.datacite.org/dois/10.5281/zenodo.24799162) (Zenodo, 2026), answers no. The archived abstract excludes every five-state model with detailed balance. The argument below also covers models without detailed balance.
 
 ## The example
 

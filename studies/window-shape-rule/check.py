@@ -178,8 +178,8 @@ def triples(rng):
     out = []
     for a, b, c in ((101, 165, 271), (101, 145, 209), (101, 183, 331), (151, 251, 401)):
         m = [duel("flat", x, y, 150, rng) for x, y in ((a, b), (b, c), (a, c))]
-        out.append(m[0] > 0 and m[1] > 0 and m[2] < 0)
-        print(f"  {a}, {b}, {c}: {'circle' if out[-1] else 'no circle'}", flush=True)
+        out.append(tuple(int(np.sign(x)) for x in m))
+        print(f"  {a}, {b}, {c}: {'circle' if out[-1] == (1, 1, -1) else 'no circle'}", flush=True)
     return out
 
 
@@ -211,20 +211,36 @@ def edge_case(rng):
 
 PARTS = {"1": bumps, "2": random_windows, "3": trapezoids, "4": games, "1x3": bumps, "2x3": random_windows,
          "5": fresh, "5x3": fresh_long, "6": circle, "7": scan, "8": triples, "9": edge_case, "10": response}
-HOLDS = {
-    "1": lambda r: r["centre"] < .3 and min(r["flat"], r["quarter period"], r["in between"]) > .9,
-    "2": lambda r: r[0] > .95 and r[1] > .8,
+CYCLE, SHORT = (1, 1, -1), (1, 1, 1)
+REPRODUCED = {
+    "1": lambda r: r["centre"] == .15 and min(r["flat"], r["quarter period"], r["in between"]) >= .9,
+    "2": lambda r: r[0] >= .90 and r[1] < .90,
     "3": lambda r: r[0] == 33 and 15 <= r[1] <= 21,
     "4": lambda r: r["rising", 0][0] > r["flat", 0][0] and r["falling", 0][0] < .1 and r["rising", .01][1] > .05,
-    "1x3": lambda r: r["centre"] < .05 and r["quarter period"] > .9,
-    "2x3": lambda r: r[0] > .95 and r[1] > .85,
-    "5": lambda r: r[0] > .95 and r[1] < .25 and r[2] > .5,
-    "5x3": lambda r: r[0] > .95 and r[1] < .05,
-    "6": lambda r: all((x > 0) == (n == "falling" or i < 2) for n, m in r.items() for i, x in enumerate(m)),
+    "1x3": lambda r: r["centre"] <= .05,
+    "2x3": lambda r: r[0] >= .90 and r[1] < .93,
+    "5": lambda r: r[0] >= .95 and r[1] > .05 and r[2] >= .60,
+    "5x3": lambda r: r[0] >= .95 and r[1] <= .05,
+    "6": lambda r: all(tuple(np.sign(m)) == (SHORT if n == "falling" else CYCLE) for n, m in r.items()),
     "7": lambda r: min(r[:6]) > 0 and max(r[6:9]) < 0 and min(r[9:]) > 0,
     "9": lambda r: r < -.02,
     "10": lambda r: r[23] > 0 and not any(r[b] for b in r if b >= 24),
-    "8": lambda r: r[0] and not r[2] and r[3]}
+    "8": lambda r: r == [CYCLE, CYCLE, SHORT, CYCLE]}
+
+
+def forecasts(p, r):
+    """Individual criteria for the parts that include failed predictions."""
+    if p == "1":
+        return {"centre": r["centre"] <= .10, "other bumps": min(r["quarter period"], r["in between"]) >= .90}
+    if p in ("2", "2x3"):
+        return {"stable": r[0] >= .90, "other": r[1] >= (.93 if p == "2x3" else .90)}
+    if p == "5":
+        return {"stable": r[0] >= .95, "unstable": r[1] <= .05, "win gap": r[2] >= .60}
+    if p == "6":
+        return {"rising": max(r["rising"]) < 0, "falling": min(r["falling"]) > 0}
+    if p == "8":
+        return {f"triple {i}": x == y for i, (x, y) in enumerate(zip(r, [CYCLE, SHORT, SHORT, CYCLE]), 1)}
+    return {}
 
 
 def part(p):
@@ -232,7 +248,10 @@ def part(p):
     scale = 3 if "x3" in p else 1
     setup(scale, *((215, 95) if p[0] == "5" else ()))
     with contextlib.redirect_stdout(io.StringIO()) as text:
-        ok = HOLDS[p](PARTS[p](np.random.default_rng(777 + scale if p == "5x3" else 777 if p == "5" else 20261223)))
+        r = PARTS[p](np.random.default_rng(777 + scale if p == "5x3" else 777 if p == "5" else 20261223))
+        ok = REPRODUCED[p](r)
+        for name, held in forecasts(p, r).items():
+            print(f"  forecast {name}: {'held' if held else 'failed'}")
     return f"part {p}\n{text.getvalue()}", bool(ok)
 
 
@@ -243,4 +262,4 @@ if __name__ == "__main__":
     for text, _ in results:
         print(text, end="")
     failed = [n for n, (_, ok) in zip(names, results) if not ok]
-    sys.exit(f"does not hold: {failed}" if failed else print("OK"))
+    sys.exit(f"did not reproduce: {failed}" if failed else print("Reported results reproduced, including failed forecasts."))

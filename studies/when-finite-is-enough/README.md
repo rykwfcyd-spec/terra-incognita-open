@@ -53,7 +53,7 @@ If the coefficients read plus, minus, plus, there is no best finite machine, eve
 
 Passing all these conditions is not enough. Two pairs can each be best alone, while no finite machine is best for their mixture, in any proportion. This happens for the pair with rates 1 and 8, whose integrated survival function is proportional to exp(−t) − exp(−8t)/256, combined with a copy that runs 9 or 20 times as fast.
 
-**One pair and one slower rate.** Add a single balanced state with rate c below both rates of the pair. There is exactly one threshold c†. Above it no finite machine is best. Below it, no three-state B part close to the candidate is cheaper. In the example with rates 43/40 and 29/5, and coefficients in the ratio 1 : −1/64 in the integrated survival function, c† lies between 0.759 and 0.760.
+**One pair and one slower rate.** Add a single balanced state with rate c below both rates of the pair. There is exactly one threshold c†. Above it no finite machine is best. Below it, no three-state B part close to the candidate is cheaper. The [four-state construction](proofs/slow-state.md) improves on that candidate even on part of this locally stable side. In the example with rates 43/40 and 29/5, and coefficients in the ratio 1 : −1/64 in the integrated survival function, c† lies between 0.759 and 0.760.
 
 ## Why it works
 

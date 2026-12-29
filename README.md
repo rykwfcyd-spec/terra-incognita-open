@@ -74,15 +74,15 @@ Take a hidden clock that needs only a little energy. This study computes exactly
 `self-checked` · `proof` · `computation` · `no match found`
 
 **[Which single statistic of a waiting time reveals the most hidden dissipation?](studies/early-exit-bound/)**<br>
-From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the chance of an immediate exit raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.<br>
+From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the exit-time density at zero raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[Could an equilibrium machine have made this record? A test for any number of hidden states](studies/equilibrium-test/)**<br>
-Some records look the same forwards and backwards but still cannot come from a machine in equilibrium. This study gives a test that decides the question from the record alone, even if the machine may have infinitely many hidden states. When the test fails, it also gives a lower limit on the energy that every finite machine must waste.<br>
+Some records look the same forwards and backwards but still cannot come from a machine in equilibrium. This study gives a sequence of finite tests. Passing every test is necessary and sufficient, even if the machine may have infinitely many hidden states. When the test fails, it also gives a lower limit on the energy that every finite machine must waste.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[Fourteen causes at any cut, but no limit on the hidden states](studies/fourteen-causes/)**<br>
-In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.<br>
+In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the record indexed by a positive multiple n of three from everything that 13 states can produce takes an observation time of order n^4.<br>
 `self-checked` · `proof` · `partly known`
 
 **[What do all equilibrium machines behind one record share?](studies/all-equilibria/)**<br>
@@ -124,7 +124,7 @@ A record made by a process with six hidden states can be described with five sta
 ### Networks and what observers can see
 
 **[With one loop, counting and memory measure the same twist; with two loops they do not](studies/loop-twist/)**<br>
-Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.<br>
+For a connected cover of a single cycle, the shortest winding that returns to its starting phase nearly equals the state count needed to reproduce the record. With several loops the shortest winding can be much smaller. Distinguishing two covers may take more observations than this length when their shortest cycle counts agree.<br>
 `self-checked` · `proof` · `no match found`
 
 **[A point two steps away can outrank a direct neighbour, even when all points look alike](studies/pagerank-distance/)**<br>
@@ -146,19 +146,19 @@ US weather observers recorded temperatures in whole degrees Fahrenheit. While th
 `self-checked` · `data` · `no match found`
 
 **[For decades, New Year's Eve in Romania carried July temperatures](studies/shifted-table/)**<br>
-In two widely used climate collections, eleven Romanian series of daily low temperatures have month-end values stored under the wrong month, over spans of 32 to 98 years. The low of 31 December is really that of 31 July. The empty cells of a table, such as 30 February, had been read as if they were days. The rule is exact, so 11,444 values can be put back, and a small program does it.<br>
+In eleven Romanian series of daily lows, the value filed under 31 December fits 31 July. Reading empty calendar cells against a list of valid dates explains the month-end shifts. The rule maps 11,444 values to new dates. The repair program records both sources when they conflict.<br>
 `self-checked` · `data` · `no match found`
 
 **[On the first of the month, weather records repeat the day before](studies/month-first/)**<br>
-In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show no such surplus, which points to rows copied or shifted by a day at the turn of the month.<br>
+In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show a much smaller excess. The contrast is consistent with rows copied or shifted by a day at the turn of the month.<br>
 `self-checked` · `data` · `no match found`
 
 **[Which clock made an observed period?](studies/period-origin/)**<br>
-A wave in a recorded series does not by itself decide whether the period belongs to the source or the instrument. Under unknown detector efficiencies in [a_i, b_i], a source intensity can be separated uniformly from every shorter period if and only if its peak-to-trough ratio exceeds R^2; for two detectors in [1/2, 1], any sine wave of relative amplitude 9/41 or below is indistinguishable from constant rate. Dropping event matching across k >= 3 detectors flips the error exponent from growing like L to decaying like L^(2-k). Exact rational separation on four days of four-station HiSPARC cosmic-ray counts shows that adding the fourth station reverses the feasibility threshold ordering between 3-day and 4-day periods.<br>
+For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.<br>
 `self-checked` · `proof` · `computation` · `data` · `partly known`
 
 **[Refuted: cosmic rays announce earthquakes two weeks ahead](studies/cosmic-earthquakes/)**<br>
-A published study linked changes in cosmic rays to earthquakes 15 days later at more than six sigma. In about 48 years of data not used to choose its settings, the two move together 50.5% of the time, no better than chance. The reported eleven-year cycle appears even when a straight line replaces the earthquakes.<br>
+A published study linked cosmic-ray changes to earthquakes 15 days later. Outside the start-time scan and overlapping windows, agreement is 50.37% for Oulu and 50.76% for Moscow. Both intervals include chance and exclude the reported 66%.<br>
 `refuted` · `data`
 
 **[Refuted: weather observers nudge a tied record into a new one](studies/record-temptation/)**<br>
@@ -230,15 +230,15 @@ Does always making the smallest repair cost more in the long run? In a model wit
 ### Games, ratings and schedules
 
 **[A rating that does not depend on the order of games cannot see how strong the opponents were](studies/order-free-ratings/)**<br>
-If a rating updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.<br>
+If a rating reads and updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.<br>
 `self-checked` · `proof` · `data` · `no match found`
 
 **[Memory lengths that beat each other in a circle](studies/window-memory/)**<br>
-Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the advantage of 111 over 41 disappears.<br>
+Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the mean payoff of 111 against 41 falls close to zero.<br>
 `self-checked` · `computation` · `no match found`
 
 **[Why memory lengths beat each other in a circle](studies/window-shape-rule/)**<br>
-Why can three memory lengths beat each other in a circle? Play settles into a wave with one cycle, which favours the shorter memory, or with two, which can favour the longer one. Two cycles need lengths that differ enough, but the longer memory gains only while the ratio stays below about 3. Three lengths spaced by a factor of about 1.6 therefore form a circle.<br>
+Three memory lengths can beat each other in a circle. For an existing evenly spaced two-cycle wave, weights at the centre and a quarter period away determine local stability. The longer memory’s payoff on that wave changes sign at a length ratio of 3. Which wave is reached from random starts depends on the windows.<br>
 `self-checked` · `computation` · `no match found`
 
 **[Timetables that look alike until a departure is cancelled](studies/timetable-outage/)**<br>
@@ -246,7 +246,7 @@ Two timetables can have the same gaps and the same time differences between depa
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[When teams withdraw, how much rest is left?](studies/team-withdrawal/)**<br>
-In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of eight or more teams with the best possible rest, every single withdrawal costs that one match.<br>
+In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of an even number of teams (at least eight) playing once each per round with the best possible rest, every single withdrawal costs that one match.<br>
 `self-checked` · `proof` · `computation` · `no match found`
 
 **[Refuted: the mates you miss are the mates you allow](studies/mate-blind-spot/)**<br>

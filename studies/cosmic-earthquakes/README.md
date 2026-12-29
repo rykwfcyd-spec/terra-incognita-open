@@ -1,7 +1,7 @@
 # Refuted: cosmic rays announce earthquakes two weeks ahead
 
 <!-- summary:start -->
-**In short.** A published study linked changes in cosmic rays to earthquakes 15 days later at more than six sigma. In about 48 years of data not used to choose its settings, the two move together 50.5% of the time, no better than chance. The reported eleven-year cycle appears even when a straight line replaces the earthquakes.
+**In short.** A published study linked cosmic-ray changes to earthquakes 15 days later. Outside the start-time scan and overlapping windows, agreement is 50.37% for Oulu and 50.76% for Moscow. Both intervals include chance and exclude the reported 66%.
 
 `refuted` · `data` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
@@ -24,7 +24,7 @@ The procedure is reproduced. For Moscow the present version of the data gives a 
 
 ## The other 48 years
 
-The interval length, the smallest magnitude, the delay and the starting time were chosen with data from November 2013 to November 2018. Leaving those years out, and comparing each value with the running median of half a year before and after, gives:
+The [published start-time scan](https://arxiv.org/pdf/2204.12310#page=7) covers more than the selected window from November 2013 to November 2018. Leaving just that window out, and comparing each value with the running median of half a year before and after, gives:
 
 | Oulu | intervals | same side (95% interval) |
 |---|---|---|
@@ -61,7 +61,7 @@ The agreement of 2013–18 is thus rare but far from 6σ, and it does not contin
 
 ## What follows
 
-For an early warning the link has no use: over 48 years its share of agreement is at most 51.7%, where 50% is chance. When two slowly varying series are compared, the significance should come from shifting one of them in time, not from a binomial formula.
+Excluding the full scan and all overlapping median and lag windows gives 50.37% for Oulu and 50.76% for Moscow. Circular shifts on the concatenated remaining intervals give nominal intervals that include chance and exclude the reported 66%. This tests replication of that effect size. Earlier records were also examined for cycles, so this is a retrospective comparison. When two slowly varying series are compared, the significance should come from shifting one of them in time, not from a binomial formula.
 
 ## Data
 

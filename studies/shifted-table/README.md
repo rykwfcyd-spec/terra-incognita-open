@@ -1,7 +1,7 @@
 # For decades, New Year's Eve in Romania carried July temperatures
 
 <!-- summary:start -->
-**In short.** In two widely used climate collections, eleven Romanian series of daily low temperatures have month-end values stored under the wrong month, over spans of 32 to 98 years. The low of 31 December is really that of 31 July. The empty cells of a table, such as 30 February, had been read as if they were days. The rule is exact, so 11,444 values can be put back, and a small program does it.
+**In short.** In eleven Romanian series of daily lows, the value filed under 31 December fits 31 July. Reading empty calendar cells against a list of valid dates explains the month-end shifts. The rule maps 11,444 values to new dates. The repair program records both sources when they conflict.
 
 `self-checked` · `data` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
@@ -14,7 +14,7 @@ In the European climate collection ECA&D, the low of 31 December 1935 at Arad is
 
 ## The rule
 
-It is the value of 31 July. The source was a table with a row for each day of the month and a column for each month. Such a table has empty cells for 30 February, 31 April and other dates that do not exist. The cells were read one by one, empty ones included, while the dates came from a list without those days. From the first empty cell on, every value in the row slid to a later month.
+It is the value of 31 July. The pattern fits a table with a row for each day of the month and a column for each month. Such a table has empty cells for 30 February, 31 April and other dates that do not exist. In this reconstruction the cells are read one by one, empty ones included, while the dates came from a list without those days. From the first empty cell on, every value in the row slid to a later month.
 
 | row | what the file holds |
 |---|---|
@@ -26,7 +26,7 @@ The own values of 29 December (outside leap years), 30 December, 31 August, 31 O
 
 ## The empty cells give it away
 
-The rule names the dates that must be empty. In the affected years there are 2,907 of them, counting only months for which the same source has the 28th. Not one holds a measured value. In the years after the affected period, up to 1999, all 1,488 such dates are filled.
+The rule names the dates that must be empty. In the affected years there are 2,907 of them, counting only months for which the same source has the 28th. The only numeric entries are zeros. Their quality flags mark them valid, but the flags cannot distinguish measurements from placeholders. In the years after the affected period, up to 1999, all 1,488 such dates are filled.
 
 Seven of the 2,907 hold a number, and it is 0.0 °C each time: 29 March 1900, at all seven series that reach back to that year. By the rule this date receives the cell of 29 February 1900, a day that did not exist.
 
@@ -36,7 +36,7 @@ In 117 cases ECA&D has filled the empty date from another source. At Targu Jiu a
 
 **The right month.** The rule moves values in 21 ways, one for each pair of day and month. For each, the stored lows were compared with the highs of the same day of every month, averaged over that day and the day before. The month named by the rule fits best in all 21 cases, with correlations from 0.45 to 0.73. For the month in the file they lie between −0.12 and 0.12.
 
-**Impossible days.** A daily low cannot lie above the high of the same day. Eight of the series have highs for comparison. Among their shifted values this happens on 869 of 6,417 days (13.5%). After they are put back it happens on 0 of 5,140 days.
+**Impossible days.** A daily low cannot lie above the high of the same day. Eight of the series have highs for comparison. Among their shifted values this happens on 869 of 6,417 days (13.5%). After they are put back it happens on 0 of 5,140 days. The dates with a matching high change, so these are separate comparisons.
 
 **Smooth month ends.** The mean change of the low from one day to the next is 2.20 °C on days 5–25. Around month ends it is 4.71 °C as stored and 2.08 °C after repair. Each of the ten independent series shows the same drop.
 
@@ -77,7 +77,7 @@ The error stops after 1960 in eight series and after 1993 in three. A trend comp
     python repair.py TN_STAID000217.txt fixed.txt
     python repair.py ROE00100829.dly fixed.dly
 
-It changes only the affected years and, within them, only the source with the error (source flag `E` in GHCN-Daily). Values keep their quality flags, so flags that were set because a value sat on the wrong date move with it.
+Use a new output filename and keep the original. Only the affected source (E in GHCN-Daily) moves within the affected years. Where a restored value displaces a different source, the output uses the restored value and an adjacent .conflicts.csv stores the station, date and both ECA&D rows or both eight-character GHCN fields. This choice does not establish which source is more reliable. Values keep their quality flags, so flags that were set because a value sat on the wrong date move with it.
 
 ## A second table: Galway
 

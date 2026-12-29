@@ -115,7 +115,7 @@
   ],
   "novelty_label": "no-match",
   "summary": "Inside a hidden machine, every single link may carry almost equal traffic in both directions. The machine can still waste as much energy as before: the waste moves into the number of internal steps. If the speed of the machine is limited as well, the least waste rises, and this study gives the rate at which it rises.",
-  "claim": "Let the flow ratio on every internal link of B be within exp(±δ). For any realisable renewal record with an exponential letter, the least dissipation is the same for every δ > 0, and unless B is a mixture of exponentials the least mean number of internal steps per visit is asymptotic to 2V₀/δ², with V₀ the least internal dissipation. If exit rates are also at most R, then for a class of two-rate clocks the least cost tends to the unrestricted one exactly when Rδ² → ∞, with an excess of order 1/(Rδ²).",
+  "claim": "Let the flow ratio on every internal link of B be within exp(±δ). For any renewal record realisable with finite dissipation and with an exponential letter, the least dissipation is the same for every δ > 0, and unless B is a mixture of exponentials the least mean number of internal steps per visit is asymptotic to 2V₀/δ², with V₀ the least internal dissipation. If total exit rates from each state, including internal jumps, are also at most R, then for a class of two-rate clocks the least cost tends to the unrestricted one exactly when Rδ² → ∞, with an excess of order 1/(Rδ²).",
   "refuted_if": "A record needs more dissipation when link bias is capped at some δ > 0, the least number of steps has another leading term, or an excess of another order occurs for the stated clocks."
  },
  {
@@ -130,7 +130,7 @@
   ],
   "novelty_label": "no-match",
   "summary": "How much energy must be wasted to produce a given record, if the hidden machine may have any number of states? This study turns the question into one linear optimisation problem that depends only on the record. It also shows that hidden decay rates which cancel in the record can all be replaced by a single one chosen in advance, at almost no extra cost.",
-  "claim": "For every stationary ergodic record with finitely many letters that some finite machine with finite dissipation produces, the infimum of dissipation over all finite machines equals the maximum of an explicit countable dual problem, and this maximum is reached. For renewal records with one exponential letter, all decay rates absent from the record can be replaced by one prescribed rate faster than the slowest visible one, with arbitrarily small extra dissipation, and the dual becomes a single monotonicity condition.",
+  "claim": "For every stationary ergodic record with finitely many letters that some finite machine with finite dissipation produces, the infimum of dissipation over all finite machines equals the maximum of an explicit countable dual problem, and this maximum is reached. For renewal records with one exponential letter, all decay rates absent from the record can be replaced by one prescribed rate faster than the slowest visible one, with arbitrarily small extra dissipation, and the internal part of the dual reduces to a single monotonicity condition.",
   "refuted_if": "A record has an infimum different from the dual maximum, a machine's cost cannot be approached with one prescribed extra decay rate, or a step in one of the proofs fails."
  },
  {
@@ -159,9 +159,9 @@
    "computation"
   ],
   "novelty_label": "partly-known",
-  "summary": "From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the chance of an immediate exit raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.",
+  "summary": "From the mean and spread of a waiting time one can compute how much energy its hidden machine must waste. This study shows when knowing the exit-time density at zero raises that bound, and by how much in one known example. In that example, one average that favours long waits gives a stronger bound than any one Laplace average, which favours short waits.",
   "claim": "Adding the density f at time zero to the mean and the variance v < 1 leaves the least dissipation unchanged exactly when f is at least (1 − r²)/v, with r the optimal boundary bias. For the renewal record P_q with q = 1/20, prescribing mean, variance, f and visit frequency gives an infimum between 2.56167 and 2.56184. Replacing the variance by E exp(−sT) at any one s > 0 allows machines below 2.56184, while E exp(T) forces more than 2.62623.",
-  "refuted_if": "A machine with the prescribed statistics has dissipation outside the stated intervals, the threshold for f fails for some v below 1, or an entry of the two certificates violates its inequality."
+  "refuted_if": "An infimum over machines with the prescribed statistics falls outside its stated bounds, the threshold for f fails for some v below 1, or an entry of the two certificates violates its inequality."
  },
  {
   "name": "equilibrium-test",
@@ -174,9 +174,9 @@
    "computation"
   ],
   "novelty_label": "partly-known",
-  "summary": "Some records look the same forwards and backwards but still cannot come from a machine in equilibrium. This study gives a test that decides the question from the record alone, even if the machine may have infinitely many hidden states. When the test fails, it also gives a lower limit on the energy that every finite machine must waste.",
+  "summary": "Some records look the same forwards and backwards but still cannot come from a machine in equilibrium. This study gives a sequence of finite tests. Passing every test is necessary and sufficient, even if the machine may have infinitely many hidden states. When the test fails, it also gives a lower limit on the energy that every finite machine must waste.",
   "claim": "A stationary finite-letter record, continuous in probability, has an equilibrium realisation (possibly with infinitely many hidden states) if and only if it passes every member of an explicit sequence of finite linear programmes on trees, with explicit error bounds at each stage. If a window of length T misses the programme by total variation ρ, every finite machine dissipates at least 8ρ²/T. For records with a finite-dimensional symmetric description, non-existence is equivalent to one certificate made of a symmetric matrix and a strongly monotone polynomial vector field.",
-  "refuted_if": "A record passes all programmes but has no equilibrium realisation, an equilibrium record fails one, a finite machine dissipates less than 8ρ²/T, or a record without equilibrium realisation admits no certificate."
+  "refuted_if": "A record passes all programmes but has no equilibrium realisation, an equilibrium record fails one, a finite machine dissipates less than 8ρ²/T, or a record with the stated finite-dimensional symmetric description has no equilibrium realisation and admits no certificate."
  },
  {
   "name": "fourteen-causes",
@@ -188,9 +188,9 @@
    "proof"
   ],
   "novelty_label": "partly-known",
-  "summary": "In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.",
-  "claim": "In a family of two-letter equilibrium records, 14 causes always explain the link between past and future, yet the n-th record needs at least 2n+8 hidden states. Telling it from every chain with at most 13 states takes an observation time of order n^4.",
-  "refuted_if": "A model with fewer than 2n+8 states gives all probabilities of the record for some n, a test needs a shorter time than order n^4, or a step in one of the proofs fails."
+  "summary": "In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the record indexed by a positive multiple n of three from everything that 13 states can produce takes an observation time of order n^4.",
+  "claim": "In a family of two-letter equilibrium records, 14 causes always explain the link between past and future, yet the record indexed by a positive multiple n of three needs at least 2n+8 hidden states. Telling it from every chain with at most 13 states takes an observation time of order n^4.",
+  "refuted_if": "A model with fewer than 2n+8 states gives all probabilities of the record for some admissible n, a test needs a shorter time than order n^4, or a step in one of the proofs fails."
  },
  {
   "name": "all-equilibria",
@@ -332,8 +332,8 @@
    "proof"
   ],
   "novelty_label": "no-match",
-  "summary": "Some networks look the same in every small part, and only a trip around a loop reveals a twist. With one loop, the number of parts that must be observed together and the number of internal states needed to reproduce the record are proportional. With two or more loops they separate: observation can need far fewer parts than reproduction needs states.",
-  "claim": "In a graph whose loops carry shifts in Z_N, the number of services that must be observed together to tell two arrangements of shifts apart is the length of the shortest loop with total shift zero, while the number of hidden states needed to reproduce a record is N times the number of vertices plus 2. For one loop the two are proportional; for b loops the first is at most of order N^(1/b).",
+  "summary": "For a connected cover of a single cycle, the shortest winding that returns to its starting phase nearly equals the state count needed to reproduce the record. With several loops the shortest winding can be much smaller. Distinguishing two covers may take more observations than this length when their shortest cycle counts agree.",
+  "claim": "For two covers of the same graph, the smaller shortest nonzero winding length L bounds the distinguishing sample size from below. Equality holds for 0 < p < 1 exactly when the cycle counts at L differ. The O(N^(1/b)) bound is on the shortest winding length. For generating shifts and N ≥ 3 the specified record needs N|V| + 2 states in a stationary state-emitting Markov chain.",
   "refuted_if": "Two arrangements with shortest loops of length λ and λ' can be told apart from fewer than min(λ, λ') services, a stationary finite Markov chain reproduces the record with fewer states, or a step of the proofs fails."
  },
  {
@@ -404,7 +404,7 @@
    "data"
   ],
   "novelty_label": "no-match",
-  "summary": "In two widely used climate collections, eleven Romanian series of daily low temperatures have month-end values stored under the wrong month, over spans of 32 to 98 years. The low of 31 December is really that of 31 July. The empty cells of a table, such as 30 February, had been read as if they were days. The rule is exact, so 11,444 values can be put back, and a small program does it.",
+  "summary": "In eleven Romanian series of daily lows, the value filed under 31 December fits 31 July. Reading empty calendar cells against a list of valid dates explains the month-end shifts. The rule maps 11,444 values to new dates. The repair program records both sources when they conflict.",
   "claim": "In ECA&D and GHCN-Daily, the daily minimum temperatures of eleven Romanian series (ten independent) up to 1960 or 1993 have the values of days 29 to 31 shifted to later months, exactly as when a table of days and months is read with its empty cells against a list of valid dates.",
   "refuted_if": "In the affected years, the same source has a measured value on a date that the rule leaves empty, or the shifted lows fit the highs of the month in the file better than those of the month named by the rule."
  },
@@ -418,8 +418,8 @@
    "data"
   ],
   "novelty_label": "no-match",
-  "summary": "In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show no such surplus, which points to rows copied or shifted by a day at the turn of the month.",
-  "claim": "In the US cooperative network, 1950-2010, both daily temperatures equal those of the day before 27.9% more often on day 1 of a month than on days 5-25, and after a wet day both temperatures and the rainfall do so 4.4 times as often. Airport records show neither. At Christmas gaps nearly triple but repeats do not increase.",
+  "summary": "In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show a much smaller excess. The contrast is consistent with rows copied or shifted by a day at the turn of the month.",
+  "claim": "In the US cooperative network, 1950-2010, both daily temperatures equal those of the day before 27.9% more often on day 1 of a month than on days 5-25, and after a wet day both temperatures and the rainfall do so 4.4 times as often. Airport estimates are smaller. At Christmas gaps nearly triple while the interval for the change in repeats includes zero.",
   "refuted_if": "With the same data, the interval for the surplus of repeats on day 1 at volunteer stations includes zero, or airports show a surplus of the same size."
  },
  {
@@ -434,9 +434,9 @@
    "data"
   ],
   "novelty_label": "partly-known",
-  "summary": "A wave in a recorded series does not by itself decide whether the period belongs to the source or the instrument. Under unknown detector efficiencies in [a_i, b_i], a source intensity can be separated uniformly from every shorter period if and only if its peak-to-trough ratio exceeds R^2; for two detectors in [1/2, 1], any sine wave of relative amplitude 9/41 or below is indistinguishable from constant rate. Dropping event matching across k >= 3 detectors flips the error exponent from growing like L to decaying like L^(2-k). Exact rational separation on four days of four-station HiSPARC cosmic-ray counts shows that adding the fourth station reverses the feasibility threshold ordering between 3-day and 4-day periods.",
-  "claim": "(1) With k matched Poisson detectors of unknown time-varying efficiencies in [a_i, b_i], uniform separation of a periodic rate lambda from all H-periodic alternatives holds iff ess sup_j lambda(t+jH) > R^2 ess inf_j lambda(t+jH) on a set of positive measure, where r = prod (b_i-a_i)/(b_i+a_i) and R = (1+r)/(1-r); for two detectors in [1/2, 1], R = 5/4 and the sharp sinusoidal amplitude threshold is 9/41. (2) Without cross-detector event matching, the error exponent for rejecting all short periods decays as L^(2-d) when R_d^2 < M/N <= R_(d-1)^2 (e.g. L^(-1) for k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1), whereas matched detection grows as L. (3) On four days (days 0, 7, 16, 22) of four-station HiSPARC counts (707,705 non-empty detections), exact rational dual-simplex separation determines the minimum composition total-variation threshold for every positive integer period d, showing that at gamma = 0.00419 three-station marginals allow d = 3 (0.004187) and reject d = 4 (0.004200), whereas joint four-station counts reject both and allow d = 4 (0.004312) before d = 3 (0.004323).",
-  "refuted_if": "A uniform test separates a sinusoidal wave of amplitude <= 9/41 from constant rate under two [1/2, 1] detectors, an unmatched test attains positive error exponent growing with L under (1), or any exact rational simplex threshold for the HiSPARC four-day table admits a smaller feasible composition shift."
+  "summary": "For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.",
+  "claim": "(1) With k matched Poisson detectors of unknown time-varying efficiencies in [a_i, b_i], uniform separation of a periodic rate lambda from all H-periodic alternatives holds iff ess sup_j lambda(t+jH) > R^2 ess inf_j lambda(t+jH) on a set of positive measure, where r = prod (b_i-a_i)/(b_i+a_i) and R = (1+r)/(1-r); for two detectors in [1/2, 1], R = 5/4 and the sharp sinusoidal amplitude threshold is 9/41. (2) For the specified two-interval source with 0 < a < c < 1 and timing errors up to 1/32 cycle, without cross-detector event matching, the error exponent for rejecting all short periods decays as L^(2-d) when R_d^2 < M/N <= R_(d-1)^2 (e.g. L^(-1) for k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1), whereas matched detection grows as L. (3) On four days (days 0, 7, 16, 22) of four-station HiSPARC counts (707,706 non-empty detections), exact rational dual-simplex separation determines the minimum composition total-variation threshold for every positive integer period d, showing that at gamma = 0.00419 three-station marginals allow d = 3 (0.004187) and reject d = 4 (0.004200), whereas joint four-station counts reject both and allow d = 4 (0.004312) before d = 3 (0.004324).",
+  "refuted_if": "A uniform test separates a sinusoidal wave of amplitude <= 9/41 from constant rate under two [1/2, 1] detectors, an unmatched test attains positive error exponent growing with L in the decaying regime of (2), or any exact rational simplex threshold for the HiSPARC four-day table admits a smaller feasible composition shift."
  },
  {
   "name": "cosmic-earthquakes",
@@ -448,7 +448,7 @@
    "data"
   ],
   "novelty_label": "not-applicable",
-  "summary": "A published study linked changes in cosmic rays to earthquakes 15 days later at more than six sigma. In about 48 years of data not used to choose its settings, the two move together 50.5% of the time, no better than chance. The reported eleven-year cycle appears even when a straight line replaces the earthquakes.",
+  "summary": "A published study linked cosmic-ray changes to earthquakes 15 days later. Outside the start-time scan and overlapping windows, agreement is 50.37% for Oulu and 50.76% for Moscow. Both intervals include chance and exclude the reported 66%.",
   "claim": "Changes in the rate of cosmic rays are linked to the world's earthquakes 15 days later at more than six sigma, with a strength that follows the solar cycle.",
   "refuted_if": "Outside the years used to choose the settings, the interval for the share of agreement includes 50% and excludes the published 66%."
  },
@@ -536,7 +536,7 @@
   "novelty_label": "partly-known",
   "summary": "A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.",
   "claim": "For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache. For such streams the ratio of the two miss rates, for sizes k + 1 and k, has no upper limit.",
-  "refuted_if": "The exact stationary miss rates of the listed chain differ from the stated fractions. For the ring comparison, a failure of the limit formula or of the opposite signs in the parity construction would refute the corresponding result. For the unbounded ratio: a failure of one of the four lemmas in unbounded.md."
+  "refuted_if": "The exact stationary miss rates of the listed chain differ from the stated fractions. For the ring comparison, a failure of the limit formula or of the opposite signs in the parity construction would refute the corresponding result. For the unbounded ratio: failure of the schedule, density or regeneration bounds in unbounded.md would invalidate the proof. The earlier coarse density condition did not guarantee intervening requests on shorter arcs."
  },
  {
   "name": "coset-profile",
@@ -698,9 +698,9 @@
    "data"
   ],
   "novelty_label": "no-match",
-  "summary": "If a rating updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.",
-  "claim": "If a rating updates only the two players of each game and its result does not depend on the order of the games, then a player's final state is determined by the results of the player's own games and the initial states. If players up to distance k are updated, exactly the games within distance k can matter.",
-  "refuted_if": "A rule that updates only the two players gives the same result in every order and still depends on a game in which the player took no part, or a step of the proof fails."
+  "summary": "If a rating reads and updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.",
+  "claim": "If a rating reads and updates only the two players of each game and its result does not depend on the order of the games, then a player's final state is determined by the results of the player's own games and the initial states. If players up to distance k are updated, exactly the games within distance k can matter.",
+  "refuted_if": "A rule that reads and updates only the two players gives the same result in every order and still depends on a game in which the player took no part, or a step of the proof fails."
  },
  {
   "name": "window-memory",
@@ -712,7 +712,7 @@
    "computation"
   ],
   "novelty_label": "no-match",
-  "summary": "Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the advantage of 111 over 41 disappears.",
+  "summary": "Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the mean payoff of 111 against 41 falls close to zero.",
   "claim": "Two players learn matching pennies by the same rule and differ only in how many past moves they count. From random starts, 41 beats 65, 65 beats 111, and 111 beats 41 on average.",
   "refuted_if": "Any of the three mean payoffs is zero or negative in a fresh run with random starting histories and both seats played equally often, or a listed orbit fails to repeat."
  },
@@ -726,9 +726,9 @@
    "computation"
   ],
   "novelty_label": "no-match",
-  "summary": "Why can three memory lengths beat each other in a circle? Play settles into a wave with one cycle, which favours the shorter memory, or with two, which can favour the longer one. Two cycles need lengths that differ enough, but the longer memory gains only while the ratio stays below about 3. Three lengths spaced by a factor of about 1.6 therefore form a circle.",
-  "claim": "The longer memory wins through a wave with two cycles. The wave is stable when the window weighs moves a quarter period from its centre more than the central one, and it pays the longer memory only while (W1+1)/(W2+1) < 3. Circles arise when each step is too short for this wave and the whole span is not.",
-  "refuted_if": "In windows long enough for rounding not to matter, the evenly spaced wave dies out for windows with k(h) > k(0), or persists under small shifts for windows clearly on the other side."
+  "summary": "Three memory lengths can beat each other in a circle. For an existing evenly spaced two-cycle wave, weights at the centre and a quarter period away determine local stability. The longer memory’s payoff on that wave changes sign at a length ratio of 3. Which wave is reached from random starts depends on the windows.",
+  "claim": "For an existing evenly spaced two-cycle wave with transverse crossings and no other zeros, k(h) > k(0) gives linear stability modulo translation. Its payoff to the longer memory is positive exactly for (W1+1)/(W2+1) < 3.",
+  "refuted_if": "An admissible wave has a growing linear mode for k(h) > k(0), or its payoff differs from the formula. Finite-window predictions and their failures are listed separately in PREDICTIONS.md."
  },
  {
   "name": "timetable-outage",
@@ -756,9 +756,9 @@
    "computation"
   ],
   "novelty_label": "no-match",
-  "summary": "In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of eight or more teams with the best possible rest, every single withdrawal costs that one match.",
-  "claim": "With one match at a time, the withdrawal of t teams shortens the shortest rest r to max(0, r − t) at worst. In a round-robin of eight or more teams with the best possible rest, every single withdrawal shortens it. With eight teams, at least 25 of the 28 pairs that could withdraw cause a back-to-back match in every schedule with a rest of two.",
-  "refuted_if": "A schedule loses more than one match of shortest rest per withdrawn team, or a round-robin of eight teams with a rest of two has four pairs that can withdraw without a back-to-back match."
+  "summary": "In a tournament with one match at a time, how much rest is lost when teams withdraw and the gaps are closed? The shortest rest shrinks by at most one match per withdrawn team. In a round-robin of an even number of teams (at least eight) playing once each per round with the best possible rest, every single withdrawal costs that one match.",
+  "claim": "In a single round-robin with one match at a time and at least one remaining team playing twice, the withdrawal of t teams shortens the shortest rest r to max(0, r − t) at worst. In a round-robin of an even number of teams (at least eight) playing once each per round with the best possible rest, every single withdrawal shortens it. With eight teams playing once each in each of seven rounds, at least 25 of the 28 pairs that could withdraw cause a back-to-back match in every schedule with a rest of two.",
+  "refuted_if": "A schedule loses more than one match of shortest rest per withdrawn team, or a round-robin of eight teams playing once each per round with a rest of two has four pairs that can withdraw without a back-to-back match."
  },
  {
   "name": "mate-blind-spot",

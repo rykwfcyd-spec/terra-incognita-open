@@ -43,7 +43,8 @@
   ],
   "ai": [
     "Claude (question, derivation, code)",
-    "Codex (counterexample and corrected pair-observation argument)"
+    "Codex (counterexample and corrected pair-observation argument)",
+    "GPT-6 via Codex (reproduction criteria)"
   ],
   "needs": [
     "A comparison with known results on pebbles in nameless graphs"
