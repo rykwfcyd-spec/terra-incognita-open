@@ -8,11 +8,11 @@ Here the target of Section 5 is specified to the statistician. The competing cla
 
 **Theorem 5 (single record).** For the badly approximable angles of Section 5.3, both experiments satisfy, for sufficiently large $m,T$,
 
-$$
+```math
  c\min\{1,sm^6+e^{-CT/m^{12}}\}
  \le R(m,T,s)\le C\min\{1,sm^6+e^{-cT/m^{12}}\}.
  \qquad\text{(22)}
-$$
+```
 
 The positive constants may change between inequalities. In particular, when $s=0$ the time needed to make both errors at most $1/4$ is of order $m^{12}$. For any irrational $\alpha$, as $T\to\infty$ and $s\downarrow0$, the largest state cap one can exclude with both errors at most $1/4$ has order
 
@@ -33,14 +33,14 @@ $$
 
 of $\mathbb E[\widehat p\mid E]$ in TV. The stationary weights may change. We prove the estimate for small $a$, since for larger $a$ the unit TV bound suffices.
 
-Let $K$ be the hidden transition for one reading step and $K^\dagger$ its stationary reversal. Condition the hidden grid law on $E$. Its relative entropy from the original law is at most $\log(1/p)$ by data processing. Reversing both laws preserves this. Write $\rho_i$ for the conditional marginal at time $i$, $\rho,\rho'$ for the averages over the first and last $N$ positions respectively, and $L$ for the average law of an adjacent pair. Set $g=\sqrt{\rho/\pi}$, so $\|g\|_2=1$ and $g^2\le1/p$. The chain rule and convexity yield
+Let $K$ be the hidden transition for one reading step and $K^\dagger$ its stationary reversal. Condition the hidden grid law on $E$. Its relative entropy from the original law is at most $\log(1/p)$ by data processing. Reversing both laws preserves this. Write $\rho_i$ for the conditional marginal at time $i$, $\rho,\rho'$ for the averages over the first and last $N$ positions respectively, and $L$ for the average law of an adjacent pair. Set $g=\sqrt{\rho/\pi}$, so $`\|g\|_2=1`$ and $g^2\le1/p$. The chain rule and convexity yield
 
-$$
+```math
  D(L\|\rho_x K_{xy})\le\log(1/p)/N,\quad
  D(L\|\rho'_y K^\dagger_{yx})\le\log(1/p)/N.
-$$
+```
 
-The squared Euclidean distance between square roots of probabilities is bounded by relative entropy, by Jensen and $-\log x\ge1-x$. Using the triangle inequality, $\|\rho'-\rho\|_1\le2/N$ and $\pi_y K^\dagger_{yx}=\pi_x K_{xy}$ gives
+The squared Euclidean distance between square roots of probabilities is bounded by relative entropy, by Jensen and $-\log x\ge1-x$. Using the triangle inequality, $`\|\rho'-\rho\|_1\le2/N`$ and $`\pi_y K^\dagger_{yx}=\pi_x K_{xy}`$ gives
 
 $$
  \sum_{x,y}\pi_x K_{xy}(g(x)-g(y))^2\le C(1+\log(1/p))/N. \qquad\text{(25)}
@@ -59,30 +59,30 @@ $$
 For the endpoint $k\tau$ compare the two path laws using (5) and the bound $1/p$ on the integrand. For shorter times write the absolute difference as the integral over levels of squared differences of threshold indicators. For every such indicator $b$ the expected squared difference is $2\langle b,(I-e^{uR})b\rangle_\pi$, nondecreasing in $u$ by the spectral theorem, where $R$ is the companion generator.
 
 We make the weighted start stationary without increasing state count. Put
-$f_0=\tau^{-1}\int_0^\tau e^{uR}g\,du$ and $f=(f_0+a)/\|f_0+a\|_2$.
+$`f_0=\tau^{-1}\int_0^\tau e^{uR}g\,du`$ and $`f=(f_0+a)/\|f_0+a\|_2`$.
 For $z,w\ge0$ both $(z-w)^2$ and $z|z-w|$ are bounded by $|z^2-w^2|$. Jensen, (26) and $Rf_0=(e^{\tau R}g-g)/\tau$ imply
 
-$$
+```math
  \|f_0-g\|_2^2+\langle g,|f_0-g|\rangle_\pi+
  \|Rf_0\|_2^2+\langle g,|Rf_0|\rangle_\pi\le C a .
-$$
+```
 
-In particular $\|f_0^2-g^2\|_1\le Ca$ and the normalizing factor is $1+O(a)$. We have $\|f^2-g^2\|_1=O(a)$, $\|f-g\|_2=O(\sqrt a)$ and $\langle f,|Rf|\rangle_\pi=O(a)$ by Cauchy–Schwarz. These estimates avoid a factor $1/p$ on the statistical error in (24).
+In particular $`\|f_0^2-g^2\|_1\le Ca`$ and the normalizing factor is $1+O(a)$. We have $`\|f^2-g^2\|_1=O(a)`$, $`\|f-g\|_2=O(\sqrt a)`$ and $`\langle f,|Rf|\rangle_\pi=O(a)`$ by Cauchy–Schwarz. These estimates avoid a factor $1/p$ on the statistical error in (24).
 
 Apply the conservative Doob transform with function $f$. Change each off-diagonal rate to $R_{xy}f(y)/f(x)$ and restore zero row sums. This chain is reversible for $f^2\pi$ and $f>0$. Its stationary path measure $\mathsf P^f$ has density with respect to $\mathsf R$
 
-$$
+```math
  f(X_0)f(X_{k\tau})
  \exp\!\left[-\int_0^{k\tau}(Rf/f)(X_u)\,du\right],
-$$
+```
 
 by telescoping the jump rate ratios and subtracting the exits. The measure $\mathsf M=f(X_0)f(X_{k\tau})\mathsf R$ differs from $g(X_0)^2\mathsf R$ in integrated absolute mass by $O(a)$ using (26) transferred to $f^2$. On the side where $\mathsf P^f$ exceeds $\mathsf M$, use $(1-e^z)_+\le |z|$ to get
 
-$$
+```math
  \int(d\mathsf P^f-d\mathsf M)_+
  \le\mathbb E^f\int_0^{k\tau}|Rf/f|(X_u)\,du
  = k\tau\langle f,|Rf|\rangle_\pi\le C a.
-$$
+```
 
 Their total masses differ by $O(a)$, so this also bounds the opposite discrepancy up to a constant. Observing just the letters proves (24).
 
@@ -90,10 +90,10 @@ Their total masses differ by $O(a)$, so this also bounds the opposite discrepanc
 
 Use the fixed window from Section 1 and denote its target distribution by $p_*$. On the target, for constants depending only on the target and spacing,
 
-$$
+```math
  \Pr\{\mathrm{TV}(\widehat p,p_*)>b\}\le C\exp(-cN b^2).
  \qquad\text{(27)}
-$$
+```
 
 For completeness, fix one of the finite irreducible exact generators in Section 8. Its transition after time $\tau$ has strictly positive entries because every finite connecting path can be followed within that time. Every row dominates the same positive measure of mass $\beta>0$, obtained from column minima. Given two initial states, couple succeeding steps using the common part with probability $\beta$, keeping equal states together thereafter. The expected number of unequal positions is bounded by $1/\beta$ including the initial position. In the Doob martingale exposing the states one by one, two choices at the exposed position change the conditional expected count of a fixed word by at most $(k+1)/\beta$, by this coupling. The bounded-difference martingale inequality gives an exponential tail on the scale $\sqrt N$ for counts. Stationarity gives their means. Union over the fixed finite alphabet of windows, normalize and use that reversal averaging contracts TV to obtain (27). This mixing estimate applies only to the known target.
 
@@ -127,7 +127,7 @@ Generate complete segments until they cover $[0,T]$. Whether a new segment is ne
 
 ### 9.4. The two lower bounds on risk
 
-For badly approximable $\alpha$ choose $n$ by pigeonholing up to a small fixed multiple of $m$, so $n\asymp m$ and $\|n\alpha\|_{\mathbb Z}\le C/m$. The Section 8 machines use at most $m-1$ states and have $\delta=O(m^{-3})$. By (28) the equilibrium competitor has divergence $D\le C(1+T)m^{-12}$ from the target in the indicated direction. The sum of the two errors is at least $1-\mathrm{TV}\ge1-\sqrt{1-e^{-D}}\ge e^{-D}/2$, by the affinity bound used in (5) and Cauchy–Schwarz. This gives the exponential term in (22).
+For badly approximable $\alpha$ choose $n$ by pigeonholing up to a small fixed multiple of $m$, so $n\asymp m$ and $`\|n\alpha\|_{\mathbb Z}\le C/m`$. The Section 8 machines use at most $m-1$ states and have $\delta=O(m^{-3})$. By (28) the equilibrium competitor has divergence $D\le C(1+T)m^{-12}$ from the target in the indicated direction. The sum of the two errors is at least $1-\mathrm{TV}\ge1-\sqrt{1-e^{-D}}\ge e^{-D}/2$, by the affinity bound used in (5) and Cauchy–Schwarz. This gives the exponential term in (22).
 
 The exact driven machine costs at most $C_1m^{-6}$. Select this closed component at the stationary start with probability $\gamma=\min(1,s m^6/C_1)$ and otherwise remain in an extra static state. This competitor has stationary mean dissipation at most $s$. If the target rejection probability is $q$, the competitor passes with probability at least $\gamma(1-q)$. The larger error is at least $\gamma/2$ even with an arbitrarily long single record. Combining both lower bounds proves (22). This argument uses the stationary average budget and a single initial draw.
 
@@ -152,12 +152,12 @@ The score is invariant under reversal. Computing it uses at most $4r$ word indic
 
 For an equilibrium candidate let $P$ be its step and $J$ its basis-word map. Conditional on the central hidden state, the past and future are independent, and each of $L_a,R_a$ has conditional mean $PJv_a-JB(\tau)v_a$. Consequently
 
-$$
+```math
  D=\mathbb E f=\sum_a\|PJv_a-JB(\tau)v_a\|_2^2\ge0 .
  \qquad\text{(28b)}
-$$
+```
 
-Individual scores may be negative. The mean vanishes on the target. Conversely $D$ small gives $\|PJ-JB(\tau)\|\le C_1\sqrt D$. Since $P1=1$, self-adjointness implies $\|(I-B(\tau))J^*1\|\le C_1\sqrt D$. Also $\langle J^*1,e\rangle=1$, so simplicity of the unit eigenvalue gives $J^*1=e+O(\sqrt D)$. Write $v_a=W_a e$ and $Jv_a=W'_a1$ for the respective word operators. Then
+Individual scores may be negative. The mean vanishes on the target. Conversely $D$ small gives $`\|PJ-JB(\tau)\|\le C_1\sqrt D`$. Since $P1=1$, self-adjointness implies $`\|(I-B(\tau))J^*1\|\le C_1\sqrt D`$. Also $\langle J^*1,e\rangle=1$, so simplicity of the unit eigenvalue gives $J^*1=e+O(\sqrt D)$. Write $v_a=W_a e$ and $Jv_a=W'_a1$ for the respective word operators. Then
 $\langle Jv_a,Jv_b\rangle=\langle 1,(W'_a)^*Jv_b\rangle=\langle J^*1,W_a^*v_b\rangle+O(\sqrt D)$
 by moving each factor through $J$ and using the exact projection identities. Thus $J^*J=I+O(\sqrt D)$. Section 2's spectral estimate now transfers the evolution at every bounded time to error $O_2(\sqrt D)$. In particular $D=0$ forces the full target law in equilibrium. The simple-eigenvalue assumption is essential to this inference. With two static letters and a mixture at the start, (28a) vanishes for every choice of mixture weights.
 
@@ -165,17 +165,17 @@ For the rotation the smoothing argument of Section 6 applies directly to a finit
 
 On the target the conditional expectation of each $R_a$ given the entire observed past through index zero is zero. Testing against a specified past word gives the vector $B(\tau)v_a-\sum_b C_{ba}v_b=0$, and past cylinders generate the sigma-field. Thus $f$ has conditional mean zero given that same past, since $L_a$ has already been observed. Put $b_0=\ell+1$ and $M_f=\sum_a(1+\sum_b|C_{ba}|)^2$, so $|f|\le M_f$. Group window centres by their residue modulo $b_0$. In each group the preceding window ends by the next centre, giving martingale differences. The conditional exponential moment bound for each bounded centred score is $\exp(\lambda^2 M_f^2/2)$. Apply this to each group and then Hölder with exponent $b_0$ to their product. For $n=N-2\ell-1$ windows in $N+1$ readings,
 
-$$
+```math
  \Pr_{*}\{\overline f>u\}\le
  \exp[-nu^2/(2b_0 M_f^2)]\quad(u>0).
  \qquad\text{(28c)}
-$$
+```
 
 An acceptance threshold $M_f\sqrt{2b_0\log 4/n}$ thus controls target rejection at $1/4$. If a competitor passes with probability at least $1/4$, (24) and the reversal symmetry of $f$ give an equilibrium machine of at most the same size with $D\le C(N^{-1/2}+s)$. Hence the single-score test achieves (23). Using instead half the equilibrium mean gap in the argument of Section 9.2 gives the upper side of (22). For a direct arithmetic illustration, on the unit-rate flip take $\tau=(\log2)/2$. A symmetric flip of rate $q$ then has correlation $2^{-q}$ at one step, and (28b) gives $D=(2^{-q}-1/2)^2/2$. For $q=1,2$ this is zero and $1/32$ respectively.
 
 ## 10. A different experiment at the same observation times
 
-In this section the candidate is a discrete stationary chain required to match the sampled output **exactly at every word length**. It takes one step of duration $t$ per reading and pays $D(\pi_x P_{xy}\|\pi_yP_{yx})/t\le s$. This leaves the dynamics between observations unspecified. The underlying continuous target is still that of Section 5.
+In this section the candidate is a discrete stationary chain required to match the sampled output **exactly at every word length**. It takes one step of duration $t$ per reading and pays $`D(\pi_x P_{xy}\|\pi_yP_{yx})/t\le s`$. This leaves the dynamics between observations unspecified. The underlying continuous target is still that of Section 5.
 
 **Theorem 6 (choice of labels).** For each fixed irrational $\alpha$, the state count, entropy and tail estimates (14) hold with
 
@@ -197,25 +197,25 @@ For either $p=1$ reading one can impose a finer clock. Let the same matrix run $
 
 For a $p=1$ reading first retain only the binary colouring. Take grid spacing $\tau=2\lceil1/(2t)\rceil t$ in Section 6, so $1\le\tau\le1+2T_0$ and $\tau/(2h)$ is an integer. Exact agreement at every length gives (15) with $\xi=0$ using the actual internal step for $P$. The words in Section 1 may be chosen uniformly from finitely many bases. At each spacing the selected basis stays independent on a neighbourhood by continuity, and a finite subcover gives bounded inverse norms and bounded word length. All constants in Section 6 are uniform on this compact interval. Section 7 now gives (14) with $N=\mathcal A_\alpha(h+\sqrt s)$, including the one-step case.
 
-For $p=2$ we need to retain the first-order correction to the rate of a rare step. Use the full observed alphabet. Put $G_{xy}=\sqrt{P_{xy}P^\dagger_{xy}}$ for the discrete candidate. Let $F$ be its different-letter blocks divided by $t$ and $F_t^0$ the corresponding blocks of $B(t)$ divided by $t$. The latter operator is uniformly bounded on $V$. Form a basis at a fixed positive spacing and round the gaps to multiples of $t$, using the **rounded target basis** to define $J$ by substituting $G$ for each step. The change of basis is uniformly conditioned for small $t$. The unit and projection identities hold and $J^*J=I+O(s)$ with $\|J\|_{V\to L^\infty}\le C$, by the path comparison of Section 6.
+For $p=2$ we need to retain the first-order correction to the rate of a rare step. Use the full observed alphabet. Put $G_{xy}=\sqrt{P_{xy}P^\dagger_{xy}}$ for the discrete candidate. Let $F$ be its different-letter blocks divided by $t$ and $F_t^0$ the corresponding blocks of $B(t)$ divided by $t$. The latter operator is uniformly bounded on $V$. Form a basis at a fixed positive spacing and round the gaps to multiples of $t$, using the **rounded target basis** to define $J$ by substituting $G$ for each step. The change of basis is uniformly conditioned for small $t$. The unit and projection identities hold and $J^*J=I+O(s)$ with $`\|J\|_{V\to L^\infty}\le C`$, by the path comparison of Section 6.
 
 We claim
 
-$$
+```math
  \|FJ-JF_t^0\|_2\le C\sqrt s . \qquad\text{(30)}
-$$
+```
 
-For every event on $k$ steps the geometric-mean mass is at most the exact target mass, since both orientations have the same target output. Their total deficit is at most $kts/2$. Take two basis words of lengths $j,l$ on either side of a designated change step. In the bilinear form $\langle Ju,FJv\rangle_\pi$ the deficit from $\langle u,F_t^0 v\rangle$ is nonnegative for these words. Dropping their letter conditions can only enlarge it, by additivity over complementary events. With $x=\|F1-JF_t^0 e\|_2$, this bounds the deficit by
+For every event on $k$ steps the geometric-mean mass is at most the exact target mass, since both orientations have the same target output. Their total deficit is at most $kts/2$. Take two basis words of lengths $j,l$ on either side of a designated change step. In the bilinear form $\langle Ju,FJv\rangle_\pi$ the deficit from $\langle u,F_t^0 v\rangle$ is nonnegative for these words. Dropping their letter conditions can only enlarge it, by additivity over complementary events. With $`x=\|F1-JF_t^0 e\|_2`$, this bounds the deficit by
 
-$$
+```math
  \langle e,F_t^0 e\rangle-\langle G^j1,F G^l1\rangle_\pi
  \le s/2+\langle 2-G^j1-G^l1,F1\rangle_\pi
  \le C(s+\sqrt{s}\,x).
-$$
+```
 
-Indeed $jt,lt$ are bounded, each $1-G^j1$ is in $[0,1]$ with mean $O(s)$ and norm $O(\sqrt s)$, and $JF_t^0 e$ is uniformly bounded. The first $s/2$ comes from the single change step after division by $t$. Expand signed vectors in the well-conditioned basis to obtain the same bound on absolute errors of arbitrary bounded bilinear forms. For a basis word $v$, or for $v=e$, positivity of the deficit for **two successive changes** gives $\|FJv\|_2^2\le\|F_t^0 v\|^2$ by gluing. Expanding the square for $v=e$ gives $x^2\le C(s+\sqrt{s}\,x)$, hence $x=O(\sqrt s)$. Repeating the expansion for each basis word proves (30).
+Indeed $jt,lt$ are bounded, each $1-G^j1$ is in $[0,1]$ with mean $O(s)$ and norm $O(\sqrt s)$, and $JF_t^0 e$ is uniformly bounded. The first $s/2$ comes from the single change step after division by $t$. Expand signed vectors in the well-conditioned basis to obtain the same bound on absolute errors of arbitrary bounded bilinear forms. For a basis word $v$, or for $v=e$, positivity of the deficit for **two successive changes** gives $`\|FJv\|_2^2\le\|F_t^0 v\|^2`$ by gluing. Expanding the square for $v=e$ gives $`x^2\le C(s+\sqrt{s}\,x)`$, hence $x=O(\sqrt s)$. Repeating the expansion for each basis word proves (30).
 
-Choose a fixed cutoff $M>2\|JF_t^0e\|_\infty+1$ uniformly and delete rows with $F1>M$ and their corresponding columns. On the removed rows $F1\le 2|F1-JF_t^0 e|$, so the removed stationary flow is $O(s)$ by (30) and self-adjointness. The remaining operator has bounded $L^1,L^\infty$ norms and gives $F_t^0$ on $JV$ to error $O_1(\sqrt s)$. These operations, including the square expansion, hold for countably many states since for each $t>0$ the original $F$ has row bound $1/t$.
+Choose a fixed cutoff $`M>2\|JF_t^0e\|_\infty+1`$ uniformly and delete rows with $F1>M$ and their corresponding columns. On the removed rows $F1\le 2|F1-JF_t^0 e|$, so the removed stationary flow is $O(s)$ by (30) and self-adjointness. The remaining operator has bounded $L^1,L^\infty$ norms and gives $F_t^0$ on $JV$ to error $O_1(\sqrt s)$. These operations, including the square expansion, hold for countably many states since for each $t>0$ the original $F$ has row bound $1/t$.
 
 Adjacent sites in the full graph have no two-jump path between them by bipartiteness. For the total exits $d_i,d_j$ of their sites,
 
@@ -229,28 +229,28 @@ This follows by expanding $(F_0-D_0)^2$ in the exponential. Divide the correspon
 
 ### 10.2. Lifting the exact small subspace to a polygon
 
-If $\sqrt s\ge t^p$, sample the exact finite driven machine of Section 8. Data processing at the two endpoints bounds entropy per step by $ts$, and all mass and entropy upper bounds follow. For the finer-clock version use the same argument with $h$ replacing $t$ throughout the construction and read only every $k$th step. In the remaining regime we construct a reversible discrete chain.
+If $\sqrt s\ge t^p$, sample the exact finite driven machine of Section 8. Data processing at the two endpoints bounds entropy per step by $ts$, and all mass and entropy upper bounds follow. For the finer-clock version use the same argument with $h$ replacing $t$ throughout the construction and read only every $`k`$th step. In the remaining regime we construct a reversible discrete chain.
 
 Temporarily give the type-one phase circle radius $a=2-\sqrt t$ and conditional weight $\gamma=1/a^2$ within that type. Give the rest of type one one point with $z=0$. Preserve this split on type-one to type-one moves and use its proportions on fresh entries to type one. On the circle use the true rotations. The first and second moments match, all leaf rates are nonnegative and the same linear action on $p,z$ gives the exact target law. The reversible model's larger invariant space now includes separate constants on the circle and on the zero point. Use this **larger space** $V'$ below. For small $t$ both $\gamma$ and $1-\gamma$ stay bounded away from zero.
 
 Use reference measure $\rho$ of mass one on each type at each centre, split as above on type one and uniform on its circle. Each leaf has reference mass one. Use identical reference masses on the waiting copies when present. Let $v$ be the square root of stationary density relative to $\rho$. Multiplication by $v$ converts the generator to a symmetric operator $H$ in $L^2(\rho)$ with $Hv=0$. Use $V'$ also for its image under this multiplication. Put $a_i=1$ without copies and $a_i=d_i/(2R_i)$ otherwise. The elementary symmetric blocks are as follows.
 
 - On each neighbouring pair of centres the block from one type to another has factor $\sqrt{a_i a_j}/3$ times averaging, except that type one to itself preserves the split and rotates on the circle. On the split components this last kernel is interpreted as a conditional transition, with the appropriate reference weights in its density.
-- A centre and leaf $u$ have density $\sqrt{a_i a_u}\, b_u/8$, by taking the geometric mean of the two rate densities. The two measures within the centre type already incorporate the split.
+- A centre and leaf $u$ have density $`\sqrt{a_i a_u}\, b_u/8`$, by taking the geometric mean of the two rate densities. The two measures within the centre type already incorporate the split.
 - Each original site and its copy preserve the internal coordinate with multiplier $H_i=\sqrt{d_i/2}$. The diagonal of $H$ is minus the exit rate.
 
 Replace the circle by $n\ge3$ equally weighted phases, keep its mass, and interpolate each rotation linearly between the bracketing grid shifts, reversing by transposition. Call the resulting symmetric generator in these coordinates $H_n$. The evaluation $J:V'\to L^2(\rho_n)$ is an isometry since averages through frequency two agree. The restrictions to constants are exact for each rotation. The error in the first harmonic is at most
 
-$$
+```math
  \Delta_n=2\pi^2\|n\alpha\|_{\mathbb Z}/n^2
-$$
+```
 
 by the linear interpolation remainder on an interval of length $2\pi/n$. Both operators preserve the enlarged subspaces. Set
 
-$$
+```math
  B_n=e^{tH_n}+J\left(e^{tH}|_{V'}-J^*e^{tH_n}J\right)J^* .
  \qquad\text{(32)}
-$$
+```
 
 This symmetric operator satisfies $B_nJ=Je^{tH}|_{V'}$ and fixes $Jv$. The issue is nonnegativity on individual states.
 
@@ -264,9 +264,9 @@ For two colours one may change coordinates within a colour. For 72 letters with 
 
 Define a skew-adjoint operator $A$ as follows. On the three type constants, orthonormal in the reference measure, use the matrix
 
-$$
+```math
  \begin{pmatrix}0&1&0\\-1&0&-L\\0&L&0\end{pmatrix},\qquad L=200.
-$$
+```
 
 Use zero on their orthogonal complement within the centre, including the contrast between the circle and the zero point. For each paired set of leaves $u=(j,0,k)$ and $v_1=(j,k,0)$ of the same sign put $A_{u v_1}=L,\ A_{v_1 u}=-L$. The numbering gives $d_{v_1}-d_u=2$. Copy the operator to waits. Leave all other coordinates unchanged by the exponential $U=\exp(\lambda t A)$ for a sufficiently small fixed $\lambda>0$. It commutes with the observation projections. Use $B'=U B_n U^*$ and $v'=U Jv$ for the matrix and density vector, respectively.
 
@@ -295,7 +295,7 @@ These estimates use finitely many site groups with uniform bounds on $\gamma$ an
 
 ### 10.4. Returning to a Markov chain
 
-Take $U=I$ for the full site names or the no-fixed-centre case. In both constructions $B'v'=v'$ and $\|v'\|_2=1$. Thus $Kf=(v')^{-1}B'(v'f)$ is a stochastic matrix reversible for $(v')^2\rho_n$. The map $UJ$ respects the observation projections, so (32) gives every sampled word probability exactly after this transform. Choose $n$ a sufficiently large fixed integer multiple of $\mathcal A_\alpha(t^p)$ to achieve the required $\Delta_n$. Only a bounded number of points lie outside the phase grids. On each such grid the stationary law is uniform, and their combined mass is
+Take $U=I$ for the full site names or the no-fixed-centre case. In both constructions $B'v'=v'$ and $`\|v'\|_2=1`$. Thus $`Kf=(v')^{-1}B'(v'f)`$ is a stochastic matrix reversible for $`(v')^2\rho_n`$. The map $`UJ`$ respects the observation projections, so (32) gives every sampled word probability exactly after this transform. Choose $`n`$ a sufficiently large fixed integer multiple of $`\mathcal A_\alpha(t^p)`$ to achieve the required $\Delta_n$. Only a bounded number of points lie outside the phase grids. On each such grid the stationary law is uniform, and their combined mass is
 $B_c\gamma/3+O(t)=B_c/12+O(\sqrt t)$. Hence the entropy is $(B_c/12)\log n+O(1)$ since $\mathcal A_\alpha(t^p)\le C/t$ for $p=1,2$ and $\sqrt t\log(1/t)$ is bounded. The same proof at step $h$ yields the finer-clock upper bound for $p=1$. Finally, for any fixed large sampling gap subdivide it into sufficiently many equal small steps, construct a finite reversible matrix, and take its corresponding power. This proves Theorem 6. $\square$
 
 ### 10.5. Evaluating a complete example
@@ -359,14 +359,14 @@ This covers $176^2+3\cdot352^2=402688$ entries. These bounds concern the four sp
 ## 11. Two budgets without a cap on state count
 
 The following results use a different competitor class. Fix finite bounds $A,S\ge0$ on stationary mean jump count per time and stationary hidden relative entropy rate. Write $\mathcal C(A,S)$ for the output laws of stationary pure-jump processes as in Section 1, allowing all standard Borel state spaces, with
-$F(\text{all edges})\le A,\ D(F\|F^\top)\le S$.
+$`F(\text{all edges})\le A,\ D(F\|F^\top)\le S`$.
 There is **no** fixed $m$. States may have arbitrarily large finite exits. The number of letters $d$ is fixed. We include stationary mixtures.
 
 ### 11.1. Compactness for finite observations
 
 **Proposition 7.** Suppose the two bounds $A_j,S_j$ converge to $A,S$. From any sequence of laws in $\mathcal C(A_j,S_j)$ one can extract a subsequence converging to a law in $\mathcal C(A,S)$ in finite-dimensional distributions. Convergence is uniform in TV for at most $k$ readings in $[0,U]$, for every fixed $k,U$. A minimum of path TV to a given output law on a fixed compact interval is attained in $\mathcal C(A,S)$.
 
-*Proof.* A finite stationary flow has equal marginals by equality of expected entries and exits for each measurable set. Consequently the reversed kernel obtained by disintegrating $F^\top$ over the stationary law has the same exits. The stationary reversed trajectory has that jump kernel by reversing each finite-jump path. The holding factors cancel. The log likelihood ratio increments are the log densities of $F$ against $F^\top$ at the jumps. Their negative part is integrable since $x\log x$ is bounded below on $[0,1]$ and the reference flow is finite. Thus the stationary hidden path divergence on $[0,u]$ is $uD(F\|F^\top)$, using the expected jump measure. This extends the formula in Section 1.
+*Proof.* A finite stationary flow has equal marginals by equality of expected entries and exits for each measurable set. Consequently the reversed kernel obtained by disintegrating $F^\top$ over the stationary law has the same exits. The stationary reversed trajectory has that jump kernel by reversing each finite-jump path. The holding factors cancel. The log likelihood ratio increments are the log densities of $F$ against $F^\top$ at the jumps. Their negative part is integrable since $x\log x$ is bounded below on $[0,1]$ and the reference flow is finite. Thus the stationary hidden path divergence on $[0,u]$ is $`uD(F\|F^\top)`$, using the expected jump measure. This extends the formula in Section 1.
 
 **A common state space.** Starting from the constant one and the letter indicators, form a countable family of formal expressions closed under multiplication and action of the hidden semigroup at each positive rational time. Their values belong to $[0,1]$. Send a state to the sequence of all values in the compact metric space $K_0=[0,1]^{\mathcal I}$ indexed by these expressions. Map the two-sided stationary paths at all rational times into $K_0^\mathbb Q$. Pass to a weak limit there and denote its coordinate process by $Y$, with one-time law $\mu$. The letter coordinates form a unit vector and the product identities hold almost surely by closedness.
 
@@ -380,11 +380,11 @@ This passes to the limit as an equality for bounded continuous functions. Approx
 
 **Jump paths in the limit.** On any rational partition of $[a,b]$ count unequal successive states. The expectation in the limit is at most $A(b-a)$ since inequality is an open condition and the count in each original process is bounded by its jump count. Refine through all rationals in this interval. The counts increase and the supremum is finite almost surely by monotone convergence. Between two adjacent points of a partition attaining the maximum there can be at most one change on the rationals, or a refinement would increase the count. Right limits define a piecewise constant path. At every fixed rational time it agrees almost surely with the old value because the probability of disagreement over a gap $u$ is at most $Au$. This holds simultaneously on the rationals. Stationarity extends to real times by right limits. There are no jumps at fixed times by the same bound. All visited states belong to the image constraints almost surely because each value persists on an interval containing rational times.
 
-**Recovering a rate kernel.** Let $T$ be the next change after zero. Its conditional survival $h_x(t)$ given $Y_0=x$ satisfies $h_x(t+u)=h_x(t)h_x(u)$ simultaneously for rational $t,u\ge0$ almost everywhere by the rational Markov property. Here no change is an event specified by the rational trajectory. Since $T>0$ almost surely, the survival is right-continuous at zero and thus exponential, with finite rate $\lambda(x)=-\log h_x(1)$, possibly zero. For $\lambda(x)>0$ let $\kappa(x,\cdot)$ be the law of the destination $Y_T$ given $Y_0=x$. The same Markov property on $\{T>t\}$ gives
+**Recovering a rate kernel.** Let $T$ be the next change after zero. Its conditional survival $h_x(t)$ given $Y_0=x$ satisfies $h_x(t+u)=h_x(t)h_x(u)$ simultaneously for rational $t,u\ge0$ almost everywhere by the rational Markov property. Here no change is an event specified by the rational trajectory. Since $T>0$ almost surely, the survival is right-continuous at zero and thus exponential, with finite rate $\lambda(x)=-\log h_x(1)$, possibly zero. For $\lambda(x)>0$ let $\kappa(x,\cdot)$ be the law of the destination $Y_T$ given $Y_0=x$. The same Markov property on $`\{T>t\}`$ gives
 $\Pr_x(T>t,Y_T\in D)=e^{-\lambda(x)t}\kappa(x,D)$
 for rational $t$ and a countable determining class of $D$, hence for all $t,D$. The zero-rate points have zero jump kernel.
 
-After each finite jump time $\rho$ this rule starts again. Round $\rho$ upwards to a dyadic grid. For $l\ge1$ put $\rho_l=2^{-l}\lceil 2^l\rho\rceil$. At each grid point $r$, the event $\{\rho_l\le r\}$ is measurable in the rational past through $r$, since the number of jumps by $r$ is the supremum of the counts on rational partitions up to $r$. Any event $D$ in the stopped past at $\rho$ is known by $\rho_l$. For a bounded function $f$ of a finite list of future rational lags, denote its conditional mean from the current state by $g_f$. Sum the rational Markov identities over possible rounded times. With a positive integer cutoff $R$ the result is
+After each finite jump time $\rho$ this rule starts again. Round $\rho$ upwards to a dyadic grid. For $l\ge1$ put $\rho_l=2^{-l}\lceil 2^l\rho\rceil$. At each grid point $r$, the event $`\{\rho_l\le r\}`$ is measurable in the rational past through $r$, since the number of jumps by $r$ is the supremum of the counts on rational partitions up to $r$. Any event $D$ in the stopped past at $\rho$ is known by $\rho_l$. For a bounded function $f$ of a finite list of future rational lags, denote its conditional mean from the current state by $g_f$. Sum the rational Markov identities over possible rounded times. With a positive integer cutoff $R$ the result is
 
 $$
  \mathbb E[\mathbf1_D\mathbf1_{\rho\le R} f((Y_{\rho_l+u})_u)]
@@ -394,8 +394,8 @@ $$
 Here the integrands are set to zero for $\rho>R$. On bounded intervals there are finitely many jumps, so the rounded state and each fixed finite list of states at rational lags eventually equal the right-continuous values at the true times. The conditional function of the starting state itself is then eventually unchanged. Bounded convergence, localizing to finite $\rho$, proves restarting. Null exceptional sets for $\mu$ cannot be visited since a visited state occurs at a rational time. This yields a stationary nonexplosive jump realization with kernel $q(x,dy)=\lambda(x)\kappa(x,dy)$.
 
 **Preserving both budgets.** We have
-$\int(1-e^{-u\lambda})\,d\mu\le Au$,
-so $\int\lambda\,d\mu\le A$ by monotone convergence. Denote the resulting flow by $F$. For rational $u>0$, let $M_u$ be the law of $(Y_0,Y_u)$. By data processing and lower semicontinuity of relative entropy under weak convergence on a compact metric space, $D(M_u\|M_u^\top)\le uS$. Lower semicontinuity follows, for instance, from the variational supremum over continuous functions. Restrict to unequal endpoints and divide the measure by $u$. Its divergence from its transpose is then at most $S$, as the diagonal agrees. These rescaled measures converge in TV to $F$ as $u\downarrow0$. The corresponding first-jump measure is $\mu(dx)(1-e^{-u\lambda(x)})\kappa(x,dy)/u$ and converges by integrability. The probability of at least two jumps divided by $u$ is bounded by
+$`\int(1-e^{-u\lambda})\,d\mu\le Au`$,
+so $`\int\lambda\,d\mu\le A`$ by monotone convergence. Denote the resulting flow by $F$. For rational $u>0$, let $M_u$ be the law of $(Y_0,Y_u)$. By data processing and lower semicontinuity of relative entropy under weak convergence on a compact metric space, $`D(M_u\|M_u^\top)\le uS`$. Lower semicontinuity follows, for instance, from the variational supremum over continuous functions. Restrict to unequal endpoints and divide the measure by $u$. Its divergence from its transpose is then at most $S$, as the diagonal agrees. These rescaled measures converge in TV to $F$ as $u\downarrow0$. The corresponding first-jump measure is $\mu(dx)(1-e^{-u\lambda(x)})\kappa(x,dy)/u$ and converges by integrability. The probability of at least two jumps divided by $u$ is bounded by
 $\int F(dx,dy)(1-e^{-u\lambda(y)})\to0$,
 by conditioning on the first jump and equality of flow marginals. The divergence bound passes to $F$ by lower semicontinuity, using the finite-measure formula with the linear mass correction, which vanishes for equal masses.
 
@@ -404,7 +404,7 @@ The letter coordinates are continuous in $K_0$ and products give the rational-ti
 ### 11.2. A finite list for discrete competitors
 
 The next construction approximates distributions, without observing the hidden states of any particular competitor. For a stationary discrete kernel $K$ write $M(dx,dy)=\pi(dx)K(x,dy)$. Impose bounds
-$M\{x\ne y\}\le a,\ D(M\|M^\top)\le b$.
+$`M\{x\ne y\}\le a,\ D(M\|M^\top)\le b`$.
 Assume $a,b$ are nonnegative rationals. For any integer $n\ge1$ and rational $\epsilon>0$ we can enumerate a finite list of rational finite-state chains satisfying both bounds exactly, whose $(n+1)$-reading distributions cover the class to TV $\epsilon$. Here “satisfying” permits spending less than the bound.
 
 **Quantizing future words.** For each state record the current letter and the conditional probabilities of the next $j$ letters, $1\le j\le n$, omitting the current one. Bin the probabilities into $B$ equal intervals, with the endpoint one in the last interval. The number of positive-mass cells is at most
@@ -413,7 +413,7 @@ $$
  N_0=d B^{d+d^2+\cdots+d^n}.
 $$
 
-Conditional expectation $H$ onto the cells preserves the current letter. Aggregate the two-time law between cells to get a stationary transition $\bar K$ with masses $p$ and off-diagonal flow $F$. Mismatch cannot increase and the log-sum inequality bounds the new divergence by the old. If $v_j$ is the conditional vector just binned, then each fibre has $\|v_j-Hv_j\|_1\le d^j/B$ pointwise. To form $v_{j+1}$ prepend the next state's letter to its $v_j$ and apply $K$. Replacing $v_j$ by $Hv_j$ incurs this error, and prepending a letter, $K$ and $H$ all contract the stationary average of the sum of absolute component errors. On cell functions $HKH$ is the aggregate transition. Iteration and the factor $1/2$ for TV bound the observation error by $n d^n/(2B)$.
+Conditional expectation $H$ onto the cells preserves the current letter. Aggregate the two-time law between cells to get a stationary transition $\bar K$ with masses $p$ and off-diagonal flow $F$. Mismatch cannot increase and the log-sum inequality bounds the new divergence by the old. If $v_j$ is the conditional vector just binned, then each fibre has $`\|v_j-Hv_j\|_1\le d^j/B`$ pointwise. To form $`v_{j+1}`$ prepend the next state's letter to its $v_j$ and apply $K$. Replacing $v_j$ by $Hv_j$ incurs this error, and prepending a letter, $K$ and $H$ all contract the stationary average of the sum of absolute component errors. On cell functions $HKH$ is the aggregate transition. Iteration and the factor $1/2$ for TV bound the observation error by $n d^n/(2B)$.
 
 **Making space for rounding.** For $m\le N_0$ cells, replace $p$ by $p'=(1-\lambda)p+\lambda\mathbf1/m$ and $F$ by $F'=(1-\lambda)F$, with rational $0<\lambda<1$. Fill the diagonal to the prescribed row sums. Each diagonal mass is at least $\lambda/N_0$. Both off-diagonal budgets are reduced by the factor $1-\lambda$. Each row is the old row used with probability $(1-\lambda)p_i/p'_i$ and a hold otherwise. The average hold substitution probability under $p'$ is $\lambda$, so telescoping transitions and changing the initial law costs at most $(n+1)\lambda$ in TV.
 
@@ -468,8 +468,8 @@ $$
 
 Each component of $v-Hv$ is bounded by $1/B$. The stationary average of the sum of absolute right-hand components is at most $2\alpha A d^k/B$, by the jump formula and contraction. Prepending the current letter commutes with $H$ and does not increase this norm. Summing the mean waiting times gives at most $U$. Thus aggregate TV error on the randomized words is at most $AU d^k/B$.
 
-Use the change $p',F'$ of Section 11.2. Here it multiplies row $i$ of $\bar Q$ by $b_i=(1-\lambda)p_i/p'_i$. For $v=\bar R_\alpha f$ the new resolvent satisfies
-$R'_\alpha f-v=R'_\alpha[(1-b)(f-v)]$.
+Use the change $p',F'$ of Section 11.2. Here it multiplies row $i$ of $\bar Q$ by $`b_i=(1-\lambda)p_i/p'_i`$. For $`v=\bar R_\alpha f`$ the new resolvent satisfies
+$`R'_\alpha f-v=R'_\alpha[(1-b)(f-v)]`$.
 The average sum norm is at most $2\lambda$ for probability vectors $f,v$. The TV change for the randomized words, including the start, is at most $(1+(k-1)n)\lambda$. Reverse the randomization and time rounding for the resulting candidate. Finally apply the same rational circulation rounding and entropy test with $a=A,b=S$ and no row cap on the off-diagonal flow. Use $F''_{ij}/p''_i$ as rates. Couple the two finite processes at equal states with the minimum of their two rates on each edge. The chance to split before $U$ is bounded by the initial TV plus $U$ times the stationary average absolute off-diagonal rate discrepancy, since the still-coupled mass at $i$ is at most $p''_i$. This is the same algebra as for (35). The full error bound is
 
 $$
@@ -510,9 +510,9 @@ The three optimal values are unchanged if competitors are restricted to finite c
 
 *Proof.* Sampling a continuous competitor yields a feasible discrete one, by its mean jump count and data processing of path divergence. This gives $d_n\le D_U$ and the two upper bounds on risks. In the other direction run a discrete transition $K$ at independent Poisson rings of rate $1/h$. Its generator $(K-I)/h$ pays exactly the off-diagonal two-time mass divided by $h$ and the two-time divergence divided by $h$. This constructs a feasible continuous competitor with no logarithm of $K$.
 
-Given just the $n+1$ colours, output them successively at those rings and hold the last colour for any surplus rings. This is a common randomized kernel on observations. With $N$ Poisson of mean $n$, the cost of the surplus in TV under a discrete candidate is at most $h A\mathbb E(N-n)_+=A U p_n$. Indeed each step can change the output with probability at most $h A$, independently of how many rings were drawn. Shifting the Poisson sum by one gives $\mathbb E(N-n)_+=np_n$. It is also half the mean absolute deviation, hence $p_n\le1/(2\sqrt n)$. The target has the corresponding surplus bound $a_0 U p_n$.
+Given just the $n+1$ colours, output them successively at those rings and hold the last colour for any surplus rings. This is a common randomized kernel on observations. With $N$ Poisson of mean $n$, the cost of the surplus in TV under a discrete candidate is at most $`h A\mathbb E(N-n)_+=A U p_n`$. Indeed each step can change the output with probability at most $`h A`$, independently of how many rings were drawn. Shifting the Poisson sum by one gives $`\mathbb E(N-n)_+=np_n`$. It is also half the mean absolute deviation, hence $p_n\le1/(2\sqrt n)$. The target has the corresponding surplus bound $a_0 U p_n$.
 
-For the target, write $Q$ for the generator on its invariant space. The unstopped Poisson construction uses $\widetilde Q=(\exp(hQ)-I)/h$. Both semigroups are sup-norm contractions there. Integrating the second derivative gives $\|\widetilde Q-Q\|\le h M_0^2/2$, and the semigroup difference at time $u$ is at most $u h M_0^2/2$ by the integral perturbation formula. For an arbitrary cylinder event telescope across its gaps. Conditional on each already specified prefix, the remaining event is represented by a function in the invariant space with values in $[0,1]$, by adjoining the successive letter projections and summing disjoint suffix probabilities. Thus the cost sums over the gaps to at most $Uh M_0^2/2$, independently of the number of words. The event-algebra argument in Proposition 7 passes this bound to path TV. Consequently the common kernel differs from the target by at most $\gamma_0$, and from each corresponding continuous competitor by at most $\gamma_1$.
+For the target, write $Q$ for the generator on its invariant space. The unstopped Poisson construction uses $\widetilde Q=(\exp(hQ)-I)/h$. Both semigroups are sup-norm contractions there. Integrating the second derivative gives $`\|\widetilde Q-Q\|\le h M_0^2/2`$, and the semigroup difference at time $u$ is at most $u h M_0^2/2$ by the integral perturbation formula. For an arbitrary cylinder event telescope across its gaps. Conditional on each already specified prefix, the remaining event is represented by a function in the invariant space with values in $[0,1]$, by adjoining the successive letter projections and summing disjoint suffix probabilities. Thus the cost sums over the gaps to at most $Uh M_0^2/2$, independently of the number of words. The event-algebra argument in Proposition 7 passes this bound to path TV. Consequently the common kernel differs from the target by at most $\gamma_0$, and from each corresponding continuous competitor by at most $\gamma_1$.
 
 Apply TV contraction and the triangle inequality to obtain the upper bound for $D_U$. Pull any continuous test back by averaging it over this kernel to obtain the lower risk bounds. In the discrete problem the output laws form a convex set by stationary disjoint mixtures. In the finite word simplex its closure is compact, and taking closure changes neither the infimum distance nor the supremum of a linear test. Finite-dimensional minimax interchanges the test and competitor, giving $b_n=1-d_n$ by the characterization of TV. Taking $n\to\infty$ proves (37).
 
@@ -543,7 +543,7 @@ If only readings at spacing $\tau>0$ are available, assume ergodicity under that
 
 *Proof.* For an allowed $\beta$, mix its realization with a static state in proportions $\beta,1-\beta$ at the stationary start. If a test accepts the target with probability $u$ under $P$, then the two errors are at least $1-u$ and $\beta u$. The sum is at least $\beta$ and the maximum at least $\beta/(1+\beta)$. Take the supremum.
 
-Enumerate the finite letter cylinders with nonnegative rational observation times. Let $E$ be the event that for each such cylinder the average of its indicator over shifts $0,1,\ldots,n-1$ tends to the target probability. Ergodicity gives $P(E)=1$. For any stationary competitor, on its two-sided hidden path the forward and backward ergodic averages have the same almost sure limit, the conditional expectation given the shift-invariant sigma-field. The finitely many backward shifts using a future time can be dropped for each cylinder. Thus $E$ is measurable modulo null sets from either past or future alone. Conditional independence given the current hidden state implies $\Pr(E\mid X_0)^2=\Pr(E\mid X_0)$. Hence $E$ equals $\{X_0\in C\}$ almost surely for a measurable set of states $C$.
+Enumerate the finite letter cylinders with nonnegative rational observation times. Let $E$ be the event that for each such cylinder the average of its indicator over shifts $0,1,\ldots,n-1$ tends to the target probability. Ergodicity gives $P(E)=1$. For any stationary competitor, on its two-sided hidden path the forward and backward ergodic averages have the same almost sure limit, the conditional expectation given the shift-invariant sigma-field. The finitely many backward shifts using a future time can be dropped for each cylinder. Thus $E$ is measurable modulo null sets from either past or future alone. Conditional independence given the current hidden state implies $\Pr(E\mid X_0)^2=\Pr(E\mid X_0)$. Hence $E$ equals $`\{X_0\in C\}`$ almost surely for a measurable set of states $C$.
 
 Invariance under the unit shift gives matching membership in $C$ at times zero and one. At any $0<t<1$ a positive probability of different membership at zero and $t$ would give positive probability of a difference at one by requiring no jump from $t$ to one, since exit rates are finite. Membership therefore agrees simultaneously at all rational times and hence, by piecewise constancy, along the trajectory. There is no stationary flow across the boundary of $C$. Restricting to $C$ and renormalizing gives a stationary Markov jump process with unchanged rates on its component. Both budgets decompose as weighted averages of nonnegative within-component costs. For $\beta=\Pr(E)>0$ this component satisfies (38), and the expectation of each time average under the restriction is its cylinder probability by stationarity. Bounded convergence gives exact agreement on all rational cylinders and thus all observation times. Consequently $\Pr(E)\le w$ for every competitor.
 
@@ -553,7 +553,7 @@ For the sum of errors accept on $E_j$. For the maximum accept with probability $
 
 **When the two weights agree.** For a target with representation (1) and $S=0$, one has $w_\tau=w$ for every $\tau>0$. In fact, on any positive-weight component in the definition of $w_\tau$ the dissipation vanishes. Its jump realization is reversible. Equality on the sampled words gives the isometry of Section 2, which intertwines every $P_u$ by self-adjoint spectral calculus. Thus the same component already realizes the entire target path, with the same activity. This argument concerns the exact component weights. It gives no fixed-time path error bound for a particular approximate grid fit.
 
-**Calibration with the first example.** For the rate-one flip of Section 4.1, all jumps of its two-state realization are visible. Any jump realization must have activity at least one by counting switches, and the target is mixing by its two-state transition probabilities. Thus $w=\min(1,A)$ for all $S\ge0$. With $A=1/2$ the two limiting risks are $1/2$ and $1/3$. The larger-error optimum cannot in general be obtained by halving the sum optimum. For $S=0$ and a target satisfying Sections 1 and 12, (38) also gives the direct substitution $w=\min(1,A/A_*)$ when $0<A_*<\infty$. If $A_*=0$ then $w=1$ by attainment. If $A_*=\infty$ then $w=0$ at every finite $A$ for $S=0$. The latter assertion requires exclusion of all exact reversible jump realizations of finite activity, including those on uncountable spaces.
+**Calibration with the first example.** For the rate-one flip of Section 4.1, all jumps of its two-state realization are visible. Any jump realization must have activity at least one by counting switches, and the target is mixing by its two-state transition probabilities. Thus $w=\min(1,A)$ for all $S\ge0$. With $A=1/2$ the two limiting risks are $1/2$ and $1/3$. The larger-error optimum cannot in general be obtained by halving the sum optimum. For $S=0$ and a target satisfying Sections 1 and 12, (38) also gives the direct substitution $`w=\min(1,A/A_*)`$ when $`0<A_*<\infty`$. If $`A_*=0`$ then $`w=1`$ by attainment. If $`A_*=\infty`$ then $w=0$ at every finite $A$ for $S=0$. The latter assertion requires exclusion of all exact reversible jump realizations of finite activity, including those on uncountable spaces.
 
 ## 13. Relation to prior results
 
@@ -575,7 +575,7 @@ $$
 
 The right side depends only on the output law, so it is a lower bound of the kind that Theorem 3 makes exact. The speed limit of [Shiraishi, Funo and Saito](https://arxiv.org/pdf/1802.06554#page=1) bounds the time needed to change the distribution of the state through dissipation and activity. Our machines are stationary, so that distance is zero.
 
-The arithmetic rates in Section 2 are exactly those of [Aznagulov, Lemma D.0, version 2](https://arxiv.org/html/2609.14623v2#S7). Substitution of $F_{xy}=\pi_xq_{xy}$ into the averaged flow gives $\bar F_{xy}/\pi_x=(q_{xy}+q^\dagger_{xy})/2$. That lemma gives the oriented relative entropy inequality $D(\mathsf P\|\mathsf R)\le u\sigma/4$. [Petkov, equations (90)–(92)](https://hexagonmath.org/pdf/2611.00658v1#page=24) uses the same rates and constant to transfer a finite-observation separation. In (5) the estimate linear in $\sigma$ is in TV **after averaging orientations**.
+The arithmetic rates in Section 2 are exactly those of [Aznagulov, Lemma D.0, version 2](https://arxiv.org/html/2609.14623v2#S7). Substitution of $F_{xy}=\pi_xq_{xy}$ into the averaged flow gives $\bar F_{xy}/\pi_x=(q_{xy}+q^\dagger_{xy})/2$. That lemma gives the oriented relative entropy inequality $`D(\mathsf P\|\mathsf R)\le u\sigma/4`$. [Petkov, equations (90)–(92)](https://hexagonmath.org/pdf/2611.00658v1#page=24) uses the same rates and constant to transfer a finite-observation separation. In (5) the estimate linear in $\sigma$ is in TV **after averaging orientations**.
 
 For the geometric kernel the analogous continuous-time formula is [Lebowitz and Spohn, equation (2.14)](https://arxiv.org/pdf/cond-mat/9811220#page=6) at tilt $1/2$. Its off-diagonal entries are $\sqrt{q_{xy}q_{yx}}$ and its diagonal is $-q_x$. Conjugating by $\mathrm{diag}(\sqrt\pi)$ with the inverse on the left gives $\sqrt{q_{xy}q^\dagger_{xy}}$. [Diaconis and Miclo, Theorem 1.4](https://alea.impa.br/articles/v6/06-09.pdf#page=4) give these same off-diagonal rates for the equilibrium generator minimizing relative entropy rate toward a reference generator at fixed $\pi$. They restore zero row sums. In the geometric mean of path measures, retaining the original diagonal accounts for the mass lost between jumps.
 
@@ -587,7 +587,7 @@ For a finite irreducible step $P$ with strongly connected common support of $P$ 
 
 [Hilder and Sharma, Theorem 3.1](https://arxiv.org/pdf/2201.10256#page=9) bound relative entropy between a coarse marginal and the corresponding effective distribution at time $t$, under a conditional logarithmic Sobolev inequality. When both are initialized at the corresponding stationary distributions these marginals already agree. In (K1) the entire stationary record can differ, including the distribution of its first change. The argument uses finite word probabilities and a visible rate or probability of a constant interval, with no uniform conditional relaxation assumption.
 
-**A trace of correlations.** [McGibbon and Pande, equations (13)–(15)](https://arxiv.org/pdf/1407.8083#page=4) give a generalized matrix Rayleigh quotient taking the trace of a projected time correlation against an inverse overlap matrix. With the coefficient matrix equal to identity the expression is $\mathrm{tr}(CS^{-1})$ in their notation. In (M1) the analogous correlation matrix has entries $\mathbb E[\mathbf1_{\{\text{constant}\}}W_\ell^-(0) W_k^+(a)]$ and the overlap matrix is fixed at the target $G$. The propagation is killed at a switch. For nonequilibrium candidates the exterior words have opposite orientations and the observed correlation matrix may be nonsymmetric. The conclusion in (M2) is a bound on the complete path law from observable errors and dissipation. Its proof uses a separate energy projection and the scalar bound in (M6).
+**A trace of correlations.** [McGibbon and Pande, equations (13)–(15)](https://arxiv.org/pdf/1407.8083#page=4) give a generalized matrix Rayleigh quotient taking the trace of a projected time correlation against an inverse overlap matrix. With the coefficient matrix equal to identity the expression is $\mathrm{tr}(CS^{-1})$ in their notation. In (M1) the analogous correlation matrix has entries $`\mathbb E[\mathbf1_{\{\text{constant}\}}W_\ell^-(0) W_k^+(a)]`$ and the overlap matrix is fixed at the target $G$. The propagation is killed at a switch. For nonequilibrium candidates the exterior words have opposite orientations and the observed correlation matrix may be nonsymmetric. The conclusion in (M2) is a bound on the complete path law from observable errors and dissipation. Its proof uses a separate energy projection and the scalar bound in (M6).
 
 **Three observations.** [Gassiat, Cleynen and Robin, Theorem 2.1](https://arxiv.org/pdf/1306.4657#page=3) identify the parameters up to permutation from three consecutive observations of a stationary hidden Markov model of known size with a full-rank transition and linearly independent emission distributions. Two states showing the same fixed colour have identical emission distributions. In Appendix L the hidden size of the candidate is unrestricted and we seek the output law. We allow any gaps. The [indexed abstract](https://portal.mardi4nfdi.de/wiki/Correlation_functions_of_a_function_of_a_finite-state_Markov_process_with_application_to_channel_kinetics) of [Fredkin and Rice (1987)](https://doi.org/10.1016/0025-5564(87)90072-1) describes recovery of lagged moments of all orders from the first three. We could not check the hypotheses in the full text. For binary colours, all three-time probabilities are equivalent to all moments up to order three at arbitrary lags, by inclusion and exclusion. Within the present symmetric class $H_1=V$ suffices for equilibrium identification by triples. The pair in L.6 has a direction absent from $H_1$ even at $\theta=0$, where the four generator eigenvalues are distinct. This gives an explicit limit on unconditional use of a three-moment rule.
 

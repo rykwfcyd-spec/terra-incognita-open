@@ -108,7 +108,7 @@ $$
  \end{aligned}
 $$
 
-For $\tau\le1/4$ we have $\|R^{-1}\|\le2$ and $\|R^{-1}-I\|\le4\tau$ since $\|B\|\le2$. With $m$ fixed, each $S^{-1}C_j$ thus has the form $I+\tau(u_j A+v_j B)+O_m(\tau^2)$ uniformly in $\epsilon$. Both $u_j$ are positive, and the ratios $|v_j|/u_j$ are $m/(1-x_{\min})$ and $m$, respectively.
+For $\tau\le1/4$ we have $`\|R^{-1}\|\le2`$ and $`\|R^{-1}-I\|\le4\tau`$ since $`\|B\|\le2`$. With $m$ fixed, each $S^{-1}C_j$ thus has the form $I+\tau(u_j A+v_j B)+O_m(\tau^2)$ uniformly in $\epsilon$. Both $u_j$ are positive, and the ratios $|v_j|/u_j$ are $m/(1-x_{\min})$ and $m$, respectively.
 
 Recall that $x_{\min}=m/2$. Fix $m$ so small that both ratios times $\sup_{z\in K_\epsilon}|Bz|$ are at most $b/2$ uniformly in $\epsilon$ and the choice of $S$. Set $t=\tau u_j$. For large $n$ we have $t\le1/2$, so $I+tA$ gives clearance $bt$ by the second inclusion. The $B$ term uses at most $bt/2$ and the remaining error at most $bt/4$ for large $n$. Since $S K_\epsilon=K_\epsilon$ and $\tau=c_0\epsilon$, both conditional means have clearance at least a fixed positive multiple of $\epsilon$. Thus A.1 applies to every required angular redistribution.
 
@@ -129,10 +129,10 @@ On an unflagged destination grid $k$ use a density $\widetilde b'_j/\bar b_j$ wi
 
 Write $v(z)=(1,\mathrm{Re}z_1,\mathrm{Im}z_1,\mathrm{Re}z_2,\mathrm{Im}z_2)^\top$, $z_\star(x)=(e^{\mathrm i x},e^{2\mathrm i x})$ and
 
-$$
+```math
    e_{j,k}=\int b_j(x)v(z_\star(x))\,\rho(dx)
                       -\int \widetilde b_j(z)v(z)\,d\nu_k .
-$$
+```
 
 The error vector is explicit. Write $b_j(x)=\bar b_j+c_{j1}\cos x+c_{j2}\cos(2x)$. Put $A_\epsilon=1-(1-\eta)f^2$ and $B_\epsilon=A_\epsilon-\eta r^2$. Then
 
@@ -144,10 +144,10 @@ The uniform shifted grids integrate all harmonics through order four exactly. A 
 
 Put $\chi(\phi)=b_1(\phi)b_2(\phi)b_3(\phi)$ on layer 1 and zero on layer 2. Use
 
-$$
+```math
       M_k=\int\chi vv^\top\,d\nu_k,\qquad
       \widetilde b'_j=\widetilde b_j+\chi v^\top M_k^{-1}e_{j,k} .
-$$
+```
 
 Let $M_\circ$ be the uniform circle integral of $\chi vv^\top$ at $z_\star$. With $D_f=\mathrm{diag}(1,f,f,f,f)$ the exact factorization for $n>9$ is
 
@@ -168,9 +168,9 @@ $$
                               P_k\le C p_k .
 $$
 
-There is no assumption that $p_k$ is stationary. Consider the time between entering center 0 from a leaf and next reaching any leaf. Ignore internal moves when counting changes of location. The rate of a location change is bounded above and below by fixed positive constants, as are the rates of the prescribed square and waiting moves and the total rate from center 0 to the leaves. Indeed $x$ and the ratios of $H$ are bounded above and away from zero and $\sum_j \widetilde b_j=6$. These bounds hold in every state even as internal motion speeds up. In detail, take a lower bound $c>0$ on the rate of a prescribed next location along a route to a leaf, with the last step allowed to reach any leaf, and an upper bound $C$ on total location-change rate. The probability of no location change up to time $s$ lies between $e^{-Cs}$ and $e^{-cs}$ by integrating the conditional rate. Hence the expected waiting time is at most $1/c$ and the probability that the desired move occurs next is at least $\int_0^\infty c e^{-Cs}\,ds=c/C$. There is a route of at most four changes from every starting location, including any initial return from a waiting copy. Thus the number of changes before a leaf has a uniform geometric tail.
+There is no assumption that $p_k$ is stationary. Consider the time between entering center 0 from a leaf and next reaching any leaf. Ignore internal moves when counting changes of location. The rate of a location change is bounded above and below by fixed positive constants, as are the rates of the prescribed square and waiting moves and the total rate from center 0 to the leaves. Indeed $x$ and the ratios of $H$ are bounded above and away from zero and $\sum_j \widetilde b_j=6$. These bounds hold in every state even as internal motion speeds up. In detail, take a lower bound $c>0$ on the rate of a prescribed next location along a route to a leaf, with the last step allowed to reach any leaf, and an upper bound $C$ on total location-change rate. The probability of no location change up to time $s$ lies between $e^{-Cs}$ and $e^{-cs}$ by integrating the conditional rate. Hence the expected waiting time is at most $1/c$ and the probability that the desired move occurs next is at least $`\int_0^\infty c e^{-Cs}\,ds=c/C`$. There is a route of at most four changes from every starting location, including any initial return from a waiting copy. Thus the number of changes before a leaf has a uniform geometric tail.
 
-Each change shifts the grid by at most one in cyclic distance. Starting in grid $l$, the expected occupation time of grid $k$ before hitting a leaf is therefore bounded by $C\theta^{\mathrm{dist}(k,l)}$ for some $0<\theta<1$, by summing the tail from that distance onwards. The stationary rate of entries from leaves to grid $l$ is at most $C p_l$ by the return rule and the bounds on $H$. Multiplying entry fluxes by these occupation times gives the stationary masses. Indeed on the set of centers and their copies the restricted stationary row solves $\widehat\pi_{\rm res}\widehat Q_{\rm res}=-j$ with $j$ the row of entry fluxes, so $\widehat\pi_{\rm res}=j\int_0^\infty e^{t\widehat Q_{\rm res}}\,dt$. The integral is finite by the uniform mean hitting-time bound. Since $w_l\le w_k+\mathrm{dist}(k,l)$ and $w_k\ge1$, summing the geometric bound gives $P_k\le C p_k$. In particular the flagged states have total mass $O(n^{-3})$.
+Each change shifts the grid by at most one in cyclic distance. Starting in grid $l$, the expected occupation time of grid $k$ before hitting a leaf is therefore bounded by $C\theta^{\mathrm{dist}(k,l)}$ for some $0<\theta<1$, by summing the tail from that distance onwards. The stationary rate of entries from leaves to grid $l$ is at most $C p_l$ by the return rule and the bounds on $H$. Multiplying entry fluxes by these occupation times gives the stationary masses. Indeed on the set of centers and their copies the restricted stationary row solves $\widehat\pi_{\rm res}\widehat Q_{\rm res}=-j$ with $j$ the row of entry fluxes, so $`\widehat\pi_{\rm res}=j\int_0^\infty e^{t\widehat Q_{\rm res}}\,dt`$. The integral is finite by the uniform mean hitting-time bound. Since $w_l\le w_k+\mathrm{dist}(k,l)$ and $w_k\ge1$, summing the geometric bound gives $P_k\le C p_k$. In particular the flagged states have total mass $O(n^{-3})$.
 
 ### A.8. Entropy production
 
@@ -182,16 +182,16 @@ $$
 
 Stationarity cancels the differences of $\log(\widehat\pi/\xi)$ in the entropy sum. Hence
 
-$$
+```math
  \sigma_n=\sum_{\{x,y\}}(F_{xy}-F_{yx})A_{xy}
    \ \le\ \tfrac12\sum_{\{x,y\}}(F_{xy}+F_{yx})A_{xy}^2 .
-$$
+```
 
 Indeed $(u-v)\log(u/v)\ge2(u-v)^2/(u+v)$ for $u,v>0$, since $\log t-2(t-1)/(t+1)$ vanishes at 1 and has derivative $(t-1)^2/[t(t+1)^2]\ge0$. Apply Cauchy–Schwarz with weights $F_{xy}+F_{yx}$ and divide out $\sqrt{\sigma_n}$ if positive.
 
 For the reference weights $\xi$ take the location masses $\pi$ of Section 2, multiplied at centers and their copies by $p_k$, by the point mass under $\nu_k$, and where applicable by the probability of the flag under its mean-zero distribution.
 
-- On edges with no flagged endpoint, $H=1$ at both ends. Internal moves and waiting edges have $A_{xy}=0$. On leaf edges the reference flow ratio reduces to $\widetilde b_j/\widetilde b'_j$ or its reciprocal, so $|A_{xy}|=O(\epsilon)$ and the total flow is bounded.
+- On edges with no flagged endpoint, $H=1$ at both ends. Internal moves and waiting edges have $A_{xy}=0$. On leaf edges the reference flow ratio reduces to $`\widetilde b_j/\widetilde b'_j`$ or its reciprocal, so $`|A_{xy}|=O(\epsilon)`$ and the total flow is bounded.
 - On square edges with no flagged endpoint, $A_{xy}=0$ if $k$ is unchanged. Otherwise $|A_{xy}|=|\log(p_k/p_l)|\le C/w_k$ for neighboring grids. The stationary flux out of grid $k$ on square edges is at most $C P_k$. Using the same bound for either orientation gives a contribution at most $C\sum_k p_k/w_k^2=O(n^{-2})$, since $\sum_k w_k^2=\Theta(n^3)$.
 - On edges touching a flagged state, $|A_{xy}|=O(\log n)$. All reference weights and positive rates are bounded below by inverse powers of $n$ by A.1–A.6, and rates are $O(n^2)$. The total flux here is $O(n^{-3})$. Flagged points have bounded exit rates, and stationarity equates total entrance and exit flux across their boundary. This gives $O(n^{-3}\log^2 n)$.
 
@@ -218,7 +218,7 @@ $$
               u_s=\sum_{k\ge0}s^{-k}B^k1,\qquad s>r .
 $$
 
-Its sum of coordinates diverges as $s\downarrow r$ since $\|B^k1\|_\infty=\|B^k\|_\infty\ge r^k$ for the maximum row-sum norm. Normalize by the coordinate sum and pass to a limit. The identity $Bu_s=s(u_s-1)$ gives an eigenvector at $r$, strictly positive by positivity of $B$. Diagonal similarity using this vector makes $B/r$ stochastic. A maximal-modulus coordinate of an eigenvector on the unit circle forces all coordinates equal by equality in the triangle inequality. Bounded powers rule out a nontrivial Jordan block there. The same argument on the transpose supplies the strictly positive left vector. This proves the limit by Jordan form. For a matrix with a strictly positive power, that power's positive eigenline is preserved by the original matrix, which acts there by a positive scalar. The same limit follows for every residue class of the exponent.
+Its sum of coordinates diverges as $s\downarrow r$ since $`\|B^k1\|_\infty=\|B^k\|_\infty\ge r^k`$ for the maximum row-sum norm. Normalize by the coordinate sum and pass to a limit. The identity $Bu_s=s(u_s-1)$ gives an eigenvector at $r$, strictly positive by positivity of $B$. Diagonal similarity using this vector makes $B/r$ stochastic. A maximal-modulus coordinate of an eigenvector on the unit circle forces all coordinates equal by equality in the triangle inequality. Bounded powers rule out a nontrivial Jordan block there. The same argument on the transpose supplies the strictly positive left vector. This proves the limit by Jordan form. For a matrix with a strictly positive power, that power's positive eigenline is preserved by the original matrix, which acts there by a positive scalar. The same limit follows for every residue class of the exponent.
 
 For an irreducible same-color block $L_D$ of $\widehat L$, every $e^{tL_D}$ is strictly positive for $t>0$ by shifting the diagonal before expanding. Applying the preceding fact at $t=1$ shows that $L_D$ acts on the positive eigenline by a real number $-c_D$, with all other eigenvalues of strictly smaller real part. Hence $e^{c_Dt}e^{tL_D}$ converges to the positive rank-one projection. Reciprocity separates the blocks, with no one-way links between them. Since
 
@@ -252,14 +252,14 @@ For $t>0$ the support of $\widehat M_t$ is independent of $t$ and symmetric. The
 
 On $C$ both $b_C^{-n}\widehat{\mathcal A}^n$ and $e^{c_C t}\widehat M_t$ have nonzero nonnegative limits. For the first limit split the support of $\widehat{\mathcal A}|_C$ further if necessary and apply B.1 on each piece. For the second use the positive limiting projections on contributing blocks with minimal decay rate, between nonnegative outer factors.
 
-**Claim.** For every $C$ some $j\in\{0,\ldots,6\}$ satisfies both $b_C\le\lambda_j$ and $c_C\ge d_j$.
+**Claim.** For every $C$ some $`j\in\{0,\ldots,6\}`$ satisfies both $b_C\le\lambda_j$ and $c_C\ge d_j$.
 
 Use the partial order $(b,c)\preceq(b',c')$ if $b\le b'$ and $c\ge c'$. Choose any maximal pair $(b,c)$ among $(b_C,c_C)$. Fix an integer $r$ large enough that $\widehat M_1^r$ is strictly positive within every $C$. For integers $n\ge1$ and $t>0$, B.1 gives
 
-$$
+```math
   \mu\widehat{\mathcal A}^n\widehat M_1^r\widehat M_t1
      =\sum_{j=0}^6\pi_{j'}\lambda_j^{\,n+r+1}e^{-rd_j}e^{-td_j}.
-$$
+```
 
 For sufficiently large $n$ the left side is a finite sum of terms $z^ne^{wt}$ times polynomials in $n,t$, by Jordan form. Zero eigenvalues for the powers give only a finite initial transient. A component contributing to the pair $z=b,w=-c$ must have $b_C\ge b$ and $c_C\le c$, so both are equalities by maximality. Its coefficient is a strictly positive constant. Indeed the two normalized limits on $C$ are nonzero and nonnegative, with the strictly positive middle factor between them. The leading terms have no polynomial growth.
 
@@ -292,10 +292,10 @@ divided by the product of its four weights is a rotation by $\alpha$ on $0'$ and
 
 **Where the overlap occurs in the finite chain.** Use the matrix $G$ of Section 9 before normalization. Diagonal similarity by the positive function of Section 11 preserves the supports, decompositions by components and eigenvalues used here. In the following calculation we use the names of the subspaces for their images in these coordinates. A vector $v$ computed before normalization corresponds to $v/H$ pointwise after normalization. Consider a pair of centers $l,h$ with $h=l+2$, using $l$ for the low center and $h$ for the high one in this paragraph. In these coordinates the long-time projection keeps just waiting states, since the main same-color blocks have row sums $-d_i$. On the copy $i'$ of either center, the return operator is
 
-$$
+```math
           \lambda_i K_i
             \exp\!\big(t[(\gamma-d_i)P_i-\gamma I]\big)K_i ,
-$$
+```
 
 where $K_i$ preserves the vertex pair and performs the flag update of Section 9.3. For $t>0$ this block is strictly positive by the full support of $P_i$. Its row sum is $\lambda_i e^{-d_i t}$. Thus $i'$ forms a component with $b_C=\lambda_i$ and $c_C=d_i$.
 
@@ -333,10 +333,10 @@ For instance the first product is $S_0 T T V_{23} T S_0$. A walk through a leaf 
 
 The weight of a closed walk is the product of $a_i\lambda_i$ over its four departure indices, counted with multiplicity. After division by the total weight the operator is, on $j'$,
 
-$$
+```math
                         (1-p)I+p\,\mathcal R_{\pm\alpha},
               \qquad (\mathcal R_\theta f)(x)=f(x+\theta).
-$$
+```
 
 It is zero off $j'$. The fractions $p$ in order are $1/257,1/385,1/98945,1/98945$. For example from 0 the two choices of intermediate index have weights in the ratio $(a_1\lambda_1)/(a_3\lambda_3)=1/256$.
 
@@ -415,9 +415,9 @@ Restrict to any closed irreducible class. The intertwining and the color identit
 
 For $z\in\mathbb C^2$ let $\mathcal Y_i(z)$ be the functional supported at center $i$ that evaluates the constant and uses the two coordinates of $z$ for its complex modes as in Section 8.1. Write $\mathcal Y_{i'}(z)$ for the corresponding copy. Let
 
-$$
+```math
    K_\circ=\mathrm{conv}\{(e^{\mathrm i x},e^{2\mathrm i x}):0\le x<2\pi\}.
-$$
+```
 
 This is a compact convex set in real dimension four. Its interior contains the origin and the three return moments $y_j$ of Section 9.3. Indeed a supporting plane through one of these averages would, by positivity almost everywhere of the averaging density, contain the whole curve. This contradicts Fourier independence. For a closed unit ball $\mathbb B$ choose $b>0$ with $b\mathbb B\subset K_\circ$. For a small fixed $\epsilon>0$ put
 
@@ -464,21 +464,19 @@ In the second line each component lies a fixed positive distance inside $K$ for 
 
 Use $L$ for the same-color generator block of Section 3. Let $g=d_j-d_i>0$. Choose $0<\theta<1$ close enough to 1 that $\sigma=g(1-\theta)$ is small enough for C.2 in both pairs. Take $s>0$ sufficiently small, in particular $s\max_v d_v<1$. On a single center
 
-$$
+```math
       \mathcal Y_i(z)(I+sL)=(1-sd_i)\,
                \mathcal Y_i\left(z+\frac{s a_i D z}{1-sd_i}\right)
-$$
+```
 
 and the same formula holds at $j$. On a mixed functional we have
 
-$$
+```math
  \begin{aligned}
     \mathcal Y(z,w)(I+sL)
-       &= (1-sd_j)\mathcal Y(z',w')+\tfrac12 s g\,\mathcal Y_i(\theta z),\\
-    z' &= z+\frac{s}{1-sd_j}\big(a_iD z+g(1-\theta)z\big),\\
-    w' &= w+\frac{s}{1-sd_j}a_jD w .
+       &= (1-sd_j)\mathcal Y(z',w')+\tfrac12 s g\,\mathcal Y_i(\theta z),\\     z' &= z+\frac{s}{1-sd_j}\big(a_iD z+g(1-\theta)z\big),\\     w' &= w+\frac{s}{1-sd_j}a_jD w .
  \end{aligned}
-$$
+```
 
 Here $\theta z$ multiplies both angular coordinates by $\theta$ because the evaluation is affine in the pair. The low mass is $(1-sd_j+s g)/2=(1-sd_i)/2$ and twice its unnormalized angular moment is $(1-sd_i)z+s a_i D z$. The high mass and unnormalized angular moment are those of the single high center divided by two. With $s$ fixed as above, all destination coordinates lie uniformly inside $K$ by C.2, including $\theta z$ because $0$ is interior. At a leaf or waiting copy $I+sL$ only multiplies the functional by the positive Euler coefficient $1-sd_v$ or $1-s$, respectively.
 

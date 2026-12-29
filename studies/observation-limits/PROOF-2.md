@@ -16,21 +16,21 @@ In particular, $\xi+e=O(\epsilon)$. To obtain the linear bound it is enough to r
 
 Take a basis of $V$ from linear combinations of the original $G$, each basis element supported on one color, including $f,1-f$. Send those combinations to the candidate by $J$. This gives exact color intertwining and $J1=1$ with uniformly bounded operator and supremum norms. Each $G$ or $W$ word in the candidate differs from its image under $J$ by a fixed combination of $T,Z$, hence in $L^2$ by $O(\sqrt e)$. Applying the input basis $\mathcal T$ gives
 
-$$
+```math
                \|PJ-JK\|=O(\sqrt e).
-$$
+```
 
 For each eigenvalue $\lambda>0$ of $K$, the ratio $|x^{t/\tau}-\lambda^{t/\tau}|/|x-\lambda|$ is bounded uniformly for $0\le x\le1$, $0\le t\le U$. Use a derivative near $\lambda$ and a bounded numerator away from it, with $x^0=1$. Spectral calculus thus gives the same $O(\sqrt e)$ bound for $R_t=P_tJ-JK_t$. Also $J^*1=1+O(\sqrt e)$ by applying the adjoint at $\tau$ to 1 and inverting $I-K$ on mean-zero vectors. Moving $J$ through the factors of a word proves the square-root bound.
 
 For the linear bound set $\eta=\xi+e$. Write $M$ for the differences of all products except the unused diagonal. Treat the nine higher-order differences as unknowns along with the 447 original ones, calling this vector $u_+$. Every other entry of $M$ is $O(\xi)$, including $M_{GG}$. Use the rows of $N,-L$ in the [coefficient calculation](#a-coefficient-file-for-direct-evaluation). Changes of relation basis and additions of relations to $L$ are fixed linear transformations on the residuals, so $T,Z,H,H_\tau=O(\sqrt e)$ still holds.
 
-Stack the rows $Z|_{W_0},H_\tau$ as $V_0$. Both $\mathcal B$ and $T V_0^*$ are $O(e)$ entrywise and vanish for the target. The linear map taking $u_+$ to its contributions in these two matrices is injective. In fact its coordinates, with off-diagonal entries doubled in the symmetric block and the rectangular block negated, are $\mathcal M_+^* u_+$ for the [456-row map certified below](#a-coefficient-file-for-direct-evaluation). The other contributions are $O(\xi)$. A bounded left inverse gives $u_+=O(\eta)$, hence all of $M$ is $O(\eta)$.
+Stack the rows $`Z|_{W_0},H_\tau`$ as $V_0$. Both $\mathcal B$ and $`T V_0^*`$ are $`O(e)`$ entrywise and vanish for the target. The linear map taking $`u_+`$ to its contributions in these two matrices is injective. In fact its coordinates, with off-diagonal entries doubled in the symmetric block and the rectangular block negated, are $`\mathcal M_+^* u_+`$ for the [456-row map certified below](#a-coefficient-file-for-direct-evaluation). The other contributions are $O(\xi)$. A bounded left inverse gives $u_+=O(\eta)$, hence all of $M$ is $O(\eta)$.
 
 It follows that $J^*J=I+O(\eta)$ and the residual $r_w=w'-Jw$ of any named word satisfies $J^*r_w=O(\eta)$. These estimates use only pairings against rows of $G$. For inputs $w\in\mathcal T$ we have $Pw'=(Kw)'$ and
 
-$$
+```math
  J^* P r_w=K J^*r_w+(PJ-JK)^* r_w=O(\eta).
-$$
+```
 
 Thus $J^*P J=K+O(\eta)$. To pass to $P_t$, take two orthonormal eigenvectors of $K$ with eigenvalues $\lambda,\nu$. Subtract from $x^{t/\tau}$ its linear interpolant at $\lambda,\nu$, using the tangent for repeated nodes. The remainder is bounded by $C |x-\lambda||x-\nu|$ uniformly on $[0,1]$. This uses bounded derivatives in neighborhoods of the finitely many positive nodes, and bounded values elsewhere. The linear part contributes $O(\eta)$ to the error of the compressed matrix entry by the two estimates at times 0 and $\tau$. The remainder contributes $O(e)$ by spectral calculus and Cauchy–Schwarz applied to $(P-\lambda)J$ and $(P-\nu)J$ on the corresponding eigenvectors. Consequently $J^*R_t=O(\eta)$ uniformly.
 
@@ -107,7 +107,7 @@ Take the stationary mean using the integer masses. The resulting probability dif
 
 Replace each circle and its copy by $n\ge5$ equispaced points, $\Delta=2\pi/n$. Use the centered second difference for $\partial_x^2$ and linearly interpolate a rotation between the two neighboring grid rotations. Use its transpose in reverse. Evaluate the same leaf functions and use the uniform discrete law for their averages. All flows balance. The count is $8n+6$. Discrete uniform averages are exact for frequencies through four, so on $V$ the inner product, constants, color projections and leaf terms are unchanged.
 
-At mode $j=1,2$ the unscaled decay rate becomes $4\sin^2(j\Delta/2)/\Delta^2$ with error at most $j^4\Delta^2/12$. Rotation interpolation has error at most $j^2\Delta^2/8$ by the second derivative bound. In the stationary norm the off-diagonal pair of rotation blocks contributes at most $\sqrt{a_0 a_3}\,j^2\Delta^2/8$ because reciprocal speeds determine the place masses. With $\max_{i<4}a_i=64$ and $\sqrt{a_0a_3}<7$, the generator discrepancy on $V$ is less than
+At mode $j=1,2$ the unscaled decay rate becomes $4\sin^2(j\Delta/2)/\Delta^2$ with error at most $j^4\Delta^2/12$. Rotation interpolation has error at most $j^2\Delta^2/8$ by the second derivative bound. In the stationary norm the off-diagonal pair of rotation blocks contributes at most $`\sqrt{a_0 a_3}\,j^2\Delta^2/8`$ because reciprocal speeds determine the place masses. With $\max_{i<4}a_i=64$ and $\sqrt{a_0a_3}<7$, the generator discrepancy on $V$ is less than
 
 $$
             (64\cdot16/12+7\cdot4/8)\Delta^2 < 89\Delta^2.
@@ -148,12 +148,12 @@ The function `grid_factors` computes the full and killed exponentials by the pre
 
 For $F$, start at cosine zero and halve the angle seven times by $c\mapsto\sqrt{(1+c)/2}$ using integer square roots and rounding down to $1/S_0$. On $[0,1]$ the derivative is at most $1/2$, so the final cosine at $\pi/256$ has error below $2/S_0$. The positive sine computed from $1-c^2$ has error below $513/S_0$, since the exact sine is at least $1/128$ by concavity. This gives complex error below $2^{10}/S_0$ and modulus at most one for the computed multiplier. Starting at 1, multiply and round each coordinate down. The error in 512 such rotations is below $512(2^{10}+2)/S_0<2^{20}/S_0$. The second frequency uses the same list at doubled indices modulo 512.
 
-For every pair the [inverse test](#ranks-and-coefficients) proves $\|F^{-1}\|_\infty<2^{40}$. Applying the computed inverse gives a dyadic $\hat z$ with all entries between $2^{-100}$ and 1. The computed residual has maximum absolute entry below $2^{100}/S_0$. Thus the exact solution has
+For every pair the [inverse test](#ranks-and-coefficients) proves $`\|F^{-1}\|_\infty<2^{40}`$. Applying the computed inverse gives a dyadic $\hat z$ with all entries between $2^{-100}$ and 1. The computed residual has maximum absolute entry below $2^{100}/S_0$. Thus the exact solution has
 
-$$
+```math
            \|z-\hat z\|_\infty
            <2^{40}(2^{100}+5\cdot2^{20}+128)/S_0<2^{-350}.
-$$
+```
 
 In particular **all exact weights are positive**. The stored offsets determine these weights uniquely using the exact target.
 
@@ -165,11 +165,11 @@ The order is 512 phases for each circle in the order above, then points 4, 5, 6 
 
 For an $m$ by $n$ matrix $M$ with entry error at most $\delta$, a proposed left inverse $U$ is certified by
 
-$$
+```math
            \|U\widehat M-I\|+\|U\| n\delta<1/2.
-$$
+```
 
-The geometric series gives a true left inverse of norm at most $2\|U\|$. The program uses elimination to propose it for the word matrices and scaled QR to propose it for the independent equation rows transposed. Acceptance always uses integer residuals. The inverse bounds are $2^{100}$ for the input basis, $2^{80}$ for the known family and $2^{25}$ for the selected equations transposed. After transposition the last gives a right inverse with maximum absolute column sum below $2^{25}$. Its maximum absolute row sum is below $2^{34}$ since there are at most 472 variables. For the direct and kernel witnesses one may always use Euclidean nearest-point correction. If a residual has maximum entry $\delta$, the displayed right inverse gives a correction of absolute sum at most $472\cdot 2^{25}\delta<2^{34}\delta$. The nearest correction in Euclidean norm is therefore bounded by $2^{34}\delta$ in maximum norm as well.
+The geometric series gives a true left inverse of norm at most $`2\|U\|`$. The program uses elimination to propose it for the word matrices and scaled QR to propose it for the independent equation rows transposed. Acceptance always uses integer residuals. The inverse bounds are $2^{100}$ for the input basis, $2^{80}$ for the known family and $2^{25}$ for the selected equations transposed. After transposition the last gives a right inverse with maximum absolute column sum below $2^{25}$. Its maximum absolute row sum is below $2^{34}$ since there are at most 472 variables. For the direct and kernel witnesses one may always use Euclidean nearest-point correction. If a residual has maximum entry $\delta$, the displayed right inverse gives a correction of absolute sum at most $472\cdot 2^{25}\delta<2^{34}\delta$. The nearest correction in Euclidean norm is therefore bounded by $2^{34}\delta$ in maximum norm as well.
 
 For the coefficients $\alpha$ the checked absolute sum is below $2^{24}$ and the row residual against computed words is below $2^{40}/S_0$. Multiplication by the true inverse gives error in absolute sum below
 
@@ -192,7 +192,7 @@ For the kernel and matrix tests below we may round these bounds up to $2^{-230}$
 
 Write $A_0$ for the selected independent equalities, $B_0$ for the matrix map under consideration. In (2) these include the $d$-column equations on the equality side and the $W_0$ block on the matrix side. In (3) use the direct sum of both blocks. No search tolerance is used in the following comparisons.
 
-For a direct witness $u$ with maximum entry at most one we verify $\|\widehat A_0u\|_\infty<2^{-232}$. Its distance to the exact kernel is below
+For a direct witness $u$ with maximum entry at most one we verify $`\|\widehat A_0u\|_\infty<2^{-232}`$. Its distance to the exact kernel is below
 
 $$
              2^{34}(2^{-232}+472\cdot2^{-230})<2^{-185}.
@@ -210,29 +210,29 @@ per entry. The stored square $R$ has row norm below $2^8$. Round $\widehat B_0U$
 
 ### Separation for the nine patterns
 
-The system has 447 variables and 126 independent equalities. In order from two through ten readings, the numbers of variables are $4,16,64,92,97,56,97,20,1$. These count unmeasured products that enter the system. For example, the four pair gaps above all enter, whereas the omitted diagonal $(h_5,h_5)$ contributes nothing. Flattening each transformed matrix gives 321 rows of length 1,296. Denote the rounded array by $X$ and the exact one by $X'$. The entries of $X$ have absolute value at most one. Round down further at $2^{-22}$ to $Y_0$. The checker obtains $\|Y_0Y_0^*-I\|<1/8$ and
+The system has 447 variables and 126 independent equalities. In order from two through ten readings, the numbers of variables are $4,16,64,92,97,56,97,20,1$. These count unmeasured products that enter the system. For example, the four pair gaps above all enter, whereas the omitted diagonal $(h_5,h_5)$ contributes nothing. Flattening each transformed matrix gives 321 rows of length 1,296. Denote the rounded array by $X$ and the exact one by $X'$. The entries of $X$ have absolute value at most one. Round down further at $2^{-22}$ to $Y_0$. The checker obtains $`\|Y_0Y_0^*-I\|<1/8`$ and
 
-$$
+```math
  \|X'-Y_0\|_F\le\sqrt{1296\cdot321}\,(2^{-22}+2^{-61})<2^{-12}.
-$$
+```
 
-This calculation fits signed 64-bit integers since $321\cdot1296\cdot2^{44}+2^{44}<2^{63}$. Hence $\|a^*X'\|_2>1/2$ for each unit $a$. This proves independence of all 321 columns of $U'$ and thus that they span the kernel.
+This calculation fits signed 64-bit integers since $321\cdot1296\cdot2^{44}+2^{44}<2^{63}$. Hence $`\|a^*X'\|_2>1/2`$ for each unit $a$. This proves independence of all 321 columns of $U'$ and thus that they span the kernel.
 
-The supplied symmetric $D_0$ has entries of magnitude below 3 and satisfies $D_0\succ2^{-40}I$, $\|X\,{\rm vec}(D_0)\|_\infty<2^{-80}$ by integer tests. Pairing $D_0$ with the matrix corresponding to $a^*X'$ gives absolute value bounded by
+The supplied symmetric $D_0$ has entries of magnitude below 3 and satisfies $D_0\succ2^{-40}I$, $`\|X\,{\rm vec}(D_0)\|_\infty<2^{-80}`$ by integer tests. Pairing $D_0$ with the matrix corresponding to $a^*X'$ gives absolute value bounded by
 
-$$
+```math
         \sqrt{321}\,(2^{-80}+3\cdot1296\cdot2^{-61})<2^{-44}.
-$$
+```
 
 If that matrix were positive semidefinite, its trace would dominate its Frobenius norm, giving a pairing above $2^{-41}$. This contradiction proves (1).
 
 To recover exact separating weights, let $\mathcal L$ be the space of matrices $R B(u)R^*$ for $u\in\ker A$. Here $R$ is the stored congruence interpreted exactly at its dyadic scale. In vectorized coordinates the orthogonal projection onto $\mathcal L$ is
 
-$$
+```math
               \Pi_{\mathcal L}=X'^*(X'X'^*)^{-1}X'.
-$$
+```
 
-One can use **any** basis of $\ker A$ in forming these rows. Their span is independent of the choice of correction to the stored directions. For the particular basis bounded above, $\|X'\mathrm{vec}(D_0)\|_2<2^{-44}$ and the least singular value of $X'$ exceeds $1/2$. Thus $\|\Pi_{\mathcal L}D_0\|_F<2^{-43}$. The integer test also gives $RR^*\succ 2^{-22}I$. Pulling back after projection gives
+One can use **any** basis of $\ker A$ in forming these rows. Their span is independent of the choice of correction to the stored directions. For the particular basis bounded above, $`\|X'\mathrm{vec}(D_0)\|_2<2^{-44}`$ and the least singular value of $`X'`$ exceeds $`1/2`$. Thus $`\|\Pi_{\mathcal L}D_0\|_F<2^{-43}`$. The integer test also gives $RR^*\succ 2^{-22}I$. Pulling back after projection gives
 
 $$
               F=R^*(D_0-\Pi_{\mathcal L}D_0)R\succ 2^{-63}I,\qquad
@@ -247,17 +247,17 @@ The [weight file](score.json) supplies a dyadic approximation to **one particula
 
 Use the six corrected relation rows $N$ and the corrected $L$ from [the coefficient calculation](#ranks-and-coefficients). More explicitly, let $U_g$ be the dyadic left inverse proposal for $G$ in Fourier coordinates. Use $(U_gG)^{-1}U_g$ as the true left inverse and subtract each defining residual times this left inverse from its proposed row of $(N,-L)$. The proposed six relation rows contain an identity minor in columns $6,33,48,7,27,10$ in program order, starting at zero. Its correction has row norm below $2^{130}/S_0$, so the corrected $N$ has full row rank. As before, use identical words for $1,f$.
 
-Stack $V_0=(Z_0,H_\tau)$ as 36 rows, where $Z_0=Z|_{W_0}$ and $H_\tau=PH$ uses the actual word formula. For a symmetric $36\times36$ matrix $F$ and a $6\times36$ matrix $J_1$ define
+Stack $V_0=(Z_0,H_\tau)$ as 36 rows, where $`Z_0=Z|_{W_0}`$ and $`H_\tau=PH`$ uses the actual word formula. For a symmetric $36\times36$ matrix $F$ and a $6\times36$ matrix $J_1$ define
 
-$$
+```math
  \Psi=\langle F,\mathcal B\rangle-\langle J_1,T V_0^*\rangle
         +64\|T\|_{\rm HS}^2,\qquad
  C=\begin{pmatrix} F&-J_1^*/2\\-J_1/2&64I\end{pmatrix}.
-$$
+```
 
-Write $x$ for the 882 entries comprising the upper triangle of $F$ and all of $J_1$, in row-major order within each. Let $\mathcal M x$ be the 447 coefficients of unmeasured probabilities in $\Psi$. This is linear because $T T^*$ has only measured terms. If $\mathcal M x=0$ and $C\succ0$, this is an exact statistic of the kind used in (4). Indeed $\Psi$ is the pairing of $C$ with the Gram matrix of $V_0,T$ plus $F_{36,36}\langle H,(P-P^2)H\rangle$ with indices starting at one. Hence it controls $\|Z\|_{\rm HS}^2+\|T\|_{\rm HS}^2$ by the same recovery of $Z_{h_5}$. All arguments using $\Phi$ apply to this $\Psi$.
+Write $x$ for the 882 entries comprising the upper triangle of $F$ and all of $J_1$, in row-major order within each. Let $\mathcal M x$ be the 447 coefficients of unmeasured probabilities in $\Psi$. This is linear because $T T^*$ has only measured terms. If $\mathcal M x=0$ and $C\succ0$, this is an exact statistic of the kind used in (4). Indeed $\Psi$ is the pairing of $C$ with the Gram matrix of $V_0,T$ plus $F_{36,36}\langle H,(P-P^2)H\rangle$ with indices starting at one. Hence it controls $`\|Z\|_{\rm HS}^2+\|T\|_{\rm HS}^2`$ by the same recovery of $Z_{h_5}$. All arguments using $\Phi$ apply to this $\Psi$.
 
-**Building the equations.** Use coefficient rows on the concatenation of $G,W$. For $T$ use $N$ on $G$, for $Z_0$ subtract the corresponding rows of $LG$ from the named words of $W$, and build $H_\tau,H$ by their defining sums with $\alpha$. Products are outer products of coefficient rows followed by summation over equal patterns. The last diagonal uses $H,H_\tau$ in that order. Off-diagonal entries of $F$ contribute twice. For the stronger error estimate (4), append to $\mathcal M$ the rows for the nine selected patterns in lexicographic gap order. Call this $456\times882$ matrix $\mathcal M_+$. Each row describes the coefficient from $F,J_1$ alone, since $\|T\|_{\rm HS}^2$ uses only orders through seven. The [verifier](verify.py) rounds the maps down at $1/S_0$ to give $\widehat{\mathcal M},\widehat{\mathcal M}_+$.
+**Building the equations.** Use coefficient rows on the concatenation of $G,W$. For $T$ use $N$ on $G$, for $Z_0$ subtract the corresponding rows of $LG$ from the named words of $W$, and build $H_\tau,H$ by their defining sums with $\alpha$. Products are outer products of coefficient rows followed by summation over equal patterns. The last diagonal uses $H,H_\tau$ in that order. Off-diagonal entries of $F$ contribute twice. For the stronger error estimate (4), append to $\mathcal M$ the rows for the nine selected patterns in lexicographic gap order. Call this $456\times882$ matrix $\mathcal M_+$. Each row describes the coefficient from $F,J_1$ alone, since $`\|T\|_{\rm HS}^2`$ uses only orders through seven. The [verifier](verify.py) rounds the maps down at $`1/S_0`$ to give $`\widehat{\mathcal M},\widehat{\mathcal M}_+`$.
 
 Each row entering a product has absolute sum below $2^{25}$, for both exact and computed rows, with error in absolute sum below $2^{161}/S_0$. Each column of the coefficient map uses at most two products. Even after summing absolute errors over all its patterns and allowing for the final rounding of 456 entries, its error is below
 
@@ -265,35 +265,35 @@ $$
  (4\cdot2^{25}2^{161}+456)/S_0 < 2^{-310}.
 $$
 
-The exact column has absolute sum below $2^{51}$. The same bounds apply to each individual row square contributing to $\|T\|_{\rm HS}^2$. Aggregating pairs into patterns cannot increase these absolute sums.
+The exact column has absolute sum below $2^{51}$. The same bounds apply to each individual row square contributing to $`\|T\|_{\rm HS}^2`$. Aggregating pairs into patterns cannot increase these absolute sums.
 
-**Exact correction.** The file's `form` integers divided by $2^{360}$ give $\hat x$ with $\|\hat x\|_\infty<2$ and $\|\widehat{\mathcal M}\hat x\|_\infty<2^{-300}$. Scaled QR proposes a matrix $W_*$ rounded at $2^{-160}$. Put $R_{\rm inv}=I-\widehat{\mathcal M}_+W_*$ and $r_j=\sum_k|(R_{\rm inv})_{jk}|$ in this calculation. The integer checks give
+**Exact correction.** The file's `form` integers divided by $2^{360}$ give $\hat x$ with $`\|\hat x\|_\infty<2`$ and $`\|\widehat{\mathcal M}\hat x\|_\infty<2^{-300}`$. Scaled QR proposes a matrix $`W_*`$ rounded at $`2^{-160}`$. Put $`R_{\rm inv}=I-\widehat{\mathcal M}_+W_*`$ and $r_j=\sum_k|(R_{\rm inv})_{jk}|$ in this calculation. The integer checks give
 
 $$
  \max_i\sum_j |(W_*)_{ij}|(1+r_j)<2^{44},\qquad
  \max_i\sum_j |(R_{\rm inv})_{ij}|r_j < 1/4 .
 $$
 
-Then $U_+=W_*(I+R_{\rm inv})$ has norm below $2^{44}$ and $\|I-\widehat{\mathcal M}_+ U_+\|=\|R_{\rm inv}^2\|<1/4$. With $U$ the first 447 columns of $U_+$ the same bounds hold for $\widehat{\mathcal M},U$. Thus
+Then $U_+=W_*(I+R_{\rm inv})$ has norm below $2^{44}$ and $`\|I-\widehat{\mathcal M}_+ U_+\|=\|R_{\rm inv}^2\|<1/4`$. With $U$ the first 447 columns of $U_+$ the same bounds hold for $\widehat{\mathcal M},U$. Thus
 
-$$
+```math
  \|I-\mathcal M U\|<1/4+882\cdot2^{-310}2^{44}<1/2,\qquad
  \|\mathcal M\hat x\|_\infty<2^{-300}+1764\cdot2^{-310}<2^{-298}.
-$$
+```
 
-The same first inequality holds with $\mathcal M_+,U_+$, giving a right inverse $U_+(\mathcal M_+U_+)^{-1}$ of norm below $2^{45}$ and the injectivity used in (4). For $\mathcal M$ an exact kernel vector lies within $2^{-253}$ of $\hat x$ in maximum norm, using $U(\mathcal M U)^{-1}$. Define $x$ to be the orthogonal projection of $\hat x$ onto the exact kernel in the 882 coordinates. Its Euclidean distance from $\hat x$ is less than $\sqrt{882}\,2^{-253}<2^{-248}$. The checker verifies $2\hat C\succ 2^{-64}I$ by integer minors. The spectral norm change in $C$ is below $42\cdot2^{-248}$, so $C$ is positive definite.
+The same first inequality holds with $\mathcal M_+,U_+$, giving a right inverse $U_+(\mathcal M_+U_+)^{-1}$ of norm below $2^{45}$ and the injectivity used in (4). For $\mathcal M$ an exact kernel vector lies within $2^{-253}$ of $\hat x$ in maximum norm, using $U(\mathcal M U)^{-1}$. Define $x$ to be the orthogonal projection of $\hat x$ onto the exact kernel in the 882 coordinates. Its Euclidean distance from $\hat x$ is less than $`\sqrt{882}\,2^{-253}<2^{-248}`$. The checker verifies $2\hat C\succ 2^{-64}I$ by integer minors. The spectral norm change in $C$ is below $42\cdot2^{-248}$, so $C$ is positive definite.
 
-This also verifies (1) without the transformed 321 directions. Indeed for $A(u)=0$ all unmeasured contributions to $T V_0^*$ vanish and the contribution to $\mathcal B$ equals $B(u)$. Then $\mathcal M x=0$ implies $\langle F,B(u)\rangle=0$. If $B(u)\succeq0$, positive definiteness of $F$ forces $B(u)=0$. Now $\mathcal M^*u=0$ because every coefficient for either block vanishes. The right inverse just certified makes $\mathcal M^*$ injective. This second check uses the same target words and pattern labels as the preceding one.
+This also verifies (1) without the transformed 321 directions. Indeed for $A(u)=0$ all unmeasured contributions to $T V_0^*$ vanish and the contribution to $\mathcal B$ equals $B(u)$. Then $\mathcal M x=0$ implies $\langle F,B(u)\rangle=0$. If $B(u)\succeq0$, positive definiteness of $F$ forces $B(u)=0$. Now $`\mathcal M^*u=0`$ because every coefficient for either block vanishes. The right inverse just certified makes $`\mathcal M^*`$ injective. This second check uses the same target words and pattern labels as the preceding one.
 
 **Weights in probability coordinates.** Write $\beta$ for the measured coefficients from the exact $x$ including the constant. The file's `weights` are pairs of a list of site indices and a signed integer. Divide each integer by $2^{208}$ to get the corresponding entry of $\hat\beta$. The empty list means the constant. The checker recomputes every integer by expanding the score with computed rows and $\hat x$, then rounding down. Therefore
 
-$$
+```math
  \|\hat\beta-\beta\|_1
  \le 882\cdot2^{51}2^{-248}+(1764+6\cdot64)2^{-310}
        +706\cdot2^{-208}<2^{-185}.
-$$
+```
 
-The checker also gives $\|\hat\beta\|_1<2^{15}$. Let $p$ list the true all-A probabilities with $p_\varnothing=1$. If reported values $y$ have maximum error at most $\eta$, then
+The checker also gives $`\|\hat\beta\|_1<2^{15}`$. Let $`p`$ list the true all-A probabilities with $`p_\varnothing=1`$. If reported values $y$ have maximum error at most $\eta$, then
 
 $$
              |\hat\beta\cdot y-\Psi(p)|<2^{-185}+2^{15}\eta . \qquad\text{(5)}
@@ -305,22 +305,22 @@ For the 110-state chain the exact statistic $\Psi$ lies strictly between $1.3083
 
 ### A numerical prediction bound at an unobserved gap
 
-There is an explicit bound for the [pair separated by eleven steps](PROOF.md#two-families-of-words). It uses only the sampled assumptions. Let $\delta$ be the vector of differences, candidate minus target, on the 705 measured probabilities and put $\epsilon=\|\delta\|_\infty$. Then
+There is an explicit bound for the [pair separated by eleven steps](PROOF.md#two-families-of-words). It uses only the sampled assumptions. Let $\delta$ be the vector of differences, candidate minus target, on the 705 measured probabilities and put $`\epsilon=\|\delta\|_\infty`$. Then
 
-$$
+```math
  \left|\Pr_{\rm candidate}(A_0\cap A_{11\tau})-
         \Pr_{\rm target}(A_0\cap A_{11\tau})\right|\le 7\,000\,000\,\epsilon . \qquad\text{(6)}
-$$
+```
 
 Here $A_t$ means that the signal is red at time $t$. The constant is a certified upper bound. The premise concerns actual probabilities. With data known only to given tolerances one must include these tolerances when bounding $\epsilon$.
 
 We will use only $\xi$, the maximum error through order seven, and the exact score $\Psi$. Use the augmented map $\mathcal M_+$ above. For an 882-vector $s$ let $D(s)$ be formed just like $C$ except that the bottom-right block is zero. The [gap witness](gap11.json) supplies $\hat s$ in the same coordinate order as the score's form but at scale $2^{256}$. Write $e_{11}$ for the unit vector at the unknown pattern with gap tuple $(11)$, the first in the scan defining $\mathcal M_+$. Integer checks give
 
-$$
+```math
  \|\hat s\|_\infty<2^{10},\qquad
  \|\widehat{\mathcal M}_+\hat s-e_{11}\|_\infty<2^{-180},\qquad
  2(320\hat C\pm D(\hat s))\succ2^{-64}I .
-$$
+```
 
 For the exact map, the residual is below $2^{-180}+882\cdot2^{10}2^{-310}<2^{-179}$. The same right inverse of norm below $2^{45}$ gives an exact solution $\mathcal M_+s=e_{11}$ within $2^{-134}$ in maximum norm. Taking the nearest solution in Euclidean norm thus gives error below $2^{-129}$. Since $84(320\cdot 2^{-248}+2^{-129})<2^{-64}$, both $320 C\pm D(s)$ are positive definite.
 
@@ -330,7 +330,7 @@ $$
  882\cdot2^{51}2^{-129}+882\cdot 2^{10}2^{-310}+706\cdot2^{-208}<1.
 $$
 
-Thus $\|\gamma\|_1<6100$. The nonconstant weights of the exact score have absolute sum below 21,000 by the same test on the score file and (5). Both pairings vanish on the target. Subtracting the target therefore bounds the gap error by
+Thus $`\|\gamma\|_1<6100`$. The nonconstant weights of the exact score have absolute sum below 21,000 by the same test on the score file and (5). Both pairings vanish on the target. Subtracting the target therefore bounds the gap error by
 
 $$
         320\Psi+6100\xi\le(320\cdot21000+6100)\epsilon ,
@@ -367,12 +367,12 @@ This is the finite spectral expansion of a reversible correlation, as in [Aldous
 
 Define the $19\times19$ matrix $D$ by $D_{ab}=m_{a+b}-p^2$ for $0\le a,b\le18$. It is the Gram matrix of $1,x,\ldots,x^{18}$ on the 29 nodes with masses $p(1-p)w_j$, so it is positive definite. Use the column $z=D^{-1}e_{11}$, with indices starting at zero, and let $q(x)=\sum_{a=0}^{18} z_a x^a$. Then
 
-$$
+```math
            p(1-p)\sum_j w_j q(x_j)x_j^b=1_{\{b=11\}}
            \qquad(0\le b\le18).
-$$
+```
 
-In particular $q$ is orthogonal to the other powers. The verifier gives $\|D^{-1}\|_\infty<2^{309}$ in maximum absolute row sum. By symmetry $\|z\|_1<2^{309}$, which bounds $|q|$ on $[0,1]$. Thus the two choices
+In particular $q$ is orthogonal to the other powers. The verifier gives $`\|D^{-1}\|_\infty<2^{309}`$ in maximum absolute row sum. By symmetry $`\|z\|_1<2^{309}`$, which bounds $|q|$ on $[0,1]$. Thus the two choices
 
 $$
                w_j^\pm=w_j(1\pm 2^{-310}q(x_j))
@@ -404,10 +404,10 @@ For the same **known pair** compare two ways of retaining the reported all-A pro
 
 Write $p_0,p_1$ for the two probability vectors, augmented by the constant. If the whole vector is retained, the first overlap of the possible reports is at
 
-$$
+```math
  \eta_{\rm vector}=\|p_1-p_0\|_\infty/2
            \in(9.7058,9.7059)\cdot10^{-32}.
-$$
+```
 
 Now retain only the value computed by `score.evaluate`. Put $L=\sum_{i\ne\varnothing}|\hat\beta_i|$, which lies between 20,870 and 20,871. For each model the possible outputs fill a closed interval of radius $L\eta$ around $\hat\beta\cdot p_j$. Choose errors with the signs of the weights to attain the upper end, reverse them for the lower end, and interpolate to obtain the rest. Thus the first overlap is at
 
@@ -464,7 +464,7 @@ $$
 
 Thus the exact matrix is positive definite.
 
-For efficiency, the function `scaled` splits each signed integer factor into three base-$2^{19}$ digits with only the top digit signed. It computes the floor of the matrix product divided by $2^{57}$ by carrying from the bottom digits. Every digit product and sum uses signed 64-bit **integer** arithmetic. For $J_0a$ there are at most 350 terms with digit magnitudes at most $2^{19}$. For $LL^*$ there are at most 42 with digit magnitudes at most $2^{21}$. Even three such sums have absolute sum below $2^{50}$. A carry divides by $2^{19}$ and rounds down, including for negative inputs. If the full product is $\sum_{j=0}^4 b_j 2^{19j}$, carrying from $b_0$ to $b_3$ and adding $2^{19}b_4$ therefore gives the required floor.
+For efficiency, the function `scaled` splits each signed integer factor into three base-$`2^{19}`$ digits with only the top digit signed. It computes the floor of the matrix product divided by $2^{57}$ by carrying from the bottom digits. Every digit product and sum uses signed 64-bit **integer** arithmetic. For $J_0a$ there are at most 350 terms with digit magnitudes at most $2^{19}$. For $LL^*$ there are at most 42 with digit magnitudes at most $2^{21}$. Even three such sums have absolute sum below $2^{50}$. A carry divides by $2^{19}$ and rounds down, including for negative inputs. If the full product is $\sum_{j=0}^4 b_j 2^{19j}$, carrying from $b_0$ to $b_3$ and adding $2^{19}b_4$ therefore gives the required floor.
 
 In the first case the absolute sum of the high digits in a row of $J_0$ is at most $32\cdot 2^{19}+350$ and the high digits of $a$ have magnitude at most $2^{16}$. Thus the absolute sum in $2^{19}b_4$ is below $2^{60}$. In the second case the checker verifies the squared high digits in every row sum to less than $5\cdot2^{38}$. Cauchy–Schwarz again gives $|2^{19}b_4|<2^{60}$. These bounds leave room for the carries and final subtraction. Floating-point factorizations propose witnesses only.
 
@@ -485,12 +485,12 @@ Either criterion gives a convex combination vanishing on all four coordinates. A
 
 In the split system restrict $C$ to the four selected coordinates. The checker verifies for a proposed matrix $H$ and stored vector $x$ at scale $2^{96}$ that
 
-$$
+```math
  \|H\|<2^{25},\quad \|I-CH\|<2^{-6},\quad \|x\|_\infty<1/8,\quad
  \|Cx\|_\infty<2^{-85}.
-$$
+```
 
-Then $\|I-C'H\|<1/2$ and $\|C'x\|_\infty<2^{-84}$. Subtract $H(C'H)^{-1}C'x$ from $x$, a correction of size less than $2^{-58}$. The positive matrix test uses $x$ rounded down at $2^{-57}$. Replacing it by the corrected vector thus costs less than $33(2^{-57}+2^{-58})<2^{-51}$ in each entry of the exact transformed matrix, already allowed above. The selected coordinates now vanish exactly.
+Then $`\|I-C'H\|<1/2`$ and $`\|C'x\|_\infty<2^{-84}`$. Subtract $H(C'H)^{-1}C'x$ from $x$, a correction of size less than $2^{-58}$. The positive matrix test uses $x$ rounded down at $2^{-57}$. Replacing it by the corrected vector thus costs less than $33(2^{-57}+2^{-58})<2^{-51}$ in each entry of the exact transformed matrix, already allowed above. The selected coordinates now vanish exactly.
 
 ### Witness format
 
@@ -511,10 +511,10 @@ This section concerns continuous-time equilibrium and a **different** supply of 
 
 Here use $M=K_h$, $M'=P_h$ and let $Q'$ generate $P_t$. Define
 
-$$
+```math
  \mathcal C=\mathrm{span}\{Q^j f:j\ge0\},\qquad
  \mathcal W=\mathcal C+E\mathcal C.
-$$
+```
 
 We use three ranks. The span of the orbit of $f$ has dimension 30, its color split $\mathcal W$ has dimension 38, and the $Q$-invariant span of $\mathcal W$ is $V$ of dimension 46. The lower bounds follow from the following finite check. Use $q=2^{-16}Q$ and the three lists
 
@@ -543,9 +543,9 @@ and their waiting copies. In particular the listed functions can be used individ
 
 The spaces $I_k C_k$ are $Q$-invariant, since their coupling to place constants vanishes. In each of these eight-dimensional spaces $\mathcal W$ supplies four directions. The full invariant span is $V$ also for $M$, since distinct real eigenvalues have distinct exponentials. In each space the dimension must grow by at least one at every step until it reaches eight, or the span would already be invariant. Thus $\sum_{b=0}^4 M^b\mathcal W=V$. Also $1,M^a f$ for $0\le a\le28$ span $\mathcal C$. There are 30 distinct eigenvalues seen by $f$, one the simple constant mode, and interpolation on the other 29 suffices.
 
-Consequently the constant and the words $M^b E M^a f$ with $a+b\le32$ span $V$. Pair these words across gaps of zero, one and two steps. Each pairing uses at most four readings in a span of $66h$. Equality for zero gap supplies an isometry $J$ taking the words to their candidate versions. The other two gaps give $\|M'Jv-JMv\|^2=0$ by expansion. Hence $P_tJ=JK_t$ by positive square roots and continuity, and $Q'J=JQ$. The images under $J$ are bounded. We also have $E'J=JE$ on $\mathcal W$, first on $\mathcal C$ by the words with $b=0$, then on $E\mathcal C$ by idempotence. The remaining issue is the color on the eight missing directions. Simply inserting another projection into the Gram matrix would require a fifth reading.
+Consequently the constant and the words $M^b E M^a f$ with $a+b\le32$ span $V$. Pair these words across gaps of zero, one and two steps. Each pairing uses at most four readings in a span of $66h$. Equality for zero gap supplies an isometry $J$ taking the words to their candidate versions. The other two gaps give $`\|M'Jv-JMv\|^2=0`$ by expansion. Hence $P_tJ=JK_t$ by positive square roots and continuity, and $Q'J=JQ$. The images under $J$ are bounded. We also have $E'J=JE$ on $\mathcal W$, first on $\mathcal C$ by the words with $b=0$, then on $E\mathcal C$ by idempotence. The remaining issue is the color on the eight missing directions. Simply inserting another projection into the Gram matrix would require a fifth reading.
 
-This also locates the obstruction for triples. If $\mathcal C$ had been all of $V$, the two-time products of $M^a f$ would already supply the isometry and step intertwining from all lags. All triples would supply $J^*E'J=E$ on $V$. A compression of an orthogonal projection that is itself a projection implies $E'J=JE$, by expanding $\|E'Jv-JEv\|^2$. Here $\mathcal C$ has only 30 dimensions. The triples determine the compression to that smaller space. It cannot be a projection, since otherwise $E\mathcal C\subseteq\mathcal C$ and $\mathcal W$ would also have dimension 30. The 110-state construction exhibits actual ambiguity.
+This also locates the obstruction for triples. If $\mathcal C$ had been all of $V$, the two-time products of $M^a f$ would already supply the isometry and step intertwining from all lags. All triples would supply $J^*E'J=E$ on $V$. A compression of an orthogonal projection that is itself a projection implies $E'J=JE$, by expanding $`\|E'Jv-JEv\|^2`$. Here $\mathcal C$ has only 30 dimensions. The triples determine the compression to that smaller space. It cannot be a projection, since otherwise $E\mathcal C\subseteq\mathcal C$ and $\mathcal W$ would also have dimension 30. The 110-state construction exhibits actual ambiguity.
 
 ### The candidate's opposite-color rates
 
@@ -563,16 +563,16 @@ On the place indicators and on $c_0$ in both frequencies we have $L'J=JL_c$ and 
 
 The semigroup of $L'$ preserves each region, by positivity and its diagonal action on their indicators. On each region it becomes a self-adjoint Markov semigroup after multiplying by $e^{d_vt}$ on $O_v$ or $e^t$ on $H_v$. Thus the quadratic form of $-L'$ on that region is bounded below by the corresponding rate times the squared norm.
 
-For two regions $U,V_1$ write $F'_{U,V_1}=1_U F'1_{V_1}$ with the indicators acting by multiplication. All edges around the square and to the waiting copies have the same total rates as in the target in both directions. Indeed the column for each indicator follows from $F'J=JF_c$. A leaf column can involve the two cosines at 0, but its image is nonnegative and has zero integral off $O_0$ and its own waiting copy. On that copy its value is one, since $F'1$ has value one there and the other columns vanish there. This also places the images of both cosines at $O_0$ by subtraction in the first two leaf columns. Dividing each square or waiting block by its rate gives a Markov contraction between the conditional $L^2$ spaces. The reverse normalized block is its adjoint by detailed balance. In the global norm the block from functions on $H_v$ to functions on $O_v$ has norm at most $\sqrt{D_v}$.
+For two regions $U,V_1$ write $`F'_{U,V_1}=1_U F'1_{V_1}`$ with the indicators acting by multiplication. All edges around the square and to the waiting copies have the same total rates as in the target in both directions. Indeed the column for each indicator follows from $F'J=JF_c$. A leaf column can involve the two cosines at 0, but its image is nonnegative and has zero integral off $O_0$ and its own waiting copy. On that copy its value is one, since $F'1$ has value one there and the other columns vanish there. This also places the images of both cosines at $O_0$ by subtraction in the first two leaf columns. Dividing each square or waiting block by its rate gives a Markov contraction between the conditional $L^2$ spaces. The reverse normalized block is its adjoint by detailed balance. In the global norm the block from functions on $H_v$ to functions on $O_v$ has norm at most $\sqrt{D_v}$.
 
 ### Separating the two sides of the square
 
 For any of the listed waiting modes $g^w\in\mathcal W$, including the difference of sines, the image has a single color. Hence
 
-$$
+```math
  \langle Jg^w,-L'Jg^w\rangle
    =\langle g^w,-Qg^w\rangle=\|g^w\|^2.
-$$
+```
 
 Since all $d_v\ge4$, equality forces support on waiting regions and $L'Jg^w=-Jg^w$. Thus $F'Jg^w=JF_cg^w$ is on main regions with the opposite color. Applying this to $s_1^w-s_3^w$ determines the color of $J(D_1s_1-D_3s_3)$. The color of $J(s_1-s_3)$ is known, and $D_1\ne D_3$, so both $Js_i$ for $i=1,3$ have their correct color.
 
@@ -584,15 +584,15 @@ $$
 
 The last identity puts $Ju$ on main regions, and the first rules out $O_j$ with $d_j>d_v$, since $d_v+a_vk^2\le2d_v$. In the global norm,
 
-$$
+```math
  D_v^2\|Ju\|^2\le
  \sum_{d_j\le d_v} D_j\|1_{H_j}Ju^w\|^2
  \le D_v\|Ju^w\|^2=D_v^2\|Ju\|^2.
-$$
+```
 
 Equality puts $Ju^w$ on $H_v$ and $Ju$ on $O_v$. The reverse normalized block is exact on this direction as well, since equality of norms for a contraction $T$ implies $T^*Tz=z$ on the vector $z$ attaining it.
 
-At place 2 write $v_i,\tilde v_i$ for $c_i,s_i$ pulled back along the edge from 2 to $i=1,3$, and $T_i=F'_{O_i,O_2}/a_i$. The formula for $F'Jc_i$ gives $T_i^*Jc_i=Jv_i$ in conditional norms, so $T_i Jv_i=Jc_i$. For an arbitrary degree-$k$ direction $v$ at 2 write $v=\alpha_i v_i+\beta_i\tilde v_i$ in each frame. Compare $F'Jv$ with $JF_cv$ and remove the already identified waiting and cosine parts. The remaining identity is
+At place 2 write $v_i,\tilde v_i$ for $c_i,s_i$ pulled back along the edge from 2 to $i=1,3$, and $T_i=F'_{O_i,O_2}/a_i$. The formula for $F'Jc_i$ gives $T_i^*Jc_i=Jv_i$ in conditional norms, so $T_i Jv_i=Jc_i$. For an arbitrary degree-$`k`$ direction $v$ at 2 write $v=\alpha_i v_i+\beta_i\tilde v_i$ in each frame. Compare $F'Jv$ with $JF_cv$ and remove the already identified waiting and cosine parts. The remaining identity is
 
 $$
  \sum_{i=1,3} a_i\beta_i(T_iJ\tilde v_i-Js_i)=0 .
@@ -609,13 +609,13 @@ $$
  x_i=F'_{O_0,O_i}Js_i/a_0,\quad u_i=F'_{H_i,O_i}Js_i .
 $$
 
-By the contractions, $\|x_i\|\le\|s_0\|$ and $\|u_i\|\le\|s_i^w\|$. Both are equalities by orthogonality on each side. Taking the inner product of the identities for 1 and 3 gives $\langle x_1,x_3\rangle=\|s_0\|^2$, so $x_1=x_3=x$. Then $u_1-u_3=J(s_1^w-s_3^w)$ has $L'$ eigenvalue $-1$. Restriction to the two waiting regions gives that eigenvalue for each $u_i$. Using the reverse contraction at equality,
+By the contractions, $`\|x_i\|\le\|s_0\|`$ and $`\|u_i\|\le\|s_i^w\|`$. Both are equalities by orthogonality on each side. Taking the inner product of the identities for 1 and 3 gives $`\langle x_1,x_3\rangle=\|s_0\|^2`$, so $x_1=x_3=x$. Then $u_1-u_3=J(s_1^w-s_3^w)$ has $L'$ eigenvalue $-1$. Restriction to the two waiting regions gives that eigenvalue for each $u_i$. Using the reverse contraction at equality,
 
 $$
  (Q'+I)u_i=D_i Js_i=(Q'+I)Js_i^w .
 $$
 
-Consequently $Js_0-x$ lies in the kernel of $Q'+I$. The operator $Q+I$ on $V$ is invertible, by solving the waiting rows and then the main rows. Thus $Js_0$ is in the range of $Q'+I$ and is orthogonal to that kernel. Since $\|x\|=\|Js_0\|$, this forces $Js_0=x$ and $Js_i^w=u_i$.
+Consequently $Js_0-x$ lies in the kernel of $Q'+I$. The operator $Q+I$ on $V$ is invertible, by solving the waiting rows and then the main rows. Thus $Js_0$ is in the range of $Q'+I$ and is orthogonal to that kernel. Since $`\|x\|=\|Js_0\|`$, this forces $Js_0=x$ and $Js_i^w=u_i$.
 
 Both harmonics can now be transported in both directions around the square. For the cosines at 0 this uses the formula for $F'Jc_0$ restricted to the two neighbors. For the sines it uses the last equality and the reverse contractions.
 
@@ -656,15 +656,15 @@ We have obtained $L'Js_0=JL_cs_0$ in both frequencies. Thus $F'Js_0=JF_cs_0$ has
 
 **Three observations and aliasing.** [Gassiat, Cleynen and Robin, Theorem 2.1](https://arxiv.org/pdf/1306.4657#page=3) recover parameters up to state labels from three consecutive observations for known finite state count, full-rank transition matrix and linearly independent emission laws. Here the 110 emission laws are repetitions of just two point masses. The rank hypothesis on emissions fails even though the transition matrix at positive time has full rank. [Weiss and Nadler](https://proceedings.mlr.press/v37/weiss15.html) treat parametric models with exactly two aliased states. The counterexample above has two large classes of indistinguishable instantaneous outputs. Its comparison involves every real time triple and the entire output law.
 
-**Independent emissions at the reading times.** The exact tests above specify deterministic labels. To compare with hidden Markov models with stochastic emissions, suppose that, conditionally on the hidden trajectory, distinct readings are independent and report A with probability $p(x)$ at hidden state $x$. Exact agreement on either sufficient schedule already forces $p\in\{0,1\}$ almost surely.
+**Independent emissions at the reading times.** The exact tests above specify deterministic labels. To compare with hidden Markov models with stochastic emissions, suppose that, conditionally on the hidden trajectory, distinct readings are independent and report A with probability $p(x)$ at hidden state $x$. Exact agreement on either sufficient schedule already forces $`p\in\{0,1\}`$ almost surely.
 
-Indeed, on the sampled grid enlarge the state to the pair $(x,y)$ of hidden state and current report. With the stationary joint law, let $I_x$ embed functions of $x$ and write $P$ for the original sampled step. The enlarged step is $\widetilde P=I_x P I_x^*$ since $I_x^*$ averages over the new report. It is a reversible positive semidefinite contraction. The color indicator $g(x,y)=1_{\{y=A\}}$ is deterministic on this space.
+Indeed, on the sampled grid enlarge the state to the pair $(x,y)$ of hidden state and current report. With the stationary joint law, let $I_x$ embed functions of $x$ and write $P$ for the original sampled step. The enlarged step is $`\widetilde P=I_x P I_x^*`$ since $`I_x^*`$ averages over the new report. It is a reversible positive semidefinite contraction. The color indicator $`g(x,y)=1_{\{y=A\}}`$ is deterministic on this space.
 
 The [eleven-site proof](PROOF.md#extending-the-agreement) gives $\widetilde P J=JK$ and $Jf=g$. For the [longer schedule](#what-is-already-determined-by-the-gram-matrix) the same identities follow with $K_h$ in place of $K$ from the three Gram pairings, before passing to real times. Since the target step is invertible on $V$, $g$ lies in the range of $\widetilde P$ and depends only on $x$. Thus
 
-$$
+```math
       \int p(x)(1-p(x))\,d\pi'(x)=\|g-I_x I_x^*g\|^2=0
-$$
+```
 
 for the hidden stationary law $\pi'$. One can now apply the deterministic proof on the original hidden space. No continuous-time extension of the enlarged step is needed. This reduction assumes independent draws at distinct times and addresses a different uncertainty from bounded errors in reported probabilities.
 
@@ -682,15 +682,15 @@ The eleven-site design supplies only selected marginals. On the longer 67-site s
 
 **Symmetric Markov extensions.** [Mitter, pp. 104–105](https://mitter.lids.mit.edu/publications/61_markov_random_AIM.pdf#page=4) asks when a stationary reflection-positive process is a function of a stationary symmetric Markov process. The question goes back to Klein. [Arveson, Theorem 2.3.13](https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-arveson/1980s/1986_Markov_operators_and_OS-positive_processes.pdf#page=60) constructs discrete-time processes with no such extension. The [foundations study](../foundations/PROOF.md#the-realization-problem-and-symmetric-extensions) compares this existence question with ours. Each of our four [omission examples](PROOF.md#why-the-four-omission-examples-cannot-run-in-continuous-time) already has a finite reversible realization in discrete time. In particular every matrix of probabilities of matching past and future event lists read outwards from a midpoint is a Gram matrix of nonnegative vectors, by conditioning on that midpoint. The extra requirement that fails here is continuous-time equilibrium interpolation of the whole grid law, even on a larger space. A test of one matrix logarithm as in [Jia's criterion](PROOF.md#why-the-candidate-classes-differ) would only address the specified transition matrix.
 
-[Petkov's manuscript, Theorem 3.3 and Corollary 3.4](https://hexagonmath.org/pdf/2611.00658v1#page=4), gives a six-label continuous-time example with nonnegative Gram factorizations for all mirrored partitions and no symmetric Markov realization on the same clock. Its [Theorem 3.5](https://hexagonmath.org/pdf/2611.00658v1#page=4) separates that example by a statistic of seven readings with a positive gap against all finite equilibrium chains. Our two-color target has a continuous-time equilibrium realization. For any fixed finite list of readings, its [finite approximations](#a-reproducible-finite-substitute) converge on every color assignment, using the bound $89t(2\pi/n)^2$ with $t$ equal to the span. If $H$ is any real statistic of $k$ readings, its expectation differs by at most $2^k\|H\|_\infty 89t(2\pi/n)^2$ on these approximations. Hence there is no positive gap from all finite equilibrium laws for that expectation. Vanishing of our exact score singles out the target law within a class that includes it.
+[Petkov's manuscript, Theorem 3.3 and Corollary 3.4](https://hexagonmath.org/pdf/2611.00658v1#page=4), gives a six-label continuous-time example with nonnegative Gram factorizations for all mirrored partitions and no symmetric Markov realization on the same clock. Its [Theorem 3.5](https://hexagonmath.org/pdf/2611.00658v1#page=4) separates that example by a statistic of seven readings with a positive gap against all finite equilibrium chains. Our two-color target has a continuous-time equilibrium realization. For any fixed finite list of readings, its [finite approximations](#a-reproducible-finite-substitute) converge on every color assignment, using the bound $89t(2\pi/n)^2$ with $t$ equal to the span. If $H$ is any real statistic of $k$ readings, its expectation differs by at most $`2^k\|H\|_\infty 89t(2\pi/n)^2`$ on these approximations. Hence there is no positive gap from all finite equilibrium laws for that expectation. Vanishing of our exact score singles out the target law within a class that includes it.
 
 **Positive extensions.** [Laurent and Varvitsiotis, Theorem 3.2](https://arxiv.org/pdf/1301.6616#page=9) use a positive semidefinite stress matrix and an injectivity condition to prove unique completion. The positive separator in (1) plays a related role. Here different entries can represent the same probability, and the modified diagonal uses the common-step constraint $P^2\le P$. [Mourrain and Schmüdgen, Theorem 3.1](https://arxiv.org/pdf/1406.4975#page=4) extend flat functionals under algebraic hypotheses. The counterexamples deliberately enlarge the Gram rank, then impose the color projections and a common step. A positive inner product alone does not give nonnegative transition entries.
 
 A useful comparison of quantifiers is [Baldwin, Deutsch and Kalev, Definition 2](https://arxiv.org/pdf/1605.02109#page=3). Their strict completeness in matrix tomography distinguishes a bounded-rank state from positive semidefinite alternatives of arbitrary rank, subject to their stated exceptional set. Here the positive matrices encode word products of a common Markov step. The certificate singles out one specified target, with no exceptional case for that target. It gives no assertion over an entire rank class. Their [Corollary 2](https://arxiv.org/pdf/1605.02109#page=4) gives a linear error guarantee for matrix estimates under noisy strictly complete measurements. Here the particular map $\mathcal M_+^*$ yields a linear estimate on unmeasured products, followed by the semigroup argument in (4) for predictions at other times. The numerical constant in (6) comes from two explicit positive matrices for this one gap.
 
-**Finite realization.** Existence of some finite Markov realization of the sampled target also follows directly from [Heller's criterion as stated by Boyle and Petersen, Theorem 4.38](https://petersen.web.unc.edu/wp-content/uploads/sites/17054/2018/04/06Jan2010.pdf#page=38). In their notation take $\ell v=\int v\,d\pi$, $r=1$ and $M_a=KE_a$ on $V$. The product formula follows from $\ell K=\ell$, and this representation is reduced by the rank calculation above.
+**Finite realization.** Existence of some finite Markov realization of the sampled target also follows directly from [Heller's criterion as stated by Boyle and Petersen, Theorem 4.38](https://petersen.web.unc.edu/wp-content/uploads/sites/17054/2018/04/06Jan2010.pdf#page=38). In their notation take $`\ell v=\int v\,d\pi`$, $r=1$ and $M_a=KE_a$ on $V$. The product formula follows from $\ell K=\ell$, and this representation is reduced by the rank calculation above.
 
-Here is the required invariant polyhedral cone. The base $B=\{v\in V:v\ge0,\ \ell v=1\}$ is compact because $\|v\|_1=1$ there and $V$ is finite-dimensional. The [uniform kernel component](PROOF.md#room-for-a-perturbation) gives $Kv\ge 2^{-172}$ for all $v\in B$. Thus $KB$ is compact in the relative interior of $B$ since the supremum norm on $V$ is bounded by a constant times its Hilbert norm. Enclose $KB$ in a finite polytope $P\subset B$ by covering it with interiors of finitely many small cubes in the affine hyperplane and taking the convex hull of their vertices. Then $1=K1\in P$. For $v\in P$, either $E_av=0$ or $E_av/\ell(E_av)\in B$. Thus $M_a v$ lies in the cone on $P$. This cone contains $r$, has nonnegative $\ell$, is invariant, and contains no line because every nonzero member has positive mean. These are exactly the hypotheses in the criterion.
+Here is the required invariant polyhedral cone. The base $`B=\{v\in V:v\ge0,\ \ell v=1\}`$ is compact because $`\|v\|_1=1`$ there and $V$ is finite-dimensional. The [uniform kernel component](PROOF.md#room-for-a-perturbation) gives $Kv\ge 2^{-172}$ for all $v\in B$. Thus $KB$ is compact in the relative interior of $B$ since the supremum norm on $V$ is bounded by a constant times its Hilbert norm. Enclose $KB$ in a finite polytope $P\subset B$ by covering it with interiors of finitely many small cubes in the affine hyperplane and taking the convex hull of their vertices. Then $1=K1\in P$. For $v\in P$, either $E_av=0$ or $E_av/\ell(E_av)\in B$. Thus $M_a v$ lies in the cone on $P$. This cone contains $r$, has nonnegative $\ell$, is invariant, and contains no line because every nonzero member has positive mean. These are exactly the hypotheses in the criterion.
 
 The counterexamples require control of the realizing step. The [finite compression](PROOF.md#preserving-every-word-under-finite-compression) preserves the observed space isometrically, keeps detailed balance, and produces both strictly positive entries and strictly positive eigenvalues. Heller's criterion alone makes no such assertions about the realizing transition matrix.
 

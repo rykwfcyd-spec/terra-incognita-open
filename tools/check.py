@@ -44,7 +44,10 @@ def check_math_rendering(page):
         if block[2].strip() == "math" and block.start(1) != block.start():
             number = text.count("\n", 0, block.start()) + 1
             sys.exit(f"{page.relative_to(ROOT)}:{number}: use inline math in lists or move the formula outside.")
-    prose = re.sub(r"`[^`\n]*`", "", fences.sub("", text))
+    # Keep the contents of GitHub's protected inline math ($`...`$) for
+    # macro checks. Dropping the entire code span would turn it into $$.
+    prose = re.sub(r"\$`([^`\n]+)`\$|`[^`\n]*`",
+                   lambda m: "$" + m[1] + "$" if m[1] else "", fences.sub("", text))
     math_blocks = [m[0] for m in fences.finditer(text) if m[2].strip() == "math"]
     if r"\operatorname" in prose or any(r"\operatorname" in b for b in math_blocks):
         sys.exit(f"{page.relative_to(ROOT)}: GitHub rejects \\operatorname. Use \\mathrm for upright names.")

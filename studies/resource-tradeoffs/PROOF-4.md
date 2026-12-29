@@ -29,7 +29,7 @@ $$
  \qquad\text{(E2)}
 $$
 
-The sum is finite, possibly empty. Define $a_*=\mathbf1^{\mathsf T}C\mathbf1$, $\Delta(C)=a_*+\mathrm{tr}C$, $G=B-P^{-1}C$. The matrix $G$ is a generator with killing. Its off-diagonals are nonnegative, its row sums nonpositive.
+The sum is finite, possibly empty. Define $`a_*=\mathbf1^{\mathsf T}C\mathbf1`$, $`\Delta(C)=a_*+\mathrm{tr}C`$, $G=B-P^{-1}C$. The matrix $G$ is a generator with killing. Its off-diagonals are nonnegative, its row sums nonpositive.
 
 **Theorem H (intermediate colours).** Under the same state and entropy production bounds and exact sampling as in Theorem G, one can obtain
 
@@ -60,8 +60,8 @@ $$
 $$
 
 Indeed pair conjugate terms and apply Lagrange interpolation to
-$\mathrm{adj}(zI-B)\phi\phi^*\mathrm{adj}(zI-B)$
-and to $z$ times this polynomial. The coefficients in degree $2n-1$ are respectively zero and $\phi\phi^*$. Also $e^{kH}=e^{-k\ell}I$. The rows and columns satisfy $Y1=X^*1=0$. By cancelling the resolvents, $XH-BX$ has output supported on $i,j$ and $YB-HY$ uses input only there.
+$`\mathrm{adj}(zI-B)\phi\phi^*\mathrm{adj}(zI-B)`$
+and to $`z`$ times this polynomial. The coefficients in degree $`2n-1`$ are respectively zero and $`\phi\phi^*`$. Also $e^{kH}=e^{-k\ell}I$. The rows and columns satisfy $Y1=X^*1=0$. By cancelling the resolvents, $XH-BX$ has output supported on $i,j$ and $YB-HY$ uses input only there.
 
 Take a direct sum over all missing unordered pairs in the neighbourhood of $h$, of total real dimension $q$. If $q=0$ there is nothing to do. For each coordinate add a pair of sites of mass $\mu/2$ each in the class $h$, leaving mass $\pi_h-q\mu$ at its representative. Use the pair differences with values $\pm1/\sqrt\mu$ for the $q$ coordinates. For the remaining mean-zero functions constant within each pair use D.4's auxiliary basis, with $P'=\pi_h$, each group of mass $\mu$, and no return site. On this latter space act by
 
@@ -90,12 +90,12 @@ Here are details of uniformity in $x$. The number of operations and each interme
 
 Start with a full positive generator $B$, possibly nonreversible. Use one term $a w w^{\mathsf T}$ of (E2) with $w_h=0$. Extend $w$ by zero on all earlier auxiliary and return sites. Assume that each outside flow $\pi_i B_{ij}$ for distinct $i,j\ne h$ exceeds $a w_i w_j$. We split $h$ into a representative $b$, a brief visit site $0$ and auxiliaries. Put
 
-$$
+```math
  p=\pi_h,\qquad
  \phi=\sum_j w_j c_j/\pi_j-c_h/p,\qquad N=\|\phi\|^2>1/p .
-$$
+```
 
-Use one copy of $H,x,y$ from D.3, including the factor $\sqrt{a/R}$. Set $X=-\phi x^*$ and $Y=y\phi^*$ in (D5). Use D.4 with $P=p$, $\tau_*=1-R^{-1/3}$, $\kappa=1/100$, and $\epsilon>0$ sufficiently small. The lower speed cutoff $S_0$ will be taken large after fixing $\epsilon$, and $R$ large last. By (D3) the sampled laws and stationarity are preserved as before.
+Use one copy of $H,x,y$ from D.3, including the factor $\sqrt{a/R}$. Set $`X=-\phi x^*`$ and $`Y=y\phi^*`$ in (D5). Use D.4 with $P=p$, $\tau_*=1-R^{-1/3}$, $\kappa=1/100$, and $\epsilon>0$ sufficiently small. The lower speed cutoff $S_0$ will be taken large after fixing $\epsilon$, and $R$ large last. By (D3) the sampled laws and stationarity are preserved as before.
 
 Write $b_{ij}=B_{ij}/\pi_j$ for the old density and $q_{uv}$ for the new one. Locally put $L=-H^*x$, $Z=-Hy$, $a_R=-x^*Hy=a+O(1/R)$, $g=\langle\phi,B\phi\rangle$. For distinct outside sites the flow change is exactly $-a_R w_i w_j$ by (E5). For an inside site $u$ and outside $k$, the same block product gives
 
@@ -134,7 +134,7 @@ $$
  \qquad\text{(E8)}
 $$
 
-Indeed the coordinate at zero contributes $-a/(\tau_*\sqrt{p(p-\mu_0)})$ to the second line. All auxiliary common terms are bounded by a constant times $\sum_{\rm aux}\mu_l(1+R_l)=O(1/R)$. At zero $x(0)=y(0)=t=\tau_*\sqrt{(p-\mu_0)/p}$ and $Z(0)=L(0)=Rt$.
+Indeed the coordinate at zero contributes $`-a/(\tau_*\sqrt{p(p-\mu_0)})`$ to the second line. All auxiliary common terms are bounded by a constant times $`\sum_{\rm aux}\mu_l(1+R_l)=O(1/R)`$. At zero $`x(0)=y(0)=t=\tau_*\sqrt{(p-\mu_0)/p}`$ and $Z(0)=L(0)=Rt$.
 
 If $w_k=0$, both sums in (E6) contain only positive densities. At zero and in the blocks the mixtures are convex for large $R$, at $b$ the densities converge to their old values, and at the terminal site the signed perturbation is as small as needed by the choice of $\epsilon$. If $w_k>0$, at $b$ the $a_R/p$ term cancels the leading common contribution in (E8). Terminal perturbations again cost $O(\epsilon)$ in the limit. In the blocks choose $S_0$ large enough that the positive terms from $A_l,D_l$ dominate the bounded terms, including possible old diagonal contributions. At zero the densities in both directions are $Rt w_k/\pi_k+O(1)$.
 
@@ -153,7 +153,7 @@ Here $Nt-1/p\to N-1/p>0$, $D_l\ge-\epsilon$, $A_l\le u_l R$ and $(1-t)R\ge R^{2/
 
 **Flows.** The stationary flows between $k$ and $0$ are $a w_k+O(R^{-1/3})$ in each direction, with difference $O(1/R)$ by (E6). The rate from $0$ to $k$ is $Rw_k+O(R^{2/3})$. By (E7) the exits at auxiliary sites are at most $C(1+R_l)$, so all flow touching them is $O(1/R)$ by (D4). The two flows between $b$ and $0$ are $O(R^{-1/3})$. Thus with probability tending to one a visit from a site with $w_k>0$ returns promptly to a site drawn with law tending to $w$. Rates between $b$ and old outside sites change by $O(R^{-1/3})$. The only other changes of order one on ordinary edges are the stated symmetric subtractions. The small masses cost $O((\log R)/R)$ in extra entropy. New edges of small flow cost $O(R^{-1/3}\log R)$ in entropy production, since every positive rate and mass has an inverse bounded by a power of $R$. The large visit flows cost $O(R^{-1}\log R)$ by pairing the two orientations. We account for the changed old flows separately below.
 
-**Uniform choices for repetition.** Put $z\downarrow0$. Suppose the current size, rates, reciprocal positive rates and reciprocal masses are bounded by $z^{-C}$, as are $a,1/a$, the reciprocals of positive $w_i$ and the reciprocals of the flow margins. In this application $w$ is fixed. One may achieve errors below any fixed $z^D$ in the preceding estimates, using relative-to-$R$ error for the return rates. To see this, choose $\epsilon=z^{C_1}$ for the terminal perturbations, then $S_0=z^{-C_2}$ to dominate the bounded terms in the signs. Finally take $R=z^{-C_3}$ with the exponents successively large enough. The constants multiplying $R^{-1}$ or $R^{-1/3}$ in (E8) are bounded by fixed powers of the earlier scales, independently of $C_3$. In particular the block sums in (D4) have uniform upper bounds for increasing $S_0$, and the terminal term in $\sum_{\rm aux}\mu_l(1+R_l)$ is at most $C a(1+S_0)^3/(R\epsilon^2)$. Terms with a speed factor in the sign estimates are compared with that speed. At $0$ the bounded remainders are covered by the $R^{2/3}$ margin. Thus all selected margins can be retained with fixed slack. The new masses and positive rates again have power lower bounds by (D2), the site masses and the sign estimates. Their upper bounds are powers as well, and there are only $O((\log(1/z))^2)$ new sites. This argument permits any fixed number of successive operations. On old edges with no prescribed subtraction one can also make the total entropy production change smaller than $z^D$, by the same derivative bound on positive flows as in E.2.
+**Uniform choices for repetition.** Put $z\downarrow0$. Suppose the current size, rates, reciprocal positive rates and reciprocal masses are bounded by $z^{-C}$, as are $a,1/a$, the reciprocals of positive $w_i$ and the reciprocals of the flow margins. In this application $w$ is fixed. One may achieve errors below any fixed $z^D$ in the preceding estimates, using relative-to-$`R`$ error for the return rates. To see this, choose $\epsilon=z^{C_1}$ for the terminal perturbations, then $S_0=z^{-C_2}$ to dominate the bounded terms in the signs. Finally take $R=z^{-C_3}$ with the exponents successively large enough. The constants multiplying $R^{-1}$ or $R^{-1/3}$ in (E8) are bounded by fixed powers of the earlier scales, independently of $C_3$. In particular the block sums in (D4) have uniform upper bounds for increasing $S_0$, and the terminal term in $\sum_{\rm aux}\mu_l(1+R_l)$ is at most $C a(1+S_0)^3/(R\epsilon^2)$. Terms with a speed factor in the sign estimates are compared with that speed. At $0$ the bounded remainders are covered by the $R^{2/3}$ margin. Thus all selected margins can be retained with fixed slack. The new masses and positive rates again have power lower bounds by (D2), the site masses and the sign estimates. Their upper bounds are powers as well, and there are only $O((\log(1/z))^2)$ new sites. This argument permits any fixed number of successive operations. On old edges with no prescribed subtraction one can also make the total entropy production change smaller than $z^D$, by the same derivative bound on positive flows as in E.2.
 
 ### E.4. Combining the visits
 
@@ -161,7 +161,7 @@ For Theorem H first apply E.2 with $x=s$ and changes $O(s^4)$. On the retained o
 
 The subtractions are symmetric. On each originally positive ordinary edge the flow difference of the two orientations is $O(s^4)$ throughout, so its entropy production is $o(s)$ by the margin just proved. The remaining changes and costs may each be kept $O(s^2)$ by E.2 and E.3, including the costs of the large return flows. There are a fixed number of splittings. Thus total entropy production is at most $s$ for small enough $s$, with the stated order of state count and vanishing extra conditional entropy. For $C=0$ one can simply use the original generator, or use E.2 if strictly positive rates are desired.
 
-The total direct flow removed between distinct ordinary sites tends to $a_*-\mathrm{tr} C$. The visits contribute $2a_*+o(1)$ switches per time, since $h_l$ differs from every site in the support of $w_l$. Other auxiliary flow is $o(1)$. This proves the first limit in (E3).
+The total direct flow removed between distinct ordinary sites tends to $`a_*-\mathrm{tr} C`$. The visits contribute $`2a_*+o(1)`$ switches per time, since $h_l$ differs from every site in the support of $w_l$. Other auxiliary flow is $o(1)$. This proves the first limit in (E3).
 
 Before any brief visit, the remaining ordinary rates tend to $B_{ij}-C_{ij}/\pi_i$ for $i\ne j$. The visit rate at $i$ tends to $\sum_j C_{ij}/\pi_i$. This yields the killed generator $G$, including diagonal $B_{ii}-C_{ii}/\pi_i$. On any fixed interval the submeasure of ordinary paths with no visit converges in TV to that killed path measure. This follows by coupling the finitely many convergent rates including killing. The chance of starting on other sites or of using an unintended auxiliary edge is $o(1)$ by stationarity. The limiting killed law is dominated by the target path law, since both the off-diagonal factors and the holding exponentials are bounded by the corresponding target factors. This gives common mass at least $\pi e^{UG}\mathbf1-o(1)$.
 
@@ -173,18 +173,18 @@ For Theorem G take one term per physical site $i$, with $w=c_i$, weight $\pi_i\D
 
 For $d\ge3$ take $\pi_i=1/d$ and $B_{ij}=v_0/(d-1)$ for $j\ne i$. At each $h$ use the uniform $w$ on all colours except $h$ with weight $a_1/d$. Add a pure return of weight $a_2/d$ at each starting colour. Omit zero weights. Set
 
-$$
+```math
  a_1=\min\{(d-1)\Delta/d,\ v_0(d-1)/(d-2)\},\qquad
  a_2=\frac{\Delta-a_1 d/(d-1)}{2}.
  \qquad\text{(E9)}
-$$
+```
 
 The first collection contributes $a_1 d/(d-1)$ extra switches and uses $a_1(d-2)/(d-1)$ of total direct flow, equally on all distinct ordered pairs. The second adds $2a_2$ switches, using no direct flow. Thus (E2) holds, $\Delta(C)=\Delta$, and
 
-$$
+```math
  G\mathbf1=-(a_1+a_2)\mathbf1,\qquad
  a_1+a_2=\min\{(d-1)\Delta/d,(v_0+\Delta)/2\}.
-$$
+```
 
 This gives equality in (B9) even under exact sampling, for every $U$. At $\Delta=dv_0/(d-2)$ the direct transitions are exhausted in the limit. Beyond that point the extra allowance buys pure returns. For two colours only pure returns are possible in (E2), and Theorem G already gives equality. $\square$
 
@@ -194,15 +194,15 @@ For a general chain on its colours in Theorem H, let the observer also record an
 
 **Theorem I (optimal stopped discrepancy).** The largest possible upper limit of stopped-record TV is
 
-$$
+```math
  1-\min_{C\in\mathcal C_\Delta}
         \lambda\,\pi(\lambda I-B+P^{-1}C)^{-1}\mathbf1 .
  \qquad\text{(E10)}
-$$
+```
 
 It is the same under exact agreement of sampled words of every length. This is a finite-dimensional convex minimization. Indeed any conic combination in (E2) reduces to at most $d(d+1)/2$ terms by linear dependence and elimination of coefficients up to the first zero. The total coefficient is at most $\Delta$, and the possible $w$ form a compact set. Thus the feasible set is compact. The inverse quadratic form is convex by the variational identity used below. We retain the actual cone in (E2), including the zero-coordinate condition.
 
-*Proof.* Stopped-record TV is $\int_0^\infty \lambda e^{-\lambda t}D_{\rm path}(t)\,dt$ since the duration is observed and has a common density, and the conditional path laws have the joint densities of switches including no-switch atoms. Passing to equilibrium companions changes this integral by $o(1)$ by bounded convergence, preserving $v$. Write $Q_n,\mu_n$ for these companions and $P_n$ for their diagonal matrices of colour probabilities.
+*Proof.* Stopped-record TV is $`\int_0^\infty \lambda e^{-\lambda t}D_{\rm path}(t)\,dt`$ since the duration is observed and has a common density, and the conditional path laws have the joint densities of switches including no-switch atoms. Passing to equilibrium companions changes this integral by $o(1)$ by bounded convergence, preserving $v$. Write $Q_n,\mu_n$ for these companions and $P_n$ for their diagonal matrices of colour probabilities.
 
 Fix $0<h<1/\lambda$. Superpose the stopping clock with an independent Poisson clock of rate $1/h-\lambda$. The pieces have independent exponential lengths of mean $h$, with independent geometric count on the positive integers of parameter $\alpha=\lambda h$. Let $T_h=(I-hQ_n)^{-1}$ be the full transition over a piece and $K_h$ the transition keeping at most one switch in that piece. These are self-adjoint contractions by reversibility, positivity of the entries and row sums at most one. The probability of at most one switch in every piece equals
 
@@ -214,10 +214,10 @@ For each fixed duration the argument of (B10) gives common mass at least the can
 
 Use the superscript $c$ for orthogonal compression to functions of the colour, with inner product given by $P_n$. These masses tend to $P$ and are positive for large $n$. For positive definite $M$,
 
-$$
+```math
  \langle f,M^{-1}f\rangle
  =\sup_g\{2\langle f,g\rangle-\langle g,Mg\rangle\}.
-$$
+```
 
 Restrict $g$ to functions of the colour and use the identity for $K_h(I-(1-\alpha)K_h)^{-1}$ obtained by subtracting $I$ from the inverse. This gives
 
@@ -239,10 +239,10 @@ The difference $C'-(C_2+C_3)$ is a graph Laplacian, hence positive semidefinite.
 
 The matrix $C_2$ lies in the cone in (E2). In the Gram representation in B.10 for middle colour $j$ use
 
-$$
+```math
  (h^{-1}I-L_j)^{-1}
  =\int_0^\infty e^{-t/h} e^{t L_j/2} e^{t L_j/2}\,dt .
-$$
+```
 
 Each half is entrywise nonnegative. Expanding in hidden sites and integrating gives outer products of nonnegative vectors with zero $j$ coordinate. Normalize each nonzero vector by its sum. The finite representation follows by compactness at bounded coefficient sum. The diagonal part of $C'$ uses point masses. For a single piece with switch count $N$, $N-\mathbf1_{\ne}=1+\mathbf1_{=}$ on two switches and is at least two on three or more. Therefore
 
@@ -293,15 +293,15 @@ If $K$ is finite and normal in the stationary inner product, $K^\dagger K=KK^\da
 
 To see this, put $L=K^k$. Replacing each transition in a sampled word by any real polynomial in $L$ preserves equality if one uses the corresponding polynomial in $B(t)$ on the target. Expand into monomials and sum out unspecified positions. A power zero simply multiplies simultaneous letter projections. In particular the minimal polynomial of $L$ annihilates $B(t)$, by inserting it between arbitrary words and using the two spanning word spaces on the target. Thus all eigenvalues of $B(t)$ occur in $L$. Interpolate a real polynomial with values $|z|^{2/k}$ at the distinct eigenvalues $z$ of $L$, possible by conjugate symmetry. Normality gives $K^\dagger K$ upon application to $L$ and $B(2h)$ upon application to $B(t)$. The former transition is nonnegative, stochastic and self-adjoint. Theorem 6 applies. In particular the minimum order among finite normal transitions is $\mathcal A_\alpha(h^2)$.
 
-For a finite transition $K$, normality can be relaxed if we retain a dependence on the dissipation budget. Suppose a fixed positive integer $l$ has the following property. Nonzero eigenvalues of $K$ with the same $k$th power have the same $l$th power, and all Jordan blocks at zero have size at most $l$. Then (F2) holds with $N_0$. Indeed $K^{2l}$ is a real polynomial in $L$. The same polynomial argument with the two spanning spaces places the spectrum of $B(t)$ in that of $L$ independently of normality. At $z=\lambda^k\ne0$ interpolate the germ
+For a finite transition $K$, normality can be relaxed if we retain a dependence on the dissipation budget. Suppose a fixed positive integer $l$ has the following property. Nonzero eigenvalues of $K$ with the same $`k`$th power have the same $`l`$th power, and all Jordan blocks at zero have size at most $l$. Then (F2) holds with $N_0$. Indeed $K^{2l}$ is a real polynomial in $L$. The same polynomial argument with the two spanning spaces places the spectrum of $B(t)$ in that of $L$ independently of normality. At $z=\lambda^k\ne0$ interpolate the germ
 $\lambda^{2l}(1+(w-z)/z)^{2l/k}$
 through one less than the largest Jordan order involved. All branches give the same germ by assumption, the data respect conjugation, and at zero impose divisibility by $w^l$. The interpolation exists by relatively prime powers of distinct linear factors. On a positive sampled eigenvalue the corresponding $\lambda^l$ is real by comparison with the conjugate root, so the value is $|\lambda|^{2l}$. The target transition is therefore $B(2lh)$. The entropy production bound for this new transition follows by retaining the endpoints of a stationary $2l$-step path. Apply Theorem 6 and absorb fixed factors in (13).
 
-At sufficiently small $t$ the latter lower orders are attained within that restricted class. The reversible construction (32) is positive definite on its invariant subspace and the orthogonal complement, so positive eigenvalues have no distinct coincident $k$th powers. In the driven regime the Section 8 generators have uniformly bounded exits, hence uniformly bounded imaginary parts of eigenvalues by the row disk bound. Exponentiation at small enough $t$ identifies no distinct generator eigenvalues. Sampling those generators at $h$ therefore satisfies the condition with $l=1$.
+At sufficiently small $t$ the latter lower orders are attained within that restricted class. The reversible construction (32) is positive definite on its invariant subspace and the orthogonal complement, so positive eigenvalues have no distinct coincident $`k`$th powers. In the driven regime the Section 8 generators have uniformly bounded exits, hence uniformly bounded imaginary parts of eigenvalues by the row disk bound. Exponentiation at small enough $t$ identifies no distinct generator eigenvalues. Sampling those generators at $h$ therefore satisfies the condition with $l=1$.
 
 ### F.2. Interpolation with a letter projection
 
-We need a uniform estimate for the case of arbitrary internal steps. Let $W$ be a self-adjoint substochastic operator with nonnegative entries and spectrum in $[0,1]$ on our probability space. Let $E$ multiply by a letter indicator. Assume $\|[W^j,E]\|_{4\to2}\le K_0$ for $0\le j\le k$, with $[A,E]=AE-EA$. For $0\le j\le k$ write
+We need a uniform estimate for the case of arbitrary internal steps. Let $W$ be a self-adjoint substochastic operator with nonnegative entries and spectrum in $[0,1]$ on our probability space. Let $E$ multiply by a letter indicator. Assume $`\|[W^j,E]\|_{4\to2}\le K_0`$ for $0\le j\le k$, with $[A,E]=AE-EA$. For $0\le j\le k$ write
 
 $$
  g_j(x)=\frac{1-x^j}{1-x^k},\qquad g_j(1)=j/k.
@@ -309,11 +309,11 @@ $$
 
 Then uniformly in $j,k$,
 
-$$
+```math
  \|g_j(W)\|_{4\to4}\le C,\qquad
  \|[g_j(W),E]\|_{4\to2}\le C K_0 .
  \qquad\text{(F3)}
-$$
+```
 
 We give details since a bound only in $L^2$ would lose the short-time factor. Put $D=W^k$, $X=W^j$, $q=j/k$ and let $p_q$ be the degree-six Taylor polynomial of $x^q$ at one. The remainder $X-p_q(D)$ has an absolutely summable expansion in products of at least seven and at most a fixed number of factors $I-W^b$, $0\le b\le k$, with the total absolute coefficient sum uniformly bounded.
 
@@ -341,8 +341,8 @@ $$
 $$
 
 The initial quotient is a polynomial, with value $q$ at one, and $U$ is zero there. For a product $V_a$ of $a$ difference factors the spectral theorem and $1-x^b\le1-x^k$ give
-$\|D^r V_a\|_{2\to2}\le C_a(1+r)^{-a}$.
-The infinity norm is at most $2^a$, so interpolation gives $\|D^r V_a\|_{4\to4}\le C_a(1+r)^{-a/2}$. This proves convergence and the first bound in (F3). In a commutator with either exterior power of $D$, telescope at cost at most $r K_0$ and use the other power with all the differences. In a commutator with one difference, use the remaining differences with the powers on the left in $L^2$ and on the right in $L^4$. The $r$th bound in $L^4\to L^2$ is thus at most $C K_0(r(1+r)^{-7/2}+(1+r)^{-3})$, summable. The polynomial term satisfies the estimate by telescoping. This proves (F3), with the dual commutator estimate $L^2\to L^{4/3}$ as well.
+$`\|D^r V_a\|_{2\to2}\le C_a(1+r)^{-a}`$.
+The infinity norm is at most $`2^a`$, so interpolation gives $`\|D^r V_a\|_{4\to4}\le C_a(1+r)^{-a/2}`$. This proves convergence and the first bound in (F3). In a commutator with either exterior power of $D$, telescope at cost at most $r K_0$ and use the other power with all the differences. In a commutator with one difference, use the remaining differences with the powers on the left in $L^2$ and on the right in $L^4$. The $`r`$th bound in $L^4\to L^2$ is thus at most $C K_0(r(1+r)^{-7/2}+(1+r)^{-3})$, summable. The polynomial term satisfies the estimate by telescoping. This proves (F3), with the dual commutator estimate $L^2\to L^{4/3}$ as well.
 
 ### F.3. A long average and a short average
 
@@ -350,10 +350,10 @@ We prove (F2). If $\eta\ge h$, the proof of Sections 6–7 at the internal step,
 
 Use the full given alphabet. Put $G_{xy}=\sqrt{K_{xy}K^\dagger_{xy}}$, $W=G^2$, $S=(W-I)/(2h)$, $B=B(2h)=e^{2hQ}$ in this subsection, and $Q_h=(B-I)/(2h)$. Choose $n=k\lceil1/(2t)\rceil$, $b=2nh\in[1,1+2T_0]$. Define $J$ by (15) on the grid of gap $b$, with $W^n$ as transition and $\xi=0$. The choices are uniformly bounded as in Section 10.1. Powers of $W$ have spectrum in $[0,1]$, and
 
-$$
+```math
  \|W^j J-JB^j\|_2\le C\eta\qquad(0\le j\le n)
  \qquad\text{(F4)}
-$$
+```
 
 by applying (15) in each eigenvector of $Q$. For $\beta=e^{2h\lambda}$, $|x^j-\beta^j|\le C|x^n-\beta^n|$ on $[0,1]$. Use the bounded derivative of $y^{j/n}$ above $\beta^n/2$ and boundedness of the values below it. For $l=n,k$ put
 
@@ -375,9 +375,9 @@ $$
 
 The second assertion follows by (30) at gap $2t$. Its proof uses only self-adjointness of the geometric kernel, the eventwise domination by target masses, and the total mass deficit on any number of gaps. All hold for $G^{2k}$ by taking geometric means on full internal paths. The basis at spacing $b$ uses integer multiples of this gap. The target different-letter operator divided by $2t$ stays bounded for $t\le T_0$. For the third assertion use $\sum_i Rc_i=W^k1-1$ to recover the same-letter component. The deficit has mean absolute size at most $t\eta^2$ and magnitude at most one.
 
-We may take $K_0=Ct$ in (F3). In fact put $U_j=\mathrm{off} W^j$, $f_j=U_j1$. By (F4) and the fixed target's bounded rates, $0\le f_j\le Ct+e_j$ for $j\le k$ with $\|e_j\|_2\le C\eta$ and $e_j\ge0$. The self-adjoint operator $U_j$ is a contraction. Thus
-$\|U_j f_j\|_2\le Ct\|f_j\|_2+\|e_j\|_2\le C(t^2+\eta)\le C't^2$.
-Weighted Cauchy–Schwarz gives $\|U_j f\|_2^2\le\langle U_j f_j,|f|^2\rangle$, and $|[W^j,E_i]f|\le U_j|f|$.
+We may take $K_0=Ct$ in (F3). In fact put $U_j=\mathrm{off} W^j$, $f_j=U_j1$. By (F4) and the fixed target's bounded rates, $0\le f_j\le Ct+e_j$ for $j\le k$ with $`\|e_j\|_2\le C\eta`$ and $e_j\ge0$. The self-adjoint operator $U_j$ is a contraction. Thus
+$`\|U_j f_j\|_2\le Ct\|f_j\|_2+\|e_j\|_2\le C(t^2+\eta)\le C't^2`$.
+Weighted Cauchy–Schwarz gives $`\|U_j f\|_2^2\le\langle U_j f_j,|f|^2\rangle`$, and $|[W^j,E_i]f|\le U_j|f|$.
 
 We claim the two improvements
 
@@ -399,18 +399,16 @@ Commuting letter projections past $g_j(W)$ costs $O_{4/3}(t\eta)$ by (F3) and (F
 
 From (F5) at $l=k$ and $B^{1-k}=I+O(t)$,
 
-$$
+```math
  \begin{aligned}
- S X_k-JQ_h&=O_2(\eta/t),\\
- \mathrm{off}(SX_k-JQ_h)&=O_2(\eta),\\
- (S X_k-JQ_h)c_i&=O_2(\eta)+O_1(\eta^2),\qquad
+ S X_k-JQ_h&=O_2(\eta/t),\\  \mathrm{off}(SX_k-JQ_h)&=O_2(\eta),\\  (S X_k-JQ_h)c_i&=O_2(\eta)+O_1(\eta^2),\qquad
  \|S X_k\|_\infty\le C/t.
  \end{aligned}
-$$
+```
 
-The cross-letter estimate uses (F6) on $R$ and the full $L^2$ estimate on $R(B^{1-k}-I)$. In Section 6.2's minimization take $v=(X_k c_i)_i$. Here $\mathbb E|v-c|\le Ct\eta$ by (F7), and for large enough fixed $C_0$,
-$\mathbb E(|Sv|-C_0)_+\le C\eta^2$.
-This follows by bounding the excess from an $O_2(\eta)$ term above a fixed threshold by its second moment times a constant, and using $L^1$ for the remaining error. In the supporting plane inequality the extra cost is at most $\|u-v\|_\infty C\eta^2\le C't\eta$. Thus we obtain exactly as there
+The cross-letter estimate uses (F6) on $R$ and the full $L^2$ estimate on $R(B^{1-k}-I)$. In Section 6.2's minimization take $`v=(X_k c_i)_i`$. Here $`\mathbb E|v-c|\le Ct\eta`$ by (F7), and for large enough fixed $`C_0`$,
+$`\mathbb E(|Sv|-C_0)_+\le C\eta^2`$.
+This follows by bounding the excess from an $O_2(\eta)$ term above a fixed threshold by its second moment times a constant, and using $L^1$ for the remaining error. In the supporting plane inequality the extra cost is at most $`\|u-v\|_\infty C\eta^2\le C't\eta`$. Thus we obtain exactly as there
 
 $$
  0\le D\le C,\quad \mathbb E D\le Ct\eta,\qquad
@@ -419,7 +417,7 @@ $$
 
 with $F$ the uniformly bounded different-letter part. Use **this same $D$** for both averages.
 
-Set $X'_l=(I-DS)X_l$, $L_h=\mathrm{diag} Q_h$, $F_h=\mathrm{off} Q_h$. For $l=k$, $X'_k-J=O_1(\eta)$ by the $C/t$ bound. For $V=\mathrm{off} X'_k$ we have $V=O_1(t\eta)$ since the off part of $S X_k$ is bounded plus $O_2(\eta)$ and $\|D\|_2\le C\sqrt{t\eta}$. Take the off part of $A'X'_k=SX_k$ and use the bound on $F$ to get
+Set $X'_l=(I-DS)X_l$, $L_h=\mathrm{diag} Q_h$, $F_h=\mathrm{off} Q_h$. For $l=k$, $X'_k-J=O_1(\eta)$ by the $C/t$ bound. For $V=\mathrm{off} X'_k$ we have $V=O_1(t\eta)$ since the off part of $S X_k$ is bounded plus $O_2(\eta)$ and $`\|D\|_2\le C\sqrt{t\eta}`$. Take the off part of $A'X'_k=SX_k$ and use the bound on $F$ to get
 $FJ=JF_h-LV+O_1(\eta)$.
 For the diagonal blocks take $Y=\mathrm{diag} X'_n$ from the long average. It satisfies $Y-J=O_1(\eta)$ and $LY-JL_h=O_1(\eta)$ by the diagonal part of the analogous identity.
 
@@ -449,7 +447,7 @@ $$
  \qquad\text{(G1)}
 $$
 
-If $\|n\alpha\|_{\mathbb Z}\ge c n^{-w}$ for some finite $w$ and every integer $n\ge1$, the order is $N_1$. In particular for $\alpha=\sqrt2-1,\ t=1,\ h=1/k,\ s=h^4$,
+If $`\|n\alpha\|_{\mathbb Z}\ge c n^{-w}`$ for some finite $w$ and every integer $n\ge1$, the order is $N_1$. In particular for $\alpha=\sqrt2-1,\ t=1,\ h=1/k,\ s=h^4$,
 
 $$
  m_{\min}\asymp h^{-1/2},\qquad
@@ -482,12 +480,12 @@ the quotient proof in D.3 gives all sampled words. Now $K1=K^*1=1$ and the one-s
 
 Fix $0<\beta<1$. For any sufficiently small prescribed $\rho>0$, and a sufficiently large fixed lower rate $R_0\le r$, there exist bounded-dimensional real matrices $Z_p$, unit vectors $A_p,D_p$, real nonzero coefficients $b_p$ and rates $L_p\in[R_0,r]$ such that
 
-$$
+```math
  z^{jk}=\sum_p b_p A_p^* Z_p^{jk} D_p\quad(j=0,1,\ldots),\qquad
  \|Z_p-(1-hL_p)I\|\le\rho hL_p,\qquad
  |b_p|\le C(1+L_p)^{-12}.
  \qquad\text{(G4)}
-$$
+```
 
 There are $O(1+r^\beta)$ terms and boundedly many per unit rate interval. The dimension bound can be fixed before $\rho$ is chosen.
 
@@ -498,7 +496,7 @@ $$
  w_1,\ldots,w_D=(1-hL)\exp(\pm 2\pi i b/k),\quad 1\le b\le D/2
 $$
 
-and superdiagonal $\gamma hL$. The nodes are distinct for large $k$. The top-right entry of $f(Z)$ for a polynomial $f$ is $(\gamma hL)^D$ times the leading coefficient of its degree-at-most-$D$ interpolant at these nodes. This follows by reducing modulo the characteristic polynomial and counting the $D$ superdiagonal steps. If $f(w)=w^{jk}$ all nodes except $w_0$ give the same value. Multiplying the entry by
+and superdiagonal $\gamma hL$. The nodes are distinct for large $k$. The top-right entry of $f(Z)$ for a polynomial $f$ is $(\gamma hL)^D$ times the leading coefficient of its degree-at-most-$`D`$ interpolant at these nodes. This follows by reducing modulo the characteristic polynomial and counting the $D$ superdiagonal steps. If $f(w)=w^{jk}$ all nodes except $w_0$ give the same value. Multiplying the entry by
 $\prod_{b=1}^D(w_0-w_b)/(\gamma hL)^D$
 gives the desired difference between the two rates. The multiplier is real and bounded by $C L^{-\beta D}$ since $1/k=h/t$. Use real and imaginary parts as real coordinates and select the real endpoints. Choose $\gamma$ small, then $R_0$ large, for the norm bound. The starting scalar has coefficient one, absorbed by the fixed constant in (G4).
 
@@ -526,7 +524,7 @@ $$
  \qquad\text{(G5)}
 $$
 
-Indeed the leaf value of $Qd_i$ is $\sqrt8\,g\cdot d/4$ on local leaves. Averaging $(g\cdot d)^2$ over the six permutations gives seven. Summing over signs removes the phase term and the permutation covariance is scalar on the plane of type contrasts. Thus the planes in (G5) are invariant, mutually orthogonal and orthogonal to the invariant space of functions constant on each centre and each set of its twelve leaves. In the two-dimensional matrix of $B$ on any such plane write $B_{df}=qh+O(h^2)$ and $B_{ff}=1-h+O(h^2)$.
+Indeed the leaf value of $Qd_i$ is $`\sqrt8\,g\cdot d/4`$ on local leaves. Averaging $(g\cdot d)^2$ over the six permutations gives seven. Summing over signs removes the phase term and the permutation covariance is scalar on the plane of type contrasts. Thus the planes in (G5) are invariant, mutually orthogonal and orthogonal to the invariant space of functions constant on each centre and each set of its twelve leaves. In the two-dimensional matrix of $B$ on any such plane write $B_{df}=qh+O(h^2)$ and $B_{ff}=1-h+O(h^2)$.
 
 Let $A$ be square adjacency, $M$ the permutation interchanging $0,3$ and $1,2$. It is symmetric and commutes with $A$. Choose a small fixed $\chi>0$ and $0<\psi<\pi/4$ with $r\sin\psi\cos\psi=\chi$. On the ordered lists of $U,w$ coordinates set
 
@@ -549,11 +547,11 @@ $$
 
 With $b$ the common diagonal of $H_{UU}$, put $bI$ on $u^-$ and put the restriction of the ordinary interpolated polygon exponential from Section 10.2 on the harmonics orthogonal to constants and first harmonics. That final space can be empty. These exhaust the ordinary complement. We have $B_{ff}-b\asymp rh$ since $r$ is large and $rh$ small. Define the ordinary parts of the shears by
 
-$$
+```math
  Y_0=v\sum_i U_i f_i^*,\qquad X_0=-Y_0^*,\qquad
  v=-\frac{B_{df}\tan a}{B_{ff}-b},\qquad |v|\asymp a/r=\epsilon\eta .
  \qquad\text{(G7)}
-$$
+```
 
 In particular $B_{df}\sin a+(B_{ff}-b)v\cos a=0$ exactly.
 
@@ -565,20 +563,19 @@ $$
 
 Write $\widehat U_i$ for the formal $U_i$ coordinate inside that tensor. Put
 
-$$
+```math
  \begin{aligned}
- Y_p&=v\sqrt{|b_p|}\sum_i(\widehat U_i\otimes D_p\otimes e_0)f_i^*,\\
- X_p&=v\mathrm{sign}(b_p)\sqrt{|b_p|}
+ Y_p&=v\sqrt{|b_p|}\sum_i(\widehat U_i\otimes D_p\otimes e_0)f_i^*,\\  X_p&=v\mathrm{sign}(b_p)\sqrt{|b_p|}
             \sum_i f_i(\widehat U_i\otimes A_p\otimes e_0)^* .
  \end{aligned}
-$$
+```
 
 By (G4) and the invariant-line operation, their contributions to (G3) cancel $X_0 w Y_0$ for every word. The signed part of $X H Y$ has form $\sum D_{ij}f_i f_j^*$, with
 
-$$
+```math
  D_{ij}=D_{ji},\qquad |D_{ij}|\le C v^2 rh\,h^{d(i,j)},
  \qquad\text{(G8)}
-$$
+```
 
 where $d(i,j)$ is square distance. Indeed each $UU$ block uses $T_{ij}$ times identical coefficients for all centre pairs and $T_{ij}=O(h^{d(i,j)})$. In those coefficients the identity portions cancel by (G4) at $j=0$. The remaining factors are $O(rh)$ in the ordinary block and $O(hL_p+h)$ in the copies, summable with weights $|b_p|$.
 
@@ -642,14 +639,14 @@ A sign term at centre $j$ can affect a leaf of centre $i\ne j$ at order $h^{d(i,
 
 Within the additional group at level $p$, centre $i$, take an orthogonal decomposition of its mean-zero functions into a line with unit vector $e_i$ and a space $D_i$. Use one more equimass point than the dimension of this mean-zero space. At this level on the lines, group means, and $D_i$ spaces in that order, use
 
-$$
+```math
  H_m=\begin{pmatrix} C_L&F&0\\0&C&E\\0&0&Z\end{pmatrix},
  \quad C_L=(1-2K_0 Lh)I,\quad
  V_i=c_5\sum_{j\ne i} h^{d(i,j)}
                 \sum_{a\text{ sign pair at }j\text{ in level }p}g_a,\quad
  F=\sum_i e_i V_i^*,\quad E=\sum_i V_i A_i^* .
  \qquad\text{(G11)}
-$$
+```
 
 Here $C$ is the preceding group-mean matrix, $A_i$ acts on $D_i$, and $c_5$ is small. In (G11) all coordinates are orthonormal in the global space. We choose a block diagonal $Z$ and vectors $A_i,B_i$ of bounded norm in $D_i$ with
 
@@ -658,21 +655,21 @@ $$
  \qquad\text{(G12)}
 $$
 
-Indeed put $C'=\left(\begin{smallmatrix}C_L&F\\0&C\end{smallmatrix}\right)$ of dimension $p_0$. For even $n_0\ge p_0+1$ let $Z$ on each $D_i$ consist of real planes representing multiplication by conjugate pairs
+Indeed put $`C'=\left(\begin{smallmatrix}C_L&F\\0&C\end{smallmatrix}\right)`$ of dimension $p_0$. For even $n_0\ge p_0+1$ let $Z$ on each $D_i$ consist of real planes representing multiplication by conjugate pairs
 
 $$
  z_j=(1-2K_0Lh)\exp(\pm2\pi i b\lceil L\rceil/k),\qquad
  1\le b\le n_0/2.
 $$
 
-Take $rh$ sufficiently small for these points to be distinct, nonreal and at mutual distances at least $c Lh$. The spectrum of $C'$ is real. All $z_j$ have the same $k$th power $\zeta$. Define
+Take $rh$ sufficiently small for these points to be distinct, nonreal and at mutual distances at least $c Lh$. The spectrum of $C'$ is real. All $z_j$ have the same $`k`$th power $\zeta$. Define
 
 $$
  \beta_j=\frac{\det(z_j I-C')(z_j-1)^{n_0-1-p_0}}
                     {\prod_{l\ne j}(z_j-z_l)} .
 $$
 
-These are uniformly bounded since $\|I-C'\|=O(Lh)$ and $|z_j-1|=O(Lh)$, with constants allowed to depend on $K_0$. Lagrange interpolation of the monic numerator gives $\sum_j\beta_j=1$. Multiplying by $(z_j I-C')^{-1}$ leaves a polynomial numerator of degree at most $n_0-2$ by the adjugate identity, so $\sum_j\beta_j(z_j I-C')^{-1}=0$. In each upper-half-plane coordinate let $B_i$ have complex entry one and let $A_i^*$ take twice the real part after multiplication by $\beta_j$, summing the results. In the upper-right block of the $k$th power the contribution on $B_i$ is
+These are uniformly bounded since $`\|I-C'\|=O(Lh)`$ and $|z_j-1|=O(Lh)$, with constants allowed to depend on $K_0$. Lagrange interpolation of the monic numerator gives $\sum_j\beta_j=1$. Multiplying by $(z_j I-C')^{-1}$ leaves a polynomial numerator of degree at most $n_0-2$ by the adjugate identity, so $\sum_j\beta_j(z_j I-C')^{-1}=0$. In each upper-half-plane coordinate let $B_i$ have complex entry one and let $A_i^*$ take twice the real part after multiplication by $\beta_j$, summing the results. In the upper-right block of the $`k`$th power the contribution on $B_i$ is
 $\sum_j\beta_j(z_j^k I-(C')^k)(z_j I-C')^{-1}(0,V_i)$,
 which vanishes. This proves (G12). The dimensions are fixed by the number of groups before $K_0$ is chosen, and $\beta_j$ are bounded uniformly for $c_5\le1$.
 
@@ -680,12 +677,12 @@ On the additional group's internal mean-zero functions the matrix is $(1-2K_0Lh)
 
 Finally let $\phi_i$ be minus one on centre $i$, plus one on all its twelve leaves and zero elsewhere. It has mean zero. At level $p$ add to $X,Y$
 
-$$
+```math
  X_m=\tau_p\sqrt{\mu_p}\sum_i\phi_i e_i^*,\qquad
  Y_m=-\tau_p\sqrt{\mu_p}\sum_i B_i\phi_i^*,\qquad
  \tau_p=c_6/L
  \qquad\text{(G13)}
-$$
+```
 
 with small $c_6>0$. Each $B_i$ is supported on a single letter and its line is invariant at a sampled step. It is annihilated by $X_m$. Thus (G3) still holds and $X_m H_m Y_m=0$ by the zero upper-right block. The space of parent and leaf-set constants is invariant under $B$ and orthogonal to (G5). Hence there are no mixed quadratic contributions between these shears and the sign shears.
 
@@ -711,12 +708,12 @@ At centre distance $j=1,2$ the absolute $UU$ coefficient is at most $(T_0)_{ij'}
 
 For adjacent endpoints $x,y$ both of type one the $UU$ term is $O(a^2 h)$ and the $Uw$ contribution is exactly
 
-$$
+```math
  \sqrt2\,\chi h\sin a\,(TM)_{ij'}(w(x)+w(y)).
  \qquad\text{(G14)}
-$$
+```
 
-On an edge paired by $M$ we have $(TM)_{ij'}=1+O(h)$. If either endpoint is on the polygon the sum of $w$ values is bounded below by a positive constant because $\gamma$ stays strictly below $1/2$. If both are the zero point there is already a positive direct term of order $h$. On other adjacent edges $(TM)_{ij'}=O(h^2)$. In particular (G14) pays for the possibly signed interpolation term on the twisted edge when
+On an edge paired by $M$ we have $`(TM)_{ij'}=1+O(h)`$. If either endpoint is on the polygon the sum of $`w`$ values is bounded below by a positive constant because $`\gamma`$ stays strictly below $`1/2`$. If both are the zero point there is already a positive direct term of order $`h`$. On other adjacent edges $`(TM)_{ij'}=O(h^2)`$. In particular (G14) pays for the possibly signed interpolation term on the twisted edge when
 
 $$
  \Delta_n\le c_1\chi a
@@ -725,7 +722,7 @@ $$
 
 for sufficiently small $c_1$. For the other adjacent edges a route using the twist takes at least three steps. For identical or opposite centres it takes at least two. The original positive lower bounds suffice there. We retain positive fixed fractions of all the lower bounds.
 
-**Leaves and additional shear terms.** On the $(d_i,f_i)$ plane of (G5), the coefficient of $u_i f_i^*$ from $B$ and the linear shear is exactly zero by (G7), and the same holds in reverse. The $d_i f_i^*$ change is $O(h a^2)$ since the coefficient becomes $B_{df}/\cos a$. The same-centre $w f_i^*$ term is $O(\chi h^2|v|)$ and the cubic term from $Y X H Y$ is $O(|v|^3rh)$ by (G8). All fit inside an arbitrarily small multiple of $h^3$. At another parent of distance $j$ these changes cost at most $C(|v|+|v|^3 rh)h^j$, small against $h^{j+1}$ because $|v|=O(\epsilon h/r^2)$. The leaf-to-leaf change in (G8) costs at most $C v^2 r h^{j+1}$, with $v^2r/h=O(\epsilon^2 h/r^3)$.
+**Leaves and additional shear terms.** On the $(d_i,f_i)$ plane of (G5), the coefficient of $`u_i f_i^*`$ from $`B`$ and the linear shear is exactly zero by (G7), and the same holds in reverse. The $`d_i f_i^*`$ change is $O(h a^2)$ since the coefficient becomes $B_{df}/\cos a$. The same-centre $w f_i^*$ term is $O(\chi h^2|v|)$ and the cubic term from $Y X H Y$ is $O(|v|^3rh)$ by (G8). All fit inside an arbitrarily small multiple of $h^3$. At another parent of distance $j$ these changes cost at most $C(|v|+|v|^3 rh)h^j$, small against $h^{j+1}$ because $|v|=O(\epsilon h/r^2)$. The leaf-to-leaf change in (G8) costs at most $C v^2 r h^{j+1}$, with $v^2r/h=O(\epsilon^2 h/r^3)$.
 
 Within a centre $B_{df}$ produces further shear terms $O(h|v|)$ between $d'$ and $U$. For the quadratic block $Y(XH-BX)$ on ordinary coordinates the bound is $O(v^2rh)$ at one centre and $O(v^2 h^j)$ at distance $j=1,2$. In fact the diagonal factor uses $B_{ff}-b=O(rh)$, and the other factors come from (G6). These fit the $h^2$ and $h^3$ margins, using $v^2 h=O(\epsilon^2 h^3)$ on adjacent type-one pairs.
 
@@ -733,28 +730,28 @@ Within a centre $B_{df}$ produces further shear terms $O(h|v|)$ between $d'$ and
 
 ### G.7. Auxiliary probabilities and cost
 
-Evaluate the remaining blocks of (E5) at individual sites. Each internal unit coordinate of an auxiliary group has absolute value at most $C/\sqrt{\mu_p}$ on its support. Thus the amplitudes of $X_p,Y_p$ at those points are bounded by $C/(\sqrt{C_*}L)$, and those of (G13) by $C\tau_p$. All following constants can be fixed before selecting $c_6,C_*,\epsilon$.
+Evaluate the remaining blocks of (E5) at individual sites. Each internal unit coordinate of an auxiliary group has absolute value at most $C/\sqrt{\mu_p}$ on its support. Thus the amplitudes of $X_p,Y_p$ at those points are bounded by $`C/(\sqrt{C_*}L)`$, and those of (G13) by $`C\tau_p`$. All following constants can be fixed before selecting $`c_6,C_*,\epsilon`$.
 
 For the sign pairs consider $X_p H_p-B X_p$ and $Y_p B-H_p Y_p$. At the original letter $H_p-I=O(h L)$ and otherwise the relevant blocks have order $h^j$ at distance $j$. Formula (G5) localizes the $B$ term to the same centre and its leaves. This gives the following estimates.
 
 - The change to one's own centre or its leaves is $O(h/\sqrt{C_*})$. The constant-to-leaf contribution there is bounded below by $c h$ because each leaf has a strictly positive average rate. G.4 supplies the same-letter margin.
-- Toward another parent's leaves the change is at most $C h^j/(\sqrt{C_*}L)$. The cubic term $-Y_p X H Y$ has bound $C v^2rh\, h^j/(\sqrt{C_*}L)$ by (G8), also for $j=0$. For $j\ge1$ choose $C_*$ large enough to charge these terms to less than half the gain $c_7 c_6 h^j/L$ from G.5. The common error $O(v^2h^j)$ there is small compared with the constant-to-leaf margin $c h^{j+1}$.
+- Toward another parent's leaves the change is at most $`C h^j/(\sqrt{C_*}L)`$. The cubic term $`-Y_p X H Y`$ has bound $`C v^2rh\, h^j/(\sqrt{C_*}L)`$ by (G8), also for $j=0$. For $j\ge1$ choose $C_*$ large enough to charge these terms to less than half the gain $c_7 c_6 h^j/L$ from G.5. The common error $O(v^2h^j)$ there is small compared with the constant-to-leaf margin $c h^{j+1}$.
 
 For the additional group, applying $H_m-I$ inside its letter in (G13) costs at most $C h L\tau_p=C c_6 h$. The other group-mean terms were computed in G.5. The action of $B$ on $\phi_i$ at a distinct centre and its leaves at distance $j$ is bounded respectively by $C h^j$ and $C h^{j+1}$ by the number of edges required to reach the support. With the factor $C\tau_p$ these fit the ordinary positive backgrounds for small $c_6$.
 
 For the quadratic term $Y(XH-BX)$ the sign and additional systems have zero mixed terms by (G5). Within the sign system the contractions across $B$ use only $B_{ff}$ at the same parent. Within the additional system they use $\langle\phi_i,B\phi_j\rangle=O(h^{d(i,j)})$. For coincident parents subtract the identity in both $H$ and $B$ before taking bounds. At least one endpoint in an auxiliary group then gives bounds
-$C(c_6+1/\sqrt{C_*})h$ at the same letter and $C(c_6+1/\sqrt{C_*})h^j$ between centres at distance $j$. For example the same-letter $O(Lh)$ is multiplied by a factor $O(1/L)$ from that level, and on an ordinary endpoint $rh|v|=O(ah)$. For group means evaluated away from their own groups, the common contributions sum using (G9). All these terms fit the margins in G.4.
+$`C(c_6+1/\sqrt{C_*})h`$ at the same letter and $`C(c_6+1/\sqrt{C_*})h^j`$ between centres at distance $j$. For example the same-letter $O(Lh)$ is multiplied by a factor $O(1/L)$ from that level, and on an ordinary endpoint $rh|v|=O(ah)$. For group means evaluated away from their own groups, the common contributions sum using (G9). All these terms fit the margins in G.4.
 
 Thus every off-diagonal involving an auxiliary point has a forward and reverse density comparable to the same positive quantity. Within a group the common scale is the diagonal loss divided by group mass. Between groups at one level it includes the symmetric group-mean term and the smaller background in (G10) or its different-letter counterpart. The gain to other parents' leaves is equal in both directions. Each auxiliary point at level $p$ leaves itself with probability $O(hL)$ since its diagonal loss before rescaling back from densities is at most $O(hL/\mu_p)$. Stationarity and (G9) therefore bound the entropy production from all such pairs by $C h v^2$ per step.
 
 For ordinary pairs the base matrix, the main complement and the linear shear with $X_0=-Y_0^*$ are self-adjoint. Group means contribute symmetrically on ordinary endpoints. In particular the leaves have symmetric change (G8). Remaining directional differences in density have the following upper bounds.
 
-- Between a centre and its own leaf the bound is $C|v|^3rh$. At a leaf of another parent include the $O(v^2 h^j)$ common correction from G.5 as well. For the latter pair the cubic term is $O(|v|^3 rh\, h^j)$.
+- Between a centre and its own leaf the bound is $C|v|^3rh$. At a leaf of another parent include the $O(v^2 h^j)$ common correction from G.5 as well. For the latter pair the cubic term is $`O(|v|^3 rh\, h^j)`$.
 - Within one centre the bound is $C v^2rh$, and between centres at distance $j$ it is $C v^2h^j$.
 
 For two positive densities the paired entropy production divided by the product of masses is at most the squared difference divided by the smaller density. With G.6's lower bounds the preceding contributions are $O(hv^2)$, uniformly in the ordinary states. For instance $v^4 h^2/h^3=O(hv^2)$ on adjacent centres, $v^4 r^2h^2/h^2=O(hv^2)$ within a centre, and $v^6r^2 h^2/h^3=O(hv^2)$ at one's own leaf by (G7). Summing the mass products preserves the bound. True self-transitions have zero cost.
 
-To make the choices simultaneous, first fix $\beta$ and the dimension bounds in (G4), hence the group counts. Choose $c_2,c_3,c_4$ with the fixed fractional diagonal margin of G.4 and then the required $\delta$. Take $L_g$ large, $\kappa$ small and positive, then $\chi,\rho$ small enough and $R_0$ sufficiently large. Fix the additional group sizes, then $K_0$ and the upper bound on $rh$. Choose $c_5,c_6$ small, $C_*$ large and finally $\epsilon$ and the upper bound on $h$ small enough. Constants in (G9) may depend on $C_*$ but the ordinary errors containing them are multiplied by $v^2$. The resulting per-step entropy production is at most $C h\epsilon^2\eta^2\le hs$.
+To make the choices simultaneous, first fix $\beta$ and the dimension bounds in (G4), hence the group counts. Choose $c_2,c_3,c_4$ with the fixed fractional diagonal margin of G.4 and then the required $\delta$. Take $L_g$ large, $\kappa$ small and positive, then $\chi,\rho$ small enough and $R_0$ sufficiently large. Fix the additional group sizes, then $K_0$ and the upper bound on $rh$. Choose $c_5,c_6$ small, $`C_*`$ large and finally $`\epsilon`$ and the upper bound on $`h`$ small enough. Constants in (G9) may depend on $`C_*`$ but the ordinary errors containing them are multiplied by $v^2$. The resulting per-step entropy production is at most $C h\epsilon^2\eta^2\le hs$.
 
 ### G.8. State count and entropy
 
@@ -768,7 +765,7 @@ The additional groups have total mass $O(v^2)$ and entropy $O(v^2(1+|\log |v||))
 
 ### G.9. An interpolation identity and three arithmetic scales
 
-For a finite example of the polynomial identity in G.2 use $k=4$ and one conjugate pair. Take diagonal $14/16,15i/16,-15i/16$ and superdiagonal $1/16$. Multiplication of the top-right element of the $j$th power by 421 gives $(14/16)^j-(15/16)^j$ when $4$ divides $j$, since $421=14^2+15^2$. At $j=1$ the matrix element vanishes and the difference is $-1/16$. The routine **finer_clock** checks the five multiples of four from zero through sixteen and the first power, using rational real and imaginary parts. This example isolates the interpolation. It uses a smaller degree than the decay estimate in (G4).
+For a finite example of the polynomial identity in G.2 use $k=4$ and one conjugate pair. Take diagonal $14/16,15i/16,-15i/16$ and superdiagonal $1/16$. Multiplication of the top-right element of the $`j`$th power by 421 gives $(14/16)^j-(15/16)^j$ when $4$ divides $j$, since $421=14^2+15^2$. At $j=1$ the matrix element vanishes and the difference is $-1/16$. The routine **finer_clock** checks the five multiples of four from zero through sixteen and the first power, using rational real and imaginary parts. This example isolates the interpolation. It uses a smaller degree than the decay estimate in (G4).
 
 For (G2) the same routine uses $k=2^8,2^{12},2^{16}$, successive equal increments on a logarithmic scale with $h^{3/2}$ rational. It computes the first integer in (13) at both $2h^2$ and $2h^2+h^{3/2}$ by testing every integer from three up to success. For each $n$ let $b=\lfloor\sqrt{2n^2}\rfloor$. At tolerance $u$, accept exactly if $(b+un^2)^2\ge2n^2$ or $(b+1-un^2)_+^2\le2n^2$. The three ordered pairs $(N_0,N_1)$ are $(29,12),(169,70),(985,239)$. They evaluate the arithmetic scales in the bounds.
 

@@ -20,6 +20,8 @@ A study is a folder in `studies/` with at least three required files:
 
 ### Math on GitHub
 
+When Markdown changes a formula, use GitHub’s protected inline form (for example, ``$`x_*`$``) or a top-level fenced block marked `math`. Check the rendered page for missing braces, norm bars, subscripts and matrix rows. Keep formulas outside link labels.
+
 Put equation numbers at the end of the formula with `\qquad\text{(1)}`. GitHub can stack the symbols vertically when an equation uses `\tag{1}`.
 
 Use `\mathrm{dist}` for upright function names. GitHub rejects `\operatorname{dist}` in rendered math.

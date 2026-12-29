@@ -37,7 +37,7 @@ For each color string, or word, consider its probability given the current state
 
 Read two such words from a common time, one into the past and one into the future. In equilibrium their joint probability is the inner product of their probability functions. Moving the starts one step apart gives the inner products with a one-step prediction. Two steps apart gives the squared norm of that prediction when the two words are the same. The longest placement needs $2m-1$ letters on each side and one unused sample between them. For the pentagon this is **9 + 1 + 9 = 19**.
 
-These inner products [determine the squared distance](PROOF.md#3-identifying-a-subspace-in-an-arbitrarily-large-model) of each one-step prediction from the span. It is zero in the constructed chain, hence also in the competitor. The transition on this space agrees in both models. Unique positive self-adjoint roots give agreement at all rational multiples of the spacing. Monotonicity of $\langle g,P_tg\rangle=\|P_{t/2}g\|^2$ then gives agreement at all intervening times. This step needs no continuity assumption on the full hidden space.
+These inner products [determine the squared distance](PROOF.md#3-identifying-a-subspace-in-an-arbitrarily-large-model) of each one-step prediction from the span. It is zero in the constructed chain, hence also in the competitor. The transition on this space agrees in both models. Unique positive self-adjoint roots give agreement at all rational multiples of the spacing. Monotonicity of $`\langle g,P_tg\rangle=\|P_{t/2}g\|^2`$ then gives agreement at all intervening times. This step needs no continuity assumption on the full hidden space.
 
 These same inner products let us [choose a basis and recover the rates](PROOF.md#reading-the-pentagon-back-from-the-color-probabilities). Keep a word when its probability function is linearly independent of those already kept. The order of the return rates fixes the vertex numbering. To express rates per unit of time, we must know the sampling interval. Otherwise doubling the rates and halving the interval would give the same readings in distribution.
 
@@ -48,7 +48,7 @@ $$
 =1-\left(\frac{\lambda_i-\lambda_j}{\lambda_i+\lambda_j}\right)^2 .
 $$
 
-It is one at room $i$ and smaller everywhere else. Iteration isolates that room in the limit. For the red vertex, start on red and divide the probability of reaching that room at time $h$ by $d\,h$. As $h$ tends to zero this ratio tends to one at the linked vertex and zero elsewhere on red. In every matching equilibrium model the resulting functions are nonnegative, mutually orthogonal and sum to one. They therefore indicate actual parts of the state space.
+It is one at room $i$ and smaller everywhere else. Iteration isolates that room in the limit. For the red vertex, start on red and divide the probability of reaching that room at time $h$ by $`d\,h`$. As $h$ tends to zero this ratio tends to one at the linked vertex and zero elsewhere on red. In every matching equilibrium model the resulting functions are nonnegative, mutually orthogonal and sum to one. They therefore indicate actual parts of the state space.
 
 ## Why the return rates matter
 

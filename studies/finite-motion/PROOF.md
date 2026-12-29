@@ -8,12 +8,12 @@ Can two colors force a hidden Markov process to contain a prescribed motion whil
 
 Let $Q$ be a conservative generator on $I=\lbrace 1,\ldots,m\rbrace$ with $m\ge 1$. Rows index the departure state and operators act on column functions. Let $p$ be a probability vector with $p_i>0$ and $p_iQ_{ij}=p_jQ_{ji}$. The chain may be reducible. Fix a common $d>0$ and pairwise distinct $\lambda_i>0$. Add a private waiting state $i'$ to each $i$. Write $A=I$ for red, $B=I'$ for blue and $\Lambda=\mathrm{diag}(\lambda_i)$. On $A\cup B$ use
 
-$$
+```math
 H=\begin{pmatrix}Q-dI_m & dI_m\\ \Lambda & -\Lambda\end{pmatrix},
 \qquad
 Z=1+\sum_i dp_i/\lambda_i,\qquad
 \pi_i=p_i/Z,\quad \pi_{i'}=dp_i/(\lambda_i Z).
-$$
+```
 
 The rows sum to zero. The red edges retain detailed balance and $\pi_i d=\pi_{i'}\lambda_i$ balances each added edge. Run this chain in stationarity. At each time observe only the color of the current state.
 
@@ -57,11 +57,11 @@ This gives every singleton indicator by successive limits of positive operations
 
 For a version with rational arithmetic when the rates are rational, average the same positive operators before iterating. For $u=\lambda_i$ take
 
-$$
+```math
 D_i=\frac{4u}{d}F_{BA}F_{AB}\int_0^\infty t e^{-ut} S_B(t)\,dt .
-$$
+```
 
-The integral is a norm limit of sums with nonnegative coefficients, since $\lVert S_B(t)\rVert\le 1$ and $t e^{-ut}$ is integrable. Integration by parts gives $\int_0^\infty t e^{-vt}\,dt=1/v^2$ for $v>0$. On the blue block the integral is $(uI_m+\Lambda)^{-2}$. The multiplier at $j'$ is
+The integral is a norm limit of sums with nonnegative coefficients, since $\lVert S_B(t)\rVert\le 1$ and $t e^{-ut}$ is integrable. Integration by parts gives $`\int_0^\infty t e^{-vt}\,dt=1/v^2`$ for $v>0$. On the blue block the integral is $(uI_m+\Lambda)^{-2}$. The multiplier at $j'$ is
 
 $$
 \frac{4u\lambda_j}{(u+\lambda_j)^2}
@@ -142,7 +142,7 @@ $$
 
 An isometry between prediction spaces alone need not preserve products of functions. Here it preserves nonnegativity for the particular limiting procedure of Section 1. Start with $J\mathbf{1}=\mathbf{1}$. Every transition and mask can be passed through $J$ by Section 3. On the competing side these operators preserve pointwise nonnegativity, as do multiplications by positive constants. The nonnegative cone is closed in $L^2(\mu)$. For instance, the norm of the negative part of a limit is at most its distance from any nonnegative approximant. Thus each successive limit in Section 1, applied to the vector already obtained, has nonnegative image. Only convergence on these transported vectors is needed. No derivative or operator-norm limit on the whole competing space is assumed.
 
-For $s\in A\cup B$ set $h_s=J\delta_{s}$. These finitely many functions are nonnegative, pairwise orthogonal and sum to one. Every product $h_sh_u$ for $s\ne u$ is nonnegative with integral zero. Almost everywhere exactly one function equals one and the others equal zero. Taking measurable representatives gives the required map $\phi$ on a set of full measure, with an arbitrary color-respecting assignment on the exceptional set. The masks enforce the colors, $\int h_s\,d\mu=\pi_s$ and $Jf=f\circ\phi$. The intertwining identity is the one claimed.
+For $s\in A\cup B$ set $h_s=J\delta_{s}$. These finitely many functions are nonnegative, pairwise orthogonal and sum to one. Every product $h_sh_u$ for $s\ne u$ is nonnegative with integral zero. Almost everywhere exactly one function equals one and the others equal zero. Taking measurable representatives gives the required map $\phi$ on a set of full measure, with an arbitrary color-respecting assignment on the exceptional set. The masks enforce the colors, $`\int h_s\,d\mu=\pi_s`$ and $Jf=f\circ\phi$. The intertwining identity is the one claimed.
 
 There is also a finite formula for the map. Choose $2m$ basis words $v_1,\ldots,v_{2m}$ of at most $\ell$ steps from Section 2. Let $G_{sr}=g_{v_r}(s)$, so $G$ is invertible. For a competing state $x$ form two row vectors. Put the $h_s(x)$ in state order into $h(x)$, and the $\widetilde g_{v_r}(x)$ in word order into $\widetilde g(x)$. Then, almost everywhere,
 
@@ -214,7 +214,7 @@ $$
 A B^k\quad(k=1,2,4,6,8), \qquad B^k\quad(k=1,3,5,7,9).
 $$
 
-Here powers mean repeated letters at consecutive samples. Choose odd total lengths $1,3,5,7,9$ to cover the available range. After the first letter use only blue. For a red start replace the length-one word by $AB$ to include a switch in every such word. Form the matrix $G$ with the ten conditional word vectors as columns, red first. It is block diagonal because of the initial letter. This is a concrete choice for the matrix in Section 4, once invertibility is verified below. To make an observable matrix $M$, put the starting letters of the row and column at times $8$ and $10$. Read the row backwards from time $8$ and the column forwards from time $10$. Marginalize every unused sample, including time $9$. All entries of $M$ are therefore sums of probabilities of length-$19$ words. As in Section 3,
+Here powers mean repeated letters at consecutive samples. Choose odd total lengths $1,3,5,7,9$ to cover the available range. After the first letter use only blue. For a red start replace the length-one word by $AB$ to include a switch in every such word. Form the matrix $G$ with the ten conditional word vectors as columns, red first. It is block diagonal because of the initial letter. This is a concrete choice for the matrix in Section 4, once invertibility is verified below. To make an observable matrix $M$, put the starting letters of the row and column at times $8$ and $10$. Read the row backwards from time $8$ and the column forwards from time $10$. Marginalize every unused sample, including time $9$. All entries of $M$ are therefore sums of probabilities of length-$`19`$ words. As in Section 3,
 
 $$
 M=G^{\mathsf{T}}\mathrm{diag}(\pi) T^2 G .
@@ -252,10 +252,10 @@ The scalar estimate is also used in [Qian's verifier for reflected scores](https
 
 For the chronological calculation use a second bound, retaining the signs of the original generator. Let $N=200$. Put $L_0=I_{10}$ and $L_j=jL_{j-1}+H^j$ for $1\le j\le N$. Then $L_N/N!$ is the Taylor polynomial of $e^H$. Taylor's formula with integral remainder gives
 
-$$
+```math
 e^H-\frac{L_N}{N!}
 =\int_0^1 \frac{(1-t)^N}{N!}\,H^{N+1}e^{tH}\,dt .
-$$
+```
 
 In maximum absolute row sum norm, $H$ has norm ten and $e^{tH}$ has norm one because it is stochastic. Each entry therefore has error at most $10^{N+1}/(N+1)!$, less than $2^{-400}$. Round both bounds outwards to multiples of $2^{-400}$. The lower endpoints remain positive. Also round the bounds from the nonnegative series to the same grid. The two sets of bounds intersect for each transition probability.
 
@@ -335,10 +335,10 @@ The script also holds $X$ from the 19-reading walk fixed and computes conditiona
 
 **A check with no walk.** Set $Q=0$, keeping the same masses, entry rate and return rates. The process is now a stationary mixture of five disconnected vertex-room pairs. Each pair has its own transition matrix at spacing one,
 
-$$
+```math
 \begin{pmatrix}1-c_i&c_i\\ \lambda_i c_i&1-\lambda_i c_i\end{pmatrix},
 \qquad c_i=\frac{1-e^{-(1+\lambda_i)}}{1+\lambda_i}.
-$$
+```
 
 This follows by exponentiating the two-state generator, whose square is $-(1+\lambda_i)$ times itself. The script evaluates these probabilities separately and reverses the order of the basis words within each color before passing the moments to the same readout. The recovered room rates and masses stay fixed. The five red edges disappear.
 
@@ -385,9 +385,9 @@ Indeed blue returns to its own vertex. During red, the independent entry clock o
 
 One can even integrate out the intervening red duration. Let $S,U$ be the two successive blue durations. The transition matrix for the room numbers at successive blue entries is
 
-$$
+```math
 R=\int_0^\infty d e^{-dt}e^{tQ}\,dt=d(dI_m-Q)^{-1}.
-$$
+```
 
 Multiplying the integral by $dI_m-Q$ verifies the equality by integrating the derivative of $-e^{-dt}e^{tQ}$ and then multiplying by $d$. The boundary at infinity vanishes because $e^{tQ}$ is stochastic.
 
@@ -439,9 +439,9 @@ Where does the continuous-time argument exclude this example? A reversible gener
 
 One can see the obstruction after just six halvings. By the root argument of Section 3 the equilibrium step of length $t=1/64$ would be $U e^{tH}U^{\mathsf T}$. Write $q_i(t)=(e^{tH})_{i,2'}$ for the original probability of being in room $2'$ from vertex $i$. For $i=1,3$ let $r_i(t)$ be the probability of being at either $2$ or $2'$. The only entries into this pair are from $1$ and $3$, each at rate one. Their total inflow is at most the sum of the two state probabilities. Therefore $r_i'(t)\le 1$ and $q_i'(t)\le r_i(t)$. Both start at zero, giving $q_i(t)\le t^2/2$. From $2$, the event of exactly one jump to $2'$ gives
 
-$$
+```math
 q_2(t)\ge\int_0^t e^{-3s}e^{-2(t-s)}\,ds\ge t(1-3t).
-$$
+```
 
 The rightmost rotation fixes the blue column. At $t=1/64$ the proposed entry thus satisfies
 
@@ -546,7 +546,7 @@ $$
 1-\sqrt{1-(1-h)^{2n}}\ \le\ \text{least error sum}\ \le\ (1-h)^n .
 $$
 
-An error sum of at most $1/10$ requires $(1-h)^{2n}\le19/100$. The bound $-\log(1-h)\le h/(1-h)$ shows that this fails for $n\le9\,000\,000$. Conversely $(1-h)^n\le e^{-nh}\le1/10$ at $n=27\,000\,000$, so the likelihood ratio test then suffices.
+An error sum of at most $1/10$ requires $(1-h)^{2n}\le19/100$. The bound $-\log(1-h)\le h/(1-h)$ shows that this fails for $`n\le9\,000\,000`$. Conversely $(1-h)^n\le e^{-nh}\le1/10$ at $`n=27\,000\,000`$, so the likelihood ratio test then suffices.
 
 **The distance has a positive minimum.** Consider all stationary state-emitting hidden Markov models with at most nine states. Their transition matrices, invariant laws and emission probabilities form a compact set, on which the law of nineteen readings is continuous. The distance from $P$ is therefore attained, and Section 6 makes it positive. The example shows that this minimum is less than $0.000281$.
 
@@ -585,10 +585,10 @@ For irreducible $Q$, [Feng-Yuan Kuang's factorization theorem](https://github.co
 
 Here is the substitution. Write $a_s=D^{1/2}\delta_s$ and take $c=\max_s(-H_{ss})$. The symmetric shifted generator is
 
-$$
+```math
 D^{1/2}(H+cI_{2m})D^{-1/2}
 =\sum_{s,t}\frac{(H+cI_{2m})_{st}}{\pi_t}\,a_s a_t^{\mathsf{T}} .
-$$
+```
 
 The coefficients are nonnegative and symmetric by detailed balance. This is the required outer-product decomposition on every block. For each color the list of factors contains each of its $m$ coordinate rays because the private edges have positive rates. Kuang includes the color vector, the sum of these $a_s$, in the list as well. The least number of coordinates needed to realize its Gram matrix by nonnegative vectors is the completely positive rank. It is at most $m$ by these coordinates, and at least $m$ by the orthogonal nonzero rays. Kuang's sum is therefore $m+m=2m$. In the pentagon $c=5$ and each contribution is five.
 
@@ -629,9 +629,9 @@ They follow from $C^{\ast}C=I_{10}$ and the row identities above. Without projec
 
 How can a single exponential holding time coexist with five independent predictions for red? [Larget's conditions C6 and C7](https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=7) let us check this directly. Use the stationary initial distribution, and for color $C$ let $D_C$ contain its stationary masses on the diagonal. For $M=H$ in continuous time or $M=T$ for the sampled process, form the matrix of columns
 
-$$
+```math
 K_C(M)=\left[\mathbf 1,\,M_{CC}\mathbf 1,\,\ldots,\,(M_{CC})^{m-1}\mathbf 1\right].
-$$
+```
 
 Condition C7 requires invertibility in each color. Condition C6 asks the same of the matrix whose rows are $\pi_C^{\mathsf T}(M_{CC})^j$ for $0\le j<m$, where $\pi_C$ is the restriction of $\pi$. By detailed balance the latter matrix equals $K_C(M)^{\mathsf T}D_C$. These are the hypotheses of the direct canonical construction in [Theorem 2](https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=8) and its [discrete version](https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=9).
 

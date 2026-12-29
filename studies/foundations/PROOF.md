@@ -12,10 +12,10 @@ An observation scheme $\mathcal O$ specifies which probability distributions are
 
 Fix candidates $\mathcal C$ and write $O(M)$ for the observation law induced by $M$. For a specified law $P$, let
 
-$$
+```math
    \mathcal R(P\mid \mathcal C,\mathcal O)
       =\{M\in\mathcal C:O(M)=P\}.
-$$
+```
 
 - **Realizability** means this set is nonempty. Its members are realizations. **Observational equivalence** is equality of the induced laws for the specified scheme.
 - A parameter is **identified at $P$** when it has a single value on a nonempty set of realizations. For a model itself one must say which isomorphisms count as the same, here permutations preserving the displayed colors.
@@ -53,7 +53,7 @@ $$
  \sigma=\sum_{i<j}(F_{ij}-F_{ji})\log(F_{ij}/F_{ji}). \qquad\text{(2)}
 $$
 
-A pair with both flows zero contributes zero and a single zero gives infinity. Each term is nonnegative and vanishes precisely at equal flows. This is the relative entropy per unit time between the stationary hidden path and its reversal. The reversed rates are $Q^*_{ij}=F_{ji}/\pi_i$, with the same holding rates by stationarity. In the log likelihood ratio, holding times and the initial law cancel. For reciprocal support each jump $i\to j$ adds $\log(F_{ij}/F_{ji})$ and its expected count in duration $T$ is $TF_{ij}$. Summing gives (2). For a one-way edge the event of traversing it in a positive time interval has positive forward probability and zero reversed probability, hence infinite relative entropy. Interpreting this statistical rate as physical entropy production requires a physical model such as local detailed balance, with Boltzmann's constant set to one.
+A pair with both flows zero contributes zero and a single zero gives infinity. Each term is nonnegative and vanishes precisely at equal flows. This is the relative entropy per unit time between the stationary hidden path and its reversal. The reversed rates are $`Q^*_{ij}=F_{ji}/\pi_i`$, with the same holding rates by stationarity. In the log likelihood ratio, holding times and the initial law cancel. For reciprocal support each jump $i\to j$ adds $\log(F_{ij}/F_{ji})$ and its expected count in duration $T$ is $TF_{ij}$. Summing gives (2). For a one-way edge the event of traversing it in a positive time interval has positive forward probability and zero reversed probability, hence infinite relative entropy. Interpreting this statistical rate as physical entropy production requires a physical model such as local detailed balance, with Boltzmann's constant set to one.
 
 ## 2. An exact family with the same observed law
 
@@ -128,10 +128,10 @@ $$
 
 In the reference, $h=\mathbf1-3b$ and $(Q_1+9I)$ interchanges $h$ and $z$ with respective factors 3 and 1. Its square on their span is $3I$. Expanding the exponential on that span gives
 
-$$
+```math
  C(t)=\tfrac19+\tfrac29 e^{-9t}\cosh(\sqrt3\, t),\qquad
  \det G_t=\tfrac4{81}e^{-18t}\sinh^2(\sqrt3\,t)>0\quad(t>0).
-$$
+```
 
 Indeed the $z$ term in $P_t h$ vanishes at blue. Subtracting the products of marginal means from the bottom right block of $G_t$ gives the determinant formula by $\cosh(2u)-\cosh^2 u=\sinh^2 u$. Dividing this determinant by $t^2$ and letting $t$ decrease to zero recovers $4/27$. Three consecutive observations at any prescribed positive interval therefore already exclude one or two states with deterministic colors when their joint probabilities are known exactly. This bound alone does not reconstruct a generator or test equilibrium.
 
@@ -160,7 +160,7 @@ A simple way to hide dissipation would be to run an independent cycle alongside 
 
 ## 5. A property forced under equilibrium
 
-Choose time zero at stationarity. For a red hidden state $i$, write $r_i=\sum_{j:\,c(j)=B}Q_{ij}$. This is a rate from the actual red state, before any averaging over hidden states compatible with red. Let $R$ denote the red color. Consider the observations
+Choose time zero at stationarity. For a red hidden state $i$, write $`r_i=\sum_{j:\,c(j)=B}Q_{ij}`$. This is a rate from the actual red state, before any averaging over hidden states compatible with red. Let $R$ denote the red color. Consider the observations
 
 $$
  \begin{aligned}
@@ -178,9 +178,9 @@ $$
 
 For the second observation, condition on the hidden state at zero. Past and future are independent given that state. The past uses $P_t^*$, the adjoint transition matrix in the stationary inner product. Thus
 
-$$
+```math
  V(t)=\sum_{i:\,c(i)=R}\pi_i(P_t^* b)(i)(P_t b)(i) . \qquad\text{(7)}
-$$
+```
 
 Under detailed balance the factors agree, and
 
@@ -204,15 +204,15 @@ $$
 
 Indeed $-T\mathbf1=r$, and the adjoint of the red block is the red block of the reversed generator, so $-T^*\mathbf1$ is the reverse exit rate $r^\leftarrow$. Thus $-g_R'(0)$ and $g_R''(0)$ equal the scaled limits from $U,V$, respectively 3 and 10. Detailed balance ensures that the product average is the forward second moment. The circulating example shows why this replacement can fail. In comparison, $h_R(t)=\Pr(Y_t=R\mid Y_0=R)$ allows intervening blue. By stationarity $h_R(t)=(1-2C(0)+C(t))/(1-C(0))$. Thus $h_R'(0)=-3$ but $h_R''(0)=28$. Using endpoints in place of survival changes even the second-order answer.
 
-**A finite-spacing form.** Write $I_s=1_{\{Y_s=B\}}$. Subtracting the product of the conditional means in (7) gives, in every finite equilibrium realization,
+**A finite-spacing form.** Write $`I_s=1_{\{Y_s=B\}}`$. Subtracting the product of the conditional means in (7) gives, in every finite equilibrium realization,
 
-$$
+```math
  \mathrm{Cov}(I_{-t},I_t\mid Y_0=R)
    =\mathrm{Var}\big((P_t b)(X_0)\mid Y_0=R\big)
    =\tfrac13 e^{-18t}\sinh^2(\sqrt3\,t).
-$$
+```
 
-For the last equality use the reference to evaluate this observable covariance. By the exponential calculation in Section 3, the two red entries of $P_t b$ differ from their mean by opposite values of magnitude $e^{-9t}\sinh(\sqrt3\,t)/\sqrt3$. They have equal weight. Dividing the covariance by $t^2$ gives the same limiting variance of one. The subtraction matters because the product moment itself, after the same scaling, tends to ten. The covariance identity at a fixed spacing is the one used in [Chen, Section 4, rank-two labels](https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#arbitrarily-many-rank-two-labels-with-zero-cost). Given red, indicators for blue are complements of the same-label indicators used there, which leaves the covariance unchanged.
+For the last equality use the reference to evaluate this observable covariance. By the exponential calculation in Section 3, the two red entries of $P_t b$ differ from their mean by opposite values of magnitude $`e^{-9t}\sinh(\sqrt3\,t)/\sqrt3`$. They have equal weight. Dividing the covariance by $t^2$ gives the same limiting variance of one. The subtraction matters because the product moment itself, after the same scaling, tends to ten. The covariance identity at a fixed spacing is the one used in [Chen, Section 4, rank-two labels](https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#arbitrarily-many-rank-two-labels-with-zero-cost). Given red, indicators for blue are complements of the same-label indicators used there, which leaves the covariance unchanged.
 
 **Reading the determinant as a covariance.** Put $p=C(0)=1/3$. The reference has just one blue state. Given blue at zero, the past and future are therefore independent. This gives $\Pr(Y_{-t}=Y_0=Y_t=B)=C(t)^2/p$ by stationarity. Subtract that probability from $C(2t)$ to get $V(t)$. In particular
 
@@ -243,7 +243,7 @@ Each edge satisfies detailed balance. With $z'=(1/2,-2,0)^\top$, the map $S$ fix
 
 Fix a single class for this comparison. Allow **any finite number** of states, require equilibrium and give every state equal stationary probability. Within this class the state minimum is three and its generator $Q_1$ is unique up to red labels. Does every larger realization then carry $Q_1$ as a color-preserving Markov factor?
 
-Use the nonuniform equilibrium example just given. Replace its three states by groups of $n_1=8$, $n_2=2$ and $n_3=5$ copies with their original colors. From each copy of state $i$ give each copy of $j\ne i$ rate $q'_{ij}/n_j$. Take no jumps within groups. These rates are symmetric, since $\pi'_i=n_i/15$ and $n_i q'_{ij}=n_j q'_{ji}$. Thus the fifteen states have a uniform equilibrium law.
+Use the nonuniform equilibrium example just given. Replace its three states by groups of $n_1=8$, $n_2=2$ and $n_3=5$ copies with their original colors. From each copy of state $i$ give each copy of $j\ne i$ rate $`q'_{ij}/n_j`$. Take no jumps within groups. These rates are symmetric, since $`\pi'_i=n_i/15`$ and $`n_i q'_{ij}=n_j q'_{ji}`$. Thus the fifteen states have a uniform equilibrium law.
 
 Summing the rates to group $j$ recovers $q'_{ij}$ from every member of group $i$. In matrix form, with $L$ lifting a function on the three groups to the fifteen states, $\widehat Q L=LQ'$. Exponentiation gives the same identity for the transitions. The lift also intertwines the color projections, preserves constants and takes the mean for $\pi'$ to the uniform mean. By (1) this is a realization of $P$ in the stipulated class.
 
@@ -253,10 +253,10 @@ This is the finite generator criterion for lumpability in [Tian and Kannan, Defi
 
 **What if the grouped process only has to agree in law?** In this equilibrium example that would already imply the factor identity. More generally let a stationary reversible Markov process be grouped by a given map $\phi$, and suppose that the stationary grouped process has the law of a Markov process with transitions $T_t$. The map $Jf=f\circ\phi$ is an isometry of the corresponding stationary $L^2$ spaces. The two-time laws give $J^*P_t J=T_t$, so $T_t$ is self-adjoint as well. For each $t$,
 
-$$
+```math
  \|P_tJ f\|^2=\langle f,T_{2t}f\rangle
               =\|T_tf\|^2=\|JJ^*P_tJ f\|^2 .
-$$
+```
 
 The last vector is the orthogonal projection of the first onto the range of $J$. Thus $P_t J=JT_t$. In particular the fifteen-state example cannot even reproduce the stationary three-state reference *in law* by a color-preserving grouping. This conclusion uses equality of grouped-state laws, which contains more information than equality of the red and blue records.
 
@@ -270,9 +270,9 @@ Take $Q_2$ on states $1,2,3$ and $Q_{1/2}$ on states $4,5,6$, with colors red, r
 
 Put $\widetilde S f=(S_2f,S_{1/2}f)$. Both maps leave the blue coordinate unchanged, so $\widetilde Sf$ has the same value at states 3 and 6 and the added transitions act on it as zero. Hence
 
-$$
+```math
  \widetilde Q\,\widetilde S=\widetilde S\,Q_1 .
-$$
+```
 
 The map $\widetilde S$ also preserves constants and stationary means and commutes with the color projections. As in Section 2, every word has its probability under $P$. The rates from the four red states into blue are $1,5,5/2,7/2$. Their mean is 3 and their conditional variance is $17/8$. The same construction with $Q_x$ and $Q_{1/x}$ for $1<x<3$ has variance $(x^2+x^{-2})/2>1$.
 
@@ -280,7 +280,7 @@ The [diffusion study](../forced-diffusion/PROOF.md#if-reversal-may-change-the-hi
 
 ### Changing the observations
 
-The entire color path has the same law $P$ for all of (3). Any further measurement made from that path alone, with a common rule and independent randomization, has probabilities $\int K(y,A)\,P(dy)$, where $K(y,A)$ is the probability the rule reports an outcome in $A$ when given the path $y$. Thus choosing observation times adaptively from previous colors cannot distinguish these generators.
+The entire color path has the same law $P$ for all of (3). Any further measurement made from that path alone, with a common rule and independent randomization, has probabilities $`\int K(y,A)\,P(dy)`$, where $K(y,A)$ is the probability the rule reports an outcome in $A$ when given the path $y$. Thus choosing observation times adaptively from previous colors cannot distinguish these generators.
 
 An extra sensor distinguishing the two red states changes the law supplied. In a three-state candidate all states would then have distinct readouts. With positive stationary weights,
 
@@ -293,10 +293,10 @@ This is the off-diagonal derivative of $P_t$ at zero. In particular the rate fro
 
 **A sensor used only at the start.** In the classified family (3) we can do less. Fix any $t>0$. Let the sensor distinguish red states only at time zero, then read the ordinary lamp at $t$. Denote the two conditional blue probabilities by $w_i(t)=\Pr(Y_t=B\mid X_0=i)$ for $i=1,2$. Write $K_R(t)$ for the observable conditional covariance of the two blue indicators given red in the middle, computed above. Then
 
-$$
+```math
  \left|w_2(t)-w_1(t)\right|
    =\frac{2x}{\sqrt3}e^{-9t}\sinh(\sqrt3\,t)=2x\sqrt{K_R(t)} .
-$$
+```
 
 Indeed $e^{tQ_x}b=S_x e^{tQ_1}b$. The transformation fixes the mean of the two red entries and multiplies their difference by $x$. At equilibrium the two entries have equal weight and variance $K_R(t)>0$, so their difference in magnitude is $2\sqrt{K_R(t)}$. Thus at every positive spacing the difference doubles between the reference and the circulating example with $x=2$. Given the original law and the uniform three-state assumption, dividing the absolute difference by $2\sqrt{K_R(t)}$ identifies the positive parameter $x$ of Section 3. The comparison uses conditional probabilities. A single outcome does not supply them.
 
@@ -333,19 +333,19 @@ The number of grid sites and the order of a marginal are different counts. Keep 
 
 For sufficiency, fix $h>0$. Supply just $p=C(0)$, the four pair probabilities $C(jh)$ for $1\le j\le4$, and the blue-red-blue probability $V(h)$ of Section 5. Pair probabilities fix the Gram matrix of $\mathbf1,b,Tb,T^2b$, since $\langle T^i b,T^j b\rangle=C((i+j)h)$. This gives the intertwining for $T$ in the preceding proof. To handle the last color projection, in either chain one has
 
-$$
+```math
  \left\|E_B T b-\frac{C(h)}p b\right\|^2
    =C(2h)-V(h)-\frac{C(h)^2}p.
-$$
+```
 
 The first two terms together are the probability of three blues, by conditioning at the middle time and using equilibrium. The right side vanishes for the reference with one blue state. Thus $E_B T b$ has the same expression in both bases. The other two images $E_B\mathbf1=E_B b=b$ need no additional data. The proof above now gives the whole law. Only the triple involves more than two readings at once.
 
 For necessity, even the minimum size allows a different answer. Use one red state and two blue states, in that order, with
 
-$$
+```math
  \pi_\circ=(6,1,2)/9,\qquad
  Q_\circ=\frac13\begin{pmatrix}-9&4&5\\24&-28&4\\15&2&-17\end{pmatrix}.
-$$
+```
 
 The rows sum to zero and the weighted off-diagonal entries are symmetric and positive. With $b=(0,1,1)^\top$, put $h_0=\mathbf1-3b$ and $z_0=(0,2,-1)^\top$. Then
 
@@ -406,9 +406,9 @@ This is a direct instance of the rank bound in [Vidyasagar, equation (2) and The
 
 **Equilibrium realizations.** Let $X$ be a stationary symmetric Markov process whose state determines the color. If $F$ is a real bounded function of finitely many colors at times $t\ge0$ and $F^-$ is the same function of the colors at times $-t$, conditioning on $X_0$ gives
 
-$$
+```math
 \mathbb E[F^-F]=\|\mathbb E[F\mid X_0]\|_2^2\ge0 .
-$$
+```
 
 This is Osterwalder–Schrader positivity, or reflection positivity, of the color process. The left side depends only on the color law. That is why inner products of predictions can be compared between different equilibrium realizations. [Klein](https://doi.org/10.1214/aop/1176995616) constructs a positive semigroup structure from any stationary symmetric process with this positivity, and a process from any such structure.
 
@@ -443,11 +443,11 @@ In particular each block has distinct exponents and no missing coefficient in it
 
 One can read off that uncoupled form from the displayed density. Set $\lambda_\pm=6\mp\sqrt{10}$, $c_\pm=5/3\pm3/\sqrt{10}$ and $w_\pm=c_\pm/\lambda_\pm$. Direct substitution gives
 
-$$
+```math
  \sum_i w_i=1,\qquad \sum_i w_i/\lambda_i=1/3,\qquad i\in\{+,-\}.
-$$
+```
 
-Use rates $6w_i$ from blue to red state $i$ and $\lambda_i$ back, with no other edges. The stationary weights $1/3$ on blue and $2w_i/\lambda_i$ on red state $i$ balance each edge. The rate out of blue is 6 and the red visit density is $\sum_i w_i\lambda_i e^{-\lambda_i t}=f_R(t)$. Independence of complete visits holds as before. At a stationary instant conditional on red, the remaining time has survival $3\int_t^\infty\int_s^\infty f_R(u)\,du\,ds$ in both chains. Indeed a visit of length $u$ contributes time $\max(u-t,0)$ with more than $t$ remaining, and the mean length is $1/3$. The blue remainder is exponential. In each chain the durations following the next change are independent of that remainder and have the entry distributions just computed. This determines the same stationary color law. The state minimum is unchanged even when the red-to-red edge is removed. Uniform weights are lost, as Section 3 requires.
+Use rates $6w_i$ from blue to red state $i$ and $\lambda_i$ back, with no other edges. The stationary weights $1/3$ on blue and $2w_i/\lambda_i$ on red state $i$ balance each edge. The rate out of blue is 6 and the red visit density is $\sum_i w_i\lambda_i e^{-\lambda_i t}=f_R(t)$. Independence of complete visits holds as before. At a stationary instant conditional on red, the remaining time has survival $`3\int_t^\infty\int_s^\infty f_R(u)\,du\,ds`$ in both chains. Indeed a visit of length $u$ contributes time $\max(u-t,0)$ with more than $t$ remaining, and the mean length is $1/3$. The blue remainder is exponential. In each chain the durations following the next change are independent of that remainder and have the entry distributions just computed. This determines the same stationary color law. The state minimum is unchanged even when the red-to-red edge is removed. Uniform weights are lost, as Section 3 requires.
 
 ### The same three-state family
 
@@ -495,11 +495,11 @@ This is inside their region of ambiguity. [Jia and Chen](https://doi.org/10.1088
 
 [Larget, conditions C6 and C7 in the author manuscript](https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=7) tests two matrices in each color. For a block of size $k$, take the initial row restricted to that color and multiply it by powers 0 through $k-1$ of the corresponding diagonal block of the generator. Stack the rows. For the other matrix, apply the same powers to a column of ones and stack the columns. Both matrices must be invertible. Start in stationarity. For red in (3) the two matrices are
 
-$$
+```math
  \frac13\begin{pmatrix}1&1\\-3+y&-3-y\end{pmatrix},
  \qquad
  \begin{pmatrix}1&-3+x\\1&-3-x\end{pmatrix}.
-$$
+```
 
 Their determinants are $-2y/9$ and $-2x$, respectively. Blue gives nonzero scalars $1/3$ and 1. For [Larget's Theorem 2](https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=8), use the two column matrices as the diagonal blocks of $D_x$. Then
 
@@ -525,11 +525,11 @@ Indeed $D_x=S_xD_1$, so the identities follow by multiplication at $x=1$ and the
 
 [Wu and Jia, Appendix A, equations (20)–(23)](https://arxiv.org/pdf/2406.19586v2#page=6) use a rotation in the two-state class with scalings to recover a detailed-balance generator from the coarse statistics. The rotation relating the two **equilibrium** examples here can be seen directly. On the red coordinates, put $D=\mathrm{diag}(1/3,1/3)$ and $D'=\mathrm{diag}(8/15,2/15)$. The map of Section 5 has red block
 
-$$
+```math
  S_R=\begin{pmatrix}3/4&1/4\\-1/2&3/2\end{pmatrix},\qquad
  (D')^{1/2} S_R D^{-1/2}
      =\frac1{\sqrt{10}}\begin{pmatrix}3&1\\-1&3\end{pmatrix}.
-$$
+```
 
 The matrix on the right is orthogonal with determinant one. This compares two already constructed chains in square-root stationary coordinates. Along the uniform family of Section 2, $S_x$ scales the norm of $z$ by $x$. It therefore loses the isometry whenever the entropy production in (6) is positive.
 
@@ -559,7 +559,7 @@ The [offline calculation](check.py) takes no external input. The script first ev
 
 - For the fixed-spacing determinant the script checks the action of $Q_1+9I$ on $h,z$ and the rational coefficient $4/81$. It checks the trace giving the extra exponential factor for the disjoint blocks in Section 7. It recomputes the short-gap determinant using the two observed probabilities $U,V$ and the one-blue-state formula. The exponential and hyperbolic functions are evaluated symbolically in Section 3.
 - Multiplying each entry of $Q_x S_x-S_xQ_1$ by $x$ gives a polynomial of degree at most three. Values at $1/3,1,2,3$ suffice for the identity. Color and mean constraints are linear. The same evaluations check that the second row of $S_x$ minus its first is $x(-1,1,0)$, which gives the sensor comparison in Section 5. Positivity on the entire interval is the inequality in Section 2. The same four evaluations check the transpose identity, which after clearing $x$ has degree at most two. At $x=3$ the script also evaluates both flows on the edge giving the logarithmic divergence.
-- In the converse, regard $x,y,m$ as independent indeterminates. Entries of $Q^k$ for $k\le3$ have degree at most three in each. The computation verifies the displayed derivative identities on the 64 points of $\{-1,0,1,2\}^3$. Iterated univariate polynomial interpolation suffices. Some points are merely algebraic evaluations, without a Markov interpretation.
+- In the converse, regard $x,y,m$ as independent indeterminates. Entries of $Q^k$ for $k\le3$ have degree at most three in each. The computation verifies the displayed derivative identities on the 64 points of $`\{-1,0,1,2\}^3`$. Iterated univariate polynomial interpolation suffices. Some points are merely algebraic evaluations, without a Markov interpretation.
 - For the parametrization comparison the calculation checks the four invariants, the four recovered rates and both conventions for the three-state test at the same four parameter values and at the nonuniform equilibrium example. Section 7 shows the substitution for general $x$. The calculation also constructs both rank tests in Larget's conditions and checks the common canonical matrix in all five rational examples. For the nonuniform example, multiplying the red rotation by $\sqrt{10}$ permits a rational check of both its Gram matrix and its orientation.
 - For the visit-density calculation the script checks the initial distributions, the trace and determinant, the density and its derivative at zero and the strict inequality making both exponential weights positive. It evaluates the two integrals giving the total weight and mean of the red duration mixture by rational operations on conjugate terms.
 - The first two derivatives of conditional red survival come from powers of the red block. The corresponding endpoint calculation uses the full generator. The script computes both and compares the survival curvature with the forward and reverse rate product.

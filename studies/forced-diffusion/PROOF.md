@@ -70,7 +70,7 @@ $$
 
 At stationarity the angle is uniform on each main circle and its waiting copy. The main-to-copy flux is $\pi_v\lambda_v=\pi_{v'}$. On a square edge carrying the shift $\theta$, the flux pairs $x$ with $x+\theta$ with weight $\rho(dx)/(5D_0)$. Reversing the pairs gives the reverse flux since $\rho$ is invariant under shifts. On the edge to leaf $j$ the measure is $b_j\rho/(30D_0)$ in both directions.
 
-For an explicit construction let $\Lambda=\max_v d_v$. At each event of an independent rate-$\Lambda$ Poisson process use the jump rates divided by $\Lambda$ as transition probabilities, staying in place with any mass left over. Call this kernel $K_0$. Between events use the direct sum $U_t$ of the circle heat operators on main centers and identities elsewhere. At a main center $i$ this adds a normal angle of mean zero and variance $2a_i t$ modulo $2\pi$. Both $U_t$ and $K_0$ preserve $\pi$ and are self-adjoint, by symmetry of the normal increment and the flux calculation.
+For an explicit construction let $\Lambda=\max_v d_v$. At each event of an independent rate-$`\Lambda`$ Poisson process use the jump rates divided by $\Lambda$ as transition probabilities, staying in place with any mass left over. Call this kernel $K_0$. Between events use the direct sum $U_t$ of the circle heat operators on main centers and identities elsewhere. At a main center $i$ this adds a normal angle of mean zero and variance $2a_i t$ modulo $2\pi$. Both $U_t$ and $K_0$ preserve $\pi$ and are self-adjoint, by symmetry of the normal increment and the flux calculation.
 
 Start from $\pi$. Conditional on the number of Poisson events by time $t$, the transition is the average of
 
@@ -130,9 +130,9 @@ Starting at a central time, read one word into the past and the other into the f
 
 This rank gives a state bound even without equilibrium. In any stationary Markov realization the past and future are conditionally independent given the hidden present. The shared color is deterministic there. If the chain is finite, denote those conditional word probabilities by $g^-_u(x)$ and $g^+_w(x)$. The matrix factors through its positive-mass states,
 
-$$
+```math
                 \mathsf H_{u,w}=\sum_x \mu(x)\,g^-_u(x)g^+_w(x).
-$$
+```
 
 The rank of the submatrix with at most 44 steps per side is already 46, so any finite candidate matching the 91-time law has at least 46 states of positive stationary mass. This uses neither a bound on its generator nor agreement between readings.
 
@@ -169,12 +169,12 @@ $$
 
 The left factor is injective by $\langle g,Tg\rangle\ge0$. Consequently $TJf=\sqrt\eta Jf$. An eigenbasis of $B$ now gives $P_{h/2}J=J e^{hQ/2}$. Iterating and taking integer powers gives $P_tJf=\eta^{t/h}Jf$ for every dyadic multiple $t$ of $h$.
 
-For the other times put $g=Jf$ and $\varphi(t)=\langle g,P_tg\rangle_\mu=\|P_{t/2}g\|^2$. This is nonincreasing by contraction and equals $\eta^{t/h}\|g\|^2$ on a dense set, hence for every $t>0$. Therefore
+For the other times put $g=Jf$ and $`\varphi(t)=\langle g,P_tg\rangle_\mu=\|P_{t/2}g\|^2`$. This is nonincreasing by contraction and equals $`\eta^{t/h}\|g\|^2`$ on a dense set, hence for every $t>0$. Therefore
 
-$$
+```math
  \|P_tg-\eta^{t/h}g\|^2
    =\varphi(2t)-2\eta^{t/h}\varphi(t)+\eta^{2t/h}\|g\|^2=0 .
-$$
+```
 
 An eigenbasis gives
 
@@ -250,17 +250,17 @@ The first inequality gives $|Z|\le1$ and the second moment forces equality almos
 
 There is a finite formula for the coordinate just proved to exist. Fix the basis $\mathcal W$ of Section 4 at the given $h$. For each center $i$ and $k=0,1,2$, form a column from the **reference** process,
 
-$$
+```math
      b_{i,k}(w)=\pi_i\int f_w(i,\theta)e^{\mathrm i k\theta}\,\rho(d\theta),
        \qquad c_{i,k}=\Gamma_0^{-1} b_{i,k}.
-$$
+```
 
 The integral just reads the coefficient of mode $-k$ on that center. Write $p_w(x)$ for the probability of word $w$ starting at time zero given hidden state $x$ in a matching equilibrium model. Then, almost everywhere,
 
-$$
+```math
      \left(\sum_{w\in\mathcal W} c_{i,k}(w)\,p_w(x)\right)_{k=0,1,2}
                 =\big(1_{O_i}(x),Z_i(x),Z_i(x)^2\big).
-$$
+```
 
 Indeed the real basis vectors $f_w$ have Gram matrix $\Gamma_0$. Pairing them with $o_i e^{\mathrm i k\theta}$ gives $b_{i,k}$, so $c_{i,k}$ are its expansion coefficients. Apply $J$ to the expansion and use Section 5.3. In particular the square on the right is a pointwise consequence of equilibrium and the leaf tests, even though the expressions on the left are linear in the probabilities.
 
@@ -314,9 +314,9 @@ $$
 
 Cauchy–Schwarz therefore gives $\mathbb E_x|U-1|^3\le\sqrt{24}(at)^{3/2}$ for every fixed $t$ off a stationary null set. For a fixed positive integer $n$, expand $U^n=(1+(U-1))^n$ through degree two. The remaining terms are bounded by a constant depending on $n$ times $|U-1|^3$, since $|U-1|\le2$. The linear coefficient in time is $-an-2a\binom n2=-an^2$. Thus
 
-$$
+```math
            \|S_t Z^n-e^{-an^2t}Z^n\|_\infty=O_n(t^{3/2}).
-$$
+```
 
 For fixed $t$ replace each of $m$ steps of length $t/m$ in turn by the scalar eigenvalue on $Z^n$. The error is at most $C_n m(t/m)^{3/2}\to0$ by contraction. Therefore
 
@@ -326,7 +326,7 @@ $$
 
 for all integers $n$, using conjugation for negative $n$.
 
-These are precisely the moments of $Z(x)\exp(\mathrm i\sqrt{2at}\,G)$ for a standard real normal $G$. Trigonometric polynomials are dense in continuous functions on the circle, so they determine probability measures. Write $p_t(z,\cdot)$ for this wrapped normal law starting at $z$, and let $\Phi f(x)=f(Z(x))$ on $O_i$. For each fixed $t$ the countably many moment identities hold on a common full-measure set. Thus $S_t\Phi=\Phi p_t$ for bounded Borel functions. The transition of the angle given the full hidden state depends on it only through $Z(x)$.
+These are precisely the moments of $`Z(x)\exp(\mathrm i\sqrt{2at}\,G)`$ for a standard real normal $G$. Trigonometric polynomials are dense in continuous functions on the circle, so they determine probability measures. Write $p_t(z,\cdot)$ for this wrapped normal law starting at $z$, and let $\Phi f(x)=f(Z(x))$ on $O_i$. For each fixed $t$ the countably many moment identities hold on a common full-measure set. Thus $S_t\Phi=\Phi p_t$ for bounded Borel functions. The transition of the angle given the full hidden state depends on it only through $Z(x)$.
 
 Explicitly, fix $0=t_0<t_1<\cdots<t_m\le T$ and $z_0=Z(x)$. For almost every $x\in O_i$ the following is an equality of measures on the product of $m$ circles,
 
@@ -364,16 +364,16 @@ $$
 
 has a pure jump representation on three test functions. More precisely, fix $O=O_i$, $p=\mu(O)$, $a=a_i$, $d=d_i$. Take representatives $u,z,w$ of $1_O,Z_i,Z_i^2$, extended by zero off $O$ as elements of $L^2(\mu)$. Suppose one nonnegative measure $\nu$ on pairs of states, possibly of infinite mass, gives
 
-$$
+```math
        \mathcal E(f)=\tfrac12\int|f(y)-f(x)|^2\,\nu(dx,dy)
                       \qquad(f=u,z,w).
-$$
+```
 
 For a complex function use the sum of the energies of its real and imaginary parts. We require that for $\nu$-almost every pair **both endpoints** satisfy
 
-$$
+```math
                u\in\{0,1\},\qquad |z|=u,\qquad w=z^2 .
-$$
+```
 
 This is automatic if $\nu$ gives no mass to pairs with an endpoint in a given $\mu$-null set, for each such set. Otherwise the identities $\mu$-almost everywhere alone do not justify using them in the integral.
 
@@ -395,13 +395,13 @@ since $|z(y)+z(x)|^2+|z(y)-z(x)|^2=4$. The integral can vanish only if $z$ agree
 
 ### When the endpoint condition is automatic
 
-Suppose the stationary energy is a **regular symmetric Dirichlet form** with domain $\mathcal F$ on a locally compact separable metric space $\mathsf X$ with a full-support Radon probability $\mu$. Regularity means that the core of continuous functions of compact support in $\mathcal F$ are dense both in $\mathcal F$ for the form norm $\|f\|_{\mathcal E,1}^2=\mathcal E(f)+\|f\|_2^2$ and among continuous functions vanishing at infinity for the uniform norm. In this setting the strongly local part of the form must be nonzero.
+Suppose the stationary energy is a **regular symmetric Dirichlet form** with domain $\mathcal F$ on a locally compact separable metric space $\mathsf X$ with a full-support Radon probability $\mu$. Regularity means that the core of continuous functions of compact support in $\mathcal F$ are dense both in $\mathcal F$ for the form norm $`\|f\|_{\mathcal E,1}^2=\mathcal E(f)+\|f\|_2^2`$ and among continuous functions vanishing at infinity for the uniform norm. In this setting the strongly local part of the form must be nonzero.
 
 We use the Beurling–Deny decomposition in [Kuwae, *Functional calculus for Dirichlet forms*, Theorem 5.1(i)–(iv)](https://ir.library.osaka-u.ac.jp/repo/ouka/all/9037/ojm35_03_14.pdf#page=17). The jumping term has the displayed integral with $\nu$ twice the jumping measure in that theorem. It uses quasi-continuous versions and ignores pairs with either endpoint in a polar set. The killing measure vanishes since $1\in\mathcal F$ and $\mathcal E(1)=0$. The following details explain why even a singular jumping measure allows the argument above.
 
 A nest is an increasing sequence of closed sets $H_n$ for which the union of form subspaces of functions vanishing $\mu$-almost everywhere off $H_n$ is dense in the form norm. A polar set is contained in the complement of the union of a nest. A quasi-continuous version is continuous on each set of some nest. The regular form here is quasi-regular as required in the theorem. An exhaustion by compacts with interiors covering the space gives a nest by core density. The core itself consists of continuous versions and has a countable subset separating points by uniform density and separability of $C_0(\mathsf X)$.
 
-Take quasi-continuous versions of $u$ and the real and imaginary parts of $z,w$. They admit a common nest. Indeed for two nests approximate each nonnegative $f\in\mathcal F$ in the form norm by $f_n,g_n$ vanishing almost everywhere off the respective $n$th sets. The functions $\min(f_n^+,g_n^+)$ converge in $L^2$ to $f$ and are bounded in form norm by the contraction property applied to positive parts and absolute differences. A weakly convergent subsequence in the form Hilbert space has limit $f$. The closed linear span of the subspaces for the intersections is weakly closed, so contains $f$. The subspaces increase, so their union is dense by taking differences. Iteration gives the common nest.
+Take quasi-continuous versions of $u$ and the real and imaginary parts of $z,w$. They admit a common nest. Indeed for two nests approximate each nonnegative $f\in\mathcal F$ in the form norm by $f_n,g_n$ vanishing almost everywhere off the respective $`n`$th sets. The functions $\min(f_n^+,g_n^+)$ converge in $L^2$ to $f$ and are bounded in form norm by the contraction property applied to positive parts and absolute differences. A weakly convergent subsequence in the form Hilbert space has limit $f$. The closed linear span of the subspaces for the intersections is weakly closed, so contains $f$. The subspaces increase, so their union is dense by taking differences. Iteration gives the common nest.
 
 Replace each $H_n$ of the common nest by the support of $\mu$ restricted to $H_n$. The supports increase, and second countability ensures that this replacement removes only a $\mu$-null subset of each $H_n$. The form subspaces are unchanged. Continuity now gives all three identities everywhere on the supports since they hold almost everywhere. The remaining exceptional set is polar. If the strongly local part were zero, the jumping integral alone would thus contradict the three energies.
 
@@ -445,14 +445,14 @@ Discrete uniform averaging is exact on harmonics through order four since $\sum_
 
 The grid generator and its color blocks preserve this copy of $V$. Write $L_n,F_n$ for the restrictions corresponding to $L,F$. In the stationary norm,
 
-$$
+```math
   \|L_n-L\|\le \tfrac{256}{3}\Delta^2,\qquad
   \|F_n-F\|\le \Delta^2 .
-$$
+```
 
 Indeed, the extra decay of mode $k$ at $i$ becomes $2a_i(1-\cos(k\Delta))/\Delta^2$. Taylor's formula bounds its difference from $a_i k^2$ by $a_i k^4\Delta^2/12$. For the shift, expand $e^{\mathrm i kx}$ about $\alpha$ at the two possible destinations for the increment. The linear terms cancel and the averaged remainder is bounded by $k^2\theta(1-\theta)\Delta^2/2\le k^2\Delta^2/8$. Only the $0,1$ edge changes in $F$. In stationary orthonormal coordinates the multiplier error on this edge is scaled by $\sqrt{a_0a_1}$ in each orientation, since $\pi_0a_0=\pi_1a_1$. The resulting two-by-two self-adjoint error block has norm at most $\sqrt{a_0a_1}\Delta^2/2<\Delta^2$.
 
-For the path estimate let $K=\max_v d_v$. Then $\|F\|,\|F_n\|\le K$. For the full cross-color kernel $F$, Cauchy–Schwarz gives $|Ff|^2\le K F(|f|^2)$ and integration uses symmetry and $F1\le K$. The same argument works on the grid. Also $\|e^{sL_n}-e^{sL}\|\le s\|L_n-L\|$ since both matrices are diagonal in the same modes with nonpositive exponents.
+For the path estimate let $K=\max_v d_v$. Then $`\|F\|,\|F_n\|\le K`$. For the full cross-color kernel $F$, Cauchy–Schwarz gives $|Ff|^2\le K F(|f|^2)$ and integration uses symmetry and $F1\le K$. The same argument works on the grid. Also $`\|e^{sL_n}-e^{sL}\|\le s\|L_n-L\|`$ since both matrices are diagonal in the same modes with nonpositive exponents.
 
 A right-continuous binary path with $j$ switches is specified by the initial color $c$ and the successive gaps $s_0,\ldots,s_j$ with sum $T$. The reference probability density in the first $j$ gaps is
 
@@ -507,7 +507,7 @@ $$
  \end{gathered}
 $$
 
-Here $\gamma$ belongs to the pair containing $i$. Attach a two-valued flag $u$ at each center. In the finite construction $x=1+u$ denotes a weight, while $z$ carries the two angular coordinates. At $L$ use $x\in\{x_{\min},2\}$ and at $H$ use $u\in\{-1/2,3\}$. A mean for either two-point variable in the open interval between its values specifies a distribution positive at both values. The state space of each waiting copy has the same vertex pairs and two flag values as its host. Section 9.3 specifies the flag changes on the way into and out of a copy. Leaves and their copies are singletons. The state count is
+Here $\gamma$ belongs to the pair containing $i$. Attach a two-valued flag $u$ at each center. In the finite construction $x=1+u$ denotes a weight, while $z$ carries the two angular coordinates. At $L$ use $`x\in\{x_{\min},2\}`$ and at $H$ use $`u\in\{-1/2,3\}`$. A mean for either two-point variable in the open interval between its values specifies a distribution positive at both values. The state space of each waiting copy has the same vertex pairs and two flag values as its host. Section 9.3 specifies the flag changes on the way into and out of a copy. Leaves and their copies are singletons. The state count is
 
 $$
              4\cdot 2\cdot n^2\cdot 2+6=262150 .
@@ -556,7 +556,7 @@ $$
            \mathbb E[x'z']=T_S^{-1} S B_i z. \qquad\text{(7)}
 $$
 
-For clarity, whenever $x'\in\{x_{\min},2\}$ has mean $b$, and the required means of $z'$ and $x'z'$ are $v,w$, the conditional means at $2,x_{\min}$ respectively are
+For clarity, whenever $`x'\in\{x_{\min},2\}`$ has mean $b$, and the required means of $z'$ and $x'z'$ are $v,w$, the conditional means at $2,x_{\min}$ respectively are
 
 $$
                 \frac{w-x_{\min} v}{b-x_{\min}},\qquad
@@ -607,10 +607,10 @@ $$
 
 Use weights $a_0 b_j(z)/6$. The return from leaf $j$ has total weight $a_{3+j}$ and desired pair of moments
 
-$$
+```math
   y_j=\int (e^{\mathrm ix},e^{2\mathrm ix})\,b_j(x)\rho(dx)/\bar b_j,\qquad
   y_1=(-1/2,0),\quad y_2=(-2/3,1/6),\quad y_3=(3/7,-1/14).
-$$
+```
 
 Here $\rho(dx)$ is the uniform measure of Section 2. Choose $x'$ of mean 1 and use (7) with $B_i z$ replaced by $y_j$. This annihilates $N,M$ and gives the exact return action on $J_0 V$.
 
@@ -627,7 +627,7 @@ Keep the original moves between a leaf and its copy. This finishes (6). The rest
 
 We verify that the construction uses true probabilities even for the irrational rotations. Only the following cases require a polygon mean. Angle-preserving rows use the given vertex pair.
 
-Let $c_n=1-5/n^2$. The bound $\cos u\ge1-u^2/2$ gives $\cos(\pi/n)>c_n$ since $\pi^2<10$. For instance, polynomial division and integration give $22/7-\pi=\int_0^1 x^4(1-x)^4/(1+x^2)\,dx>0$, and $(22/7)^2<10$. For the leaf rates we have
+Let $c_n=1-5/n^2$. The bound $\cos u\ge1-u^2/2$ gives $\cos(\pi/n)>c_n$ since $\pi^2<10$. For instance, polynomial division and integration give $`22/7-\pi=\int_0^1 x^4(1-x)^4/(1+x^2)\,dx>0`$, and $(22/7)^2<10$. For the leaf rates we have
 
 $$
     b_1(z)\ge 1-r_1,\qquad
@@ -665,9 +665,9 @@ $$
 
 Indeed $\bar s D_s U_S=m+\tau(\bar s-1)$ and $\bar s D_s T_S=|D_s|^2=1-2\tau(1-\tau)q$. Write either numerator as $1-A\tau q+\mathrm i C\tau y$. Using $y^2=q(2-q)$, its squared modulus equals
 
-$$
+```math
     1-\tau q\left[2A-\tau\{A^2q+C^2(2-q)\}\right].
-$$
+```
 
 For $(A,C)=(2+2\tau,-4)$ and $(2-8\tau/3,2/3)$ the bracket is at least $2A-2\tau\max(A^2,C^2)\ge4-32\tau$. Subtracting the squared numerator from $|D_s|^2$ therefore gives at least $(2-32\tau)\tau q$. Dividing the difference by $0<|D_s|^2\le1$ yields
 
@@ -707,16 +707,14 @@ $$
 
 The second relation is (6) and gives $\Pi e^{tG}=e^{tQ}\Pi$ by the power series. In a word probability, commute the diagonal similarity through the color projections. The result is
 
-$$
+```math
  \begin{aligned}
    &\widehat\pi\,\widehat E_{c_0} e^{s_1\widehat Q}
-                       \widehat E_{c_1}\cdots e^{s_n\widehat Q}\widehat E_{c_n}1\\
-   &\quad=\ell\,\widehat E_{c_0} e^{s_1G}\widehat E_{c_1}\cdots
-                     e^{s_nG}\widehat E_{c_n}H\\
-   &\quad=\left\langle 1,E_{c_0}e^{s_1Q}E_{c_1}\cdots
+                       \widehat E_{c_1}\cdots e^{s_n\widehat Q}\widehat E_{c_n}1\\    &\quad=\ell\,\widehat E_{c_0} e^{s_1G}\widehat E_{c_1}\cdots
+                     e^{s_nG}\widehat E_{c_n}H\\    &\quad=\left\langle 1,E_{c_0}e^{s_1Q}E_{c_1}\cdots
                             e^{s_nQ}E_{c_n}1\right\rangle_\pi .
  \end{aligned}
-$$
+```
 
 All arguments of $\Pi$ stay in its domain. Thus 66 dimensions suffice for this invariant space of functions, with 20 discarded by $\Pi$. After diagonal similarity this gives an upper bound on the dimension of the conditional future span. Its observable quotient has dimension exactly 46 by Section 4. The shared return multipliers that allow the extra functions to cancel are identified in [B.3](PROOF-2.md#b3-which-projections-are-positive).
 
@@ -768,46 +766,46 @@ Sections 7 and 11 give two ways to relax the problem. Allow error in the law and
 
 We recall the comparison since the state-count assertion must allow arbitrarily fast jumps. Write $\mathbb P,\mathbb R$ for the original and companion stationary path laws up to time $T$. The holding factors in the likelihood ratio agree. Each jump contributes the ratio of its rates, and the expected traversal counts in the two directions of an edge are $Tf$ and $Tg$. Thus
 
-$$
+```math
   D_{\rm KL}(\mathbb P\|\mathbb R)
      =T\sum_{\rm edges}\left(f\log\frac{2f}{f+g}
                          +g\log\frac{2g}{f+g}\right)
      \le T\sigma_n/4 .
-$$
+```
 
 For the inequality set $z=|f-g|/(f+g)<1$. Subtract the summand from $(f-g)\log(f/g)/4$ and divide by $f+g$. The difference vanishes at zero and has derivative $\tfrac12(z/(1-z^2)-\mathrm{arctanh}z)\ge0$, by integrating $1/(1-z^2)$ from zero. For an event with respective probabilities $p,q$, Jensen's inequality on the event and its complement gives the lower bound $p\log(p/q)+(1-p)\log((1-p)/(1-q))$ on the divergence. As a function of $p$ this is minimized at $q$ and has second derivative at least 4, so the bound is at least $2(p-q)^2$ with boundary cases by continuity. Taking $T=90h$, the companion's block error is at most $\delta_n+\sqrt{90h\sigma_n/8}$. It tends to zero. The size and activity remain unchanged.
 
-Choose a basis of 46 word vectors as in Section 4 with at most 44 steps, including the two single-letter words. Write $J_n$ for the linear map sending those basis words to the corresponding conditional predictions of the new chains, and $K_n$ for their time-$h$ operators. Then $J_n1=1$ and $J_n$ intertwines color projections exactly. The three Gram comparisons in (1) converge entrywise on this fixed basis, so
+Choose a basis of 46 word vectors as in Section 4 with at most 44 steps, including the two single-letter words. Write $J_n$ for the linear map sending those basis words to the corresponding conditional predictions of the new chains, and $K_n$ for their time-$`h`$ operators. Then $J_n1=1$ and $J_n$ intertwines color projections exactly. The three Gram comparisons in (1) converge entrywise on this fixed basis, so
 
-$$
+```math
  J_n^\ast J_n\longrightarrow I,\qquad
                 \|K_nJ_n-J_nB\|\longrightarrow0
-$$
+```
 
-in the respective Hilbert space norms, by expanding the squared error as in Section 4. For every fixed $s>0$ the time-$s$ operators are $K_n^{s/h}$ by self-adjointness. For each eigenvalue $\lambda>0$ of $B$, the ratio $|x^{s/h}-\lambda^{s/h}|/|x-\lambda|$ is bounded on $[0,1]$ after filling in its value at $\lambda$. Applying this estimate in an eigenbasis of $K_n$ to each column $J_n f$ for $Bf=\lambda f$ gives
+in the respective Hilbert space norms, by expanding the squared error as in Section 4. For every fixed $s>0$ the time-$`s`$ operators are $K_n^{s/h}$ by self-adjointness. For each eigenvalue $\lambda>0$ of $B$, the ratio $|x^{s/h}-\lambda^{s/h}|/|x-\lambda|$ is bounded on $[0,1]$ after filling in its value at $\lambda$. Applying this estimate in an eigenbasis of $K_n$ to each column $J_n f$ for $Bf=\lambda f$ gives
 
-$$
+```math
                       \|K_n^{s/h}J_n-J_n e^{sQ}\|\longrightarrow0 .
-$$
+```
 
 Map each hidden state to the list of its 46 basis predictions in the cube $[0,1]^{46}$. The stationary laws of these points have a weakly convergent subsequence by compactness of the space of probability measures on the cube. Denote its limit by $\nu$. For $f\in V$ define $Jf$ on the cube by the linear combination of the coordinates with the basis coefficients of $f$. The Gram limit makes $J$ an isometry into $L^2(\nu)$. The two single-letter coordinates are indicators summing to 1, and multiplication by them realizes the color projections, since all these identities on the cube are closed conditions holding before the limit.
 
 For each fixed $s>0$, take a further weak limit $\Gamma_s$ of the joint laws of the prediction points at times 0 and $s$. Both marginals are $\nu$ and
 
-$$
+```math
  \int g(x)Jf(y)\,\Gamma_s(dx,dy)
      =\int g(x)J(e^{sQ}f)(x)\,\nu(dx).
-$$
+```
 
 The equality follows first for continuous $g$ by the operator estimate, then for bounded Borel $g$ by uniqueness of measures. The joint laws may be chosen separately for each $s$. No semigroup on the limiting cube is required.
 
 In particular $Jf\ge0$ implies $J(e^{sQ}f)\ge0$. The order and isometry arguments of Section 5 now apply, yielding a center set $O$ of mass $p>0$ and a unit coordinate $Z$ there, with $J(o_i e^{\mathrm i x})=Z$ and $J(o_i e^{2\mathrm i x})=Z^2$ on $O$. For $k=0,1,2$ let $f_k=o_i e^{\mathrm i kx}$ on the reference center. Then
 
-$$
+```math
  I_k(s)=\int_{O\times O}(\overline{Z(x)}Z(y))^k\,d\Gamma_s
    =\langle f_k,e^{sQ}f_k\rangle_\pi
    =p\big(1-(d_i+a_i k^2)s\big)+O(s^2).
-$$
+```
 
 Here we require just the two endpoints to lie in $O$. If $D_r(s)$ is the integral of $|Z(y)-Z(x)|^r$ over $O\times O$, then
 
@@ -818,7 +816,7 @@ $$
 
 This rules out either kind of bounded subsequence.
 
-- If $A_n\le M$, a change of prediction point requires a jump, with probability bounded by the expected jump count $Ms$. Thus $\Gamma_s\{x\ne y\}\le Ms$, by passing to the limit using $\min(1,k|x-y|)$ and then letting $k$ increase. The displacement vanishes when $x=y$, so Cauchy–Schwarz gives $D_2^2\le Ms D_4$, impossible as $s\downarrow0$.
+- If $A_n\le M$, a change of prediction point requires a jump, with probability bounded by the expected jump count $Ms$. Thus $`\Gamma_s\{x\ne y\}\le Ms`$, by passing to the limit using $\min(1,k|x-y|)$ and then letting $k$ increase. The displacement vanishes when $x=y$, so Cauchy–Schwarz gives $D_2^2\le Ms D_4$, impossible as $s\downarrow0$.
 - If $N_n\le M$, then $\nu$ is supported on at most $M$ points. Indeed, take convergent subsequences of their weights and positions in the cube, padding by zero weights. The positive leading coefficient of $D_2$ requires at least two distinct angle values on $O$. Their minimum nonzero chord distance $b$ gives $D_4\ge b^2 D_2$, again impossible as $s\downarrow0$.
 
 Thus both state count and activity diverge. The activity conclusion counts all jumps of the hidden chain. Section 7 keeps the rate of observed switches constant throughout.
@@ -930,7 +928,7 @@ The [eight-layer rotation example](https://github.com/rykwfcyd-spec/terra-incogn
 
 #### Determining the transition law
 
-The moment estimate in Section 6.2 is the finite-time inequality used in [Pawula's truncation lemma, Section III, (5)–(6)](https://www.zib.de/userpage/donati/stochastics2023/03/references/Pawula1967.pdf#page=2). For an explicit form see also [Oppenheim, Sparaciari, Šoda and Weller-Davies, Appendix B, (B1)](https://arxiv.org/pdf/2203.01332v1#page=11). Take the distribution of $D=|U-1|$ conditional on the starting hidden state and survival, with test functions $f(D)=D$ and $g(D)=D^2$. This gives $(\mathbb E_x D^3)^2\le\mathbb E_x D^2\,\mathbb E_x D^4$. Pawula considers infinitesimal moments of a real displacement and the truncation of a Kramers–Moyal expansion. Here the two leaf tests give a single circular displacement, (4) bounds its chord moments uniformly, and iteration of the hidden transition operators identifies the law without a density or an assumed expansion for the projected motion.
+The moment estimate in Section 6.2 is the finite-time inequality used in [Pawula's truncation lemma, Section III, (5)–(6)](https://www.zib.de/userpage/donati/stochastics2023/03/references/Pawula1967.pdf#page=2). For an explicit form see also [Oppenheim, Sparaciari, Šoda and Weller-Davies, Appendix B, (B1)](https://arxiv.org/pdf/2203.01332v1#page=11). Take the distribution of $D=|U-1|$ conditional on the starting hidden state and survival, with test functions $f(D)=D$ and $g(D)=D^2$. This gives $`(\mathbb E_x D^3)^2\le\mathbb E_x D^2\,\mathbb E_x D^4`$. Pawula considers infinitesimal moments of a real displacement and the truncation of a Kramers–Moyal expansion. Here the two leaf tests give a single circular displacement, (4) bounds its chord moments uniformly, and iteration of the hidden transition operators identifies the law without a density or an assumed expansion for the projected motion.
 
 The last step in Section 6.2 has the form of [Dynkin's criterion as stated by Pitman and Tang immediately after Theorem 3.11](https://arxiv.org/pdf/1610.01524v2#page=20). In their notation use $P_t=S_t$ on $O_i$, $\Phi f=f\circ Z_i$ and $Q_t=p_t$ for the heat kernel. The intertwining $P_t\Phi=\Phi Q_t$ makes the projection Markov. Their pointwise criterion applies to every initial distribution. Here we derive the identity for each fixed time up to stationary null sets, and use it only in that sense. The work preceding it is to find $Z_i$, prove the square relation and derive the identity for every Fourier mode.
 
@@ -940,7 +938,7 @@ A related identification problem starts with a stationary **scalar diffusion on 
 
 There is a second way to see the role of the two harmonics using [Lévy's characterization as given by Pitman and Yor, Section 5.1](https://arxiv.org/pdf/1802.09679#page=22). For a continuous unit-circle coordinate, the conditional first harmonic from Section 6.2 already suffices. To check the hypotheses without assuming continuity, work on $[0,T]$ conditional on starting in $O_i$ and surviving to $T$. Section 6.1 and (4) alone give the fourth-moment bound over each subinterval, so the dyadic proof in Section 6.3 gives a continuous modification before using (5).
 
-Write $Z_t$ for this version of the angle as a real unit vector, and use its history together with $X_0$ as the filtration $\mathcal F_t$. With $a=a_i$, the first harmonic and Section 6.1 give $\mathbb E[Z_t\mid\mathcal F_s]=e^{-a(t-s)}Z_s$ for $s\le t$. It suffices to test against finitely many past coordinates and the initial state, so the modification preserves this identity. The usual augmentation preserves the identity by boundedness and continuity. Integrating in time shows that $M_t=Z_t-Z_0+a\int_0^t Z_s\,ds$ is a continuous martingale. Apply [the vector Itô formula following (53) in Pitman and Yor](https://arxiv.org/pdf/1802.09679#page=27) to the squared norm. With $[M]$ the matrix of quadratic covariations,
+Write $Z_t$ for this version of the angle as a real unit vector, and use its history together with $X_0$ as the filtration $\mathcal F_t$. With $a=a_i$, the first harmonic and Section 6.1 give $\mathbb E[Z_t\mid\mathcal F_s]=e^{-a(t-s)}Z_s$ for $s\le t$. It suffices to test against finitely many past coordinates and the initial state, so the modification preserves this identity. The usual augmentation preserves the identity by boundedness and continuity. Integrating in time shows that $`M_t=Z_t-Z_0+a\int_0^t Z_s\,ds`$ is a continuous martingale. Apply [the vector Itô formula following (53) in Pitman and Yor](https://arxiv.org/pdf/1802.09679#page=27) to the squared norm. With $[M]$ the matrix of quadratic covariations,
 
 $$
           0=2\int_0^t Z_s\cdot dM_s-2at+\mathrm{tr}[M]_t .
@@ -953,7 +951,7 @@ $$
  [B]_t=\mathrm{tr}[M]_t/(2a)=t .
 $$
 
-Thus $B_t$ and $B_t^2-t$ are martingales on the finite interval. Lévy's criterion gives Brownian motion relative to this filtration, with increments independent of the initial hidden state. Reconstructing $dM=\sqrt{2a} J_\perp Z\,dB$ gives, in complex notation, $dZ=-aZ\,dt+\mathrm i\sqrt{2a}Z\,dB$, so $Z_t=Z_0 e^{\mathrm i\sqrt{2a} B_t}$ by Itô's formula. The additional harmonic supplies the continuity estimate here. Section 6 proves the same conclusion by elementary moment estimates without stochastic calculus.
+Thus $B_t$ and $B_t^2-t$ are martingales on the finite interval. Lévy's criterion gives Brownian motion relative to this filtration, with increments independent of the initial hidden state. Reconstructing $`dM=\sqrt{2a} J_\perp Z\,dB`$ gives, in complex notation, $`dZ=-aZ\,dt+\mathrm i\sqrt{2a}Z\,dB`$, so $Z_t=Z_0 e^{\mathrm i\sqrt{2a} B_t}$ by Itô's formula. The additional harmonic supplies the continuity estimate here. Section 6 proves the same conclusion by elementary moment estimates without stochastic calculus.
 
 #### Infinitesimal tests for jumps
 
@@ -1004,7 +1002,7 @@ $$
 
 is injective. Its images of $T_w1$ are the columns $(p(uw))_u$ of the Hankel matrix. This proves that the representation is reduced and this conventional matrix, with past and future in adjacent positions, also has rank 46.
 
-Take the cone $C$ of images under $\Pi$ of nonnegative vectors in $J_0 V\oplus\mathcal N$. It is polyhedral by finite-dimensional linear projection. It contains $1=\Pi H$. Positivity of $e^{hG}$ and (6) give $T_c C\subseteq C$ by applying $\widehat E_c e^{hG}$ before projection. Moreover $l(\Pi v)=\ell v>0$ for every nonzero nonnegative $v$ in this domain, so $C$ contains no line. Hence $\Psi(C)$ is a polyhedral cone of nonnegative sequences containing every column. It is stable under the required shifts since $\Psi(T_c f)_u=\Psi(f)_{uc}$.
+Take the cone $C$ of images under $\Pi$ of nonnegative vectors in $J_0 V\oplus\mathcal N$. It is polyhedral by finite-dimensional linear projection. It contains $1=\Pi H$. Positivity of $e^{hG}$ and (6) give $T_c C\subseteq C$ by applying $\widehat E_c e^{hG}$ before projection. Moreover $l(\Pi v)=\ell v>0$ for every nonzero nonnegative $v$ in this domain, so $C$ contains no line. Hence $\Psi(C)$ is a polyhedral cone of nonnegative sequences containing every column. It is stable under the required shifts since $`\Psi(T_c f)_u=\Psi(f)_{uc}`$.
 
 These criteria address words at a fixed step. Here $C$ is independent of the step, and Sections 8–11 give one continuous-time generator working at every spacing with reciprocal edges.
 
@@ -1014,9 +1012,9 @@ Apply [Petkov, (8)–(11) and Theorem 4.1](https://hexagonmath.org/pdf/2611.0065
 
 Let $v(x)$ be the probability vector of the classifier output on the future half given the hidden midpoint $x$ in the reference. By equilibrium the past half gives the same vector. The halves are conditionally independent given $x$. These assertions hold for the path classifiers because the right-continuous color paths, including the right-continuous reversal, are determined by countably many readings, and there is almost surely no jump at any one fixed reading time. Thus in his notation
 
-$$
+```math
              S=M=\int v(x)v(x)^\top\,\pi(dx).
-$$
+```
 
 This matrix is completely positive, meaning a finite sum of outer products of nonnegative vectors. Indeed it is a barycenter of the compact set of such products $v v^\top$ for probability vectors $v$. In finite dimension the convex hull is compact, since affine dependence allows any finite mixture to be reduced to at most one more term than the dimension. Taking $G=S$ in his (9) gives $\Delta_{\rm cp}=0$ and the lower bound in (11) is zero. This holds for every allowed classifier.
 
@@ -1056,7 +1054,7 @@ $$
 
 This evaluates the formula of Section 2 without listing the other strings.
 
-For example, the exponential may be interpreted by its power series. With $K=\max_i d_i$, we have $\|L\|\le K$ by its diagonal entries and $\|F\|\le K$ by Section 7. On the spectrum of $Q$, contained in $[-2K,0]$, the scalar Taylor remainder through degree $m$ is bounded by $\varepsilon=(2Ks)^{m+1}/(m+1)!$. By self-adjointness this bounds the operator error in the stationary norm. For 90 equal gaps, expanding the product with each approximate exponential written as the exact one plus an error bounds the probability error by $(1+\varepsilon)^{90}-1$, since the projections and exact semigroups are contractions. This bound concerns series truncation in exact arithmetic. The script itself compares identities before exponentiation.
+For example, the exponential may be interpreted by its power series. With $K=\max_i d_i$, we have $`\|L\|\le K`$ by its diagonal entries and $`\|F\|\le K`$ by Section 7. On the spectrum of $Q$, contained in $[-2K,0]$, the scalar Taylor remainder through degree $m$ is bounded by $\varepsilon=(2Ks)^{m+1}/(m+1)!$. By self-adjointness this bounds the operator error in the stationary norm. For 90 equal gaps, expanding the product with each approximate exponential written as the exact one plus an error bounds the probability error by $(1+\varepsilon)^{90}-1$, since the projections and exact semigroups are contractions. This bound concerns series truncation in exact arithmetic. The script itself compares identities before exponentiation.
 
 ### What is checked exactly
 

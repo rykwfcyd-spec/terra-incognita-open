@@ -10,13 +10,12 @@ In a preset allocation, choose the caps on the individual durations before obser
 
 **Theorem A (independent starts).** Let $0<\varepsilon\le1/4$, $U=\log(1/\varepsilon)$, and write $M$ for the largest state cap for which some test makes both worst errors at most $\varepsilon$. Put
 
-$$
+```math
  \begin{aligned}
- d_{\rm seq}&=\max\{\sqrt{U/T},\,s e^{U/K}\},\\
- d_{\rm pre}&=\min_{a\in\{1,\ldots,K\}}
+ d_{\rm seq}&=\max\{\sqrt{U/T},\,s e^{U/K}\},\\  d_{\rm pre}&=\min_{a\in\{1,\ldots,K\}}
     \max\left\{\sqrt{\frac{U}{T}\frac{K}{K-a+1}},\,s e^{U/a}\right\}.
  \end{aligned} \qquad\text{(A1)}
-$$
+```
 
 For each allocation, as its own $d$ tends to zero,
 
@@ -33,11 +32,11 @@ For $\alpha=\sqrt2-1$, (A2) reads $M\asymp d^{-1/6}$. In the sequential experime
 
 Use the score in (28a). Let $Z(L)$ be its mean in $L+1$ readings and $n(L)=L-2\ell-1$. Suppose every equilibrium competitor with at most $m$ states has mean score at least $D$, where $0<D\le1$. For $0<u\le D/2$ and sufficiently large $L$, (28c) and (24) give
 
-$$
+```math
  \Pr_*\{Z(L)>u\}\le e^{-n(L)u^2/(2b_0 M_f^2)},\qquad
  \Pr_{\rm comp}\{Z(L)\le u\}\le C s/D+C e^{-c L D^2}.
  \qquad\text{(A3)}
-$$
+```
 
 Indeed if the second event has probability $p>0$, reversal symmetry of the score gives
 $D\le u+C(\sqrt{(1+\log(1/p))/L}+s/p)$ by applying (24) to that event. One of the two error terms must account for at least $D/4$. This proves (A3) even if the unknown chain is reducible.
@@ -46,7 +45,7 @@ Fix a sufficiently large constant $B$. For either choice of $d$, take $D=Bd$. Fo
 
 ### A.2. Spending the time after seeing data
 
-Take $k=\min\{K,\lfloor U\rfloor\}$, $L=\lfloor T/(2k\tau)\rfloor$, and allow $2k$ blocks of $L$ reading steps in total. Within a run, after $j$ blocks, pass the run as soon as
+Take $`k=\min\{K,\lfloor U\rfloor\}`$, $L=\lfloor T/(2k\tau)\rfloor$, and allow $2k$ blocks of $L$ reading steps in total. Within a run, after $j$ blocks, pass the run as soon as
 
 $$
  Z(jL)\le u=M_f\sqrt{\frac{16b_0U}{k n(L)}}.
@@ -69,14 +68,14 @@ On a competitor, (A3) bounds $\Pr(J_i=j)$ by $\Pr(Z(jL)\le u)\le e^{-U/k}/8$ uni
 ### A.3. Spending the time according to a preset plan
 
 Use $d=d_{\rm pre}$ and take a minimizing $a$ in (A1). Put
-$r=\min\{a,\lceil U\rceil\}$, $l=\min\{K,2r-1\}$ and $v=l-r+1$. Use $l$ independent runs of $L=\lfloor T/(l\tau)\rfloor$ steps each. Accept when at least $r$ runs pass at the threshold
+$`r=\min\{a,\lceil U\rceil\}`$, $`l=\min\{K,2r-1\}`$ and $v=l-r+1$. Use $l$ independent runs of $L=\lfloor T/(l\tau)\rfloor$ steps each. Accept when at least $r$ runs pass at the threshold
 
 $$
  u=M_f\sqrt{\frac{16b_0U}{v n(L)}} .
 $$
 
 Here $l\le2r$, $l\le4U$ and $1\le v\le r$. We have
-$l/v\le2K/(K-a+1)$ since either $v=r$ or $l=K$ and $v\ge K-a+1$. Also $e^{-U/a}\le e\,e^{-U/r}$ since $r=a$ or $r\ge U$. Hence $L$ grows uniformly, $LD^2\ge cB^2 U/v$, $s/D\le e\,e^{-U/r}/B$ and $u\le D/2$ for large fixed $B$. The choice of $a$ uses the budget $s$.
+$l/v\le2K/(K-a+1)$ since either $v=r$ or $l=K$ and $v\ge K-a+1$. Also $`e^{-U/a}\le e\,e^{-U/r}`$ since $r=a$ or $r\ge U$. Hence $L$ grows uniformly, $LD^2\ge cB^2 U/v$, $`s/D\le e\,e^{-U/r}/B`$ and $u\le D/2$ for large fixed $B$. The choice of $a$ uses the budget $s$.
 
 To reject on the target at least $v$ runs must fail, at probability at most $2^l e^{-8U}\le\varepsilon$ by (A3). For a competitor the single-run probability of passing is at most $e^{-U/r}/8$. Indeed $v\le r$ and $U/r\ge1/2$ suffice to absorb the constants in (A3). Selecting $r$ passing runs gives probability at most $2^l(e^{-U/r}/8)^r\le\varepsilon$. This proves the attainable side of (A2).
 
@@ -84,10 +83,10 @@ To reject on the target at least $v$ runs must fail, at probability at most $2^l
 
 For any small $d>0$ and any small fixed $c_0>0$, Section 8 gives two machines $Q_d,R$ with combined size at most $C_{c_0}\mathcal A_\alpha(\sqrt d)$. Here the subscript on $Q_d$ denotes the driven machine. It agrees exactly with the target and costs at most $c_0 d$. The equilibrium companion $R$ satisfies, for the law of **all observations and decisions** under any sequential strategy,
 
-$$
+```math
  D(\mathsf{Law}_R\|\mathsf{Law}_*)\le c_0 T d^2 .
  \qquad\text{(A4)}
-$$
+```
 
 This reverses the arguments of the divergence in (28) and removes the additive cost per run. Applying (28) separately to $K$ runs would leave an unwanted term of order $Kd^2$.
 
@@ -117,7 +116,7 @@ by projecting to the decision and bounding the binary entropy. Since $U\ge\log4$
 
 For $d=d_{\rm seq}$, if $\sqrt{U/T}$ attains the maximum, take $R$ alone. Equation (A4) gives the required divergence bound. Otherwise take $\gamma=(4\varepsilon)^{1/K}$. Then $\gamma c_0d\le4c_0s\le s$. Pre-generate all $K$ component choices, including unused runs. With probability $4\varepsilon$ they all select $Q_d$. Conditional on this, every observation and decision has the target law. The competitor thus passes with probability at least $4\varepsilon(1-\varepsilon)>\varepsilon$.
 
-For $d=d_{\rm pre}$ take $\gamma=\min(1,s/(c_0d))$. If $\gamma=1$ the output agrees exactly. Otherwise choose the largest $j\in\{0,\ldots,K\}$ with $\gamma^j\ge4\varepsilon$, taking $\gamma^0=1$ also at zero. If $j=K$ the preceding argument applies. Order the preset durations from longest to shortest with fixed tie breaking, padding unused runs with zero. Condition on all of the longest $j$ choosing $Q_d$. The event has probability $\gamma^j$ given **every** randomization of the allocation, so its conditioning leaves that randomization unchanged. The remaining component choices retain their original law. We may expose the full preset data to bound the information in any decision using their prefixes.
+For $d=d_{\rm pre}$ take $\gamma=\min(1,s/(c_0d))$. If $\gamma=1$ the output agrees exactly. Otherwise choose the largest $`j\in\{0,\ldots,K\}`$ with $\gamma^j\ge4\varepsilon$, taking $\gamma^0=1$ also at zero. If $j=K$ the preceding argument applies. Order the preset durations from longest to shortest with fixed tie breaking, padding unused runs with zero. Condition on all of the longest $j$ choosing $Q_d$. The event has probability $\gamma^j$ given **every** randomization of the allocation, so its conditioning leaves that randomization unchanged. The remaining component choices retain their original law. We may expose the full preset data to bound the information in any decision using their prefixes.
 
 The remaining $K-j$ runs have total length at most $T(K-j)/K$. By maximality of $j$,
 
@@ -131,7 +130,7 @@ For irreducible alternatives remove zero-mass states and add a clock of rate $\l
 
 ### A.6. The largest gain from sequential allocation
 
-The choice $a=K$ and the separate minima of the two terms give $d_{\rm seq}\le d_{\rm pre}\le\sqrt K\,d_{\rm seq}$. For badly approximable angles this bounds the gain $M_{\rm seq}/M_{\rm pre}$ by $C K^{1/12}$ in the small-$d$ regime. Take
+The choice $a=K$ and the separate minima of the two terms give $`d_{\rm seq}\le d_{\rm pre}\le\sqrt K\,d_{\rm seq}`$. For badly approximable angles this bounds the gain $M_{\rm seq}/M_{\rm pre}$ by $C K^{1/12}$ in the small-$`d`$ regime. Take
 
 $$
  U=K^3,\qquad T=K^7,\qquad s=K^{-2}e^{-K^2}.
@@ -163,35 +162,35 @@ $$
 
 The constant depends on $\Gamma$, the target, $\tau$ and $U$, independently of $M$. The $\sqrt\epsilon$ bound alone needs only the **forward** letter-change bound, with no assumption of a uniform total exit bound. A fixed bound on every exit implies a linear estimate by taking $\Gamma=M$ fixed. Both orders in (B1), including their dependence on $M$ for large $M$, occur for equilibrium machines with four states. A bound on mean activity alone fails by (11).
 
-Write $K$ here for the candidate generator, $K^\dagger=K^*$ on $L^2(\pi)$, $L=\sum_i\mathcal E_i K\mathcal E_i$, $F_{ij}=\mathcal E_iK\mathcal E_j$ for $i\ne j$ and $F=K-L$. Let $L_0=\sum_i E_iQE_i$ and use $F^0_{ij}$ as in (3). The diagonal of $L$ retains killing at a change of letter. With both rate bounds, $K,L$ have norm at most $2M$ on $L^2$. Each of $F$ and its blocks has norm at most $\Gamma$. Indeed their forward and adjoint absolute row sums have the respective bounds, which give the $L^2$ estimates by Cauchy–Schwarz and summation against $\pi$. The semigroups of $L,L^*$ are contractions on $L^2$ and $L^\infty$ by killing. Conditioning on the successive changes gives the candidate version of (3), using $1,\mathcal E_i,L,F_{ij}$. The finite-exit bound also justifies the exponential expansion directly on $L^2$.
+Write $K$ here for the candidate generator, $`K^\dagger=K^*`$ on $`L^2(\pi)`$, $`L=\sum_i\mathcal E_i K\mathcal E_i`$, $`F_{ij}=\mathcal E_iK\mathcal E_j`$ for $`i\ne j`$ and $`F=K-L`$. Let $`L_0=\sum_i E_iQE_i`$ and use $`F^0_{ij}`$ as in (3). The diagonal of $`L`$ retains killing at a change of letter. With both rate bounds, $`K,L`$ have norm at most $`2M`$ on $`L^2`$. Each of $`F`$ and its blocks has norm at most $`\Gamma`$. Indeed their forward and adjoint absolute row sums have the respective bounds, which give the $`L^2`$ estimates by Cauchy–Schwarz and summation against $`\pi`$. The semigroups of $`L,L^*`$ are contractions on $L^2$ and $L^\infty$ by killing. Conditioning on the successive changes gives the candidate version of (3), using $1,\mathcal E_i,L,F_{ij}$. The finite-exit bound also justifies the exponential expansion directly on $L^2$.
 
 ### B.2. The strong and projected generator errors
 
 Put $\eta=\sqrt\epsilon$, $K_+=K$, $K_-=K^*$. With the maps in (5a) let
 
-$$
+```math
  X_\pm=\int_1^2 e^{uK_\pm}J_\pm B(-u)\,du,\qquad
  H_\pm=K_\pm J_\pm-J_\pm Q .
-$$
+```
 
 Equation (5a) gives $X_\pm-J_\pm=O_2(\eta)$. Differentiating the integrand and taking its values at the two endpoints gives $K_\pm X_\pm-X_\pm Q=O_2(\eta)$, since at both endpoints the integrand is $J_\pm+O_2(\eta)$. Thus
 $H_\pm=K_\pm(J_\pm-X_\pm)+O_2(\eta)=O_2(M\eta)$.
 
-We also have $J_-^*H_+=O(M\epsilon)$. Indeed, expand $J_-^*(e^{\tau K}J_+-J_+B(\tau))$ by Duhamel's formula. The left side is $O(\xi)$ by the grid identities. In the integral replace $J_-^*e^{(\tau-u)K}$ by $B(\tau-u)J_-^*$ using (5a). The replacement costs $O(\eta)\cdot O(M\eta)$, so
+We also have $`J_-^*H_+=O(M\epsilon)`$. Indeed, expand $`J_-^*(e^{\tau K}J_+-J_+B(\tau))`$ by Duhamel's formula. The left side is $O(\xi)$ by the grid identities. In the integral replace $`J_-^*e^{(\tau-u)K}`$ by $`B(\tau-u)J_-^*`$ using (5a). The replacement costs $O(\eta)\cdot O(M\eta)$, so
 
-$$
+```math
  \int_0^\tau B(\tau-u) [J_-^*H_+] B(u)\,du=O(M\epsilon).
-$$
+```
 
 Each entry in a $Q$ eigenbasis has a fixed strictly positive multiplier, the integral of two real exponentials. Division proves the estimate. The reverse estimate follows by the same argument.
 
 For $G=L$ or $F_{ij}$ let $G_0$ be its target counterpart and $H_G=GJ_+-J_+G_0$. Then
 
-$$
+```math
  H_G=O_2(M\eta),\qquad J_-^*H_G=O(M\epsilon),\qquad
  H_G=L V_G+W_G,\quad \|V_G\|_2+\|W_G\|_2\le C\eta .
  \qquad\text{(B2)}
-$$
+```
 
 For the first two bounds take the corresponding blocks of $H_+$ using exact intertwining of letters. For the last decomposition take those blocks of $K(J_+-X_+)+O_2(\eta)$. The part with $F$ is uniformly bounded by $C\eta$ and $L$ commutes with letter projections. The reverse version uses $L^*$.
 
@@ -199,26 +198,26 @@ For the first two bounds take the corresponding blocks of $H_+$ using exact inte
 
 For bounded $f$ and $g\in L^2(\pi)$,
 
-$$
+```math
  \int_0^U |\langle f,e^{tL}L g\rangle_\pi|\,dt
  \le C_U (\|f\|_2+\sqrt s\|f\|_\infty)\|g\|_2.
  \qquad\text{(B3)}
-$$
+```
 
-This estimate puts absolute values *inside* the integral. Write $R=(K+K^*)/2$, $A'=(K-K^*)/2$ and use subscripts $L$ for keeping their same-letter blocks. Let $\mathcal D(v)=\langle v,-R_L v\rangle_\pi$. This equals half the sum of $\pi_xR_{xy}(v_y-v_x)^2$ over ordered same-letter edges plus the sum of $\pi_xR_{xy}v_x^2$ over different-letter edges. For $f_t=e^{tL^*/2}f$ and $g_t=e^{tL/2}g$, differentiating squared norms gives
-$\int_0^U\mathcal D(f_t)\,dt\le\|f\|_2^2$ and the corresponding bound for $g_t$. The integrand is $|\langle f_t,Lg_t\rangle|$. The symmetric part is controlled by Cauchy–Schwarz for the form and then in time.
+This estimate puts absolute values *inside* the integral. Write $`R=(K+K^*)/2`$, $`A'=(K-K^*)/2`$ and use subscripts $L$ for keeping their same-letter blocks. Let $\mathcal D(v)=\langle v,-R_L v\rangle_\pi$. This equals half the sum of $\pi_xR_{xy}(v_y-v_x)^2$ over ordered same-letter edges plus the sum of $\pi_xR_{xy}v_x^2$ over different-letter edges. For $f_t=e^{tL^*/2}f$ and $g_t=e^{tL/2}g$, differentiating squared norms gives
+$`\int_0^U\mathcal D(f_t)\,dt\le\|f\|_2^2`$ and the corresponding bound for $g_t$. The integrand is $|\langle f_t,Lg_t\rangle|$. The symmetric part is controlled by Cauchy–Schwarz for the form and then in time.
 
 On positive edges the paired flow inequality $(a-b)\log(a/b)\ge2(a-b)^2/(a+b)$ gives
-$\sum_{x\ne y:R_{xy}>0}\pi_x(A'_{xy})^2/R_{xy}\le s/2$.
+$`\sum_{x\ne y:R_{xy}>0}\pi_x(A'_{xy})^2/R_{xy}\le s/2`$.
 For a countable chain with bounded exits the entropy formula used here follows by integrating the jump log ratios. The negative part of the flow sum is finite since $a(\log(b/a))_+\le b$ and the total flow is finite. Since $A'1=0$,
 
-$$
+```math
  (A'_L v)_x=\sum_{y:\,i(y)=i(x)} A'_{xy}(v_y-v_x)
            -v_x\sum_{y:\,i(y)\ne i(x)} A'_{xy},
-$$
+```
 
 where $i(x)$ is the observed letter. Cauchy–Schwarz on these two sums gives
-$|\langle f_t,A'_L g_t\rangle|\le C\sqrt s\|f\|_\infty\mathcal D(g_t)^{1/2}$,
+$`|\langle f_t,A'_L g_t\rangle|\le C\sqrt s\|f\|_\infty\mathcal D(g_t)^{1/2}`$,
 including the killing contribution for the second sum. Integration proves (B3).
 
 Put $Y(t)=e^{tL}J_+-J_+e^{tL_0}$. Duhamel with (B2) gives
@@ -240,22 +239,21 @@ $$
 
 Uniformly up to $U$, (B2)–(B4) give
 
-$$
+```math
  \begin{aligned}
  \|\Delta(t)\|_2&\le CM\eta,\qquad
- \|J_-^*\Delta(t)\|\le CM\epsilon,\\
- \int_0^U|\langle f,\Delta(t)v\rangle_\pi|\,dt
+ \|J_-^*\Delta(t)\|\le CM\epsilon,\\  \int_0^U|\langle f,\Delta(t)v\rangle_\pi|\,dt
    &\le C\eta(\|f\|_2+\sqrt s\|f\|_\infty)\|v\|.
  \end{aligned}
  \qquad\text{(B5)}
-$$
+```
 
-For the second bound move $e^{tL^*}$ across $J_-$ by the reverse of (B4). For the integral use (B3) on $L V_{F_{ij}}$. The adjoint factor $F_{ij}^*e^{tL^*}$ also has strong error at most $CM\eta$ against $J_-$ by (B4) and the reverse of (B2).
+For the second bound move $e^{tL^*}$ across $J_-$ by the reverse of (B4). For the integral use (B3) on $L V_{F_{ij}}$. The adjoint factor $`F_{ij}^*e^{tL^*}`$ also has strong error at most $CM\eta$ against $J_-$ by (B4) and the reverse of (B2).
 
-In the version of (3) with $j$ switches, move factors through $J_+$ successively from the right. The last holding time without a switch uses (B4). The fully transferred term has Gram error $O(\epsilon)$. Each other term pairs a candidate prefix applied in adjoint order to $1$ with a single residual acting on a target suffix. Denote the prefix vector by $f$ and the suffix vector by $v$. They satisfy $\|f\|_\infty+\|v\|\le C^{j+1}$ by the fixed letter-change bound and target dimension.
+In the version of (3) with $j$ switches, move factors through $J_+$ successively from the right. The last holding time without a switch uses (B4). The fully transferred term has Gram error $O(\epsilon)$. Each other term pairs a candidate prefix applied in adjoint order to $1$ with a single residual acting on a target suffix. Denote the prefix vector by $f$ and the suffix vector by $v$. They satisfy $`\|f\|_\infty+\|v\|\le C^{j+1}`$ by the fixed letter-change bound and target dimension.
 
 First integrate the absolute value over the duration $t$ of the factor containing $\Delta$. The prefix is independent of $t$. The suffix depends on $t$ through the final holding time, but expanding it in a fixed basis and taking suprema of the coefficients permits (B5), at cost at most $C^{j+1}\eta$. For the smaller bound, move the prefix through $J_-$ using the adjoint strong estimates. This writes $f=J_-w+f'$ with
-$\|w\|+\|f'\|_\infty\le C^{j+1}$ and $\|f'\|_2\le(j+1)C^{j+1}M\eta$. Use the projected bound of (B5) on $J_-w$ and the integral bound on $f'$, obtaining at most $(j+1)C_U^{j+1}M\epsilon$ since $\sqrt{s}\le\eta$. If the residual is on the final hold itself, the two bounds follow pointwise from (B4) and the same prefix estimate.
+$`\|w\|+\|f'\|_\infty\le C^{j+1}`$ and $`\|f'\|_2\le(j+1)C^{j+1}M\eta`$. Use the projected bound of (B5) on $`J_-w`$ and the integral bound on $f'$, obtaining at most $(j+1)C_U^{j+1}M\epsilon$ since $\sqrt{s}\le\eta$. If the residual is on the final hold itself, the two bounds follow pointwise from (B4) and the same prefix estimate.
 
 After the one integration, the other variables range over a simplex of volume at most $U^{j-1}/(j-1)!$. The pointwise bounds use $U^j/j!$ instead. At $j=0$ use (B4). Both series are summable even with $d^{j+1}$ letter choices and the polynomial factors in $j$ from the telescoping. This proves (B1) under both rate bounds.
 
@@ -263,11 +261,11 @@ After the one integration, the other variables range over a simplex of volume at
 
 Use Section 2.1 to pass to the nonexplosive reversible companion $R$, paying $O(\sqrt s)$ in full path TV by Pinsker and $O(s)$ in extra grid error by (5). Denote the original and companion letter-change rates at $x$ by $q_x^{\rm ch}$ and $r_x^{\rm ch}$. Remove, in both directions, every different-letter edge incident on a state with $r_x^{\rm ch}>2\Gamma$. For such a state,
 
-$$
+```math
  \sum_{y:\,i(y)\ne i(x)}(\sqrt{q_{xy}}-\sqrt{R_{xy}})^2
  \ge(\sqrt{q_x^{\rm ch}}-\sqrt{r_x^{\rm ch}})^2
  \ge (1-1/\sqrt2)^2 r_x^{\rm ch}.
-$$
+```
 
 The $\pi$-average of the left side over all states is at most $2\sum_x\pi_x a_x\le s$, using the marked rates of Section 2.1 and the fact that $\sqrt{R_{xy}}$ lies between the two oriented square roots. By symmetry the total removed stationary flow is $O(s)$. In finite state spaces one may restore the row sums by changing the diagonal and couple up to the first removed jump. The path discrepancy on any bounded interval is at most its length times the removed flow. For countably many states further restrict to increasing finite sets, deleting edges to the outside and starting from the conditional stationary law. Coupling to $R$ costs in addition at most the probability of starting outside or leaving that set on the interval. This tends to zero by nonexplosion. Choose the interval to include both the grid and the desired horizon.
 
@@ -275,7 +273,7 @@ All the resulting finite equilibrium machines have letter-change rates at most $
 
 ### B.6. A four-state family attaining both orders
 
-Use the rate-one flip of Section 4.1 as target. On the four states $(y,z)\in\{-1,1\}^2$ with uniform law, let $z$ flip at rate $R/2$ and $y$ at rate $1+a+bz$. Observe $y$. Take $R$ large, $0<b\le1/2$, and
+Use the rate-one flip of Section 4.1 as target. On the four states $`(y,z)\in\{-1,1\}^2`$ with uniform law, let $z$ flip at rate $R/2$ and $y$ at rate $1+a+bz$. Observe $y$. Take $R$ large, $0<b\le1/2$, and
 
 $$
  \rho(c)=(\sqrt{R^2+4c^2}-R)/2,\qquad a=\rho(2b)/2.
@@ -283,9 +281,9 @@ $$
 
 Each edge is symmetric. On $1,z$ the generator has eigenvalues $0,-R$. On the ordered basis $y,yz$ it is
 
-$$
+```math
  -2(1+a)I+\begin{pmatrix}0&-2b\\-2b&-R\end{pmatrix}.
-$$
+```
 
 Its slow eigenvalue is exactly $-2$, with a unit eigenvector whose second coordinate is $O(b/R)$. The compression of the semigroup to the span of $1,y$ differs from the target by $O(b^2/R^2)$ at all times. The blocks to and from the orthogonal complement are $O(b/R)$. Letter projections preserve both spaces. Expanding a product for a fixed number of readings, any term leaving the first space must return before pairing with $1$. The total TV error of the grid is therefore at most $C b^2/R^2$.
 
@@ -294,14 +292,13 @@ $a-\rho(b)=b^2/R+O(b^4/R^3)$, path TV is at least $c_U b^2/R$. Given a sufficien
 
 For direct evaluation let $w(c)=\rho(c)/(R+2\rho(c))$. The stationary two-point correlation and no-switch probability are respectively
 
-$$
+```math
  \begin{aligned}
- C(t)&=e^{-2t}\{1-w(2b)+w(2b)e^{-(R+2\rho(2b))t}\},\\
- h(t)&=e^{-(1+a-\rho(b))t}\{1-w(b)+w(b)e^{-(R+2\rho(b))t}\}.
+ C(t)&=e^{-2t}\{1-w(2b)+w(2b)e^{-(R+2\rho(2b))t}\},\\  h(t)&=e^{-(1+a-\rho(b))t}\{1-w(b)+w(b)e^{-(R+2\rho(b))t}\}.
  \end{aligned} \qquad\text{(B6)}
-$$
+```
 
-These are the two spectral decompositions in the first coordinate of each block. Flipping every $y$ sign preserves the law, so odd products of observations have zero mean. For readings $i,j,k\in\{-1,1\}$ at $0,t,2t$, the word probability is $(1+(ij+jk)C(t)+ik C(2t))/8$ by expanding the three indicators. This gives a finite check separate from the small-error limit.
+These are the two spectral decompositions in the first coordinate of each block. Flipping every $y$ sign preserves the law, so odd products of observations have zero mean. For readings $`i,j,k\in\{-1,1\}`$ at $0,t,2t$, the word probability is $(1+(ij+jk)C(t)+ik C(2t))/8$ by expanding the three indicators. This gives a finite check separate from the small-error limit.
 
 ### B.7. One probability without rate bounds
 
@@ -332,30 +329,30 @@ is nonnegative and nonincreasing, taking nested future meshes when comparing two
 
 In one finite equilibrium chain write $N(t)$ for the number of switches and $p(t)$ for the probability of equal endpoint letters. For every $\lambda>0$,
 
-$$
+```math
  \int_0^\infty \lambda e^{-\lambda t}\Pr\{N(t)\ge2\}\,dt
  \le d\int_0^\infty \lambda e^{-\lambda t}(p(t)-h(t))\,dt .
  \qquad\text{(B7)}
-$$
+```
 
 To see this, split at the first and last switches on the event of at least two. Let the initial and final holding times be $a,b$ and the intervening duration be $v$. For starting letter $i$ and ending letter $j$, the integral on the left restricted to those letters is
 
-$$
+```math
  \lambda\int_{a,b,v\ge0}e^{-\lambda(a+b+v)}
   \langle c_i,e^{aL}F e^{vK}F e^{bL}c_j\rangle_\pi\,da\,db\,dv
  =\lambda\langle z_i,(\lambda I-K)^{-1}z_j\rangle_\pi,\quad
  z_i=F(\lambda I-L)^{-1}c_i .
-$$
+```
 
 Here the middle evolves freely, including zero further switches. Since $K$ is self-adjoint nonpositive, this matrix in $i,j$ is positive semidefinite. Its entry sum is at most $d$ times its trace, and equal endpoints with a switch require at least two. This proves (B7) even for more than two letters where a pair of switches can end at a different letter.
 
-Take $\lambda=1/t$. By monotonicity the left side of (B7) is at least $e^{-1}\Pr\{N(t)\ge2\}$. On the right, for $0<u<t_0$ the difference $p(u)-h(u)$ tends to its target value by Proposition 1a and B.7. That value is $O(u^2)$ by integrating (3) for at least two switches. The tail integral beyond $t_0$ is at most $e^{-t_0/t}$ before multiplication by $d$. Bounded convergence for each fixed $t$, and $1-h_0(t)=O(t)$, give for all sufficiently small such $t$
+Take $\lambda=1/t$. By monotonicity the left side of (B7) is at least $`e^{-1}\Pr\{N(t)\ge2\}`$. On the right, for $0<u<t_0$ the difference $p(u)-h(u)$ tends to its target value by Proposition 1a and B.7. That value is $O(u^2)$ by integrating (3) for at least two switches. The tail integral beyond $t_0$ is at most $e^{-t_0/t}$ before multiplication by $d$. Bounded convergence for each fixed $t$, and $1-h_0(t)=O(t)$, give for all sufficiently small such $t$
 
-$$
+```math
  \limsup \Pr\{N(t)\ge2\}\le Ct^2,\qquad
  \limsup \Pr\{N(t)\ge1\}\le Ct .
  \qquad\text{(B8)}
-$$
+```
 
 In (B8) the limit is over candidates, taken before sending $t$ to zero.
 
@@ -365,29 +362,29 @@ Fix $U$. Discard paths with a switch closer than $\rho$ to either endpoint or tw
 
 For the remaining paths the number of switches is at most $U/\rho$. We need uniform smoothness of the candidate densities away from colliding switches. Write $L_i$ for the restriction to letter $i$. Symmetry of flows and Cauchy–Schwarz give
 
-$$
+```math
  |\langle f,F_{ij}g\rangle_\pi|
  \le\langle f,-L_i f\rangle_\pi^{1/2}
     \langle g,-L_j g\rangle_\pi^{1/2},
  \qquad
  \|e^{aL_i} F_{ij}e^{bL_j}\|_2\le C/\sqrt{ab}\quad(a,b>0).
-$$
+```
 
-The first bound uses the killing parts of the two forms on functions in the indicated blocks. The second uses $\|(-L_i)^{1/2}e^{aL_i}\|\le C/\sqrt a$. Split each holding semigroup in thirds. Allocate one part to each adjacent switch and keep the remaining part for the derivative estimate $\|L_i e^{aL_i}\|\le C/a$. Formula (3) for the candidate now gives density and first derivative bounds depending only on $U,\rho,d$ on paths with all gaps at least $\rho/2$. Passing from holding times to switch times uses at most two derivatives per switch time. The target bounds follow in fixed dimension.
+The first bound uses the killing parts of the two forms on functions in the indicated blocks. The second uses $`\|(-L_i)^{1/2}e^{aL_i}\|\le C/\sqrt a`$. Split each holding semigroup in thirds. Allocate one part to each adjacent switch and keep the remaining part for the derivative estimate $`\|L_i e^{aL_i}\|\le C/a`$. Formula (3) for the candidate now gives density and first derivative bounds depending only on $U,\rho,d$ on paths with all gaps at least $\rho/2$. Passing from holding times to switch times uses at most two derivatives per switch time. The target bounds follow in fixed dimension.
 
 Divide $[0,U]$ into equal cells of length $\Delta<\rho/4$. From the readings on this mesh insert one independent uniform switch time in each cell whose endpoint letters differ. For fixed mesh the two resulting laws approach one another in TV by Proposition 1a and data processing. To bound the reconstruction error on either law, consider every rectangle specifying one switch per designated cell and the succession of letters, whenever it contains at least one path with all gaps at least $\rho$. Include the paths without switches separately. These rectangles are disjoint up to null boundaries and every point in them has gaps at least $\rho/2$. Within each, resampling replaces the density by its average. The derivative bound gives integrated error at most $C_{U,\rho}\Delta$ summed over the rectangles, since dimension and word length are bounded and total simplex volumes are bounded. The complement has limiting upper mass at most $C_U\rho$. It may yield some of the same grid words, but resampling its restriction cannot increase that mass. Thus the limiting upper TV of the original paths is at most $C_U\rho+C_{U,\rho}\Delta$. Send $\Delta$ and then $\rho$ to zero. This proves Theorem C. $\square$
 
 ### B.10. A sharp bound from the mean number of colour switches
 
-Activity counts all hidden jumps. Here we count only **observed switches**. Write $v_0$ for their mean per unit time on the target and $v$ for the corresponding mean on a candidate. Formula (3) gives finite $v_0$ and $\Pr_*\{i(0)\ne i(t)\}=v_0t+O(t^2)$ as $t\downarrow0$, since the expected count on paths with two or more switches is $O(t^2)$ and the stationary mean count is additive in time.
+Activity counts all hidden jumps. Here we count only **observed switches**. Write $v_0$ for their mean per unit time on the target and $v$ for the corresponding mean on a candidate. Formula (3) gives finite $v_0$ and $`\Pr_*\{i(0)\ne i(t)\}=v_0t+O(t^2)`$ as $t\downarrow0$, since the expected count on paths with two or more switches is $O(t^2)$ and the stationary mean count is additive in time.
 
 **Theorem D (mean excess).** Consider finite stationary candidates with $\xi+s\to0$ as in Section 2. Always $\liminf v\ge v_0$. Suppose $\limsup v\le v_0+\Delta$ for some $\Delta\ge0$. For every fixed $U>0$,
 
-$$
+```math
  \limsup D_{\rm path}\le 1-e^{-U\beta},\qquad
  \beta=\min\left\{\frac{d-1}{d}\Delta,\frac{v_0+\Delta}{2}\right\}.
  \qquad\text{(B9)}
-$$
+```
 
 For two colours $\beta=\Delta/2$. Every binary target with a finite equilibrium realization attains this limit with a sequence of equilibrium machines of bounded size when grid error may tend to zero. Equating all sampled word probabilities *exactly* is a stronger condition.
 
@@ -404,11 +401,11 @@ Indeed any subsequence has a further subsequence on which the restricted candida
 
 Take an independent exponential duration of mean $h$, with $\lambda=1/h$. Write $N$ for the switch count over that duration and $p_{\ne}$ for the probability of unequal endpoint colours. For each equilibrium candidate,
 
-$$
+```math
  \Pr(N\ge2)\le
  \min\left\{\frac{d-1}{d}(vh-p_{\ne}),\frac{vh}{2}\right\}.
  \qquad\text{(B11)}
-$$
+```
 
 The second bound is the mean-count inequality. For exactly two switches through a specified middle colour $j$, the probabilities of words $i,j,k$ form a positive semidefinite matrix in $i,k\ne j$. Indeed with $R_i=(\lambda-L_i)^{-1}$ the three holding-time integrals give
 $\lambda\langle F_{ji}R_i c_i,R_j F_{jk}R_k c_k\rangle_\pi$.
@@ -439,7 +436,7 @@ Mean switch convergence therefore suffices for path TV convergence under the sma
 
 ### B.11. A finite bound for the opening example
 
-For the rate-one target and the indicator of Section 4.1, take $U=\lambda=1$. For any $0<w<1$ the target's switch times form a unit Poisson process. Its expected number of chronological pairs within $w$ of one another is $\int_0^1\min(w,1-t)\,dt=w-w^2/2$. This follows by integrating the constant joint intensity for distinct ordered times with the earlier time first. The chance of such a pair is at most this expectation. Using the first indicator excursion as above gives
+For the rate-one target and the indicator of Section 4.1, take $U=\lambda=1$. For any $0<w<1$ the target's switch times form a unit Poisson process. Its expected number of chronological pairs within $w$ of one another is $`\int_0^1\min(w,1-t)\,dt=w-w^2/2`$. This follows by integrating the constant joint intensity for distinct ordered times with the earlier time first. The chance of such a pair is at most this expectation. Using the first indicator excursion as above gives
 
 $$
  (1-p)(1-e^{-(1-w)})(1-e^{-(1-p)w/p})-w+w^2/2
@@ -468,45 +465,45 @@ The proof uses all-word agreement to constrain fast decay rates that are invisib
 On the direct sum of hidden and target spaces take the matrices
 $\mathcal E_i e^K\oplus E_i e^Q$ acting on $1\oplus e$. The span generated by products of lengths at most $j$ starts in dimension one. Once it stops growing it is invariant, so it reaches the full generated space by $j=m+r-1$. The linear functional given by the difference of the two stationary expectations vanishes on these products by the hypothesis and marginalization, hence on all lengths.
 
-Put $K_+=K$, $K_-=K^*$, $S=(K+K^*)/2$, $A'=(K-K^*)/2$. Here $S$ names the reversible generator. Let $J_\pm,J_s$ be the basis-word maps of Section 2.1 with $J_s$ built from $S$. They commute with letter projections, send $e$ to $1$ and are uniformly bounded into $L^\infty$. The grid identities give
+Put $K_+=K$, $`K_-=K^*`$, $`S=(K+K^*)/2`$, $A'=(K-K^*)/2$. Here $S$ names the reversible generator. Let $J_\pm,J_s$ be the basis-word maps of Section 2.1 with $J_s$ built from $S$. They commute with letter projections, send $e$ to $1$ and are uniformly bounded into $L^\infty$. The grid identities give
 
-$$
+```math
  J_-^*e^{kK}J_+=e^{kQ}\quad(k=0,1,\ldots),\qquad
  \|e^S J_s-J_s e^Q\|_2+\|J_\pm-J_s\|_2\le C\sqrt s .
  \qquad\text{(C2)}
-$$
+```
 
 For the fully observed Markov target use the same isometry for all three maps, lifting letter functions. The two-time identities through lag $m+d-1$ imply those at every integer by the linear recurrence given by the product of the two step characteristic polynomials. The norm estimate follows by the gluing calculation of (4) using the two-time laws at lags one and two. In either case, transposition gives the reverse of (C2).
 
-Choose $R_0>1+2\|Q\|$. For $z\ge R_0$ outside the decay rates $-\mathrm{Re}\lambda$ of $K,S$, denote by $\Pi_K,\Pi_S$ the spectral projections onto the generalized eigenspaces with decay rate **greater** than $z$. In general $\Pi_K$ is oblique. It is a real polynomial in $e^K$ that can also be chosen to vanish at $e^Q$. Indeed the eigenvalues of $e^K$ inside the circle of radius $e^{-z}$ are precisely those coming from the selected spaces. Even if several logarithms give the same sampled eigenvalue, their real parts agree. Interpolate constants one inside and zero outside, with zero derivatives to the required Jordan orders and conjugate-symmetric data. Thus
+Choose $`R_0>1+2\|Q\|`$. For $z\ge R_0$ outside the decay rates $-\mathrm{Re}\lambda$ of $K,S$, denote by $\Pi_K,\Pi_S$ the spectral projections onto the generalized eigenspaces with decay rate **greater** than $z$. In general $\Pi_K$ is oblique. It is a real polynomial in $e^K$ that can also be chosen to vanish at $e^Q$. Indeed the eigenvalues of $e^K$ inside the circle of radius $e^{-z}$ are precisely those coming from the selected spaces. Even if several logarithms give the same sampled eigenvalue, their real parts agree. Interpolate constants one inside and zero outside, with zero derivatives to the required Jordan orders and conjugate-symmetric data. Thus
 
-$$
+```math
  J_-^*\Pi_K J_+=0,\qquad
  \langle \Pi_{K^*} J_-u,\Pi_K J_+u\rangle_\pi=0
  \quad(u\in V),
  \qquad\text{(C3)}
-$$
+```
 
-using $\Pi_{K^*}=\Pi_K^*$ and $\Pi_K^2=\Pi_K$.
+using $`\Pi_{K^*}=\Pi_K^*`$ and $\Pi_K^2=\Pi_K$.
 
 ### C.2. A finite-dimensional response estimate
 
 If $h(t)$ is a real scalar impulse response of a stable $l$-dimensional system with no instantaneous term, so that $h(t)=v^*e^{tG}w$ for $t\ge0$ with $\mathrm{Re}\mathrm{spec} G<0$, then
 
-$$
+```math
  \int_0^\infty |h(t)|\,dt\le 2l\,\sup_\omega|\widehat h(\omega)|.
  \qquad\text{(C4)}
-$$
+```
 
 Extend $h$ by zero to negative times. On the positive half-line the integral operator with kernel $h(x+y)$ is reflection followed by convolution and restriction. Its norm on $L^2$ is at most the displayed frequency supremum by Plancherel. Its rank is at most $l$ by factoring the matrix exponential. Multiply the output by $\mathrm{sgn}h(2x)$ and take the trace. Each factor in the finite-rank decomposition consists of square-integrable functions, so the trace is the diagonal integral $\int_0^\infty |h(2x)|dx$. It is bounded by the rank times the operator norm. This proves (C4).
 
-For $G_0=K_\pm$ or its same-letter part $L_\pm=\sum_i\mathcal E_i K_\pm\mathcal E_i$, put $D_0=I-(G_0+G_0^*)/2$. Write $\|f\|_H=\|H^{1/2}f\|_2$ for a positive definite $H$. We use the estimate
+For $G_0=K_\pm$ or its same-letter part $L_\pm=\sum_i\mathcal E_i K_\pm\mathcal E_i$, put $D_0=I-(G_0+G_0^*)/2$. Write $`\|f\|_H=\|H^{1/2}f\|_2`$ for a positive definite $H$. We use the estimate
 
-$$
+```math
  \int_0^U |\langle v,e^{tG_0}w\rangle_\pi|\,dt
  \le C_U m\,\|v\|_{D_0^{-1}}\|w\|_{D_0^{-1}} .
  \qquad\text{(C5)}
-$$
+```
 
 Apply (C4) with generator $G_0-I$. The resolvent $(I+\mathrm i\omega-G_0)^{-1}$ has norm at most one from the $D_0^{-1}$ norm to the $D_0$ norm, by taking the real part of the inner product with the solution. This bounds the transform. Undoing the discount on $[0,U]$ costs at most $e^U$.
 
@@ -521,44 +518,44 @@ $$
 
 counting algebraic multiplicities. We show
 
-$$
+```math
  \|\Pi_{K_\pm}-\Pi_S\|_{\infty\to2}
     \le C m^2 L_K(z)L_S(z)\sqrt{s/z}.
  \qquad\text{(C6)}
-$$
+```
 
-Work over the complexified spaces and write $R_H(w)=(wI-H)^{-1}$, $w=-z+\mathrm i\omega$, $w'=z+\mathrm i\omega$. The matrix $(wI-K)(w'I-K)^{-1}$ is a contraction since $\mathrm{Re}\langle f,Kf\rangle_\pi\le0$. Its determinant has modulus at least $1/L_K(z)$ by comparing the distance ratios at each eigenvalue. Every singular value is at most one, hence its least singular value is at least $1/L_K(z)$. The two resolvents commute. Thus for $\|f\|_2=1$ and $g=R_K(w)^* f$,
+Work over the complexified spaces and write $R_H(w)=(wI-H)^{-1}$, $w=-z+\mathrm i\omega$, $w'=z+\mathrm i\omega$. The matrix $(wI-K)(w'I-K)^{-1}$ is a contraction since $\mathrm{Re}\langle f,Kf\rangle_\pi\le0$. Its determinant has modulus at least $1/L_K(z)$ by comparing the distance ratios at each eigenvalue. Every singular value is at most one, hence its least singular value is at least $1/L_K(z)$. The two resolvents commute. Thus for $`\|f\|_2=1`$ and $g=R_K(w)^* f$,
 
-$$
+```math
  \int_{\mathbb R}\|g\|_2^2\,\frac{d\omega}{2\pi}
  \le L_K(z)^2 \int_{\mathbb R}\|R_K(w')^* f\|_2^2\,\frac{d\omega}{2\pi}
  \le L_K(z)^2/(2z).
-$$
+```
 
 The last inequality is Plancherel for $e^{-zt}e^{tK^*}f$ on the positive half-line.
 
 For the symmetric matrix a different norm is needed. We claim
 
-$$
+```math
  \|R_S(w)\|_{\infty\to\infty}
  \le C m^2 L_S(z)/(z+|\omega|).
  \qquad\text{(C7)}
-$$
+```
 
-Set $T=-S$ and $a=z-\mathrm i\omega$, so $R_S(w)=-(aI-T)^{-1}$. We bound $(aI-T)^{-1}$ in norm. For each positive eigenvalue $r'$ of $T$ use $b_{r'}(x)=(x-r')/(x+r')$ and multiply the factors to obtain $B_*(x)$. Let $P_0$ be the projection onto the zero eigenspace. It is a sup-norm contraction by the limit of $e^{-tT}$. Then $B_*(T)(I-P_0)=0$ and $|B_*(a)|\ge1/L_S(z)$. For any partial product $F$ with $j$ factors we have $\|F(T)\|_{\infty\to\infty}\le1+4j$. Indeed $F(x)-1$ is the Laplace transform of a real impulse response of dimension at most $j$ by partial fractions, with negative poles. Its frequency supremum is at most two. Use (C4) and the sup-norm contraction of $e^{-tT}$ in the Laplace integral.
+Set $T=-S$ and $a=z-\mathrm i\omega$, so $R_S(w)=-(aI-T)^{-1}$. We bound $(aI-T)^{-1}$ in norm. For each positive eigenvalue $r'$ of $T$ use $b_{r'}(x)=(x-r')/(x+r')$ and multiply the factors to obtain $`B_*(x)`$. Let $`P_0`$ be the projection onto the zero eigenspace. It is a sup-norm contraction by the limit of $`e^{-tT}`$. Then $`B_*(T)(I-P_0)=0`$ and $|B_*(a)|\ge1/L_S(z)$. For any partial product $F$ with $j$ factors we have $`\|F(T)\|_{\infty\to\infty}\le1+4j`$. Indeed $F(x)-1$ is the Laplace transform of a real impulse response of dimension at most $j$ by partial fractions, with negative poles. Its frequency supremum is at most two. Use (C4) and the sup-norm contraction of $e^{-tT}$ in the Laplace integral.
 
-Telescope $B_*(a)-B_*(T)$ after dividing by $aI-T$. In each term retain the scalar factors on one side, with modulus at most one, and use the partial product bound on the other. The divided difference of the single remaining factor equals $2r'/[(a+r')(T+r'I)]$, of sup-norm at most $2/|a+r'|$ by the Laplace resolvent. There are at most $m$ terms. Restrict on the right by $I-P_0$, use $|a+r'|\ge(z+|\omega|)/\sqrt2$, and then add the zero-space term $P_0/a$. This proves (C7), including reducible $S$.
+Telescope $`B_*(a)-B_*(T)`$ after dividing by $aI-T$. In each term retain the scalar factors on one side, with modulus at most one, and use the partial product bound on the other. The divided difference of the single remaining factor equals $2r'/[(a+r')(T+r'I)]$, of sup-norm at most $2/|a+r'|$ by the Laplace resolvent. There are at most $m$ terms. Restrict on the right by $I-P_0$, use $|a+r'|\ge(z+|\omega|)/\sqrt2$, and then add the zero-space term $P_0/a$. This proves (C7), including reducible $S$.
 
 Row sums of $A'$ vanish. The flow calculation of B.3 and Cauchy–Schwarz yield
-$\|A'g\|_1\le C\sqrt{s}\,\|(-S)^{1/2}g\|_2$.
-Since $(\overline w I-K^*)g=f$, the latter norm is at most $\sqrt z\|g\|_2+\|g\|_2^{1/2}$. The resolvent identity gives $R_K(w)-R_S(w)=R_K(w)A'R_S(w)$. Integrating along the line $\mathrm{Re}w=-z$ gives the difference of the fast projections by closing to the left, since the resolvent difference is $O(|w|^{-2})$ on the large semicircle for each fixed machine. Pair with $f$ on the left and a sup-norm unit vector on the right, using skew-adjointness to put $A'$ on $g$. By (C7) the remaining integral is bounded by
+$`\|A'g\|_1\le C\sqrt{s}\,\|(-S)^{1/2}g\|_2`$.
+Since $(\overline w I-K^*)g=f$, the latter norm is at most $`\sqrt z\|g\|_2+\|g\|_2^{1/2}`$. The resolvent identity gives $R_K(w)-R_S(w)=R_K(w)A'R_S(w)$. Integrating along the line $\mathrm{Re}w=-z$ gives the difference of the fast projections by closing to the left, since the resolvent difference is $O(|w|^{-2})$ on the large semicircle for each fixed machine. Pair with $f$ on the left and a sup-norm unit vector on the right, using skew-adjointness to put $A'$ on $g$. By (C7) the remaining integral is bounded by
 
-$$
+```math
  C m^2 L_S(z)\sqrt s
  \int_{\mathbb R}\frac{\sqrt z\|g\|_2+\|g\|_2^{1/2}}{z+|\omega|}\,d\omega .
-$$
+```
 
-The first term uses Cauchy–Schwarz and $\|(z+|\omega|)^{-1}\|_{L^2}=O(z^{-1/2})$. The second uses Hölder with exponents $4,4/3$ and $\|(z+|\omega|)^{-1}\|_{L^{4/3}}=O(z^{-1/4})$. The preceding Plancherel bound and $L_K(z)\ge1$ give (C6). The same proof applies to $K^*$.
+The first term uses Cauchy–Schwarz and $`\|(z+|\omega|)^{-1}\|_{L^2}=O(z^{-1/2})`$. The second uses Hölder with exponents $`4,4/3`$ and $`\|(z+|\omega|)^{-1}\|_{L^{4/3}}=O(z^{-1/4})`$. The preceding Plancherel bound and $L_K(z)\ge1$ give (C6). The same proof applies to $K^*$.
 
 ### C.4. From the fast tail to generator bounds
 
@@ -569,58 +566,57 @@ Write $W$ for multiplication by $1+\gamma$. As quadratic forms $W\le E$ and $D\l
 
 **Indicators.** Let $P_R$ denote the orthogonal spectral projection of $-S$ on $[R,\infty)$. We first prove for each letter indicator $c_i=\mathcal E_i1$ that
 
-$$
+```math
  \|P_R c_i\|_2^2\le \zeta/R\qquad(R\ge R_0).
  \qquad\text{(C8)}
-$$
+```
 
-If $R\ge R_0 e^{2\sqrt m}$, choose $z$ between $R e^{-2\sqrt m}$ and $R e^{-\sqrt m}$ with $L_K(z)L_S(z)\le e^{C\sqrt m}$. Indeed the integral of the logarithm of this product over the whole positive axis under $dz/z$ is at most $Cm$. Each nonzero decay rate contributes the finite integral of $\log((1+x)/|1-x|)$ under $dx/x$, and a zero rate contributes zero. The interval has logarithmic length $\sqrt m$, so we can choose a point off the finitely many rates with the stated bound. Apply (C3) with $u=E_i e$, for which both lifts are $c_i$. The orthogonal pair of vectors in (C3) is within the right side of (C6) of the same vector $\Pi_S c_i$. If two orthogonal vectors lie within distance $b$ of a third, the latter has norm at most $3b$ by the triangle inequality and Pythagoras. This gives (C8) by $P_R\le\Pi_S$ and the lower bound on $z$. In the remaining range the estimate $\|P_{R_0}J_s\|_2\le C\sqrt s$ follows from (C2) on each target eigenvector since $e^{-R_0}$ lies strictly below the target step spectrum. Increase the exponential constant to obtain (C8) there too.
+If $R\ge R_0 e^{2\sqrt m}$, choose $z$ between $R e^{-2\sqrt m}$ and $R e^{-\sqrt m}$ with $L_K(z)L_S(z)\le e^{C\sqrt m}$. Indeed the integral of the logarithm of this product over the whole positive axis under $dz/z$ is at most $Cm$. Each nonzero decay rate contributes the finite integral of $\log((1+x)/|1-x|)$ under $dx/x$, and a zero rate contributes zero. The interval has logarithmic length $\sqrt m$, so we can choose a point off the finitely many rates with the stated bound. Apply (C3) with $u=E_i e$, for which both lifts are $c_i$. The orthogonal pair of vectors in (C3) is within the right side of (C6) of the same vector $\Pi_S c_i$. If two orthogonal vectors lie within distance $b$ of a third, the latter has norm at most $3b$ by the triangle inequality and Pythagoras. This gives (C8) by $P_R\le\Pi_S$ and the lower bound on $z$. In the remaining range the estimate $`\|P_{R_0}J_s\|_2\le C\sqrt s`$ follows from (C2) on each target eigenvector since $e^{-R_0}$ lies strictly below the target step spectrum. Increase the exponential constant to obtain (C8) there too.
 
-There are at most $m$ spectral atoms. Applying (C8) at each high atom bounds $\|P_{R_0} S c_i\|_{D^{-1}}$ by $C\sqrt{m\zeta}$. The corresponding part of $J_s Q E_i e$ has norm $O(\sqrt s)$ by the preceding step-spectrum separation. On bounded speeds $\lambda\in[0,R_0]$ and target speeds $r'$ we have $|\lambda-r'|\le C|e^{-\lambda}-e^{-r'}|$. Apply (C2) to each target eigenvector and sum. Absorbing $m$ yields
+There are at most $m$ spectral atoms. Applying (C8) at each high atom bounds $`\|P_{R_0} S c_i\|_{D^{-1}}`$ by $C\sqrt{m\zeta}$. The corresponding part of $J_s Q E_i e$ has norm $O(\sqrt s)$ by the preceding step-spectrum separation. On bounded speeds $\lambda\in[0,R_0]$ and target speeds $r'$ we have $|\lambda-r'|\le C|e^{-\lambda}-e^{-r'}|$. Apply (C2) to each target eigenvector and sum. Absorbing $m$ yields
 
-$$
+```math
  \|S c_i-J_s Q E_i e\|_{D^{-1}}\le C\sqrt\zeta .
  \qquad\text{(C9)}
-$$
+```
 
 On letter $i$, $\gamma=-S c_i$. Since $D\le2E$, we may take (C9) in the $E^{-1}$ norm and then restrict to the letter. Thus $\gamma$ is the sum of a uniformly bounded function and a function of $E^{-1}$ norm at most $C\sqrt\zeta$. For each real $w$ bounded by a fixed constant this implies
 
-$$
+```math
  \|w\|_W^2\le C(\|w\|_D^2+\zeta),\qquad
  \|\mathcal E_i w\|_D^2\le C(\|w\|_D^2+\zeta).
  \qquad\text{(C10)}
-$$
+```
 
-In fact $\|w^2\|_E\le C(\|w\|_D+\|w\|_W)$ by the same-letter differences and the killing term. Pair the decomposition of $\gamma$ with $w^2$, absorb the term in $\sqrt\zeta\|w\|_W$ by the squared-norm inequality, and obtain the first bound. In the second, the only extra cost at letter boundaries is controlled by $\int\gamma w^2\,d\pi$.
+In fact $`\|w^2\|_E\le C(\|w\|_D+\|w\|_W)`$ by the same-letter differences and the killing term. Pair the decomposition of $\gamma$ with $w^2$, absorb the term in $`\sqrt\zeta\|w\|_W`$ by the squared-norm inequality, and obtain the first bound. In the second, the only extra cost at letter boundaries is controlled by $`\int\gamma w^2\,d\pi`$.
 
 **Word vectors.** By skew-adjointness and the edge estimate in C.3,
-$\|A'f\|_{D^{-1}}\le C\sqrt s\|f\|_\infty$. Duhamel gives
-$\|(e^{K_\pm}-e^S)f\|_D\le C\sqrt{s}\|f\|_\infty\int_0^1\|D e^{tS}\|\,dt\le Cm\sqrt s\|f\|_\infty$.
+$`\|A'f\|_{D^{-1}}\le C\sqrt s\|f\|_\infty`$. Duhamel gives
+$`\|(e^{K_\pm}-e^S)f\|_D\le C\sqrt{s}\|f\|_\infty\int_0^1\|D e^{tS}\|\,dt\le Cm\sqrt s\|f\|_\infty`$.
 The last step bounds the maximum over speeds by the sum of $(1+\lambda)e^{-t\lambda}$, each of integral at most two. For a basis word first omit the initial letter restriction. The remaining function is one step applied to a shorter word function. The discrepancy of the shorter functions in $L^2$ is $O(\sqrt s)$ by the conditional path comparison of Section 2.1, whether or not the shorter word belongs to the basis. Since $D^{1/2}e^S$ is uniformly bounded, the pre-restriction difference is $O(m\sqrt s)$ in the $D$ norm. Restore the letter restriction with (C10). For single-letter words there is no discrepancy. We get
 
-$$
+```math
  \|J_\pm-J_s\|_{V\to D}\le C\sqrt\zeta .
  \qquad\text{(C11)}
-$$
+```
 
-Repeat the proof of (C8) for a unit vector $u$ of $V$ using (C3). Each $\Pi_{K_\pm}J_\pm u$ differs from $\Pi_S J_s u$ by the projection error from (C6) times the bounded sup norm, plus $\|\Pi_S(J_\pm-J_s)u\|_2\le C\sqrt{\zeta/z}$ by (C11). The same logarithmic choice gives $\|P_R J_s\|_2^2\le\zeta/R$ after adjusting $C$. The spectral-atom argument of (C9) now applies to every target vector. Together with (C11), $\|Sw\|_{D^{-1}}\le\|w\|_D$ and the bound on $A'$, this yields
+Repeat the proof of (C8) for a unit vector $u$ of $V$ using (C3). Each $\Pi_{K_\pm}J_\pm u$ differs from $\Pi_S J_s u$ by the projection error from (C6) times the bounded sup norm, plus $`\|\Pi_S(J_\pm-J_s)u\|_2\le C\sqrt{\zeta/z}`$ by (C11). The same logarithmic choice gives $`\|P_R J_s\|_2^2\le\zeta/R`$ after adjusting $`C`$. The spectral-atom argument of (C9) now applies to every target vector. Together with (C11), $`\|Sw\|_{D^{-1}}\le\|w\|_D`$ and the bound on $A'$, this yields
 
-$$
+```math
  T_\pm=K_\pm J_\pm-J_\pm Q,\qquad
  \|T_\pm\|_{V\to D^{-1}}\le C\sqrt\zeta,\qquad
  \|J_\mp^*T_\pm\|\le Cm\zeta .
  \qquad\text{(C12)}
-$$
+```
 
 For the last inequality use (C2) at zero and one and expand twice,
 
-$$
+```math
  \begin{aligned}
- 0&=\int_0^1 e^{(1-t)Q} J_-^* T_+e^{tQ}\,dt\\
- &\quad+\int_{u,v\ge0,\ u+v\le1}
+ 0&=\int_0^1 e^{(1-t)Q} J_-^* T_+e^{tQ}\,dt\\  &\quad+\int_{u,v\ge0,\ u+v\le1}
      e^{uQ} T_-^*e^{(1-u-v)K}T_+e^{vQ}\,du\,dv .
  \end{aligned}
-$$
+```
 
 Use (C5) for $K$ on the second term, expanding the target factors in a fixed basis, to bound it by $Cm\zeta$. The first term has fixed positive entry multipliers in a target eigenbasis. Interchanging the orientations proves both inequalities. Projecting to letter blocks preserves the last bound and preserves the first norm bound with $E^{-1}$ in place of $D^{-1}$, by $D\le2E$. In particular take matrix entries at $E_i e,E_j e$ for $i\ne j$ to compare the mean oriented letter flows. Summing bounds $|v-v_0|$ as claimed.
 
@@ -628,49 +624,49 @@ Use (C5) for $K$ on the second term, expanding the target factors in a fixed bas
 
 The generator residuals in (C12) are small in a weighted norm. We must use the weights before taking absolute values over arbitrarily many switches.
 
-For a specified letter path of length $t\le U$ let $M_\pm,M_0$ denote the matrix densities of (3) before pairing the endpoints, using $K_\pm,Q$ respectively. Include the initial and final letter projections. Use counting measure on successive letters and Lebesgue measure on the ordered switch times, with one atom for each path without a switch. Write $\int_{\rm paths}$ for this integration and summation. The target matrices satisfy $\int_{\rm paths}\|M_0\|\le C_U$ by the factorial bound after (3). A signed law here is measured by the integral of the absolute density. Define
+For a specified letter path of length $t\le U$ let $M_\pm,M_0$ denote the matrix densities of (3) before pairing the endpoints, using $K_\pm,Q$ respectively. Include the initial and final letter projections. Use counting measure on successive letters and Lebesgue measure on the ordered switch times, with one atom for each path without a switch. Write $\int_{\rm paths}$ for this integration and summation. The target matrices satisfy $`\int_{\rm paths}\|M_0\|\le C_U`$ by the factorial bound after (3). A signed law here is measured by the integral of the absolute density. Define
 
 $$
  d_\pm(x)=\sup_{0\le t\le U}
  \int_{\rm paths} |(M_\pm 1)(x)-(J_\pm M_0 e)(x)|.
 $$
 
-These functions are bounded by $C_U$ since the first term is a probability density and the second has bounded total absolute mass. For each orientation take the finite family $\mathcal G_\pm$ of vectors $g=\mathcal E_i T_\pm E_j b$, over all letter pairs including $i=j$ and a fixed orthonormal basis $b$ of $V$. Set $p_\pm=\sum_{g\in\mathcal G_\pm}\int_0^U|e^{tL_\pm}g|\,dt$ with pointwise absolute value.
+These functions are bounded by $C_U$ since the first term is a probability density and the second has bounded total absolute mass. For each orientation take the finite family $\mathcal G_\pm$ of vectors $g=\mathcal E_i T_\pm E_j b$, over all letter pairs including $i=j$ and a fixed orthonormal basis $b$ of $V$. Set $`p_\pm=\sum_{g\in\mathcal G_\pm}\int_0^U|e^{tL_\pm}g|\,dt`$ with pointwise absolute value.
 
-Apply (C5) to $L_\pm$ with $w=g$ and with $v=\sqrt{(1+\gamma(x))/\pi_x}\,\mathbf1_{\{x\}}$. Its $W^{-1}$ norm is one, so its $E^{-1}$ norm is at most one by $E\ge W$. Pairing against $v$ therefore controls the pointwise integral multiplied by $\sqrt{\pi_x(1+\gamma(x))}$. Squaring and summing over $m$ states and using (C12) gives
+Apply (C5) to $L_\pm$ with $w=g$ and with $`v=\sqrt{(1+\gamma(x))/\pi_x}\,\mathbf1_{\{x\}}`$. Its $W^{-1}$ norm is one, so its $E^{-1}$ norm is at most one by $E\ge W$. Pairing against $v$ therefore controls the pointwise integral multiplied by $\sqrt{\pi_x(1+\gamma(x))}$. Squaring and summing over $m$ states and using (C12) gives
 
-$$
+```math
  \|p_\pm\|_W^2+\|F_\pm p_\pm\|_{W^{-1}}^2\le C_U m^3\zeta .
  \qquad\text{(C13)}
-$$
+```
 
 For the second term use $(F_\pm p)^2\le\gamma_\pm F_\pm(p^2)$ and $\gamma_\pm\le2\gamma$, then take the adjoint against the constant.
 
 For any nonnegative $h$, $u=(I-K_\pm)^{-1}h$ is nonnegative. Set $w=\min(1,u)$. Where $u-w>0$, one has $w=1$ and $K_\mp w\le0$. Hence
-$\|w\|_D^2\le\langle w,(I-K_\pm)u\rangle=\langle w,h\rangle\le\|w\|_W\|h\|_{W^{-1}}$.
+$`\|w\|_D^2\le\langle w,(I-K_\pm)u\rangle=\langle w,h\rangle\le\|w\|_W\|h\|_{W^{-1}}`$.
 Applying (C10) and absorbing the product gives
 
-$$
+```math
  \|\min(1,(I-K_\pm)^{-1}h)\|_W^2
  \le C(\zeta+\|h\|_{W^{-1}}^2).
  \qquad\text{(C14)}
-$$
+```
 
 **Conditional starts.** Telescope the matrix products in $M_\pm1-J_\pm M_0e$ from the right. At a switch $i\to j$ the residual is $\mathcal E_i T_\pm E_j$. During a hold use Duhamel with $L_\pm J_\pm-J_\pm L_0=\sum_i\mathcal E_i T_\pm E_i$. Thus each difference term consists of a candidate prefix, one residual block, and a target suffix. On summing over all paths, a switch insertion is integrated over its time as one of the switch coordinates. A hold insertion uses the additional integration variable from Duhamel. For either insertion, restricting the adjoining letters only decreases the estimates obtained by taking absolute values and summing all prefixes and suffixes. The suffix integral after expansion in the fixed basis costs at most $C_U$.
 
 At insertion time $u$, with no previous switch the absolute prefix contribution at $x$ is bounded by $|e^{uL_\pm}g|(x)$. If there has been a switch, split at its last time $l$ before $u$. The prefix up to $l$ has nonnegative matrix density. Summing it and using the last switch and final hold bounds the contribution by
 
-$$
+```math
  \int_0^u (e^{lK_\pm}F_\pm |e^{(u-l)L_\pm}g|)(x)\,dl .
-$$
+```
 
-Integrate up to $U$, sum the finite residual family, and use $\int_0^U e^{lK_\pm}\,dl\le e^U(I-K_\pm)^{-1}$ entrywise. Together with the unconditional pointwise bound on $d_\pm$ this yields
+Integrate up to $U$, sum the finite residual family, and use $`\int_0^U e^{lK_\pm}\,dl\le e^U(I-K_\pm)^{-1}`$ entrywise. Together with the unconditional pointwise bound on $d_\pm$ this yields
 
-$$
+```math
  d_\pm\le C_U\min\{1,p_\pm+(I-K_\pm)^{-1}F_\pm p_\pm\},
  \qquad \|d_\pm\|_W^2\le C_U m^3\zeta ,
  \qquad\text{(C15)}
-$$
+```
 
 using $\min(1,x+y)\le x+\min(1,y)$ for nonnegative numbers, (C13) and (C14). No residual estimate depending on the number of switches was summed. All density expansions are absolutely integrable for each fixed finite generator before the uniform bounds are taken.
 
@@ -683,20 +679,20 @@ $$
  Z'(t)=L_0 Z(t)+(L_-J_--J_-L_0)^* e^{tL_+}g .
 $$
 
-By (C5) and (C12) the forcing term has integrated norm $O_U(m\zeta)$. Thus $\sup_{t\le U}\|Z(t)\|\le C_Um\zeta$. The no-switch mass at any initial letter is obtained by pairing with $E_i e$. After the first switch in the reversed prefix, momentarily replace the remainder of that path by $J_-M_0 e$. The vector of first-switch contributions before the remainder is
+By (C5) and (C12) the forcing term has integrated norm $O_U(m\zeta)$. Thus $`\sup_{t\le U}\|Z(t)\|\le C_Um\zeta`$. The no-switch mass at any initial letter is obtained by pairing with $E_i e$. After the first switch in the reversed prefix, momentarily replace the remainder of that path by $J_-M_0 e$. The vector of first-switch contributions before the remainder is
 
-$$
+```math
  J_-^*F_+e^{tL_+}g
  = F_0 Z(t)+(F_-J_--J_-F_0)^* e^{tL_+}g .
-$$
+```
 
 Destination letter projections can be taken separately since $J_-$ intertwines them and $g$ is supported on one initial letter. Again the time integral of the norm is $O_U(m\zeta)$. Pairing with the target continuation and integrating costs only another factor $C_U$. Restoring the actual remainder costs at most
 
-$$
+```math
  \int_0^u\langle F_+|e^{tL_+}g|,d_-\rangle_\pi\,dt
  \le\langle F_+p_+,d_-\rangle_\pi
  \le C_Um^3\zeta
-$$
+```
 
 by (C13) and (C15). This proves the desired bound for every signed prefix. Integrate over the insertion time, include the original target suffix with its bounded integral and sum over the fixed basis and letters. We obtain $D_{\rm path}\le C_Um^3\zeta$, which gives (C1) with the switch-rate estimate in C.4. $\square$
 
@@ -748,10 +744,10 @@ is irreducible and stochastic, with simple eigenvalues $1$ and $\pm i\gamma_j$. 
 
 Set $D_{ii}=d_*^{n-i}$ and $H_R=-R I+\delta R D^{-1}TD$. The forward off-diagonal is at most $R/32$ and the total backward contribution of the last row is at most $\delta R$. This gives the stated row and column bounds. Since $H_R+RI$ is entrywise nonnegative, $e^{uH_R}$ is entrywise nonnegative at every $u\ge0$. At integer times all eigenvalues $-R\pm 2\pi i j$ have the same exponential. Thus for $\Pi=D^{-1}b_n\nu D$,
 
-$$
+```math
  e^{kH_R}= e^{-kR'}\Pi+e^{-kR}(I-\Pi),\qquad
  d_*^{-(n-1)}(1-c)/n\le L=b_n^*\Pi b_n\le n d_*^{-(n-1)} .
-$$
+```
 
 The choice of the multiple in $n$ gives (D2). The cancellation uses integer times only.
 
@@ -789,22 +785,22 @@ Also $t_j\ge R_j^{-C}$ by the upper bound in (D2).
 
 We use real functions with the stationary inner product. Give each colour $\sigma=\pm1$ mass $P=1/2$. The subspace $V$ of functions of the colour has orthonormal basis $1,f$, where $f(\sigma)=\sigma$, and target generator $B=-\beta f f^*$. Here $\sigma$ as a sign is local to the construction. In the mean-zero space within each colour use the following matrices and column vectors in orthonormal coordinates, to be specified in D.4,
 
-$$
+```math
  H=(-R)\oplus\bigoplus_{j<J} H_j\oplus(-S),\qquad
  y=\sqrt{a/R}\begin{pmatrix}1\\ (t_j b_j)_{j<J}\\ \sqrt{w_J}\end{pmatrix},
  \qquad
  x=\sqrt{a/R}\begin{pmatrix}1\\ (t_j b_j)_{j<J}\\ -\sqrt{w_J}\end{pmatrix}.
-$$
+```
 
 By (D3), $x^*e^{kH}y=0$ at all nonnegative integers, including zero. Let $\mathcal H$ be the direct sum on the two colours and let $\mathcal x,\mathcal y$ have coordinates $-\sigma x,-\sigma y$ in colour $\sigma$. Define
 
-$$
+```math
  X=-f\mathcal x^*,\qquad Y=\mathcal y f^*,\qquad
  D_1=\begin{pmatrix}I&0\\Y&I\end{pmatrix}
      \begin{pmatrix}I&X\\0&I\end{pmatrix},\qquad
  K=D_1(B\oplus\mathcal H)D_1^{-1}.
  \qquad\text{(D5)}
-$$
+```
 
 Both shears and their adjoints fix $1$, so $K1=K^*1=0$. For every product $w$ of $e^{\mathcal H}$ and colour projections restricted to the mean-zero spaces, $XwY=0$. Each block of $w$ is zero or an integer power of $e^H$. Include the empty product, so $XY=0$.
 
@@ -853,10 +849,10 @@ Indeed $\sum_{l\ne0}\mu_l d_l=1$ and $\sum_{l\ne0}\mu_l d_l^2=2/(P'(1+u))$. Thes
 
 Use the same letter for a column and its function in this basis, distinguishing a site evaluation by parentheses. Write
 
-$$
+```math
  d=\beta-2x^*Hy=\beta+2a+O(1/R),\quad
  L=(-H^*-\beta I)x,\quad Z=(-H-dI)y .
-$$
+```
 
 The estimate for $d$ follows by separating the coordinate at $0$ and applying (D4) to the other coordinates. The matrix kernel $H(i,j)=\sum_{kl}g_k(i)H_{kl}g_l(j)$ is a density relative to the destination mass. The density of $K$ from $(\sigma,i)$ to $(\rho,j)$ is
 
@@ -866,7 +862,7 @@ $$
  \qquad\text{(D7)}
 $$
 
-For example, the two upper blocks in (D5) are $B-X\mathcal H Y=-dff^*$ and $X\mathcal H-BX$. The lower blocks are $Y(-dff^*)-\mathcal H Y$ and $\mathcal H+Y(X\mathcal H-BX)$. This gives (D7). We show $W>0$ for all pairs and $H-W>0$ on distinct sites of a single colour.
+For example, the two upper blocks in (D5) are $`B-X\mathcal H Y=-dff^*`$ and $`X\mathcal H-BX`$. The lower blocks are $`Y(-dff^*)-\mathcal H Y`$ and $\mathcal H+Y(X\mathcal H-BX)$. This gives (D7). We show $W>0$ for all pairs and $H-W>0$ on distinct sites of a single colour.
 
 **Sites other than $0$.** For auxiliary $i$ let $u_i,A_i,B_i$ be the coordinates of $y,Z,L$ divided by $\sqrt{\mu_i}$ respectively. Set these three numbers to zero at $b$. In a block, $u_i=\kappa$ and the row and column estimates of D.1 give
 
@@ -907,10 +903,10 @@ because masses are equal within each block. The second indicator gives the colum
 
 **Pairs involving $0$.** At $i\ne0$, $H(i,0)=H(0,i)=R/P=2R$. Exactly,
 
-$$
+```math
  y(0)=\tau_*\sqrt{P'/P}=\sqrt{\tau_*^2-2a/R},\quad
  L(0)=(R-\beta)y(0),\quad Z(0)=(R-d)y(0).
-$$
+```
 
 Thus $R(2-y(0))\to C_0+a/2$ and
 
@@ -957,6 +953,6 @@ $$
  (4/5)(R_i+R_j)-R\mu_0/(PP')-9\sum_{l\ {\rm aux}}\mu_l R_l .
 $$
 
-Here the absolute value of each signed row sum of the auxiliary block is at most its speed, as checked directly. For pairs with $0$ use $2R$. Colour symmetry reduces the calculation to one source colour and both destination colours. The resulting strict inequalities cover $138\cdot137=18906$ directed rates. The example verifies signs and grid cancellation. It does not estimate a large-$R$ limit from finitely many values.
+Here the absolute value of each signed row sum of the auxiliary block is at most its speed, as checked directly. For pairs with $0$ use $2R$. Colour symmetry reduces the calculation to one source colour and both destination colours. The resulting strict inequalities cover $138\cdot137=18906$ directed rates. The example verifies signs and grid cancellation. It does not estimate a large-$`R`$ limit from finitely many values.
 
 [Continue to Appendices E–G](PROOF-4.md)

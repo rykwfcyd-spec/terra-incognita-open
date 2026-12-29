@@ -51,7 +51,7 @@ $$
  \sigma=\sum_{x\ne y} F_{xy}\log(F_{xy}/F_{yx}).
 $$
 
-All sums over edges count both directions. All logarithms are natural. A zero numerator contributes zero and a positive numerator over zero gives infinity. $H$ measures the information in one stationary state. $A$ includes jumps preserving the output. $\sigma$ is the relative entropy rate of hidden paths against their reversals. Indeed the reversed rates $q^\dagger_{xy}=F_{yx}/\pi_x$ have the same exits. For a trajectory of length $u$ the waiting factors cancel and the expected sum of log rate ratios is $u\sigma$. Detailed balance is equivalent to $\sigma=0$. No identification with physical heat is assumed. On a general jump space use $F(dx,dy)=\pi(dx)q(x,dy)$ off the diagonal, its total mass for $A$ and $D(F\|F^\top)$ for dissipation when the mass is finite. A sampled *discrete* machine has instead $F_{xy}=\pi_x P_{xy}$ and pays $D(F\|F^\top)/t$ for step length $t$. Its dynamics need only be defined at the sampling times.
+All sums over edges count both directions. All logarithms are natural. A zero numerator contributes zero and a positive numerator over zero gives infinity. $H$ measures the information in one stationary state. $A$ includes jumps preserving the output. $\sigma$ is the relative entropy rate of hidden paths against their reversals. Indeed the reversed rates $q^\dagger_{xy}=F_{yx}/\pi_x$ have the same exits. For a trajectory of length $u$ the waiting factors cancel and the expected sum of log rate ratios is $u\sigma$. Detailed balance is equivalent to $\sigma=0$. No identification with physical heat is assumed. On a general jump space use $F(dx,dy)=\pi(dx)q(x,dy)$ off the diagonal, its total mass for $A$ and $`D(F\|F^\top)`$ for dissipation when the mass is finite. A sampled *discrete* machine has instead $F_{xy}=\pi_x P_{xy}$ and pays $`D(F\|F^\top)/t`$ for step length $t$. Its dynamics need only be defined at the sampling times.
 
 Total variation (TV) is the supremum over events. On a finite set it is half the sum of absolute differences. A grid error is the TV of joint laws, with all words included. A path error is the TV of the output laws on a fixed interval, including all switching times. A test from one random record of duration $T$ is a different experiment. In the asymptotic comparisons the target and the unit of time stay fixed.
 
@@ -69,11 +69,10 @@ They are consistent by the semigroup law and the projection identities and are t
 
 Use a grid of $n=2\ell+3$ successive readings, or any longer grid, always with fixed spacing $\tau$. From words up to depth $\ell$ choose a basis $v_1,\ldots,v_r$, grouped by starting letter and containing all $E_i e$. The compact set of potential prediction vectors is
 
-$$
- K=\{x\in V:\ \langle x,e\rangle=1,\ E_i x=x\text{ for some }i,\
-               0\le\langle x,v_j\rangle\le1\text{ for all }j\}.
+```math
+ K=\{x\in V:\ \langle x,e\rangle=1,\ E_i x=x\text{ for some }i,\                0\le\langle x,v_j\rangle\le1\text{ for all }j\}.
  \qquad\text{(2)}
-$$
+```
 
 On the block $E_i V$, the coordinates given by its basis words form an invertible linear map. The coordinate of $E_i e$ must be one, the remaining coordinates in that block vary in $[0,1]$, and all coordinates from other blocks vanish. Thus $K$ is a disjoint union of nonempty compact sets, one for each letter, affinely equivalent to cubes of dimensions $\dim E_i V-1$. The letter of $x$ is unique.
 
@@ -95,17 +94,17 @@ Let a finite jump machine fit this grid within $\xi$ and satisfy $\sigma\le s$. 
 
 **Lemma 1.** On the same states there is an equilibrium chain with the same $\pi$, labels and exits. Its semigroup $P_u$ admits a map $J:V\to L^2(\pi)$ with
 
-$$
+```math
  Je=1,\quad JE_i=\mathcal E_iJ,\quad
  J^*J=I+O(\epsilon),\qquad
  \|P_uJ-J B(u)\|_{2}\le C_U\sqrt{\epsilon}\quad(0\le u\le U).
  \qquad\text{(4)}
-$$
+```
 
 Here $\mathcal E_i$ is multiplication by the observed letter indicator and the norm is from $V$ to $L^2(\pi)$. The functions $Jv(x)=\langle z(x),v\rangle$ have $z(x)\in K$.
 
-*Proof.* Take the rates $R=(q+q^\dagger)/2$. Write $\mathsf P,\mathsf P^-,\mathsf R$ for the original, reversed and averaged-rate stationary path laws of length $u$. The geometric mean measure $G=\sqrt{d\mathsf P\,d\mathsf P^-}$ is dominated both by $(\mathsf P+\mathsf P^-)/2$ and by $\mathsf R$. For the latter inequality use equal holding factors and the arithmetic-geometric mean inequality at each jump. Jensen gives
-$\|G\|\ge \exp[-D(\mathsf P\|\mathsf P^-)/2]\ge \exp(-us/2)$.
+*Proof.* Take the rates $R=(q+q^\dagger)/2$. Write $\mathsf P,\mathsf P^-,\mathsf R$ for the original, reversed and averaged-rate stationary path laws of length $u$. The geometric mean measure $`G=\sqrt{d\mathsf P\,d\mathsf P^-}`$ is dominated both by $(\mathsf P+\mathsf P^-)/2$ and by $\mathsf R$. For the latter inequality use equal holding factors and the arithmetic-geometric mean inequality at each jump. Jensen gives
+$`\|G\|\ge \exp[-D(\mathsf P\|\mathsf P^-)/2]\ge \exp(-us/2)`$.
 Thus
 
 $$
@@ -122,21 +121,21 @@ $$
  J^*P_{j\tau}J=B(\tau)^j+O(\epsilon).
 $$
 
-Expanding the squared norm gives $\|P_\tau J-JB(\tau)\|_2=O(\sqrt\epsilon)$. For each eigenvalue $b>0$ of $B(\tau)$ one has $|x^{u/\tau}-b^{u/\tau}|\le C_U|x-b|$ on $[0,1]$, uniformly for $0\le u\le U$. Differentiate near $b$ and use boundedness away from it, with the zeroth power interpreted as one. Apply spectral calculus for $P_\tau$ to the image of each eigenvector. This gives (4). $\square$
+Expanding the squared norm gives $`\|P_\tau J-JB(\tau)\|_2=O(\sqrt\epsilon)`$. For each eigenvalue $`b>0`$ of $`B(\tau)`$ one has $`|x^{u/\tau}-b^{u/\tau}|\le C_U|x-b|`$ on $`[0,1]`$, uniformly for $`0\le u\le U`$. Differentiate near $`b`$ and use boundedness away from it, with the zeroth power interpreted as one. Apply spectral calculus for $`P_\tau`$ to the image of each eigenvector. This gives (4). $\square$
 
 For an exact equilibrium realization on a standard Borel space the same construction gives an isometry with $P_uJ=JB(u)$ for all $u$. Indeed these are the zero-error identities above, using the spectral theorem for a strongly continuous self-adjoint contraction semigroup. Conversely such an isometry preserving the unit and letters gives (1) by multiplication. This observation does not require the hidden process to be a jump process.
 
 ### 2.1. The law at times between readings
 
-**Proposition 1a (interpolation).** Under the assumptions of Lemma 1, at any fixed number $k$ of times in $[0,U]$, the original machine's output has joint TV error at most $C_{k,U}(\xi+s)$. These constants can depend on the target, basis and grid spacing, with no dependence on the minimum gap among the $k$ chosen times. The result and Lemma 1 also hold for stationary countable nonexplosive jump chains with finite exits and $D(\mathsf P\|\mathsf P^-)\le us$ on every interval of length $u$. No bound on the number of states, stationary masses or mean jump rate enters. The assertion is about the oriented law of the **observations**. The number of queried times is held fixed.
+**Proposition 1a (interpolation).** Under the assumptions of Lemma 1, at any fixed number $k$ of times in $[0,U]$, the original machine's output has joint TV error at most $C_{k,U}(\xi+s)$. These constants can depend on the target, basis and grid spacing, with no dependence on the minimum gap among the $k$ chosen times. The result and Lemma 1 also hold for stationary countable nonexplosive jump chains with finite exits and $`D(\mathsf P\|\mathsf P^-)\le us`$ on every interval of length $u$. No bound on the number of states, stationary masses or mean jump rate enters. The assertion is about the oriented law of the **observations**. The number of queried times is held fixed.
 
 *The companion in the countable case.* The stationary reversal is nonexplosive and has the same exits. Consider the minimal process at rates $R$ stopped at explosion. Reversing paths with finitely many jumps shows its surviving marginal from $\pi$ is dominated by $\pi$ at each time. Mark a portion of each rate so that its unmarked part is $\sqrt{q_{xy}q^\dagger_{xy}}$. Write
-$a_x=q_x-\sum_{y\ne x}\sqrt{q_{xy}q^\dagger_{xy}}$ for the total marked rate. The mass surviving up to $u$ with no mark is precisely the mass of $G$ in Lemma 1. Thus the probability of a marked first jump before $u$ is at most $1-e^{-us/2}$. Its contribution from $x$ is $\pi_x a_x\int_0^u e^{-v q_x}\,dv$. Dividing by $u$ and using Fatou gives $\sum_x\pi_x a_x\le s/2$. The bound on the surviving marginal now bounds the expected number of marks before explosion and time $U$ by $Us/2$.
+$a_x=q_x-\sum_{y\ne x}\sqrt{q_{xy}q^\dagger_{xy}}$ for the total marked rate. The mass surviving up to $u$ with no mark is precisely the mass of $G$ in Lemma 1. Thus the probability of a marked first jump before $u$ is at most $1-e^{-us/2}$. Its contribution from $x$ is $`\pi_x a_x\int_0^u e^{-v q_x}\,dv`$. Dividing by $u$ and using Fatou gives $\sum_x\pi_x a_x\le s/2$. The bound on the surviving marginal now bounds the expected number of marks before explosion and time $U$ by $Us/2$.
 
-From any state of positive stationary mass the probability of at least $j$ jumps by $U$ with the first $j$ unmarked is at most the geometric mean of the corresponding forward and backward probabilities of at least $j$ jumps. This follows from Cauchy–Schwarz on the densities through the $j$th jump. Both probabilities tend to zero. Applying this after any specified mark as well as initially excludes explosion with finitely many marks. Almost surely there are only finitely many marks on the interval, so $R$ is nonexplosive. It preserves $\pi$ by symmetry. Lemma 1 now applies verbatim.
+From any state of positive stationary mass the probability of at least $j$ jumps by $U$ with the first $`j`$ unmarked is at most the geometric mean of the corresponding forward and backward probabilities of at least $j$ jumps. This follows from Cauchy–Schwarz on the densities through the $`j`$th jump. Both probabilities tend to zero. Applying this after any specified mark as well as initially excludes explosion with finitely many marks. Almost surely there are only finitely many marks on the interval, so $R$ is nonexplosive. It preserves $\pi$ by symmetry. Lemma 1 now applies verbatim.
 
 *Controlling the oriented law.* Write $C_u$ for the forward semigroup, $C_u^*$ for its stationary reverse and $J_+,J_-$ for the two basis-word maps made in the corresponding orientations. Like $J$ they intertwine the letter projections exactly and send $e$ to $1$. All three maps are uniformly bounded from $V$ to $L^\infty(\pi)$ since their basis functions are probabilities. Domination of $G$ by $\mathsf R$ gives
-$D(\mathsf P\|\mathsf R)\le D(\mathsf P\|\mathsf P^-)/2\le us/2$
+$`D(\mathsf P\|\mathsf R)\le D(\mathsf P\|\mathsf P^-)/2\le us/2`$
 by integrating the log density ratio. The same holds in reverse. Conditioning on the common start and applying Pinsker pointwise bounds the $L^2(\pi)$ difference of conditional means of any path function bounded by one by $\sqrt{us}$. In particular $J_\pm-J=O_2(\sqrt\epsilon)$, and (4) yields
 
 $$
@@ -166,7 +165,7 @@ $\sum_j c_j x_j^k=0$ for $0\le k<2a$, and $1$ for $k=2a$. The signs are positive
 
 For each measure, map $x$ to $\lambda=\log(x)/\tau$ and form orthonormal polynomials in $\lambda$ of consecutive degrees with positive leading coefficients. Multiplication by $\lambda$ in that basis is a symmetric tridiagonal matrix $H$. Entries at distance at least two vanish by orthogonality, and consecutive off-diagonal entries are positive ratios of leading coefficients. Its largest eigenvalue is zero. Adding a large scalar to the diagonal and applying Perron–Frobenius gives a strictly positive unit vector $h$ for the zero eigenvalue of $H$. Thus $\mathrm{diag}(h)^{-1}H\mathrm{diag}(h)$ is an irreducible reversible generator with masses $h_i^2$.
 
-Mark only state zero with letter one. The first polynomial is the constant one. Its squared projection on the zero eigenspace is $p$, so $h_0^2=p$. The return probability to state zero after $k\tau$ is $\int x^k\,d\mu$ or $\int x^k\,d\nu$. The probability of letter one at specified positions is $p$ times the product of these return probabilities at the intervening gaps. Inclusion-exclusion now gives agreement of all binary words on $2a$ consecutive readings. On $2a+1$ readings the event of letter one at both endpoints separates the laws. The powers of the step applied to the state-zero indicator span all coordinates by the Vandermonde determinant, since the spectral masses are positive at distinct points. These powers lie in the word span by marginalization.
+Mark only state zero with letter one. The first polynomial is the constant one. Its squared projection on the zero eigenspace is $p$, so $h_0^2=p$. The return probability to state zero after $k\tau$ is $`\int x^k\,d\mu`$ or $`\int x^k\,d\nu`$. The probability of letter one at specified positions is $p$ times the product of these return probabilities at the intervening gaps. Inclusion-exclusion now gives agreement of all binary words on $2a$ consecutive readings. On $2a+1$ readings the event of letter one at both endpoints separates the laws. The powers of the step applied to the state-zero indicator span all coordinates by the Vandermonde determinant, since the spectral masses are positive at distinct points. These powers lie in the word span by marginalization.
 
 For $d>2$ add $d-2$ isolated states with distinct new letters and the same positive masses on both sides, rescaling the old masses equally. This gives dimensions $r,r+1$. To make both machines irreducible add a common rate $c>0$ of redrawing the state independently from its own stationary distribution. The semigroup becomes $e^{-cu}P_u+(1-e^{-cu})\Pi$ where $\Pi$ is projection onto constants. Since $\Pi$ preserves every subspace containing $1$, the word spaces are unchanged in either direction. Conditioning on which gaps contain redraws splits the word into independent shorter pieces. Agreement up to length $2a$ persists and the endpoint difference at length $2a+1$ is multiplied by $e^{-2ac\tau}>0$.
 
@@ -187,24 +186,24 @@ $\omega=\sqrt3(a_+-a_-)/2=2\pi/\tau$. Put $\lambda=3(a_++a_-)/2$. The two noncon
 
 If the essential prediction set within each letter can be covered by $O(\delta^{-a})$ balls of radius $\delta$, one can replace $b$ by $a$ in the corresponding construction. These are sufficient counts.
 
-*Proof.* Take an exact isometry $J$ as in Section 2. Within each letter the prediction vector lies in an affine space of dimension $\dim E_i V-1$. Partition by prediction vectors into positive-mass cells of diameter at most $\delta$, using $O(\delta^{-b})$ cells by boundedness. For the cover variant use a cover of radius $\delta/2$ and assign points successively. Write $\Pi$ for conditional expectation onto these cells. It is an orthogonal projection, preserves constants, commutes with letters, and satisfies $\|(I-\Pi)J\|_2\le\delta$ by the bound on each conditional range.
+*Proof.* Take an exact isometry $J$ as in Section 2. Within each letter the prediction vector lies in an affine space of dimension $\dim E_i V-1$. Partition by prediction vectors into positive-mass cells of diameter at most $\delta$, using $O(\delta^{-b})$ cells by boundedness. For the cover variant use a cover of radius $\delta/2$ and assign points successively. Write $\Pi$ for conditional expectation onto these cells. It is an orthogonal projection, preserves constants, commutes with letters, and satisfies $`\|(I-\Pi)J\|_2\le\delta`$ by the bound on each conditional range.
 
-**Projection estimate.** For contractions $T_j$ with $T_j J=J B_j$ and $T_j^*J=JB_j^*$,
+**Projection estimate.** For contractions $T_j$ with $T_j J=J B_j$ and $`T_j^*J=JB_j^*`$,
 
-$$
+```math
  \left\|J^*\Pi T_n\Pi\cdots\Pi T_1\Pi J-B_n\cdots B_1\right\|
  \le (2n+1)\delta^2 . \qquad\text{(6)}
-$$
+```
 
-For $\|v\|\le1$ define $v_0=v,\ v_j=B_jv_{j-1},\ y_0=\Pi Jv,\ y_j=\Pi T_jy_{j-1}$. Put $w_j=(I-\Pi)Jv_j$ and $d_j=y_j-\Pi Jv_j$. If $u_j=T_j(d_{j-1}-w_{j-1})$, its projections are $d_j$ and $l_j=(I-\Pi)u_j$. Orthogonality gives
+For $`\|v\|\le1`$ define $v_0=v,\ v_j=B_jv_{j-1},\ y_0=\Pi Jv,\ y_j=\Pi T_jy_{j-1}$. Put $w_j=(I-\Pi)Jv_j$ and $d_j=y_j-\Pi Jv_j$. If $u_j=T_j(d_{j-1}-w_{j-1})$, its projections are $d_j$ and $l_j=(I-\Pi)u_j$. Orthogonality gives
 
-$$
+```math
  \|d_j\|^2+\|l_j\|^2\le \|d_{j-1}\|^2+\delta^2,\qquad
  \sum_{j=1}^n\|l_j\|^2\le n\delta^2.
-$$
+```
 
 By the adjoint relation, $J^*d_j=B_jJ^*d_{j-1}-B_jJ^*w_{j-1}-J^*l_j$.
-Here $\|J^*w_j\|\le\delta^2$ and $\sum_j\|J^*l_j\|\le\delta\sum_j\|l_j\|\le n\delta^2$. Use $d_0=0$ and include the last $J^*w_n$ to obtain (6).
+Here $`\|J^*w_j\|\le\delta^2`$ and $`\sum_j\|J^*l_j\|\le\delta\sum_j\|l_j\|\le n\delta^2`$. Use $d_0=0$ and include the last $J^*w_n$ to obtain (6).
 
 **Summing over words.** For $0<h\le1$ take the reversible step $S=P_h$ and its compression $S'=\Pi S\Pi$ on the cells, with stationary masses given by cell probabilities. For $i\ne j$ the nonnegative block $\mathcal E_i S\mathcal E_j$ has row sums $J E_i B(h) E_j e=O_\infty(h)$ by bounded prediction vectors. The adjoint satisfies the same bound. By Cauchy–Schwarz on the kernel, the $L^2$ operator norm is at most $Ch$. Same-letter blocks are contractions. Divide the change blocks by $Ch$. The intertwining and adjoint identities of (6) hold for every resulting factor. Sandwich between constant vectors and restore the scale. A fixed $n$-step word with $k$ changes has probability error at most $(2n+1)\delta^2(Ch)^k$. The number of such words is $d\binom nk(d-1)^k$. Summing gives an absolute error bound $C(n+1)\delta^2(1+C'h)^n$.
 
@@ -219,26 +218,26 @@ Hence compression costs $O_U(\delta^2/h)$ in path TV. The uncompressed clock cha
 For the second assertion take a jump realization with generator $G$ and bounded exits. Then $GJ=JQ$ by differentiation, and $S=I+hG$ is a reversible Markov step for fixed $h=1/(1+\Lambda)$. It acts by $I+hQ$ on $JV$. Poissonization now gives the exact original generator. The only cost is $O_U(\delta^2/h)$, so use $\delta=c_U\sqrt\xi$. Each cell's exit is at most the conditional mean of the old exits. $\square$
 
 A further bound used below holds for the construction with $S=P_h$ whenever the original jump realization has finite mean activity, even with unbounded exits. The compressed activity is
-$\Pr\{\text{different cells at }0,h\}/h\le A$, since a cell change needs a jump. The choices $h=\delta\downarrow0$ give one sequence converging on every fixed interval.
+$`\Pr\{\text{different cells at }0,h\}/h\le A`$, since a cell change needs a jump. The choices $h=\delta\downarrow0$ give one sequence converging on every fixed interval.
 
 ## 4. The least mean number of hidden jumps
 
 Let $\mu$ be a probability on $K$ and $w$ a finite nonnegative symmetric measure on $K^2$. Require
 
-$$
+```math
  \int xx^*\,d\mu=I,\qquad
  \int f(x)\cdot Qx\,d\mu
    =\int f(x)\cdot(y-x)\,dw(x,y)
  \quad\text{for every continuous }f:K\to V . \qquad\text{(7)}
-$$
+```
 
 No absolute continuity of the marginal of $w$ with respect to $\mu$ is imposed here. For a symmetric matrix $H$ and a polynomial vector field $f$ define
 
-$$
+```math
  B(H,f)=\min_{x\in K}\{x^*Hx-\mathrm{tr}H+f(x)\cdot Qx\},\quad
  L(f)=\max_{x,y\in K}\tfrac12(f(x)-f(y))\cdot(y-x).
  \qquad\text{(8)}
-$$
+```
 
 **Theorem 3 (activity).** The following extended nonnegative numbers coincide. The infimum of the empty set is infinite.
 
@@ -255,36 +254,36 @@ $$
 
 The constant also depends on the fixed target and grid.
 
-*Proof, from an exact process to (7).* The exact isometry in Section 2 gives $\mu$ as the law of $z$. Push the stationary jump flow to $(z(x),z(y))$ to obtain $w$. Differentiating the identity $P_tJ=JB(t)$ gives the second constraint. In detail, for a bounded coordinate function the first-jump decomposition gives the pointwise derivative $\int (Jv(y)-Jv(x))q(x,dy)$ almost everywhere. The difference quotient is bounded in absolute value by $2\|Jv\|_\infty q_x$, integrable at finite activity. Multiply by bounded functions of $z$ and pass to the limit. The first constraint is isometry. Diagonal mass of $w$ may be removed.
+*Proof, from an exact process to (7).* The exact isometry in Section 2 gives $\mu$ as the law of $z$. Push the stationary jump flow to $(z(x),z(y))$ to obtain $w$. Differentiating the identity $P_tJ=JB(t)$ gives the second constraint. In detail, for a bounded coordinate function the first-jump decomposition gives the pointwise derivative $\int (Jv(y)-Jv(x))q(x,dy)$ almost everywhere. The difference quotient is bounded in absolute value by $`2\|Jv\|_\infty q_x`$, integrable at finite activity. Multiply by bounded functions of $z$ and pass to the limit. The first constraint is isometry. Diagonal mass of $w$ may be removed.
 
 *From finite candidates to (7).* Pass to a subsequence with activities tending to a finite liminf $A_0$. Replace the machines by the reversible companions of Section 2, preserving activity. By compactness of $K$, take a weak limit $\mu$ of the laws of their prediction vectors. The moment condition follows from (4). For each $u>0$ take a further subsequential limit $\gamma_u$ of the stationary joint laws of the two prediction vectors at times $0,u$. These symmetric couplings have marginals $\mu$ and
 
-$$
+```math
  \mathbb E_{\gamma_u}[y\mid x]=B(u)x,\qquad
  \gamma_u\{x\ne y\}\le u A_0 . \qquad\text{(10)}
-$$
+```
 
 Test (4) against any continuous function of the initial vector to get the conditional mean. For the mass bound use the expected number of jumps and lower semicontinuity of the mass of the open set off the diagonal. The subsequence for the coupling may depend on $u$. Along $u\downarrow0$ take a weak limit of $u^{-1}\mathbf1_{x\ne y}\gamma_u$, of total mass at most $A_0$. The integrand on the right of (7) vanishes on the diagonal. Equation (10) and $(B(u)-I)/u\to Q$ give (7).
 
 *Removing mass carried by states of zero occupancy.* Write $w(dx,dy)=m(dx)P(x,dy)$ for its marginal $m$ and a reversible discrete kernel $P$. The zero flow needs no change. Let $D$ support the part of $m$ singular to $\mu$, with $\mu(D)=0$, and put $C=K\setminus D$. Equation (7) is an identity of vector measures. Thus $\int yP(x,dy)=x$ for $m$-almost every $x$ in $D$. Start the discrete chain in normalized $m$. From almost every point of $C$ the first positive return time $\rho$ to $C$ is finite almost surely. Indeed the events of a last visit at each nonnegative integer are disjoint with equal probability. If $m(C)=0$ then (7) has zero drift and one can take zero flow. Otherwise use
 
-$$
+```math
  w'(dx,dy)=\mathbf1_C(x)m(dx)\Pr_x\{X_\rho\in dy\}.
-$$
+```
 
-Reversing every finite returning path proves symmetry. Its marginal is $m|_C\ll\mu$. From step one up to the return the stopped position is a bounded martingale, so $\mathbb E_x X_\rho=\mathbb E_x X_1$ for $m$-almost every $x\in C$. Exceptional null sets are avoided by stationarity at the countably many steps. Thus (7) remains valid on $C$, and both sides vanish on $D$. Total mass has not increased.
+Reversing every finite returning path proves symmetry. Its marginal is $`m|_C\ll\mu`$. From step one up to the return the stopped position is a bounded martingale, so $`\mathbb E_x X_\rho=\mathbb E_x X_1`$ for $m$-almost every $x\in C$. Exceptional null sets are avoided by stationarity at the countably many steps. Thus (7) remains valid on $C$, and both sides vanish on $D$. Total mass has not increased.
 
-*Realizing the flow.* Drop the diagonal, disintegrate the reduced flow as $\mu(dx)q(x,dy)$ and run the minimal jump process. Its exits are integrable. Before explosion the surviving marginal at each time is dominated by $\mu$, by reversing finite-jump paths and using symmetry. Hence the expected number of jumps up to time $t$ before explosion is at most $t\int q(x,K)\,d\mu(x)$, by integrating the exit intensity up to successive jump times and taking the limit. Explosion has probability zero. Domination now gives stationarity and reversal gives equilibrium. Strong continuity follows on bounded functions from the small probability of a jump and extends by density.
+*Realizing the flow.* Drop the diagonal, disintegrate the reduced flow as $\mu(dx)q(x,dy)$ and run the minimal jump process. Its exits are integrable. Before explosion the surviving marginal at each time is dominated by $\mu$, by reversing finite-jump paths and using symmetry. Hence the expected number of jumps up to time $t$ before explosion is at most $`t\int q(x,K)\,d\mu(x)`$, by integrating the exit intensity up to successive jump times and taking the limit. Explosion has probability zero. Domination now gives stationarity and reversal gives equilibrium. Strong continuity follows on bounded functions from the small probability of a jump and extends by density.
 
 Define $Jv(x)=\langle x,v\rangle$. Equation (7) identifies its jump drift as $JQv$. Summing its increments, integrating their compensators and conditioning on the initial state gives
 
-$$
+```math
  P_tJ=J+\int_0^t P_uJQ\,du=J B(t).
-$$
+```
 
 The integrable jump count justifies the sum and boundedness gives uniqueness of the integral equation. The first constraint of (7) and (2) give the isometry, unit and label identities. Thus we have an exact realization with activity at most the flow mass. Section 3 gives finite reversible approximations of its path law at no higher activity. This proves equality of the first three infima in both versions. A bounded-mass minimizing sequence of pairs in (7) has a convergent subsequence by compactness. The constraints pass to its weak limit, giving the two attainment statements.
 
-*Polynomial certificates.* Averaging (8) against a feasible $\mu$ and symmetrizing (7) gives $B(H,f)\le L(f)w(K^2)$. Conversely fix $0\le M<A_*$. Probabilities $\mu$ and symmetric measures $w$ of mass at most $M$ form a compact convex set. No point satisfies all constraints. By compactness finitely many continuous tests already suffice to exclude simultaneous satisfaction. Strictly separate their joint residuals and the moment residual from zero in finite dimension. Combining coefficients gives a symmetric $H$ and continuous $f$ with $B(H,f)>M L(f)$. In fact minimizing over $\mu$ uses a point mass, and maximizing the flow term uses equal masses on a maximizing edge and its reverse. The diagonal ensures $L(f)\ge0$. Uniform polynomial approximation on $K$ preserves strict separation. Divide both $H$ and $f$ by the new $L(f)$ if positive, or scale up if zero, obtaining a feasible certificate above $M$. This also proves the infinite case. For $A_*=0$ use the zero pair.
+*Polynomial certificates.* Averaging (8) against a feasible $\mu$ and symmetrizing (7) gives $B(H,f)\le L(f)w(K^2)$. Conversely fix $`0\le M<A_*`$. Probabilities $`\mu`$ and symmetric measures $`w`$ of mass at most $`M`$ form a compact convex set. No point satisfies all constraints. By compactness finitely many continuous tests already suffice to exclude simultaneous satisfaction. Strictly separate their joint residuals and the moment residual from zero in finite dimension. Combining coefficients gives a symmetric $`H`$ and continuous $`f`$ with $`B(H,f)>M L(f)`$. In fact minimizing over $`\mu`$ uses a point mass, and maximizing the flow term uses equal masses on a maximizing edge and its reverse. The diagonal ensures $`L(f)\ge0`$. Uniform polynomial approximation on $`K`$ preserves strict separation. Divide both $`H`$ and $`f`$ by the new $`L(f)`$ if positive, or scale up if zero, obtaining a feasible certificate above $`M`$. This also proves the infinite case. For $`A_*=0`$ use the zero pair.
 
 *Finite errors.* Use the companion's two-time law of prediction vectors. The moment error is $O(\epsilon)$ and replacing $B(u)x$ in the conditional mean by the actual conditional expectation costs $O(\sqrt\epsilon)$ in $L^2$, by (4) and conditional contraction. The averaged edge expression in (8) is zero on equal vectors and at most one elsewhere. Its expectation divided by $u$ is at most $A$. Replacing $(B(u)-I)/u$ by $Q$ adds $O(u)$. The total loss is $C_{H,f}(\epsilon+u+\sqrt\epsilon/u)$. Choose $u=\epsilon^{1/4}$ for small positive $\epsilon$ and take $u\downarrow0$ for zero. This proves (9). $\square$
 
@@ -292,11 +291,11 @@ The integrable jump count justifies the sum and boundedness gives uniqueness of 
 
 Let $Y$ flip between $-1$ and $+1$ at rate one in equilibrium. For (1) take $e=(1,1)/\sqrt2$, $E_i$ the coordinate projections and
 
-$$
+```math
  Q=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}.
-$$
+```
 
-Here $\ell=0$, so three readings suffice for Theorem 3. The set $K$ consists of $\sqrt2$ times the coordinate vectors. Use $H=0$ and $f(x)=-x/2$ in (8). The edge expression is $\|x-y\|^2/4\le1$, and $-x^*Qx/2=1$ on both points. The two-state chain attains this lower bound. Thus $A_*=1$. Its stationary entropy $\log 2$ is also minimal, since the output is a deterministic function of the state and is uniform.
+Here $\ell=0$, so three readings suffice for Theorem 3. The set $K$ consists of $\sqrt2$ times the coordinate vectors. Use $H=0$ and $f(x)=-x/2$ in (8). The edge expression is $`\|x-y\|^2/4\le1`$, and $`-x^*Qx/2=1`$ on both points. The two-state chain attains this lower bound. Thus $`A_*=1`$. Its stationary entropy $\log 2$ is also minimal, since the output is a deterministic function of the state and is uniform.
 
 Independently let $Z$ jump from zero to one at rate one and back at rate $(1-p)/p$, with $0<p<1/2$. Start both chains in stationarity. Read $Y(-1)^Z$. All four states have positive mass and the product chain is irreducible and reversible. It has
 
@@ -345,16 +344,16 @@ The following observations use this same stationary dynamics.
 
 - **104 letters.** Keep each original site and each waiting site separate.
 - **Two letters.** Colour the square alternately, each leaf opposite its parent, and each waiting site opposite its original. Every jump changes colour.
-- **72 letters.** Choose $\omega$ from the identity, either single swap of opposite centres, or both swaps together. Merge the leaf $(j,0,k)$ at $i$ with $(j,k,0)$ at $\omega(i)$ for $\{j,k\}=\{1,3\}$ and the same sign. Apply the same rule to their waiting copies separately. This gives 16 leaf pairs, 16 waiting pairs and 40 singletons. The two colours remain readable.
+- **72 letters.** Choose $\omega$ from the identity, either single swap of opposite centres, or both swaps together. Merge the leaf $(j,0,k)$ at $i$ with $(j,k,0)$ at $\omega(i)$ for $`\{j,k\}=\{1,3\}`$ and the same sign. Apply the same rule to their waiting copies separately. This gives 16 leaf pairs, 16 waiting pairs and 40 singletons. The two colours remain readable.
 
-The stationary probability of centres together with their own waiting copies is denoted by $B_c$. Without waiting copies it is $1/2$. With copies let $I_c=\{2,15,28,41\}$. Directly from the weights,
+The stationary probability of centres together with their own waiting copies is denoted by $B_c$. Without waiting copies it is $1/2$. With copies let $`I_c=\{2,15,28,41\}`$. Directly from the weights,
 
-$$
+```math
  C_0=\sum_{d\in I_c}(6/d+3)/8,\qquad
  L_0=\sum_{d\in\{2,\ldots,53\}\setminus I_c}(2/d+1)/96,\qquad
  B_c=C_0/(C_0+L_0).
  \qquad\text{(12)}
-$$
+```
 
 All three observations with copies have the same word dimension 136. To see this it suffices to treat the two colours. On the doubled space write $Q=F_0-D_0$, with $D_0$ the exit multiplier and $F_0$ the off-colour blocks. The word span is invariant under $Q$ by differentiation, hence under $F_0$ and $D_0$ by colour projections. The distinct eigenvalues $1,d_v$ give the projection onto all copies and every individual original site by interpolation. Acting on the unit gives the original indicators. Applying the jump operator and restricting to copies gives every copy indicator. The leaf rates recover the centre coordinates as before, and the return edge transfers them to the copies. This exhausts the doubled space. Intermediate observations preserve it and refine the two colours. For any positive reading interval the logarithm argument of Section 1 gives the same span. Gluing past and future gives its Gram matrix, so the rank at a cut is also 136. A gap of one reading step at the cut inserts the positive definite $B(\tau)$ and preserves rank.
 
@@ -362,14 +361,14 @@ All three observations with copies have the same word dimension 136. To see this
 
 ### 5.3. Precision and stationary memory
 
-Write $\|x\|_{\mathbb Z}$ for distance to an integer and define
+Write $`\|x\|_{\mathbb Z}`$ for distance to an integer and define
 
-$$
+```math
  \mathcal A_\alpha(u)=\min\{n\ge3:\ \|n\alpha\|_{\mathbb Z}\le u n^2\},\qquad u>0.
  \qquad\text{(13)}
-$$
+```
 
-This tends to infinity as $u\downarrow0$. Multiplying $u$ by a fixed positive constant changes $\mathcal A_\alpha$ by at most a constant factor. Indeed $\|kn\alpha\|_{\mathbb Z}\le k\|n\alpha\|_{\mathbb Z}$, so an integer multiple relaxes the left-to-right ratio by at least that multiple. For a badly approximable $\alpha$, meaning $\|n\alpha\|_{\mathbb Z}\ge b_0/n$ for some $b_0>0$, (13) is comparable to $u^{-1/3}$. The lower bound is direct. Pigeonholing supplies $1\le q\le L$ with $\|q\alpha\|_{\mathbb Z}\le1/L$, hence $q\ge b_0 L$. Take $L$ a large constant times $u^{-1/3}$. The example $\alpha=\sqrt2-1$ qualifies by $|2n^2-k^2|\ge1$ for integers $n>0,k$, applied to the nearest $k$ to $n\sqrt2$.
+This tends to infinity as $u\downarrow0$. Multiplying $u$ by a fixed positive constant changes $\mathcal A_\alpha$ by at most a constant factor. Indeed $`\|kn\alpha\|_{\mathbb Z}\le k\|n\alpha\|_{\mathbb Z}`$, so an integer multiple relaxes the left-to-right ratio by at least that multiple. For a badly approximable $\alpha$, meaning $`\|n\alpha\|_{\mathbb Z}\ge b_0/n`$ for some $`b_0>0`$, (13) is comparable to $`u^{-1/3}`$. The lower bound is direct. Pigeonholing supplies $`1\le q\le L`$ with $`\|q\alpha\|_{\mathbb Z}\le1/L`$, hence $q\ge b_0 L$. Take $L$ a large constant times $u^{-1/3}$. The example $\alpha=\sqrt2-1$ qualifies by $|2n^2-k^2|\ge1$ for integers $n>0,k$, applied to the nearest $k$ to $n\sqrt2$.
 
 **Theorem 4 (continuous-time candidates).** Fix any one of the readings in Sections 5.1–5.2 and a grid as in Section 1, including the short-grid option just proved. Finite stationary jump machines must match its joint law to TV $\xi$ with dissipation rate at most $s$ throughout continuous time. The same result holds if the requirement is path TV $\xi$ over a fixed positive interval, using a grid contained in it for the lower bound. As $0<\xi+s\to0$, put $N=\mathcal A_\alpha(\sqrt{\xi+s})$. Then
 
@@ -399,12 +398,12 @@ $$
 
 $G$ is symmetric in the stationary inner product with nonnegative entries and row sums at most one. Its path weights are the geometric means of the two oriented weights. Over $k$ steps their total deficit from the arithmetic mixture is at most $khs/2$ by the proof of (5). On any set of the specified grid positions, the orientation mixture has error at most $\xi$ from the target. Indeed reversing the full grid, marginalizing and translating uses stationarity and target symmetry.
 
-Map the chosen word basis to the corresponding words with step $W^n$ in place of $B(\tau)$, using just the steps of each word. Denote this map by $J$. Even if the kernel loses mass it takes the one-letter basis words to the actual indicators, so $Je=1$, $J$ commutes with letter projections and $\|J\|_{V\to L^\infty}\le C$. Both halves in the glued word calculation use this self-adjoint kernel. For $j=0,1,2$, their inner products with $j$ intermediate grid steps have error $O(\xi+s)$ by the deficit bound. Consequently
+Map the chosen word basis to the corresponding words with step $W^n$ in place of $B(\tau)$, using just the steps of each word. Denote this map by $J$. Even if the kernel loses mass it takes the one-letter basis words to the actual indicators, so $Je=1$, $J$ commutes with letter projections and $`\|J\|_{V\to L^\infty}\le C`$. Both halves in the glued word calculation use this self-adjoint kernel. For $j=0,1,2$, their inner products with $j$ intermediate grid steps have error $O(\xi+s)$ by the deficit bound. Consequently
 
-$$
+```math
  J^*J=I+O(\xi+s),\qquad \|W^nJ-JB(\tau)\|_2=O(\sqrt{\xi+s}).
  \qquad\text{(15)}
-$$
+```
 
 The operator $W$ has spectrum in $[0,1]$. For $1\le u\le 2$, $x\in[0,1]$ and any fixed eigenvalue $\lambda$ of $Q$,
 
@@ -414,9 +413,9 @@ $$
 
 If $y=x^n<e^{\tau\lambda}/2$ this is immediate from boundedness. Otherwise the derivative of $\exp(un(y^{1/n}-1)/\tau)$ with respect to $y$ is bounded and its value at $e^{\tau\lambda}$ differs from $e^{u\lambda}$ by $O(h)$. Spectral calculus in (15) gives $e^{uS}J=JB(u)+O_2(\eta)$ on this interval. Here and below $O_p(\eta)$ for a map means an operator bound from $V$ to $L^p(\pi)$. Put
 
-$$
+```math
  X=\int_1^2 e^{uS}J e^{-uQ}\,du .
-$$
+```
 
 Then $X-J=O_2(\eta)$ and $SX-XQ=O_2(\eta)$, the latter by differentiating under the integral and subtracting the two endpoints. Both $X$ and $SX$ have uniformly bounded images of the unit ball in $L^\infty$ by the same endpoint identity and the sub-Markov property. $X$ need not commute with the letter projections.
 
@@ -477,13 +476,13 @@ With 52 letters solve for the required centre and leaf rate blocks by multiplyin
 
 For every version with waiting copies we can coarsen to the two colours without increasing TV. When using a five-reading or other shorter grid for a finer alphabet, retain the map $J$ already obtained for that alphabet. Its full target space is the same, and it commutes with the binary projections. We can split $A'$ by **binary** colour in Section 6, as its cross-colour rates are bounded by its cross-letter rates. Equation (16) still holds. No additional binary readings are assumed.
 
-Write $h_v,o_v$ for the target waiting and original site indicators and $h_*=\sum h_v$, $o_*=\sum o_v$. All errors below use $L^1(\pi)$ unless specified. A fixed number of factors uniformly bounded in $L^1$ propagates $O(\eta)$ errors by telescoping.
+Write $h_v,o_v$ for the target waiting and original site indicators and $`h_*=\sum h_v`$, $`o_*=\sum o_v`$. All errors below use $L^1(\pi)$ unless specified. A fixed number of factors uniformly bounded in $L^1$ propagates $O(\eta)$ errors by telescoping.
 
 We use the following elementary observation. If $U$ is a self-adjoint order-preserving operator bounded uniformly in $L^1,L^\infty$, $f$ is uniformly bounded, $Uf=f+O_1(\eta)$ and for some fixed $k$,
-$U^k1=f+r+O_1(\eta)$ with $\|r\|_\infty\le1/2$, then $\|f^-\|_1=O(\eta)$. Indeed $Uf^-\ge f^--|Uf-f|$, so
-$\|f^-\|_1-O(\eta)\le\langle f^-,U^k1\rangle_\pi\le\|f^-\|_1/2+O(\eta)$.
+$U^k1=f+r+O_1(\eta)$ with $`\|r\|_\infty\le1/2`$, then $`\|f^-\|_1=O(\eta)`$. Indeed $Uf^-\ge f^--|Uf-f|$, so
+$`\|f^-\|_1-O(\eta)\le\langle f^-,U^k1\rangle_\pi\le\|f^-\|_1/2+O(\eta)`$.
 
-Apply this to $U=2R_1$, $f=Jh_*$. On the target the multipliers are one on copies and $\beta_v=2/(1+d_v)<1$ on originals. The remainder $\sum_v\beta_v^k Jo_v$ has sup norm at most $1/2$ for a fixed large $k$. Hence $Jh_*$ is nonnegative up to $O_1(\eta)$. The target $T_1^0=R_1^0F_0R_1^0$ maps $h_*$ to $\sum_v d_v o_v/[4(1+d_v)]$. There is a polynomial $P$ with nonnegative coefficients agreeing with $1/(1-x)$ at all $x=1/(1+d_v)$. Truncate its geometric series far out and correct the first 52 coefficients by interpolating the residual at these distinct points. The corrections tend to zero by the fixed inverse Vandermonde matrix, and the original coefficients are one. Thus $4P(R_1)T_1Jh_*=Jo_*+O_1(\eta)$ gives the same lower sign bound for $Jo_*$. The two functions sum to one and have inner product $O(\eta)$ by (15). Their distances to the indicators of $S_*=\{Jh_*\ge1/2\}$ and $O_*=S_*^c$ are $O_1(\eta)$. On $[0,1]$ use $\min(x,1-x)\le2x(1-x)$ and outside it use boundedness and the negative parts.
+Apply this to $U=2R_1$, $`f=Jh_*`$. On the target the multipliers are one on copies and $`\beta_v=2/(1+d_v)<1`$ on originals. The remainder $`\sum_v\beta_v^k Jo_v`$ has sup norm at most $`1/2`$ for a fixed large $`k`$. Hence $`Jh_*`$ is nonnegative up to $O_1(\eta)$. The target $T_1^0=R_1^0F_0R_1^0$ maps $`h_*`$ to $`\sum_v d_v o_v/[4(1+d_v)]`$. There is a polynomial $`P`$ with nonnegative coefficients agreeing with $`1/(1-x)`$ at all $`x=1/(1+d_v)`$. Truncate its geometric series far out and correct the first 52 coefficients by interpolating the residual at these distinct points. The corrections tend to zero by the fixed inverse Vandermonde matrix, and the original coefficients are one. Thus $`4P(R_1)T_1Jh_*=Jo_*+O_1(\eta)`$ gives the same lower sign bound for $`Jo_*`$. The two functions sum to one and have inner product $O(\eta)$ by (15). Their distances to the indicators of $`S_*=\{Jh_*\ge1/2\}`$ and $`O_*=S_*^c`$ are $O_1(\eta)$. On $[0,1]$ use $\min(x,1-x)\le2x(1-x)$ and outside it use boundedness and the negative parts.
 
 We need the corresponding support property for **all** local vectors. For $y$ supported on the copies, write $b=|Jy|$ and $c_v=\langle b,Jo_v\rangle_\pi$. Since $Ub\ge b-|UJy-Jy|$, for every fixed $k$,
 
@@ -493,14 +492,14 @@ $$
  l_k=\sum_v\beta_v^k c_v+O_k(\eta).
 $$
 
-It follows that every $c_v=O(\eta)$. Otherwise divide by $\|c\|$ along a subsequence with $\|c\|/\eta\to\infty$ and take a limit of unit coefficient vectors. The resulting exponential sum is nonnegative and nondecreasing for all integer $k$, yet tends to zero. Its first 52 values force zero coefficients by invertibility of the Vandermonde matrix, a contradiction. In particular $l_0=O(\eta)$. Every vector $x$ supported on originals is $T_1^0 y$ for a vector on copies, since all the copy-to-original multipliers are positive. Hence
+It follows that every $c_v=O(\eta)$. Otherwise divide by $`\|c\|`$ along a subsequence with $`\|c\|/\eta\to\infty`$ and take a limit of unit coefficient vectors. The resulting exponential sum is nonnegative and nondecreasing for all integer $k$, yet tends to zero. Its first 52 values force zero coefficients by invertibility of the Vandermonde matrix, a contradiction. In particular $l_0=O(\eta)$. Every vector $x$ supported on originals is $T_1^0 y$ for a vector on copies, since all the copy-to-original multipliers are positive. Hence
 
-$$
+```math
  \|1_{S_*}Jx\|_1\le\langle T_1 1_{S_*}, |Jy|\rangle_\pi+O(\eta)
    =\sum_v\frac{d_v}{4(1+d_v)}c_v+O(\eta)=O(\eta).
-$$
+```
 
-Multiplication by $1_{S_*}$, denoted by $P_*$, therefore transfers the target projection onto copies with error $O_1(\eta)$.
+Multiplication by $`1_{S_*}`$, denoted by $`P_*`$, therefore transfers the target projection onto copies with error $O_1(\eta)$.
 
 The operator $P_* T_a^2 P_*$ now transfers zero on originals and the multiplier $d_v/[2(a+1)^2(a+d_v)^2]$ on the waiting copy of $v$. For $a=d_u$ its maximum occurs only at $u$ since $d/(a+d)^2$ increases up to $a$ and decreases thereafter. Normalize by the maximum and apply the elementary observation to $Jh_u$. It is nonnegative up to $O_1(\eta)$. Apply $T_1$ and divide by the positive target multiplier to obtain the same property for $Jo_u$. These 104 functions are bounded, sum to one and have pairwise inner products $O(\eta)$. Assign each candidate state to a largest function. It is at least $1/104$. For every pair the integral of the product of positive parts is $O(\eta)$ by the negative-part bounds. Thus the sum of the nonwinning positive parts has integral $O(\eta)$, giving a partition whose indicators equal the 104 images up to $O_1(\eta)$.
 
@@ -515,15 +514,15 @@ $$
  P'=\frac{P+r_0\mathbf1}{\sum_j P_j+3r_0}.
 $$
 
-Here $\int_{C_i}r_0\,d\pi=O(\eta)$, the denominator is at least one, $\sum P'_j=1$, $|P'-P|\le Cr_0$, and $g\cdot P'\ge0$ for all six permutations by averaging opposite signs. Every vector satisfying these restrictions obeys
+Here $`\int_{C_i}r_0\,d\pi=O(\eta)`$, the denominator is at least one, $\sum P'_j=1$, $|P'-P|\le Cr_0$, and $g\cdot P'\ge0$ for all six permutations by averaging opposite signs. Every vector satisfying these restrictions obeys
 
-$$
+```math
  1-\|P'\|^2\ge\tfrac16\min_j\|P'-e_j\|_1. \qquad\text{(17)}
-$$
+```
 
 For nonnegative coordinates use $\sum(P'_j)^2\le\max P'_j$. Two strictly negative components are impossible by choosing the zero of $g$ at the third. If one is $-l<0$, write the others as $v\le w$. Then $v\ge3l$, $w\ge(1+l)/2$ and $w=1+l-v\le1$. The left side is $2(vw-l(1+l))\ge v/3$, and the distance to the vertex of the largest component is $2v$.
 
-By (15), the support bound and boundedness, the integral of the left side of (17) on $C_i$ is $O(\eta)$, since the target types have squared norm one. Round to a nearest vertex and denote the type-one set by $D_i$. On type two or three choose the two permutations vanishing on that type. Their opposite signs control the real and imaginary parts of $Z$. On type one the pair with $g_1=1$ bounds the excess over two of $|\mathrm{Re} Z|$. More explicitly, on a rounded vertex $e_j$, each $|\mathrm{Re}(\overline{u_g}Z)|/2$ is bounded by $g\cdot e_j+C\|P-e_j\|_1+\sum_a(Jb_{g,a})^-$. Therefore, writing $\nu_i=\pi(\,\cdot\,|D_i)$ and $Z_i=Z|_{D_i}$,
+By (15), the support bound and boundedness, the integral of the left side of (17) on $C_i$ is $O(\eta)$, since the target types have squared norm one. Round to a nearest vertex and denote the type-one set by $D_i$. On type two or three choose the two permutations vanishing on that type. Their opposite signs control the real and imaginary parts of $Z$. On type one the pair with $g_1=1$ bounds the excess over two of $|\mathrm{Re} Z|$. More explicitly, on a rounded vertex $e_j$, each $|\mathrm{Re}(\overline{u_g}Z)|/2$ is bounded by $`g\cdot e_j+C\|P-e_j\|_1+\sum_a(Jb_{g,a})^-`$. Therefore, writing $`\nu_i=\pi(\,\cdot\,|D_i)`$ and $Z_i=Z|_{D_i}$,
 
 $$
  Jp_1=1_{D_i}+O_1(\eta),\quad Jz=1_{D_i}Z_i+O_1(\eta),\quad
@@ -546,19 +545,19 @@ Indeed $F_0$ applied to $p_1$ or $z$ at $j$ has on $i$ precisely those component
 
 Going once around the square from any $D_i$ yields a Markov kernel $P$ preserving $\nu_i$. Its reversal uses the transposed corrected couplings. For a waiting copy begin by returning to its parent and end by going back. The two additional blocks obey the same argument with multipliers one for the return and $d_i/2$ for entry, and angle zero. Composing a fixed number of conditional expectations, each an $L^1$ contraction between its two marginals, gives for $f=Z_i$, $\nu=\nu_i$,
 
-$$
+```math
  \|Pf-e^{\mathrm i\theta}f\|_1+
  \|P^\dagger f-e^{-\mathrm i\theta}f\|_1\le C\eta. \qquad\text{(19)}
-$$
+```
 
 ### 7.4. A bound on the stationary mass of one state
 
-Let $N'=\mathcal A_\alpha(\eta)$. Pick $1\le q\le\lfloor N'/2\rfloor$ with $\phi=2\pi\|q\alpha\|_{\mathbb Z}\le C/N'$ by pigeonholing. A multiple $m$ of $q$ lies in $[N'/2,N')$. For large $N'$ its minimality test in (13) fails, giving
+Let $N'=\mathcal A_\alpha(\eta)$. Pick $1\le q\le\lfloor N'/2\rfloor$ with $`\phi=2\pi\|q\alpha\|_{\mathbb Z}\le C/N'`$ by pigeonholing. A multiple $m$ of $q$ lies in $[N'/2,N')$. For large $N'$ its minimality test in (13) fails, giving
 
-$$
+```math
  \eta m^2<\|m\alpha\|_{\mathbb Z}\le(m/q)\|q\alpha\|_{\mathbb Z},
  \qquad q\eta\le C\phi/N'.
-$$
+```
 
 Also $\eta\le C/(N')^2$ by using $N'-1$. Even an extremely small $\phi$ is allowed. For convex 1-Lipschitz $\psi$ on the plane put $g(\beta)=\mathbb E_\nu\psi(e^{-\mathrm i\beta}f)$. Telescope (19) for $q$ steps in each direction. Conditional Jensen and stationarity then give
 
@@ -566,16 +565,16 @@ $$
  g(\beta\pm\phi)\le g(\beta)+C\phi/N'. \qquad\text{(20)}
 $$
 
-Take $\psi(z)=|\mathrm{Im} z|$ and $\beta=\arg f(x)$ at a point with $f(x)\ne0$. The sum of the two rotated absolute projections is at least $2\cos\phi$ times the old one, with an excess of $2\sin\phi\,|f(x)|$ at $x$. Thus
+Take $\psi(z)=|\mathrm{Im} z|$ and $\beta=\arg f(x)$ at a point with $f(x)\ne0$. The sum of the two rotated absolute projections is at least $2\cos\phi$ times the old one, with an excess of $`2\sin\phi\,|f(x)|`$ at $x$. Thus
 
-$$
+```math
  2\sin\phi\,\nu_x|f(x)|
  \le g(\beta+\phi)+g(\beta-\phi)-2\cos\phi\,g(\beta)
  \le C(\phi/N'+\phi^2).
-$$
+```
 
-Hence $\nu_x |f(x)|\le C/N'$ pointwise. Now take $\psi(z)=(|\mathrm{Re}z|-2)_+$. By (18) $g(0)=O(\eta)$. Iterate (20) at most $2\pi/\phi+1$ times and use boundedness of $f$ to cover the last angle of size at most $\phi$. This gives $g(\beta)=O(1/N')$ in all directions. Among $\lceil\sqrt{N'}\rceil$ equally spaced directions the largest absolute projection is within $O(1/N')$ of $|f|$. Bound the largest positive excess by their sum to obtain
-$\mathbb E_\nu(|f|-2)_+=O((N')^{-1/2})$.
+Hence $\nu_x |f(x)|\le C/N'$ pointwise. Now take $`\psi(z)=(|\mathrm{Re}z|-2)_+`$. By (18) $`g(0)=O(\eta)`$. Iterate (20) at most $`2\pi/\phi+1`$ times and use boundedness of $`f`$ to cover the last angle of size at most $`\phi`$. This gives $`g(\beta)=O(1/N')`$ in all directions. Among $`\lceil\sqrt{N'}\rceil`$ equally spaced directions the largest absolute projection is within $`O(1/N')`$ of $`|f|`$. Bound the largest positive excess by their sum to obtain
+$`\mathbb E_\nu(|f|-2)_+=O((N')^{-1/2})`$.
 
 On the disjoint $D_i$ put $w(x)=\min(1,|Z_i(x)|^2/4)$, zero elsewhere. Uniform boundedness and (18) now imply
 
@@ -592,7 +591,7 @@ We give the matching upper bounds by a finite machine with the **exact** output 
 
 ### 8.1. Splitting a type
 
-Take $n\ge21$, $c=1/3$, $d=\|n\alpha\|_{\mathbb Z}$ and $\delta=8d/n^2<1/100$. At every centre use these conditional masses.
+Take $n\ge21$, $c=1/3$, $`d=\|n\alpha\|_{\mathbb Z}`$ and $\delta=8d/n^2<1/100$. At every centre use these conditional masses.
 
 - Type one has a plus and a minus group of mass $1/6$ each. Half the plus group has $n$ equally weighted phases $z=2\exp(2\pi\mathrm i k/n)$, $0\le k<n$. The rest of the plus group has a single zero coordinate, as does the minus group.
 - Type two has plus and minus states of mass $1/6$ each. Type three is a single state of mass $1/3$. All have $z=0$.

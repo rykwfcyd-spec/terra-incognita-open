@@ -242,9 +242,9 @@ weights of steps 2 through 7 in units of $1/400$, with $\beta=9/10$.
   3.567210, −23.694563 and −30.510006.
 
 For reproducibility, integrating the uniform density repeatedly gives
-$f_m(x)=\sum_{k=0}^m(-1)^k\binom mk(x-k)_+^{m-1}/(m-1)!$.
+$`f_m(x)=\sum_{k=0}^m(-1)^k\binom mk(x-k)_+^{m-1}/(m-1)!`$.
 Substitution gives the recurrence
-$(m-1)f_m(i)=i f_{m-1}(i)+(m-i)f_{m-1}(i-1)$ for $m>2$.
+$`(m-1)f_m(i)=i f_{m-1}(i)+(m-i)f_{m-1}(i-1)`$ for $m>2$.
 Starting at $f_2(1)=1$, the integer samples are nonnegative and sum
 to one by induction. The inner sum in (3) weights each positive integer
 once by 1 or −2. Thus the absolute tail after term $N$ is bounded by

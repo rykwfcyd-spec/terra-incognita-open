@@ -43,7 +43,8 @@ Averaging over the disclosed variables and using joint convexity proves the lemm
 
 Introduce the continuous-time auxiliary exchange semigroup T_s that swaps every unordered pair {i, j} at rate 1/n, and set F_s = sum_x π(x) (T_s W)_x, interpolating from F_0 = P_{history}^h to F_∞ = P_0^h (the uniform-allocation law). Fix a pair {i, j} and write A = {x_i ≠ x_j}. Applying a random permutation before W changes any x, x' by at most one swap, so (T_s W)_x / (T_s W)_{x'} is also bounded uniformly; comparing all pairs within two swaps gives sum_{x ∈ A} π(x) (T_s W)_x ≤ C w F_s, where w = k(n − k)/n². Letting z be the time-s configuration with {i, j} frozen, we have (T_s W)_x − (T_s W)_{x'} = e^{−s} E_x[W_z − W_{z'}] and (T_s W)_x ≥ e^{−s} E_x[W_z] on A. Differentiating F_s yields dF_s/ds = −(1/(2n)) sum_{i < j} G_{ij} with G_{ij} = e^{−s} sum_{x ∈ A} (π(x) − π(x')) E_x[W_z − W_{z'}]. Applying Cauchy–Schwarz with weight e^{−s} sum_{x ∈ A} π(x) E_x[W_z + W_{z'}] ≤ C w F_s and (2) gives
 
-    sum_{future paths} G_{ij}² / F_s ≤ C w e^{−s} |r_i − r_j|² sum_{x ∈ A} π(x) E_x[Δ(W_z, W_{z'})] ≤ C' w² e^{−s} |r_i − r_j|⁴ / n,
+    sum_{future paths} G_{ij}² / F_s ≤ C w e^{−s} |r_i − r_j|² sum_{x ∈ A} π(x) E_x[Δ(W_z, W_{z'})]
+        ≤ C' w² e^{−s} |r_i − r_j|⁴ / n,
 
 by the swap lemma. Taking square roots and summing over all pairs gives
 

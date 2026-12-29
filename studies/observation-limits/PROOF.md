@@ -20,9 +20,9 @@ All models are stationary Markov processes on standard Borel spaces with the col
 The main results distinguish order, number of patterns and accuracy.
 
 1. **Free timing.** One irreducible reversible [110-state continuous-time chain](#a-single-finite-model-for-every-triple) matches every marginal at up to three arbitrary real times. For every positive spacing, [all marginals of order at most four on 67 consecutive sites](PROOF-2.md#four-readings-with-a-longer-schedule) identify the law in continuous-time equilibrium. Thus four is the minimum order with free timing. The site count is sufficient.
-2. **Eleven prescribed times.** Put $\tau=2^{-12}$ and $S=\tau\{0,2,4,6,8,9,10,12,14,16,18\}$. All marginals through order seven on $S$, together with [nine specified eight-site probabilities](#words-and-patterns), [identify the law](#why-the-nine-patterns-suffice) in both classes with their respective conclusions. One linear combination of those probabilities and a constant, nonnegative on the sampled class, suffices by its vanishing.
+2. **Eleven prescribed times.** Put $\tau=2^{-12}$ and $`S=\tau\{0,2,4,6,8,9,10,12,14,16,18\}`$. All marginals through order seven on $S$, together with [nine specified eight-site probabilities](#words-and-patterns), [identify the law](#why-the-nine-patterns-suffice) in both classes with their respective conclusions. One linear combination of those probabilities and a constant, nonnegative on the sampled class, suffices by its vanishing.
 3. **Minimum pattern count.** With all lower orders on $S$ supplied, [every choice of eight or fewer eight-site patterns fails](#exhausting-all-choices-below-nine) in the sampled class. The [counterexamples](#turning-word-vectors-into-genuine-finite-chains) use at most 4,142 states, with positive definite reversible steps and strictly positive transition entries. Even the full sampled target has a 4,102-state realization in this class. Hence nine is the minimum in this class. The counterexamples need not admit a continuous-time equilibrium realization.
-4. **Precision.** In continuous-time equilibrium, errors of size $\epsilon$ in the probabilities of part 2 give [prediction errors of order at most $\epsilon$](PROOF-2.md#prediction-from-the-measured-marginals) at fixed order on a bounded interval. Retaining only the exact statistic allows errors of order $\sqrt{\epsilon}$. [Finite equilibrium chains](PROOF-2.md#a-reproducible-finite-substitute) approximate the signal arbitrarily well.
+4. **Precision.** In continuous-time equilibrium, errors of size $`\epsilon`$ in the probabilities of part 2 give [prediction errors](PROOF-2.md#prediction-from-the-measured-marginals) of order at most $\epsilon$ at fixed order on a bounded interval. Retaining only the exact statistic allows errors of order $\sqrt{\epsilon}$. [Finite equilibrium chains](PROOF-2.md#a-reproducible-finite-substitute) approximate the signal arbitrarily well.
 
 The [direct weight certificate](PROOF-2.md#a-coefficient-file-for-direct-evaluation) proves the finite assertion for part 2 independently of the compressed files. Part 3 also needs the [matrix certificates](PROOF-2.md#checking-positive-matrices-in-batches). The [worked example](#reading-one-lower-bound-witness) uses one record. For part 4, the [gap of eleven steps](PROOF-2.md#a-numerical-prediction-bound-at-an-unobserved-gap) gives a numerical bound, and the [two reporting rules](PROOF-2.md#resolution-after-retaining-only-the-rounded-score) give different resolution thresholds for a known pair. The [prior-work comparison](PROOF-2.md#relation-to-earlier-results) treats rank, positivity and extension.
 
@@ -30,9 +30,9 @@ The [direct weight certificate](PROOF-2.md#a-coefficient-file-for-direct-evaluat
 
 For a concrete instance of the distinction in [Jia's reversible embedding criterion, Theorem 5](https://arxiv.org/pdf/1605.03502#page=7), consider
 
-$$
+```math
  P=\frac1{24}\begin{pmatrix}17&6&1\\6&12&6\\1&6&17\end{pmatrix}.
-$$
+```
 
 Every entry is positive. Orthogonal eigenvectors $(1,1,1),(1,0,-1),(1,-2,1)$ have eigenvalues $1,2/3,1/4$. A real logarithm commutes with $P$, so on these simple real eigenspaces it must act by the real logarithms of those eigenvalues. Its entry in row 1 and column 3, numbering from 1, is $\log(27/32)/6<0$. Thus there is no continuous-time Markov generator on those three states with this step. This illustration concerns a specified transition matrix. For four of our actual counterexamples we [test the color law itself](#why-the-four-omission-examples-cannot-run-in-continuous-time), allowing even a different hidden space.
 
@@ -76,9 +76,9 @@ Consequently both sine entries at 0 vanish on $C_k$. In $B_k g$ with $g\in C_k$,
 
 Let $X_1,X_2$ be independent, each with the unique mean-zero law $\mu_k$ on its indicated pair,
 
-$$
+```math
  X_1\in\{-3/4,2/3\},\qquad X_2\in\{-1/3,3/2\}.
-$$
+```
 
 Both have second moment $1/2$. Use them at 0, replacing the two cosines. The leaf numerators are now
 
@@ -123,17 +123,17 @@ The code checks the balance equations, constant, colors, the weighted Gram ident
 
 The same evaluations specify the **exact** generator and stationary law if desired. At the first seven nodes $t_j$ the function `triple_chain(t_j)` in [examples.py](examples.py) returns an integer matrix $R_j$, integer denominator $d_j$, integer masses $p_j$ and the A indicators, using a fixed order of states. For any entry of $R_j/d_j$ or $p_j/\sum_i(p_j)_i$ call its value $g_j$. The normalizing sum of the unnormalized stationary masses is independent of $t$. Thus the required entry at the actual half-angle tangent $t$ is
 
-$$
+```math
   \frac{1}{(1+t^2)^3}\sum_{j=0}^6(1+t_j^2)^3g_j
      \prod_{\substack{0\le m\le6\\m\ne j}}
                \frac{t-t_m}{t_j-t_m} .
-$$
+```
 
 This is polynomial interpolation after clearing the denominator of degree six. The larger set of 15 nodes checks the higher-degree identities. The [direct numerical calculation](PROOF-2.md#repeating-the-four-site-calculation-on-all-110-states) uses a separate rational approximation to $t$ with an explicit error bound.
 
 ## Words and patterns
 
-Set $O=\{1,3,5,7,9\}$ and $D_*=\{2,4,6,8\}$. For a finite set $u$ of nonnegative integers, its word is the function giving the conditional probability of A at all the offsets in $u$ given the starting state. The empty word is 1. In formulas we identify a set with its word. Thus $Eu$ adds 0 and $Ku$ adds 1 to every offset. For example, $\{1,3\}$ gives $K E K^2 f$. The candidate versions use primes and $P$ in place of $K$.
+Set $`O=\{1,3,5,7,9\}`$ and $`D_*=\{2,4,6,8\}`$. For a finite set $u$ of nonnegative integers, its word is the function giving the conditional probability of A at all the offsets in $u$ given the starting state. The empty word is 1. In formulas we identify a set with its word. Thus $Eu$ adds 0 and $Ku$ adds 1 to every offset. For example, $`\{1,3\}`$ gives $K E K^2 f$. The candidate versions use primes and $P$ in place of $K$.
 
 By the Markov property and reversibility the inner product of two words $u,v$ is the all-A probability on $(-u)\cup v$. An overlapping zero gives a single reading. Call the pattern of that pair $(u,v)$. Translation drops out by stationarity, reversal by self-adjointness. For positive order we can therefore label a pattern by the smaller in lexicographic order of its gap tuple and the reversed tuple. The empty word has constant probability one. Every mixed assignment follows by expanding the B indicators as $1-f$.
 
@@ -150,14 +150,14 @@ In site units, $(h_i,h_i)$ omits $2i,9,18-2i$. For the other four pairs the omis
 
 Use the following lists, treating repeated words across lists as identical.
 
-- $G$ consists of the subsets of $O$ of size at most three, with or without 0 adjoined. These 52 words are closed under $E$. Every $G$–$G$ inner product uses at most seven sites since two four-letter specifications share the center.
-- $D^+$ comprises all 32 subsets of $\{0\}\cup D_*$. Put $z=D_*$ and $x=h_0$. Let $D=D^+\setminus\{z,Ez\}$.
+- $G$ consists of the subsets of $O$ of size at most three, with or without 0 adjoined. These 52 words are closed under $E$. Every $G$–$`G`$ inner product uses at most seven sites since two four-letter specifications share the center.
+- $D^+$ comprises all 32 subsets of $`\{0\}\cup D_*`$. Put $`z=D_*`$ and $x=h_0$. Let $`D=D^+\setminus\{z,Ez\}`$.
 - $W$ consists of $D^+$, then $h_0,\ldots,h_5$. Delete $1,f,h_5$ to get $W_0$ of length 35.
-- $X$ consists of all nonempty subsets of $\{1,3,5,7\}$ of size at most three. The list $\mathcal T=(D,X,x,z)$ has 46 words.
+- $X$ consists of all nonempty subsets of $`\{1,3,5,7\}`$ of size at most three. The list $\mathcal T=(D,X,x,z)$ has 46 words.
 
 The [integer checks](PROOF-2.md#certified-arithmetic) show that $G$ spans $V$ and $\mathcal T$ is a basis. Adding 1 to the offsets of any member of $\mathcal T$ gives a word in $G$ or $W$ distinct from $h_5$. The extra input $Ez$ maps to $h_5$.
 
-The measured products do not include every pair of word lists, even at low order. For example, $u=\{3\}$ in $G$ and $v=\{8\}$ in $W$ give $\langle K^3 f,K^8 f\rangle=\langle f,K^{11}f\rangle$. No two sites of $S$ are separated by $11\tau$. The absent pair gaps within the span, in site units, are $11,13,15,17$.
+The measured products do not include every pair of word lists, even at low order. For example, $`u=\{3\}`$ in $G$ and $`v=\{8\}`$ in $W$ give $\langle K^3 f,K^8 f\rangle=\langle f,K^{11}f\rangle$. No two sites of $S$ are separated by $11\tau$. The absent pair gaps within the span, in site units, are $11,13,15,17$.
 
 Write $G,W$ also for matrices whose rows are word vectors in $V$. Fix six independent rows $N$ of relations on $G$ and coefficients $L$ with $LG=W$. In $L$ we can use the identical words of $G$ for $1,f$. Expand
 
@@ -183,16 +183,16 @@ equal $vZ$ and $dZ$ up to linear combinations of $T$. Indeed their remaining coe
 
 ## Why the nine patterns suffice
 
-Form a symmetric matrix $\mathcal B$ from the Gram matrix of $Z|_{W_0},H_\tau$ by replacing its last diagonal by $\langle H,H_\tau\rangle$. This adds $\langle H,(P-P^2)H\rangle\ge0$. It also removes the only use of $(h_5,h_5)$. All entries are linear combinations of probabilities.
+Form a symmetric matrix $\mathcal B$ from the Gram matrix of $`Z|_{W_0},H_\tau`$ by replacing its last diagonal by $\langle H,H_\tau\rangle$. This adds $\langle H,(P-P^2)H\rangle\ge0$. It also removes the only use of $(h_5,h_5)$. All entries are linear combinations of probabilities.
 
-Treat the unmeasured probabilities among $G$–$W$ and $W$–$W$ products, omitting $(h_5,h_5)$, as formal variables $u$. Give equal patterns the same variable, put zero on measured entries and denote the resulting matrices by $M_{GW},M_{WW}$. Write
+Treat the unmeasured probabilities among $`G`$–$`W`$ and $`W`$–$`W`$ products, omitting $(h_5,h_5)$, as formal variables $u$. Give equal patterns the same variable, put zero on measured entries and denote the resulting matrices by $M_{GW},M_{WW}$. Write
 
 $$
  A(u)=N M_{GW},\qquad
  Y(u)=M_{WW}-L M_{GW}-M_{GW}^* L^* .
 $$
 
-Thus $A(u)$ records the unmeasured coefficients in $TZ^*$ and $Y(u)$ those in $ZZ^*$, apart from the unused diagonal. On $\ker A$ the unmeasured contribution $B(u)$ to $\mathcal B$ has blocks
+Thus $A(u)$ records the unmeasured coefficients in $`TZ^*`$ and $`Y(u)`$ those in $`ZZ^*`$, apart from the unused diagonal. On $`\ker A`$ the unmeasured contribution $B(u)$ to $\mathcal B$ has blocks
 
 $$
  \begin{pmatrix}
@@ -207,32 +207,32 @@ $$
              A(u)=0,\quad B(u)\succeq0\quad\Longrightarrow\quad u=0. \qquad\text{(1)}
 $$
 
-If all measured probabilities agree, take $u$ to be the actual unmeasured differences from the target. Then $T=0$ since the $G$ Gram matrix agrees, and $A(u)=0$. Also $B(u)=\mathcal B$ since every target residual vanishes. Equation (1) forces every difference in the displayed products to vanish. In particular $Z|_{W_0}=0$ and $H_\tau=0$, so $Z=0$.
+If all measured probabilities agree, take $u$ to be the actual unmeasured differences from the target. Then $T=0$ since the $G$ Gram matrix agrees, and $A(u)=0$. Also $B(u)=\mathcal B$ since every target residual vanishes. Equation (1) forces every difference in the displayed products to vanish. In particular $`Z|_{W_0}=0`$ and $`H_\tau=0`$, so $Z=0$.
 
 ### Compression to one nonnegative number
 
 The subspace $B(\ker A)$ misses the compact convex set of trace-one positive semidefinite matrices by (1). Strict separation gives $F\succ0$ orthogonal to this subspace. Indeed the separating functional must vanish on the subspace and is strictly positive on every rank-one orthogonal projection. Since the unmeasured part of $\langle F,\mathcal B\rangle$ vanishes on $\ker A$, it factors through $A$. Take a matrix $J_0$ representing this functional on the range of $A$, extended linearly to the whole space. With Frobenius inner products put
 
-$$
+```math
  \Phi=\langle F,\mathcal B\rangle-\langle J_0,TZ^*\rangle+b\|T\|_{\rm HS}^2 .
-$$
+```
 
 The coefficients of all unmeasured terms are zero. A constant term, if present, is the coefficient of the empty event of probability one.
 
 For clarity we give a prescription for the weights. Take orthonormal relation rows $N$ and the minimum Euclidean norm rows of $L$ solving $LG=W$, except for using the identical words for $1,f$. These choices do not affect (1). Use the exact $F\succeq m I$, $m=2^{-63}$, constructed by [projection below](PROOF-2.md#separation-for-the-nine-patterns). Expand $\langle F,\mathcal B\rangle$ in the formal unknowns using the **actual** formulas for $H,H_\tau$ including their relation terms. For its vector of unmeasured coefficients $g$, take the minimum Frobenius norm solution of $A^*J_0=g$. This equation is consistent since $g$ annihilates $\ker A$.
 
-Put $Z_0=Z|_{W_0}$ and $d_{\rm rest}=d|_{W_0}$. Write $H_\tau=d_{\rm rest}Z_0-Z_{h_5}+\gamma T$ by collecting the coefficients on $G'$ in the relation basis $N$. Put
+Put $`Z_0=Z|_{W_0}`$ and $`d_{\rm rest}=d|_{W_0}`$. Write $`H_\tau=d_{\rm rest}Z_0-Z_{h_5}+\gamma T`$ by collecting the coefficients on $G'$ in the relation basis $N$. Put
 
-$$
+```math
  r^2=\|Z_0\|_{\rm HS}^2+\|H_\tau\|^2,\quad t=\|T\|_{\rm HS},\quad
  p=2+\|d_{\rm rest}\|_2,\quad l=\|\gamma\|_2,\quad q=\|J_0\|_F.
-$$
+```
 
-Then $\|Z\|_{\rm HS}\le pr+lt$. The first term in $\Phi$ is at least $mr^2$ and the absolute value of the cross term is at most $qt(pr+lt)$. Taking $b=1+ql+(qp)^2/(2m)$ yields
+Then $`\|Z\|_{\rm HS}\le pr+lt`$. The first term in $\Phi$ is at least $mr^2$ and the absolute value of the cross term is at most $qt(pr+lt)$. Taking $b=1+ql+(qp)^2/(2m)$ yields
 
-$$
+```math
                \Phi\ge mr^2/2+t^2\ge c(\|T\|_{\rm HS}^2+\|Z\|_{\rm HS}^2),\qquad c>0.
-$$
+```
 
 All operations here are on finite matrices over the exact reals. A different orthonormal relation basis rotates $T,\gamma$ and $J_0$ compatibly and leaves the statistic unchanged. The rounded dual matrix in the file is only an input to the projection. Substituting it directly for the exact weights would lose the cancellation. For a set of usable rounded coefficients with a rigorous error bound, see [the supplied weight file](PROOF-2.md#a-coefficient-file-for-direct-evaluation).
 
@@ -240,7 +240,7 @@ All operations here are on finite matrices over the exact reals. A different ort
 
 If $\Phi=0$, every relation on $G$ holds on $G'$ and the map $J:G\to G'$ extends linearly to $V$ and sends $W$ to $W'$. It preserves 1, intertwines color projections by closure of $G$, and satisfies $PJ=JK$ by the basis $\mathcal T$. Thus $J^*1$ is fixed by $K$ and has mean one. Simplicity of the stationary mode gives $J^*1=1$. Applying the intertwining along each observation word proves equality of the whole grid law. Conversely, equality gives $\Phi=0$ as for the target.
 
-In particular all $G$ inner products agree, so $J$ is isometric. If $P=P_\tau$, positive self-adjoint square roots are unique. Repeated halving gives $P_t J=J K_t$ at dyadic multiples of $\tau$. For an eigenvector $f$ of the target, $\langle Jf,P_tJf\rangle=\|P_{t/2}Jf\|^2$ is nonincreasing in $t$, so its exponential form extends from this dense set to every $t>0$. Expanding $\|P_tJf-JK_tf\|^2$ then gives $P_t J=J K_t$ for all $t\ge0$. This proves full continuous-time agreement without a logarithm on the entire candidate space.
+In particular all $G$ inner products agree, so $J$ is isometric. If $P=P_\tau$, positive self-adjoint square roots are unique. Repeated halving gives $P_t J=J K_t$ at dyadic multiples of $\tau$. For an eigenvector $f$ of the target, $`\langle Jf,P_tJf\rangle=\|P_{t/2}Jf\|^2`$ is nonincreasing in $t$, so its exponential form extends from this dense set to every $t>0$. Expanding $`\|P_tJf-JK_tf\|^2`$ then gives $P_t J=J K_t$ for all $t\ge0$. This proves full continuous-time agreement without a logarithm on the entire candidate space.
 
 ## What the continuous-time law forces
 
@@ -328,14 +328,14 @@ Use this density at grid points times the **destination** mass under $\pi_g$. Qu
 
 ### Room for a perturbation
 
-We need strictly positive entries, including after reserving mass on waiting states. The point leaf 6, denoted by $q$, provides a route between any two states. We first bound $K_h(x,\{q\})$ below.
+We need strictly positive entries, including after reserving mass on waiting states. The point leaf 6, denoted by $q$, provides a route between any two states. We first bound $`K_h(x,\{q\})`$ below.
 
 1. In time $h/2$ reach original circle 0 using at most three jumps. From any waiting copy first return, then use a shortest route along the square or return from a leaf. The rates used are phase independent and at least $1/2$, while all total rates are at most $2^{14}$. Integrating over the ordered jump times and requiring no other jumps gives a lower bound $e^{-1}(h/4)^3/6>2^{-50}$, including starts already at 0.
 2. In the remaining $h/2$ take just the jump to $q$, at elapsed time $s\in[h/4,h/2]$ in this part. Since $b_3=(1+\cos x)(4-\cos x)$, its expected rate along phase diffusion from any starting angle is at least
    $a_0(1-e^{-a_0 h/4})/2\ge h/36>2^{-19}$
    by the first heat mode, $a_0=2/3$ and $1-e^{-u}\ge u/2$ on $[0,1]$. Integrating over the interval of length $h/4$ with survival factors at least $e^{-1}>1/4$ gives probability greater than $2^{-36}$.
 
-Thus $K_h(x,\{q\})>2^{-86}$ and the same holds for $L$ since the leaf indicator belongs to $V$. Reversibility shows that the contribution through $q$ at the midpoint satisfies
+Thus $`K_h(x,\{q\})>2^{-86}`$ and the same holds for $L$ since the leaf indicator belongs to $V$. Reversibility shows that the contribution through $q$ at the midpoint satisfies
 
 $$
         L(x,q)L(q,y)=L(x,q)L(y,q)\pi_g(y)/\pi_g(q)
@@ -354,11 +354,11 @@ It preserves the required action on $JV$ and makes the spectrum on its orthogona
 
 Now take auxiliary spaces $H_A,H_B$ of at most 20 dimensions each and a self-adjoint operator $0<D_H<\rho I$ preserving the two color blocks. Choose an orthonormal eigenbasis within each block. For each eigenvector use a separate grid point on the waiting copy of circle 1 for A or 0 for B. Split that point into two states of equal stationary mass. Of its reserved diagonal mass, retain the sign with mass equal to the eigenvalue, independently redrawing the sign with equal probabilities on every other arrival at the split point. The new step acts as $P_0$ on sign-independent functions. Each normalized sign difference is an eigenvector with the prescribed eigenvalue. The new step is reversible and still has density at least $c$ relative to its split stationary measure.
 
-Identify $V\oplus H_A\oplus H_B$ with the resulting invariant space. Its orthonormal evaluation vector has norm bounded by $B_*=2^{16}$. A sign difference adds $512/p$ to the squared norm at its own two states only, and $(5+512)2^{22}<B_*^2$. Extend any self-adjoint perturbation $\Delta K$ of this block by zero on the orthogonal complement. Its density has magnitude at most $B_*^2\|\Delta K\|$ by Cauchy–Schwarz. It suffices to have $\Delta K\mathbf1=0$ and
+Identify $V\oplus H_A\oplus H_B$ with the resulting invariant space. Its orthonormal evaluation vector has norm bounded by $`B_*=2^{16}`$. A sign difference adds $`512/p`$ to the squared norm at its own two states only, and $`(5+512)2^{22}<B_*^2`$. Extend any self-adjoint perturbation $\Delta K$ of this block by zero on the orthogonal complement. Its density has magnitude at most $`B_*^2\|\Delta K\|`$ by Cauchy–Schwarz. It suffices to have $\Delta K\mathbf1=0$ and
 
-$$
+```math
        \|\Delta K\|<\min\{\lambda_{\min}(K|_V\oplus D_H),\ c/(2B_*^2)\}.
-$$
+```
 
 The resulting finite step has density at least $c/2$, fixes 1 and has strictly positive eigenvalues. Its word vectors are obtained inside the perturbed block because both color projections preserve it. Each auxiliary dimension has cost just one extra state.
 
@@ -366,8 +366,8 @@ The resulting finite step has density at least $c/2$, fixes 1 and has strictly p
 
 For $i=1,\ldots,4$ let $u_i$ be the word obtained from $h_i$ by subtracting one from every offset. The list consisting of
 
-- all 16 subsets of $\{1,3,5,7\}$,
-- the subsets of $\{0,2,4,6,8\}$ of size at most three and the set $\{0,2,4,6\}$,
+- all 16 subsets of $`\{1,3,5,7\}`$,
+- the subsets of $`\{0,2,4,6,8\}`$ of size at most three and the set $`\{0,2,4,6\}`$,
 
 with the empty word counted once, has 42 members. Adjoining $u_1,\ldots,u_4$ gives the basis $\mathcal T$ in another order. To change only pattern $(h_i,h_i)$ among the eight-site data, take $w\in V$ dual to $u_i$ in this basis. It is orthogonal to 1. With an extra unit direction $b$ of color B and any fixed $0<s<\rho$, use
 
@@ -375,9 +375,9 @@ $$
         K_\lambda=K|_V\oplus s I+\lambda(w\otimes b+b\otimes w)
 $$
 
-for small positive $\lambda$. The preceding construction applies with any $\lambda$ for which $\lambda\|w\|$ is below the stated perturbation limit, since $w$ and $b$ are orthogonal.
+for small positive $\lambda$. The preceding construction applies with any $\lambda$ for which $`\lambda\|w\|`$ is below the stated perturbation limit, since $w$ and $b$ are orthogonal.
 
-All subsets of $\{0,2,4,6\}$ and their one-step translates are orthogonal to $w$. Hence every word on $\{0,2,4,6,8\}$ is unchanged, by working backward in steps of two and imposing any required color at each step. For an odd-offset word a final step can add only a multiple of $b$. That multiple vanishes for three or fewer positive offsets and for all four-subsets except $h_i$. Adding the central A specification kills $b$.
+All subsets of $`\{0,2,4,6\}`$ and their one-step translates are orthogonal to $w$. Hence every word on $`\{0,2,4,6,8\}`$ is unchanged, by working backward in steps of two and imposing any required color at each step. For an odd-offset word a final step can add only a multiple of $b$. That multiple vanishes for three or fewer positive offsets and for all four-subsets except $h_i$. Adding the central A specification kills $b$.
 
 Splitting any event on the eleven sites at 9, the new product from two such multiples can thus occur through order eight only for $(h_i,h_i)$. It adds $\lambda^2$ there. A half of size five can only be paired with a half of size at most three. This proves necessity of each of these four patterns even if all the other eight-site patterns are supplied.
 
@@ -406,7 +406,7 @@ $$
 
 Write $Y_\lambda(u,w)=Y(u,w)-\lambda^2\langle a_u,a_w\rangle$. If the $n_w$ have this Gram matrix except at the unused last diagonal, all required inner products differ from the target by exactly $\lambda^2 M$. Extend $n$ linearly to formal combinations. The following two bounds will hold for all sufficiently small $\lambda>0$.
 
-1. The Gram matrix of the $n_w$ for $w\in W_0$ stays bounded and uniformly positive definite. Vectors for $1,f$ are zero. Color projection on the auxiliary space sends $n_w$ to $n_{Ew}$ on $D^+$. In particular $\|n_v\|$ stays bounded away from zero since $[Ez]$ has coefficient $-1$.
+1. The Gram matrix of the $n_w$ for $w\in W_0$ stays bounded and uniformly positive definite. Vectors for $1,f$ are zero. Color projection on the auxiliary space sends $n_w$ to $n_{Ew}$ on $D^+$. In particular $`\|n_v\|`$ stays bounded away from zero since $[Ez]$ has coefficient $-1$.
 2. There is a color-preserving $0<D_H<\rho I$ with least eigenvalue bounded away from zero and $n_d-D_H n_v=O(\lambda^2)$. The operator can be chosen after correcting the Gram matrix for the given $\lambda$.
 
 Prescribe the step $t'\mapsto(Kt)'$ on the 46 inputs in $\mathcal T$ and the extra input $(Ez)'$. Its matrix of input-output inner products is symmetric. Shifting either word by one produces the same pattern up to translation, and no input is $h_5$. Replace the extra input by $(\sum_t\alpha_t t'-(Ez)')/\lambda$ and perform the identical operation on the outputs. The last pair now has main components $O(\lambda)$ and auxiliary components $n_v,n_d$. The inputs thus have uniformly bounded inverse on their span. The prescribed action differs from $K|_V\oplus D_H$ by $O(\lambda)$ there. If $C$ denotes the difference on this span extended by zero on its orthogonal complement and $\Pi$ the orthogonal projection onto the span, then $C\Pi=C$ and $\Pi C$ is self-adjoint. Adding $C+C^*-\Pi C$ to the baseline gives a self-adjoint extension agreeing on all inputs. It fixes 1. The realization and compression argument above applies for sufficiently small $\lambda$.
@@ -422,7 +422,7 @@ $$
      Y(w,d-\delta v)=0\quad(w\in W_0),\qquad 0<\delta<\rho. \qquad\text{(2)}
 $$
 
-For small $\lambda$, realize $Y_\lambda|_{W_0}$ by a basis and prescribe $n_{h_5}$ by its inner products with that basis. The 15 vectors $n_{Eu}$ and the 15 vectors $n_u-n_{Eu}$, for nonempty $u\subset D_*$, span orthogonal subspaces. Use the projection onto the former, assigning any leftover directions to B. Equation (2) gives $n_d-\delta n_v=O(\lambda^2)$ by testing against the whole basis. Indeed all tested inner products are $O(\lambda^2)$ and the least eigenvalue of the Gram matrix stays bounded away from zero. Take $D_H=\delta I$.
+For small $\lambda$, realize $`Y_\lambda|_{W_0}`$ by a basis and prescribe $`n_{h_5}`$ by its inner products with that basis. The 15 vectors $n_{Eu}$ and the 15 vectors $n_u-n_{Eu}$, for nonempty $u\subset D_*$, span orthogonal subspaces. Use the projection onto the former, assigning any leftover directions to B. Equation (2) gives $n_d-\delta n_v=O(\lambda^2)$ by testing against the whole basis. Indeed all tested inner products are $O(\lambda^2)$ and the least eigenvalue of the Gram matrix stays bounded away from zero. Take $D_H=\delta I$.
 
 For solving the equalities at $\delta=0$, note the following rank bounds valid for every $\delta$.
 
@@ -441,14 +441,14 @@ For the remaining choices set $s=0$. We need more freedom than in (2). In $W_0$ 
 
 The $R_A,R_B$ cross block is zero. Split the symmetric $F,F$ block of $Y$ into two summands and the $F$ entries of $z=Y(\cdot,d)$ into two summands. This uses 20 free scalars. On each list $R_c,F$ use its assigned summands and the original remaining entries to obtain $Y_c,z_c$. Let $v_c$ be the coefficients of $v$ on that list in the changed basis. It suffices to have
 
-$$
+```math
  \begin{pmatrix}Y_c& z_c\\ z_c^*&r v_c z_c\end{pmatrix}\succ0
  \quad (c=A,B),\qquad r=4095/4096<\rho. \qquad\text{(3)}
-$$
+```
 
-Make the $Y_\lambda$ correction in both $Y$ and $z$, assigning the changes to the shared entries to one color. Cross-color orthogonality survives, and both inequalities remain strict for small $\lambda$. For each color realize its corrected $Y_c$ by an independent basis, then its corrected $z_c$ by a vector $d_c$ with those inner products. Realize an $F$ symbol by the direct sum of its two vectors. Set $n_{h_5}$ so $n_d=d_A\oplus d_B$ using the coefficient $-1$ of $[h_5]$ in $d$. This reproduces all required inner products, and the principal block on $W_0$ is positive definite. The Schur complement gives $\|d_c\|^2<r\langle H_c,d_c\rangle$ for $H_c$ the component of $n_v$ in color $c$.
+Make the $Y_\lambda$ correction in both $Y$ and $z$, assigning the changes to the shared entries to one color. Cross-color orthogonality survives, and both inequalities remain strict for small $\lambda$. For each color realize its corrected $Y_c$ by an independent basis, then its corrected $z_c$ by a vector $d_c$ with those inner products. Realize an $F$ symbol by the direct sum of its two vectors. Set $n_{h_5}$ so $n_d=d_A\oplus d_B$ using the coefficient $-1$ of $[h_5]$ in $d$. This reproduces all required inner products, and the principal block on $W_0$ is positive definite. The Schur complement gives $`\|d_c\|^2<r\langle H_c,d_c\rangle`$ for $H_c$ the component of $n_v$ in color $c$.
 
-For each such $\lambda$, this inequality permits $0<D_c<\rho I$ with $D_c H_c=d_c$. Write $e=H_c/\|H_c\|$ and $d_c/\|H_c\|=a e+b$ with $b\perp e$. Then $0<a<\rho$ and $\|b\|^2<a(\rho-a)$. Prescribe the first column $(a,b)$ with respect to $e$ and use the midpoint of $bb^*/a$ and $\rho I-bb^*/(\rho-a)$ for the remaining diagonal block. Both required Schur complements are positive. The strict inequalities at zero persist with a uniform margin for small $\lambda$. The norms of $H_c$ stay bounded and $\langle H_c,d_c\rangle$ stays bounded away from zero, so $a$ does as well. The lower Schur complement exceeds $(\rho-r)I/2$. Thus $D_H=D_A\oplus D_B$ has uniformly positive least eigenvalue and gives $n_d=D_H n_v$ exactly. This proves the second sufficient condition.
+For each such $\lambda$, this inequality permits $0<D_c<\rho I$ with $D_c H_c=d_c$. Write $`e=H_c/\|H_c\|`$ and $`d_c/\|H_c\|=a e+b`$ with $b\perp e$. Then $0<a<\rho$ and $`\|b\|^2<a(\rho-a)`$. Prescribe the first column $(a,b)$ with respect to $e$ and use the midpoint of $`bb^*/a`$ and $`\rho I-bb^*/(\rho-a)`$ for the remaining diagonal block. Both required Schur complements are positive. The strict inequalities at zero persist with a uniform margin for small $\lambda$. The norms of $H_c$ stay bounded and $\langle H_c,d_c\rangle$ stays bounded away from zero, so $a$ does as well. The lower Schur complement exceeds $(\rho-r)I/2$. Thus $D_H=D_A\oplus D_B$ has uniformly positive least eigenvalue and gives $n_d=D_H n_v$ exactly. This proves the second sufficient condition.
 
 ### From a strict certificate to a chain
 
@@ -456,11 +456,11 @@ For (2), the continuation to $\delta>0$ uses the right inverse obtained from the
 
 ## Exhausting all choices below nine
 
-Among the $\binom{11}{8}$ eight-site subsets, identifying each successive-gap tuple with its reverse gives 81 translation-and-reversal classes. The four indispensable classes leave 77. Smaller choices containing the four can be extended to eight, so it suffices to check $\binom{77}{4}=1\,353\,275$ choices. Define $\mathcal X$ to consist of the 16 classes which cannot be written as $(h_i,h_j)$ or $(h_i,c_j)$ for $0\le i,j<5$ in the former and $0\le i<5,\ 0\le j<10$ in the latter. Call the remaining 61 optional classes ordinary.
+Among the $\binom{11}{8}$ eight-site subsets, identifying each successive-gap tuple with its reverse gives 81 translation-and-reversal classes. The four indispensable classes leave 77. Smaller choices containing the four can be extended to eight, so it suffices to check $`\binom{77}{4}=1\,353\,275`$ choices. Define $\mathcal X$ to consist of the 16 classes which cannot be written as $(h_i,h_j)$ or $(h_i,c_j)$ for $0\le i,j<5$ in the former and $0\le i<5,\ 0\le j<10$ in the latter. Call the remaining 61 optional classes ordinary.
 
 1. First keep all of $\mathcal X$ in addition to the four indispensable classes. For each $i=1,\ldots,4$ moving $h_i$ to the known family keeps all ten $(h_i,c_j)$. The four systems each have 426 variables and attain rank 189 at $\delta=0$ in (2). The four groups of ten are disjoint, as checked by forming the products of the enlarged known families. Their solutions cover $4\binom{10}{4}=840$ ordinary choices.
 2. Without moving any $h_i$, there are 436 variables and 161 independent equations at zero in (2). Strictly positive solutions of this system yield a set of points on 61 coordinates. For 519,996 other four-subsets, a convex combination has the selected four coordinates zero with the four projection rows independent on the kernel. Thus the rank increases by four, allowing continuation in (2). The certificate verifies the convex combinations by minor signs below.
-3. There remain $521\,855-840-519\,996=1\,019$ ordinary four-subsets. For a set $T$ of $q$ ordinary coordinates, the same argument covers $T$ plus any $4-q$ members of $\mathcal X$ if even one of its $\binom{61-q}{4-q}$ ordinary extensions passed. Count all subsets of the remaining 1,019. Only nine triples have all extensions unaccounted for and no smaller set does. Hence the remaining number of choices is $1\,019+9\cdot16=1\,163$.
+3. There remain $`521\,855-840-519\,996=1\,019`$ ordinary four-subsets. For a set $T$ of $q$ ordinary coordinates, the same argument covers $T$ plus any $4-q$ members of $\mathcal X$ if even one of its $\binom{61-q}{4-q}$ ordinary extensions passed. Count all subsets of the remaining 1,019. Only nine triples have all extensions unaccounted for and no smaller set does. Hence the remaining number of choices is $`1\,019+9\cdot16=1\,163`$.
 4. For these choices release the extra agreements on $\mathcal X$, retaining the four actually selected. Use (3), with 452 pattern variables and 20 allocations before imposing those four constraints. There are 126 independent equalities. For 1,162 choices correct a vector on the four coordinates. For one choice remove the four coordinates in advance and solve the resulting 468-variable system. The latter choice adds $(h_1,c_7),(h_2,c_0),(h_3,c_9),(h_4,c_6)$. Both procedures produce strictly positive matrices in (3).
 
 These constructive certificates along with the four separate omissions cover all choices. No step uses an unsuccessful numerical separation as evidence of impossibility.
@@ -514,43 +514,43 @@ $$
   2^{-42}-42(2^{-50}+2^{-51}+513\cdot2^{-57})>2^{-46}.
 $$
 
-The congruence matrix has maximum absolute row sum below $2^8$, hence Euclidean norm below $\sqrt{42}\,2^8<2^{11}$. Before congruence these matrices exceed $2^{-68}I$. The bound persists under convex combinations. There are at most 350 corrected kernel columns with entries below $2^{60}+1$ in magnitude. Their multipliers have magnitude at most $1/8$ in the common system and below $1/4$ after correction in the split system. Thus vectors of pattern coordinates, with allocations if present, have maximum entries in magnitude below $2^{66}$ in (2) and $2^{67}$ in (3).
+The congruence matrix has maximum absolute row sum below $2^8$, hence Euclidean norm below $`\sqrt{42}\,2^8<2^{11}`$. Before congruence these matrices exceed $2^{-68}I$. The bound persists under convex combinations. There are at most 350 corrected kernel columns with entries below $2^{60}+1$ in magnitude. Their multipliers have magnitude at most $1/8$ in the common system and below $1/4$ after correction in the split system. Thus vectors of pattern coordinates, with allocations if present, have maximum entries in magnitude below $2^{66}$ in (2) and $2^{67}$ in (3).
 
 **Continuing (2).** Use the maximum absolute row sum norm in this step. At $\delta=0$ there is a right inverse below $2^{34}$ for the selected independent equalities. On a face this suffices. For a four-coordinate test we must also preserve the selected coordinate zeros. Choose four of its exact kernel vectors $x_i$ with a nonzero projected determinant as certified by the sign test. Put $X=(x_1,\ldots,x_4)$, let $P_4$ select the four coordinates and let $D_4$ carry the positive row scalings, at most one. The entries of $D_4P_4X$ have magnitude below five and the absolute determinant exceeds $2^{-76}$ after allowing for the rounding error. Its inverse has norm below $4\cdot6\cdot5^3\cdot2^{76}<2^{88}$ by cofactors. Hence
 
-$$
+```math
        B_4=X(D_4P_4X)^{-1}D_4,\qquad \|B_4\|<2^{156}
-$$
+```
 
 is a right inverse for $P_4$ with image in the original kernel. If $B$ is the earlier right inverse, use $By+B_4(z-P_4By)$ on right sides $y,z$. This gives a right inverse of norm below $2^{200}$ for all the selected rows together.
 
-Each row of the exact matrix map has absolute sum below $2^{48}$ by the computed bound $2^{47}$ and the coefficient errors. Changing $\delta$ from zero changes the equations by less than $2^{73}\delta$ in norm since $\|v\|_1<2^{25}$. Multiplying by the right inverse costs less than $2^{273}\delta<1/2$. Thus the equations retain their full allowed rank, with a right inverse below $2^{201}$ by geometric series. Correcting the vector at zero to satisfy the new equations costs less than $2^{201+73+66}\delta=2^{-260}$ per entry. The matrix change in Euclidean norm is below $35\cdot 2^{48-260}<2^{-206}$. Consequently the matrix in (2) exceeds $2^{-121}I$ at the chosen positive $\delta$.
+Each row of the exact matrix map has absolute sum below $2^{48}$ by the computed bound $2^{47}$ and the coefficient errors. Changing $\delta$ from zero changes the equations by less than $2^{73}\delta$ in norm since $`\|v\|_1<2^{25}`$. Multiplying by the right inverse costs less than $2^{273}\delta<1/2$. Thus the equations retain their full allowed rank, with a right inverse below $2^{201}$ by geometric series. Correcting the vector at zero to satisfy the new equations costs less than $2^{201+73+66}\delta=2^{-260}$ per entry. The matrix change in Euclidean norm is below $35\cdot 2^{48-260}<2^{-206}$. Consequently the matrix in (2) exceeds $2^{-121}I$ at the chosen positive $\delta$.
 
 **Correcting the Gram matrices.** From here use Euclidean operator norms, with the stationary norm on $V$. All entries of the chosen vectors have magnitude below $2^{70}$. Thus the positive matrices in (2) and (3) have norm below $42\cdot2^{48+70}<2^{130}$. Each whole place or copy has stationary mass above $2^{-22}$ by the target formula. In the coordinate basis the stationary inner product therefore has diagonal matrix $D_\pi\succ 2^{-23}I$. The entries of $G D_\pi a_w$ have magnitude below $2^{70}$. With the left inverse of $G$ having row norm below $2^{80}$ we obtain
-$\|a_w\|_V\le\sqrt{46}\,2^{150}2^{23/2}<2^{170}$.
+$`\|a_w\|_V\le\sqrt{46}\,2^{150}2^{23/2}<2^{170}`$.
 
-Apply the correction $Y_\lambda=Y-\lambda^2(\langle a_u,a_w\rangle)_{u,w}$. In the split system assign all changes of shared entries to A. A change of color basis uses at most two symbols per vector, so the norm bound on a combination of the $a_w$ for one such symbol is $2^{171}$. For the combination using $d$ the bound is $2^{195}$ from $\|d\|_1<2^{25}$. Consequently the principal entries change by at most $2^{342}\lambda^2$ and the last column above the diagonal in (3) by at most $2^{366}\lambda^2$. Since $\|v_c\|_1<2^{26}$, the last diagonal changes by at most $2^{392}\lambda^2$. The operator norm changes in (2) and (3) are below $2^{400}\lambda^2$. Each corrected matrix is between $2^{-122}I$ and $2^{131}I$.
+Apply the correction $Y_\lambda=Y-\lambda^2(\langle a_u,a_w\rangle)_{u,w}$. In the split system assign all changes of shared entries to A. A change of color basis uses at most two symbols per vector, so the norm bound on a combination of the $a_w$ for one such symbol is $2^{171}$. For the combination using $d$ the bound is $2^{195}$ from $`\|d\|_1<2^{25}`$. Consequently the principal entries change by at most $2^{342}\lambda^2$ and the last column above the diagonal in (3) by at most $2^{366}\lambda^2$. Since $`\|v_c\|_1<2^{26}`$, the last diagonal changes by at most $2^{392}\lambda^2$. The operator norm changes in (2) and (3) are below $2^{400}\lambda^2$. Each corrected matrix is between $2^{-122}I$ and $2^{131}I$.
 
 **Auxiliary operator.** In either case the vectors for $W_0$ have norms below $2^{67}$, allowing for two color components. Their combination $n_v$ therefore has norm below $2^{92}$.
 
-- In (2) the coefficient of $[Ez]$ in $v$ is $-1$, so $\|n_v\|>2^{-61}$. Use $D_H=\delta I$. The inner products of $n_d-\delta n_v$ with the basis are bounded by $2^{366}\lambda^2$ in magnitude, from the corrections to $Y(w,d-\delta v)$ using $\|a_w\|_V<2^{170}$ and $\|a_{d-\delta v}\|_V<2^{196}$. Here $a$ acts linearly on formal combinations. The inverse basis norm is below $2^{61}$, giving $\|n_d-D_H n_v\|<2^{430}\lambda^2$.
-- In (3) apply the midpoint formula directly to the corrected blocks. We have $2^{-122}<r\langle H_c,d_c\rangle<\|H_c\|^2$, so $\|n_v\|>2^{-61}$ and $a=\langle H_c,d_c\rangle/\|H_c\|^2>2^{-320}$. The lower Schur complement exceeds $(\rho-r)I/2>2^{-27}I$ since $\exp(-\tau)>1-\tau+\tau^2/3$. The unit lower triangular factor in the block factorization of $D_c$ has inverse of norm at most $1+\|b\|/a<2^{161}$. This gives $D_c\succ2^{-642}I$. Here $n_d=D_Hn_v$.
+- In (2) the coefficient of $[Ez]$ in $v$ is $-1$, so $`\|n_v\|>2^{-61}`$. Use $D_H=\delta I$. The inner products of $n_d-\delta n_v$ with the basis are bounded by $2^{366}\lambda^2$ in magnitude, from the corrections to $Y(w,d-\delta v)$ using $`\|a_w\|_V<2^{170}`$ and $`\|a_{d-\delta v}\|_V<2^{196}`$. Here $a$ acts linearly on formal combinations. The inverse basis norm is below $2^{61}$, giving $`\|n_d-D_H n_v\|<2^{430}\lambda^2`$.
+- In (3) apply the midpoint formula directly to the corrected blocks. We have $`2^{-122}<r\langle H_c,d_c\rangle<\|H_c\|^2`$, so $`\|n_v\|>2^{-61}`$ and $`a=\langle H_c,d_c\rangle/\|H_c\|^2>2^{-320}`$. The lower Schur complement exceeds $(\rho-r)I/2>2^{-27}I$ since $\exp(-\tau)>1-\tau+\tau^2/3$. The unit lower triangular factor in the block factorization of $D_c$ has inverse of norm at most $`1+\|b\|/a<2^{161}`$. This gives $D_c\succ2^{-642}I$. Here $n_d=D_Hn_v$.
 
 Thus $D_H\succ2^{-700}I$. Also $K|_V\succ2^{-32}I$ since $Q/2^{16}$ has maximum absolute row sum below one.
 
-**Extension of the step.** Let $I_\lambda,O_\lambda$ be the input and output matrices of 47 columns after [rescaling the extra pair](#unknown-differences-and-a-common-step). Compare with $I_*$ having the 46 basis vectors in $V$ followed by $(0,n_v)$ in the auxiliary space, using the current $n_v$. Its inverse on its span has norm below $2^{120}$ by the basis inverse bound $2^{100}$ in maximum row norm, the factor $\sqrt{46}\,2^{23/2}$ for coordinate conversion and the lower bound on $\|n_v\|$. Put $O_*=(K|_V\oplus D_H)I_*$. We have
+**Extension of the step.** Let $I_\lambda,O_\lambda$ be the input and output matrices of 47 columns after [rescaling the extra pair](#unknown-differences-and-a-common-step). Compare with $`I_*`$ having the 46 basis vectors in $`V`$ followed by $`(0,n_v)`$ in the auxiliary space, using the current $`n_v`$. Its inverse on its span has norm below $`2^{120}`$ by the basis inverse bound $`2^{100}`$ in maximum row norm, the factor $`\sqrt{46}\,2^{23/2}`$ for coordinate conversion and the lower bound on $`\|n_v\|`$. Put $`O_*=(K|_V\oplus D_H)I_*`$. We have
 
-$$
+```math
  \max(\|I_\lambda-I_*\|,\|O_\lambda-O_*\|)<2^{205}\lambda .
-$$
+```
 
-Indeed the ordinary columns avoid $h_5$ and change by at most $2^{170}\lambda^2+2^{67}\lambda$. The rescaled last pair changes by at most $2^{195}\lambda+2^{430}\lambda^2$ per column. Sum the squared bounds over the 47 columns. The inverse on the actual input span has norm below $2^{121}$. Hence the prescribed difference on that span has norm below $2^{206}\lambda\,2^{121}$. Its self-adjoint extension costs at most a factor three, giving $\|\Delta K\|<2^{330}\lambda$.
+Indeed the ordinary columns avoid $h_5$ and change by at most $2^{170}\lambda^2+2^{67}\lambda$. The rescaled last pair changes by at most $2^{195}\lambda+2^{430}\lambda^2$ per column. Sum the squared bounds over the 47 columns. The inverse on the actual input span has norm below $2^{121}$. Hence the prescribed difference on that span has norm below $`2^{206}\lambda\,2^{121}`$. Its self-adjoint extension costs at most a factor three, giving $`\|\Delta K\|<2^{330}\lambda`$.
 
 For a missing indispensable pattern the one extra direction suffices. Take its eigenvalue to be $1/2$. The dual vector $w$ has norm below $2^{120}$ by the same basis inverse bound, so this perturbation also satisfies the displayed norm bound.
 
 **State counts.** The [finite construction](#preserving-every-word-under-finite-compression) uses 4,102 states before adding auxiliary directions. For a missing indispensable pattern it uses 4,103. In (2) there are $35-s$ extra states, 15 of color A and the rest of color B, giving 4,136 for $s=1$ or 4,137 for $s=0$. In (3) there are 20 in each color, giving 4,142. The [perturbation limit](#room-for-a-perturbation) is at least $2^{-700}$ since $c/(2B_*^2)=2^{-206}$. This exceeds $2^{330}\lambda$. These are sizes of explicit realizations.
 
-**Where a probability changes.** For every construction one of the nine specified eight-site probabilities differs by more than $2^{-4203}$. For a missing indispensable pattern we already know the change is $\lambda^2$. For (2) or (3) take the word $\{0,2\}$ in $W_0$. Its auxiliary component has squared norm greater than $\lambda^2 2^{-122}$, by the diagonal bound in (2) or the A block of (3). The same is true of its residual in $Z_0$ since the original $G$ has no auxiliary part. The [score matrix](PROOF-2.md#a-coefficient-file-for-direct-evaluation) satisfies $C\succ 2^{-66} I$ and the nonconstant absolute weight sum is below $20\,871+2^{-185}<2^{15}$ by (5) and the [rounded norm](PROOF-2.md#resolution-after-retaining-only-the-rounded-score). Thus the score exceeds $\lambda^2 2^{-188}$. Since all lower orders agree, the largest discrepancy among the nine must exceed $\lambda^2 2^{-203}=2^{-4203}$. This guarantee concerns the particular witnesses chosen here. Taking yet smaller perturbations can make changes arbitrarily small.
+**Where a probability changes.** For every construction one of the nine specified eight-site probabilities differs by more than $2^{-4203}$. For a missing indispensable pattern we already know the change is $\lambda^2$. For (2) or (3) take the word $`\{0,2\}`$ in $W_0$. Its auxiliary component has squared norm greater than $\lambda^2 2^{-122}$, by the diagonal bound in (2) or the A block of (3). The same is true of its residual in $Z_0$ since the original $G$ has no auxiliary part. The [score matrix](PROOF-2.md#a-coefficient-file-for-direct-evaluation) satisfies $C\succ 2^{-66} I$ and the nonconstant absolute weight sum is below $`20\,871+2^{-185}<2^{15}`$ by (5) and the [rounded norm](PROOF-2.md#resolution-after-retaining-only-the-rounded-score). Thus the score exceeds $\lambda^2 2^{-188}$. Since all lower orders agree, the largest discrepancy among the nine must exceed $\lambda^2 2^{-203}=2^{-4203}$. This guarantee concerns the particular witnesses chosen here. Taking yet smaller perturbations can make changes arbitrarily small.
 
 ## Why the four omission examples cannot run in continuous time
 
@@ -593,27 +593,27 @@ Use maximum absolute row sums and the [word and inverse bounds](PROOF-2.md#ranks
 ### The long interval
 
 Fix $i$ and use $w=w_i$. Put $L_{\lambda,A}=L_\lambda|_A$. This color contains no auxiliary direction. The logarithm integral for a positive matrix $D$ is
-$\log D=\int_0^\infty((1+r)^{-1}I-(D+rI)^{-1})\,dr$, by the scalar identity and diagonalization. Taking the Schur complement of the one-dimensional part in the resolvent gives exactly
+$`\log D=\int_0^\infty((1+r)^{-1}I-(D+rI)^{-1})\,dr`$, by the scalar identity and diagonalization. Taking the Schur complement of the one-dimensional part in the resolvent gives exactly
 
-$$
+```math
  L_{\lambda,A}=L_{0,A}-\lambda^2 G_\lambda,\qquad
  G_\lambda=\frac1{\tau}\int_0^\infty
  \frac{(E y_r)\otimes(E y_r)}
  {1/2+r-\lambda^2\langle w,y_r\rangle}\,dr,\qquad
  y_r=(K|_V+rI)^{-1}w .
-$$
+```
 
-Use stationary Hilbert norms from here on. Since $\|w\|<2^{120}$ and $K|_V\succ 2^{-32}I$, the denominator is greater than $1/4+r$. In particular $G_\lambda\succeq0$ and
-$\|G_\lambda\|<2^{12}\cdot4\cdot2^{240}\int_0^\infty(2^{-32}+r)^{-2}dr=2^{286}$.
+Use stationary Hilbert norms from here on. Since $`\|w\|<2^{120}`$ and $`K|_V\succ 2^{-32}I`$, the denominator is greater than $`1/4+r`$. In particular $`G_\lambda\succeq0`$ and
+$`\|G_\lambda\|<2^{12}\cdot4\cdot2^{240}\int_0^\infty(2^{-32}+r)^{-2}dr=2^{286}`$.
 The sign certificate makes the integrand for $\langle p_j,G_\lambda p_k\rangle$ positive for every $r$. On $[0,1]$ each factor in the numerator has magnitude greater than $1/2$ and the denominator is below two. Hence $\langle p_j,G_\lambda p_k\rangle>1$.
 
 Let $U_\lambda(t)=\exp(t(L_{\lambda,A}+I))$. This is a contraction, since $L_{0,A}\le-I$. At zero perturbation it fixes both indicators. Apply the integral formula for the difference of exponentials twice. With $t=2^{1000}$,
 
-$$
+```math
  \left|\langle p_j,U_\lambda(t)p_k\rangle
        +t\lambda^2\langle p_j,G_\lambda p_k\rangle\right|
  \le (t\lambda^2\|G_\lambda\|)^2/2 <2^{-5400}.
-$$
+```
 
 Indeed the zeroth term vanishes by disjoint support, the term with one insertion is constant in the integration variable and both semigroups in the remainder are contractions. The inner product is therefore below $-2^{-3000}+2^{-5400}$.
 
@@ -627,30 +627,30 @@ $$
  q_v(z)=A_v(z)^N f.
 $$
 
-For the putative extension, each $q_v(\lambda)$ maps to a nonnegative function by the operations at the start of this section. We claim $\|q_v(\lambda)-p_v\|<2^{-3300}$.
+For the putative extension, each $q_v(\lambda)$ maps to a nonnegative function by the operations at the start of this section. We claim $`\|q_v(\lambda)-p_v\|<2^{-3300}`$.
 
-Let $P_w$ be the projection onto the waiting modes of $V$. On the auxiliary line $Q_0$ acts by $-\log(2)/\tau$. Thus $\|\Omega_0-P_w\|\le e^{-3\cdot4096}<2^{-12000}$. Replace both $\Omega_0$ factors in $A_v(0)$ by $P_w$ to obtain $B_v$. On an A waiting mode of index $\ell$ and frequency $\kappa$ this acts by
+Let $P_w$ be the projection onto the waiting modes of $V$. On the auxiliary line $Q_0$ acts by $-\log(2)/\tau$. Thus $`\|\Omega_0-P_w\|\le e^{-3\cdot4096}<2^{-12000}`$. Replace both $\Omega_0$ factors in $A_v(0)$ by $P_w$ to obtain $B_v$. On an A waiting mode of index $\ell$ and frequency $\kappa$ this acts by
 
 $$
       \frac{D_\ell}{D_v}
       \exp\big(1-(d_\ell+a_\ell\kappa^2)/d_v\big).
 $$
 
-It is zero off the A waiting modes. Its norm is one and the only direction with eigenvalue one is $p_v$, since $v$ is a point leaf. The other eigenvalues are at most $2/3$ by $x e^{1-x}$ at $x\le1/4$ or $x\ge4$. Consequently $\|B_v^N f-p_v\|\le(2/3)^N<2^{-8000}$. Also $\|F_0\|<2^{16}$ by the bound on $Q$ and the block formula. Replacing the two projections by $\Omega_0$ costs below $2^{-11960}$ in operator norm, hence below $2^{-11940}$ after $N$ powers by telescoping.
+It is zero off the A waiting modes. Its norm is one and the only direction with eigenvalue one is $p_v$, since $v$ is a point leaf. The other eigenvalues are at most $2/3$ by $x e^{1-x}$ at $x\le1/4$ or $x\ge4$. Consequently $`\|B_v^N f-p_v\|\le(2/3)^N<2^{-8000}`$. Also $`\|F_0\|<2^{16}`$ by the bound on $Q$ and the block formula. Replacing the two projections by $\Omega_0$ costs below $2^{-11960}$ in operator norm, hence below $2^{-11940}$ after $N$ powers by telescoping.
 
-To quantify the change of the powers, extend the same logarithm integral to $|z|\le2^{-300}$. Its resolvent series converges there because $|z|\|w\|2^{32}<1/2$. Subtraction at zero gives the analytic estimate
+To quantify the change of the powers, extend the same logarithm integral to $|z|\le2^{-300}$. Its resolvent series converges there because $`|z|\|w\|2^{32}<1/2`$. Subtraction at zero gives the analytic estimate
 
-$$
+```math
  \|Q_z-Q_0\|\le \tau^{-1}2|z|\|w\|\int_0^\infty(2^{-32}+r)^{-2}dr
                 \le 2^{165}|z|\le 2^{-135}.
-$$
+```
 
-The diagonal and off-diagonal parts each satisfy the same bound. The exponentials in $A_v(z)$ differ from their values at zero by less than $2^{-122}$, using $e^{4096\cdot 2^{-135}}-1$ by expansion around a contraction semigroup. Each exponential has norm below two and $\|F_z\|<2^{17}$. Subtracting one factor at a time gives $\|A_v(z)-B_v\|<2^{-70}$, so $\|q_v(z)\|\le(1+2^{-70})^N<2$. Reflection of $b$ conjugates the operators at $z$ to those at $-z$ and acts trivially on A. Thus $q_v$ is even. The Cauchy coefficient bound gives
+The diagonal and off-diagonal parts each satisfy the same bound. The exponentials in $A_v(z)$ differ from their values at zero by less than $2^{-122}$, using $e^{4096\cdot 2^{-135}}-1$ by expansion around a contraction semigroup. Each exponential has norm below two and $`\|F_z\|<2^{17}`$. Subtracting one factor at a time gives $`\|A_v(z)-B_v\|<2^{-70}`$, so $`\|q_v(z)\|\le(1+2^{-70})^N<2`$. Reflection of $b$ conjugates the operators at $z$ to those at $-z$ and acts trivially on A. Thus $q_v$ is even. The Cauchy coefficient bound gives
 
-$$
+```math
       \|q_v(\lambda)-q_v(0)\|\le
        2\sum_{a\ge1}(2^{300}\lambda)^{2a}<2^{-3397}.
-$$
+```
 
 Together these estimates prove the claim. Replacing both indicators in the long-interval inner product costs below $3\cdot2^{-3300}$ by contraction, so
 
