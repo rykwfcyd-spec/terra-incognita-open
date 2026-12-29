@@ -6,6 +6,8 @@
 `known` · `proof` · `computation` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![The affine plane of order four has 16 points and 20 lines. Five panels show the five families of four parallel lines. Every line holds at least one and at most three of the eight chosen points.](figure.svg)
+
 ## Why seven fails
 
 A blocking set meets every line. In the affine plane over a field with q elements, two intersecting lines cover this requirement with 2q−1 points. Every line meets at least one of the two. The [Jamison and Brouwer–Schrijver bound](https://arxiv.org/pdf/1603.02933#page=14) shows this is minimal.

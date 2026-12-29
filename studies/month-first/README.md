@@ -6,6 +6,8 @@
 `self-checked` · `data` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Share of wet-day records in which both temperatures and the rainfall equal those of the day before, by day of the month. Volunteers show a spike on day 1. Airports do not.](figure.svg)
+
 ## Question
 
 Volunteers of the US cooperative network wrote one line per day on a monthly sheet. On days when they were away, did they leave a gap or copy the day before? And is any day of the calendar repeated more often than chance allows?

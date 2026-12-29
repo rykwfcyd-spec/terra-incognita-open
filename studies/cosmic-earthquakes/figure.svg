@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>The link vanishes outside the years in which it was found</title>
+<desc>Share of five-day intervals in which cosmic rays and earthquakes lie on the same side of their medians. About two thirds in the published windows, about half in all other years.</desc>
+<rect width="720" height="340" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The link vanishes outside the years in which it was found</text>
+<text x="24.0" y="56.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">How often do cosmic rays and earthquakes 15 days later lie on the same side of their medians?</text>
+<polyline points="300.0,76.0 300.0,288.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="300.0" y="306.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">45%</text>
+<polyline points="363.3,76.0 363.3,288.0" fill="none" stroke="#666666" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="363.3" y="306.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<polyline points="426.7,76.0 426.7,288.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="426.7" y="306.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">55%</text>
+<polyline points="490.0,76.0 490.0,288.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="490.0" y="306.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">60%</text>
+<polyline points="553.3,76.0 553.3,288.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="553.3" y="306.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">65%</text>
+<polyline points="616.7,76.0 616.7,288.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="616.7" y="306.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">70%</text>
+<polyline points="680.0,76.0 680.0,288.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="680.0" y="306.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">75%</text>
+<text x="363.3" y="324.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">chance</text>
+<text x="24.0" y="92.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">The published windows, recalculated</text>
+<text x="288.0" y="116.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Pierre Auger Observatory</text>
+<circle cx="591.7" cy="112.0" r="6" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<text x="603.7" y="116.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">68%</text>
+<text x="288.0" y="140.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Oulu</text>
+<circle cx="555.4" cy="136.0" r="6" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<text x="567.4" y="140.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">65%</text>
+<text x="288.0" y="164.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Moscow</text>
+<circle cx="517.4" cy="160.0" r="6" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<text x="529.4" y="164.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">62%</text>
+<text x="24.0" y="206.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">All other years, 1973–2026</text>
+<text x="288.0" y="230.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Oulu</text>
+<polyline points="353.9,226.0 385.1,226.0" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="369.5" cy="226.0" r="6" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="395.1" y="230.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">50.5% (49.3 to 51.7)</text>
+<text x="288.0" y="254.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Moscow</text>
+<polyline points="356.3,250.0 388.0,250.0" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="372.1" cy="250.0" r="6" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="398.0" y="254.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">50.7% (49.4 to 52.0)</text>
+</svg>

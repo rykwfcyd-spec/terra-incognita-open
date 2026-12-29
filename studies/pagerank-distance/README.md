@@ -8,7 +8,7 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
-![In the 16-point example the opposite point outranks the direct copy below a restart probability of 2/9. The copy leads above it.](figure.svg)
+![In the 16-point example the opposite point outranks the direct copy below a restart probability of 2/9. The copy leads above it. The start shares six neighbours with the opposite point and none with its copy.](figure.svg)
 
 ## Setting
 

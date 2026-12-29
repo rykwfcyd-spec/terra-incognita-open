@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Two colour signals over one time unit with three readings. They agree at the readings. The second also has very brief flashes in between, so a full recording tells the two apart.](figure.svg)
+
 [Mathematical paper](PROOF.md) · [Offline calculation](check.py)
 
 How often must a hidden machine jump to reproduce a record of colours? For targets with a finite-dimensional symmetric representation, **one fixed grid of observation times determines the least mean jump rate at equilibrium**. Minimize over sequences of finite machines whose grid error and dissipation tend to zero. The infimum of their lower limiting rates equals the infimum for exact equilibrium jump processes, even allowing a continuum of states. A finite value is attained by such a process. Both values may be infinite.

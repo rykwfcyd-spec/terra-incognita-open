@@ -6,6 +6,8 @@
 `self-checked` · `computation` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Mean payoff of the longer memory against the ratio of the two lengths. Games follow the one-cycle curve at small ratios and the two-cycle curve from about 2.5 on, which crosses zero at 3.](figure.svg)
+
 ## Setting
 
 As in [window-memory](../window-memory/): two players repeat matching pennies and answer a weighted majority of the opponent's recent moves. W1 > W2, P = W1 + W2 + 2. Player 1 uses a symmetric weight k, where k(0) is the weight at the centre of the window. Player 2 uses a flat window.

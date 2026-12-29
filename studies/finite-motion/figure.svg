@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>A lamp that forces a walk on a pentagon</title>
+<desc>Five red vertices in a ring, each with a private blue room. All walking and entry rates are one. The return rates from the rooms are 1 to 5, which makes the vertices distinguishable.</desc>
+<rect width="720" height="400" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">A lamp that forces a walk on a pentagon</text>
+<polyline points="200.0,138.0 274.2,191.9" fill="none" stroke="#191919" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="195.0,117.0 195.0,87.0" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="190.5,95.0 195.0,87.0 199.5,95.0" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="205.0,87.0 205.0,117.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="209.5,109.0 205.0,117.0 200.5,109.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="218.0" y="107.0" font-size="14" fill="#257de0" text-anchor="middle" font-weight="600">1</text>
+<polyline points="274.2,191.9 245.8,279.1" fill="none" stroke="#191919" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="292.6,180.7 321.1,171.4" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="312.1,169.6 321.1,171.4 314.9,178.1" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="324.2,180.9 295.7,190.2" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="304.7,192.0 295.7,190.2 301.9,183.4" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="314.0" y="202.9" font-size="14" fill="#257de0" text-anchor="middle" font-weight="600">2</text>
+<polyline points="245.8,279.1 154.2,279.1" fill="none" stroke="#191919" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="262.2,293.2 279.9,317.4" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="278.8,308.3 279.9,317.4 271.5,313.6" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="271.8,323.3 254.1,299.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="255.2,308.1 254.1,299.0 262.5,302.9" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="252.4" y="323.8" font-size="14" fill="#257de0" text-anchor="middle" font-weight="600">3</text>
+<polyline points="154.2,279.1 125.8,191.9" fill="none" stroke="#191919" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="145.9,299.0 128.2,323.3" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="136.6,319.5 128.2,323.3 129.3,314.2" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="120.1,317.4 137.8,293.2" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="129.4,297.0 137.8,293.2 136.7,302.3" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="118.4" y="302.6" font-size="14" fill="#257de0" text-anchor="middle" font-weight="600">4</text>
+<polyline points="125.8,191.9 200.0,138.0" fill="none" stroke="#191919" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="104.3,190.2 75.8,180.9" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="82.0,187.6 75.8,180.9 84.8,179.1" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.9,171.4 107.4,180.7" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="101.2,173.9 107.4,180.7 98.4,182.5" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="97.1" y="168.7" font-size="14" fill="#257de0" text-anchor="middle" font-weight="600">5</text>
+<circle cx="200.0" cy="138.0" r="17" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="200.0" y="143.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<circle cx="200.0" cy="66.0" r="15" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="274.2" cy="191.9" r="17" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="274.2" y="196.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">2</text>
+<circle cx="342.7" cy="169.6" r="15" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="245.8" cy="279.1" r="17" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="245.8" y="284.1" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">3</text>
+<circle cx="288.2" cy="337.4" r="15" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="154.2" cy="279.1" r="17" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="154.2" y="284.1" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">4</text>
+<circle cx="111.8" cy="337.4" r="15" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="125.8" cy="191.9" r="17" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="125.8" y="196.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">5</text>
+<circle cx="57.3" cy="169.6" r="15" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="420.0" cy="90.0" r="9" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="438.0" y="95.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">red: walking on the pentagon</text>
+<circle cx="420.0" cy="120.0" r="9" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="438.0" y="125.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">blue: waiting in a private room</text>
+<text x="412.0" y="166.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">What the observer sees</text>
+<text x="412.0" y="186.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Only red or blue, never the vertex.</text>
+<text x="412.0" y="222.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Why the vertices can be told apart</text>
+<text x="412.0" y="242.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Each room is left at its own rate, 1 to 5.</text>
+<text x="412.0" y="260.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">All other rates are 1.</text>
+<text x="412.0" y="296.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">What follows</text>
+<text x="412.0" y="316.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">The exact probabilities of all strings of</text>
+<text x="412.0" y="334.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">19 readings force these ten states on</text>
+<text x="412.0" y="352.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">every equilibrium model.</text>
+</svg>

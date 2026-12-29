@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>How a July night became New Year’s Eve</title>
+<desc>The row for day 31 in a table with one column per month. Five cells are empty. Reading all cells in order against a list of the seven real dates gives 31 December the value of 31 July.</desc>
+<rect width="720" height="360" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">How a July night became New Year’s Eve</text>
+<text x="24.0" y="66.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">The paper table, row for day 31. Months without a 31st leave an empty cell.</text>
+<text x="24.0" y="336.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">The cells were read one by one, empty ones included, but matched to the seven dates that exist.</text>
+<text x="24.0" y="302.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">The data file. Orange: the value belongs to another month.</text>
+<rect x="24.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#dcebfd"/>
+<text x="50.0" y="98.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Jan</text>
+<text x="50.0" y="115.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">31</text>
+<rect x="80.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#f4f4f4"/>
+<text x="106.0" y="98.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="600">Feb</text>
+<text x="106.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">empty</text>
+<rect x="136.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#dcebfd"/>
+<text x="162.0" y="98.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Mar</text>
+<text x="162.0" y="115.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">31</text>
+<rect x="192.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#f4f4f4"/>
+<text x="218.0" y="98.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="600">Apr</text>
+<text x="218.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">empty</text>
+<rect x="248.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#dcebfd"/>
+<text x="274.0" y="98.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">May</text>
+<text x="274.0" y="115.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">31</text>
+<rect x="304.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#f4f4f4"/>
+<text x="330.0" y="98.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="600">Jun</text>
+<text x="330.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">empty</text>
+<rect x="360.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#dcebfd"/>
+<text x="386.0" y="98.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Jul</text>
+<text x="386.0" y="115.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">31</text>
+<rect x="416.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#dcebfd"/>
+<text x="442.0" y="98.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Aug</text>
+<text x="442.0" y="115.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">31</text>
+<rect x="472.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#f4f4f4"/>
+<text x="498.0" y="98.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="600">Sep</text>
+<text x="498.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">empty</text>
+<rect x="528.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#dcebfd"/>
+<text x="554.0" y="98.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Oct</text>
+<text x="554.0" y="115.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">31</text>
+<rect x="584.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#f4f4f4"/>
+<text x="610.0" y="98.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="600">Nov</text>
+<text x="610.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">empty</text>
+<rect x="640.0" y="80.0" width="52.0" height="44.0" rx="2" fill="#dcebfd"/>
+<text x="666.0" y="98.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Dec</text>
+<text x="666.0" y="115.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">31</text>
+<polyline points="50.0,128.0 50.0,226.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="54.5,218.0 50.0,226.0 45.5,218.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<rect x="24.0" y="230.0" width="52.0" height="50.0" rx="2" fill="#dcebfd"/>
+<text x="50.0" y="249.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">31 Jan</text>
+<text x="50.0" y="269.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">= Jan</text>
+<polyline points="106.0,128.0 162.0,226.0" fill="none" stroke="#b5b5b5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="161.9,216.8 162.0,226.0 154.1,221.3" fill="none" stroke="#b5b5b5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="136.0" y="230.0" width="52.0" height="50.0" rx="2" fill="#f4f4f4"/>
+<text x="162.0" y="249.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">31 Mar</text>
+<text x="162.0" y="269.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">empty</text>
+<polyline points="162.0,128.0 274.0,226.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="270.9,217.3 274.0,226.0 265.0,224.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<rect x="248.0" y="230.0" width="52.0" height="50.0" rx="2" fill="#fde3d6"/>
+<text x="274.0" y="249.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">31 May</text>
+<text x="274.0" y="269.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">= Mar</text>
+<polyline points="218.0,128.0 386.0,226.0" fill="none" stroke="#b5b5b5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="381.4,218.1 386.0,226.0 376.8,225.9" fill="none" stroke="#b5b5b5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="360.0" y="230.0" width="52.0" height="50.0" rx="2" fill="#f4f4f4"/>
+<text x="386.0" y="249.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">31 Jul</text>
+<text x="386.0" y="269.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">empty</text>
+<polyline points="274.0,128.0 442.0,226.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="437.4,218.1 442.0,226.0 432.8,225.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<rect x="416.0" y="230.0" width="52.0" height="50.0" rx="2" fill="#fde3d6"/>
+<text x="442.0" y="249.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">31 Aug</text>
+<text x="442.0" y="269.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">= May</text>
+<polyline points="330.0,128.0 554.0,226.0" fill="none" stroke="#b5b5b5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="548.5,218.7 554.0,226.0 544.9,226.9" fill="none" stroke="#b5b5b5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="528.0" y="230.0" width="52.0" height="50.0" rx="2" fill="#f4f4f4"/>
+<text x="554.0" y="249.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">31 Oct</text>
+<text x="554.0" y="269.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">empty</text>
+<polyline points="386.0,128.0 666.0,226.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="659.9,219.1 666.0,226.0 657.0,227.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<rect x="640.0" y="230.0" width="52.0" height="50.0" rx="2" fill="#fde3d6"/>
+<text x="666.0" y="249.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">31 Dec</text>
+<text x="666.0" y="269.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">= Jul</text>
+</svg>

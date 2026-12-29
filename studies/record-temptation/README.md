@@ -6,6 +6,8 @@
 `refuted` · `data` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Surplus of daily highs by distance from the record of that date. The observed surplus stays near zero at a tie and one degree above. Moving one tie in five would leave a gap at the tie and a peak one degree above.](figure.svg)
+
 ## Question
 
 Volunteers of the US cooperative network read a thermometer and wrote down the daily high as a whole number of degrees Fahrenheit. A value equal to the highest ever seen on that date is one degree short of a new record. Did observers give in? If so, ties are missing and records broken by exactly 1 °F are too many. The same temptation could turn 99 °F into 100 °F.

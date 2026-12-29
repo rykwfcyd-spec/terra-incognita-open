@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Two timetables that look alike until one departure is cancelled</title>
+<desc>Two clocks with period 12 and six departures each. Gaps and time differences agree. After the worst single cancellation the longest gap is 5 in the first and 6 in the second.</desc>
+<rect width="720" height="392" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Two timetables that look alike until one departure is cancelled</text>
+<text x="190.0" y="62.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">Timetable 1</text>
+<polyline points="190.0,108.0 194.8,108.1 199.6,108.5 204.4,109.1 209.1,110.0 213.8,111.1 218.4,112.5 223.0,114.1 227.4,116.0 231.8,118.0 236.0,120.3 240.1,122.8 244.1,125.6 247.9,128.5 251.6,131.6 255.1,134.9 258.4,138.4 261.5,142.1 264.4,145.9 267.2,149.9 269.7,154.0 272.0,158.2 274.0,162.6 275.9,167.0 277.5,171.6 278.9,176.2 280.0,180.9 280.9,185.6 281.5,190.4 281.9,195.2 282.0,200.0 281.9,204.8 281.5,209.6 280.9,214.4 280.0,219.1 278.9,223.8 277.5,228.4 275.9,233.0 274.0,237.4 272.0,241.8 269.7,246.0 267.2,250.1 264.4,254.1 261.5,257.9 258.4,261.6 255.1,265.1 251.6,268.4 247.9,271.5 244.1,274.4 240.1,277.2 236.0,279.7 231.8,282.0 227.4,284.0 223.0,285.9 218.4,287.5 213.8,288.9 209.1,290.0 204.4,290.9 199.6,291.5 194.8,291.9 190.0,292.0 185.2,291.9 180.4,291.5 175.6,290.9 170.9,290.0 166.2,288.9 161.6,287.5 157.0,285.9 152.6,284.0 148.2,282.0 144.0,279.7 139.9,277.2 135.9,274.4 132.1,271.5 128.4,268.4 124.9,265.1 121.6,261.6 118.5,257.9 115.6,254.1 112.8,250.1 110.3,246.0 108.0,241.8 106.0,237.4 104.1,233.0 102.5,228.4 101.1,223.8 100.0,219.1 99.1,214.4 98.5,209.6 98.1,204.8 98.0,200.0 98.1,195.2 98.5,190.4 99.1,185.6 100.0,180.9 101.1,176.2 102.5,171.6 104.1,167.0 106.0,162.6 108.0,158.2 110.3,154.0 112.8,149.9 115.6,145.9 118.5,142.1 121.6,138.4 124.9,134.9 128.4,131.6 132.1,128.5 135.9,125.6 139.9,122.8 144.0,120.3 148.2,118.0 152.6,116.0 157.0,114.1 161.6,112.5 166.2,111.1 170.9,110.0 175.6,109.1 180.4,108.5 185.2,108.1 190.0,108.0" fill="none" stroke="#b5b5b5" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="110.3,246.0 107.5,240.7 105.0,235.2 102.9,229.6 101.1,223.8 99.8,217.9 98.8,212.0 98.2,206.0 98.0,200.0 98.2,194.0 98.8,188.0 99.8,182.1 101.1,176.2 102.9,170.4 105.0,164.8 107.5,159.3 110.3,154.0 113.5,148.9 117.0,144.0 120.8,139.3 124.9,134.9 129.3,130.8 134.0,127.0 138.9,123.5 144.0,120.3 149.3,117.5 154.8,115.0 160.4,112.9 166.2,111.1 172.1,109.8 178.0,108.8 184.0,108.2 190.0,108.0 196.0,108.2 202.0,108.8 207.9,109.8 213.8,111.1 219.6,112.9 225.2,115.0 230.7,117.5 236.0,120.3" fill="none" stroke="#f47230" stroke-width="6" stroke-linejoin="round"/>
+<text x="190.0" y="86.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">0</text>
+<circle cx="190.0" cy="108.0" r="9" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+<polyline points="184.0,102.0 196.0,114.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="184.0,114.0 196.0,102.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="249.0" y="101.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">1</text>
+<circle cx="236.0" cy="120.3" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="292.2" y="145.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">2</text>
+<circle cx="269.7" cy="154.0" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="308.0" y="204.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">3</text>
+<circle cx="282.0" cy="200.0" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="292.2" y="263.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">4</text>
+<circle cx="269.7" cy="246.0" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="249.0" y="306.2" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<circle cx="236.0" cy="279.7" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="190.0" y="322.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">6</text>
+<circle cx="190.0" cy="292.0" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="131.0" y="306.2" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">7</text>
+<circle cx="144.0" cy="279.7" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="87.8" y="263.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">8</text>
+<circle cx="110.3" cy="246.0" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="72.0" y="204.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">9</text>
+<circle cx="98.0" cy="200.0" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="87.8" y="145.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<circle cx="110.3" cy="154.0" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="131.0" y="101.8" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">11</text>
+<circle cx="144.0" cy="120.3" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="190.0" y="192.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">longest gap</text>
+<text x="190.0" y="220.0" font-size="26" fill="#f47230" text-anchor="middle" font-weight="600">5</text>
+<text x="190.0" y="346.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">gaps before: 1, 1, 1, 2, 3, 4</text>
+<text x="530.0" y="62.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">Timetable 2</text>
+<polyline points="530.0,108.0 534.8,108.1 539.6,108.5 544.4,109.1 549.1,110.0 553.8,111.1 558.4,112.5 563.0,114.1 567.4,116.0 571.8,118.0 576.0,120.3 580.1,122.8 584.1,125.6 587.9,128.5 591.6,131.6 595.1,134.9 598.4,138.4 601.5,142.1 604.4,145.9 607.2,149.9 609.7,154.0 612.0,158.2 614.0,162.6 615.9,167.0 617.5,171.6 618.9,176.2 620.0,180.9 620.9,185.6 621.5,190.4 621.9,195.2 622.0,200.0 621.9,204.8 621.5,209.6 620.9,214.4 620.0,219.1 618.9,223.8 617.5,228.4 615.9,233.0 614.0,237.4 612.0,241.8 609.7,246.0 607.2,250.1 604.4,254.1 601.5,257.9 598.4,261.6 595.1,265.1 591.6,268.4 587.9,271.5 584.1,274.4 580.1,277.2 576.0,279.7 571.8,282.0 567.4,284.0 563.0,285.9 558.4,287.5 553.8,288.9 549.1,290.0 544.4,290.9 539.6,291.5 534.8,291.9 530.0,292.0 525.2,291.9 520.4,291.5 515.6,290.9 510.9,290.0 506.2,288.9 501.6,287.5 497.0,285.9 492.6,284.0 488.2,282.0 484.0,279.7 479.9,277.2 475.9,274.4 472.1,271.5 468.4,268.4 464.9,265.1 461.6,261.6 458.5,257.9 455.6,254.1 452.8,250.1 450.3,246.0 448.0,241.8 446.0,237.4 444.1,233.0 442.5,228.4 441.1,223.8 440.0,219.1 439.1,214.4 438.5,209.6 438.1,204.8 438.0,200.0 438.1,195.2 438.5,190.4 439.1,185.6 440.0,180.9 441.1,176.2 442.5,171.6 444.1,167.0 446.0,162.6 448.0,158.2 450.3,154.0 452.8,149.9 455.6,145.9 458.5,142.1 461.6,138.4 464.9,134.9 468.4,131.6 472.1,128.5 475.9,125.6 479.9,122.8 484.0,120.3 488.2,118.0 492.6,116.0 497.0,114.1 501.6,112.5 506.2,111.1 510.9,110.0 515.6,109.1 520.4,108.5 525.2,108.1 530.0,108.0" fill="none" stroke="#b5b5b5" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="530.0,292.0 522.8,291.7 515.6,290.9 508.5,289.5 501.6,287.5 494.8,285.0 488.2,282.0 481.9,278.4 475.9,274.4 470.3,270.0 464.9,265.1 460.0,259.7 455.6,254.1 451.6,248.1 448.0,241.8 445.0,235.2 442.5,228.4 440.5,221.5 439.1,214.4 438.3,207.2 438.0,200.0 438.3,192.8 439.1,185.6 440.5,178.5 442.5,171.6 445.0,164.8 448.0,158.2 451.6,151.9 455.6,145.9 460.0,140.3 464.9,134.9 470.3,130.0 475.9,125.6 481.9,121.6 488.2,118.0 494.8,115.0 501.6,112.5 508.5,110.5 515.6,109.1 522.8,108.3 530.0,108.0" fill="none" stroke="#f47230" stroke-width="6" stroke-linejoin="round"/>
+<text x="530.0" y="86.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">0</text>
+<circle cx="530.0" cy="108.0" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="589.0" y="101.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">1</text>
+<circle cx="576.0" cy="120.3" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="632.2" y="145.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">2</text>
+<circle cx="609.7" cy="154.0" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="648.0" y="204.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">3</text>
+<circle cx="622.0" cy="200.0" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="632.2" y="263.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<circle cx="609.7" cy="246.0" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="589.0" y="306.2" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">5</text>
+<circle cx="576.0" cy="279.7" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="530.0" y="322.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">6</text>
+<circle cx="530.0" cy="292.0" r="8" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="471.0" y="306.2" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">7</text>
+<circle cx="484.0" cy="279.7" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="427.8" y="263.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">8</text>
+<circle cx="450.3" cy="246.0" r="9" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+<polyline points="444.3,240.0 456.3,252.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="444.3,252.0 456.3,240.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="412.0" y="204.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">9</text>
+<circle cx="438.0" cy="200.0" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="427.8" y="145.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<circle cx="450.3" cy="154.0" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="471.0" y="101.8" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">11</text>
+<circle cx="484.0" cy="120.3" r="3" fill="#b5b5b5" stroke="#fff" stroke-width="1.5"/>
+<text x="530.0" y="192.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">longest gap</text>
+<text x="530.0" y="220.0" font-size="26" fill="#f47230" text-anchor="middle" font-weight="600">6</text>
+<text x="530.0" y="346.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">gaps before: 1, 1, 1, 2, 3, 4</text>
+<circle cx="30.0" cy="372.0" r="6" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="42.0" y="376.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">departure</text>
+<polyline points="125.0,367.0 135.0,377.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="125.0,377.0 135.0,367.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="142.0" y="376.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">the cancellation that hurts most</text>
+<text x="360.0" y="376.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">The six gaps and all time differences agree.</text>
+</svg>

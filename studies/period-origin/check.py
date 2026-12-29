@@ -5,6 +5,13 @@ from itertools import combinations
 from math import lcm, prod
 
 
+def sine_threshold(k):
+    """Smallest relative amplitude that rules out a constant source, for k detectors with efficiencies in [1/2, 1]."""
+    r = F(1, 3) ** k
+    R2 = ((1 + r) / (1 - r)) ** 2
+    return (R2 - 1) / (R2 + 1)
+
+
 def uniform_threshold():
     # Two detectors with efficiencies in [1/2, 1].
     a, b = F(1, 2), F(1, 1)
@@ -16,6 +23,8 @@ def uniform_threshold():
     delta = (R2 - 1) / (R2 + 1)
     assert r == F(1, 9) and R == F(5, 4) and R2 == F(25, 16) and delta == F(9, 41)
     print(f"two detectors [1/2,1]: r={r}, R={R}, R^2={R2}, delta_crit={delta} ({float(delta):.6f})")
+    assert sine_threshold(2) == delta
+    print("sine thresholds for 1 to 4 detectors:", ", ".join(f"{100 * float(sine_threshold(k)):.1f}%" for k in range(1, 5)))
 
 
 def matching_loss_witness():

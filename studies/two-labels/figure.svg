@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>One person leaves two answers, but the whole table holds five</title>
+<desc>Right answers for all pairs of eight people in four groups of two. Every row has two answers. The table has five, so labels must tell groups apart. Three labels are enough.</desc>
+<rect width="720" height="384" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">One person leaves two answers, but the whole table holds five</text>
+<text x="220.0" y="62.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">second person, with label</text>
+<text x="24.0" y="78.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">first</text>
+<text x="114.0" y="79.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">1</text>
+<text x="88.0" y="103.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">1</text>
+<rect x="100.0" y="84.0" width="28.0" height="28.0" rx="2" fill="#fff"/>
+<rect x="130.0" y="84.0" width="28.0" height="28.0" rx="2" fill="#257de0"/>
+<rect x="160.0" y="84.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="190.0" y="84.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="220.0" y="84.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="250.0" y="84.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="280.0" y="84.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="310.0" y="84.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<text x="144.0" y="79.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">1</text>
+<text x="88.0" y="133.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">1</text>
+<rect x="100.0" y="114.0" width="28.0" height="28.0" rx="2" fill="#257de0"/>
+<rect x="130.0" y="114.0" width="28.0" height="28.0" rx="2" fill="#fff"/>
+<rect x="160.0" y="114.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="190.0" y="114.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="220.0" y="114.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="250.0" y="114.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="280.0" y="114.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="310.0" y="114.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<text x="174.0" y="79.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">2</text>
+<text x="88.0" y="163.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">2</text>
+<rect x="100.0" y="144.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="130.0" y="144.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="160.0" y="144.0" width="28.0" height="28.0" rx="2" fill="#fff"/>
+<rect x="190.0" y="144.0" width="28.0" height="28.0" rx="2" fill="#f47230"/>
+<rect x="220.0" y="144.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="250.0" y="144.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="280.0" y="144.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="310.0" y="144.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<text x="204.0" y="79.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">2</text>
+<text x="88.0" y="193.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">2</text>
+<rect x="100.0" y="174.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="130.0" y="174.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="160.0" y="174.0" width="28.0" height="28.0" rx="2" fill="#f47230"/>
+<rect x="190.0" y="174.0" width="28.0" height="28.0" rx="2" fill="#fff"/>
+<rect x="220.0" y="174.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="250.0" y="174.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="280.0" y="174.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="310.0" y="174.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<text x="234.0" y="79.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">3</text>
+<text x="88.0" y="223.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">3</text>
+<rect x="100.0" y="204.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="130.0" y="204.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="160.0" y="204.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="190.0" y="204.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="220.0" y="204.0" width="28.0" height="28.0" rx="2" fill="#fff"/>
+<rect x="250.0" y="204.0" width="28.0" height="28.0" rx="2" fill="#3a9d6e"/>
+<rect x="280.0" y="204.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="310.0" y="204.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<text x="264.0" y="79.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">3</text>
+<text x="88.0" y="253.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">3</text>
+<rect x="100.0" y="234.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="130.0" y="234.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="160.0" y="234.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="190.0" y="234.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="220.0" y="234.0" width="28.0" height="28.0" rx="2" fill="#3a9d6e"/>
+<rect x="250.0" y="234.0" width="28.0" height="28.0" rx="2" fill="#fff"/>
+<rect x="280.0" y="234.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="310.0" y="234.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<text x="294.0" y="79.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">1</text>
+<text x="88.0" y="283.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">1</text>
+<rect x="100.0" y="264.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="130.0" y="264.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="160.0" y="264.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="190.0" y="264.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="220.0" y="264.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="250.0" y="264.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="280.0" y="264.0" width="28.0" height="28.0" rx="2" fill="#fff"/>
+<rect x="310.0" y="264.0" width="28.0" height="28.0" rx="2" fill="#8b62c9"/>
+<text x="324.0" y="79.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">2</text>
+<text x="88.0" y="313.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">2</text>
+<rect x="100.0" y="294.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="130.0" y="294.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="160.0" y="294.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="190.0" y="294.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="220.0" y="294.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="250.0" y="294.0" width="28.0" height="28.0" rx="2" fill="#e4e4e4"/>
+<rect x="280.0" y="294.0" width="28.0" height="28.0" rx="2" fill="#8b62c9"/>
+<rect x="310.0" y="294.0" width="28.0" height="28.0" rx="2" fill="#fff"/>
+<text x="390.0" y="100.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Colour: the right answer for that pair</text>
+<rect x="390.0" y="114.0" width="16.0" height="16.0" rx="2" fill="#e4e4e4"/>
+<text x="414.0" y="127.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">common answer, when the groups differ</text>
+<rect x="390.0" y="140.0" width="16.0" height="16.0" rx="2" fill="#257de0"/>
+<rect x="414.0" y="140.0" width="16.0" height="16.0" rx="2" fill="#f47230"/>
+<rect x="438.0" y="140.0" width="16.0" height="16.0" rx="2" fill="#3a9d6e"/>
+<rect x="462.0" y="140.0" width="16.0" height="16.0" rx="2" fill="#8b62c9"/>
+<text x="490.0" y="153.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">one answer for each group</text>
+<text x="390.0" y="194.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">One person known</text>
+<text x="390.0" y="214.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Each row has only two colours, so the</text>
+<text x="390.0" y="232.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">receiver can name both without a label.</text>
+<text x="390.0" y="266.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Nobody known</text>
+<text x="390.0" y="286.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Five colours are possible. Any two labels</text>
+<text x="390.0" y="304.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">must leave at most two of them. Here three</text>
+<text x="390.0" y="322.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">different labels do it, and two cannot.</text>
+<text x="24.0" y="366.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Eight people in four groups of two. For n people the hardest case needs of order n^(2/3) labels.</text>
+</svg>

@@ -6,6 +6,8 @@
 `self-checked` · `data` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![The row for day 31 in a table with one column per month. Five cells are empty. Reading all cells in order against a list of the seven real dates gives 31 December the value of 31 July.](figure.svg)
+
 ## Question
 
 In the European climate collection ECA&D, the low of 31 December 1935 at Arad is 12.0 °C. Is that a warm night or a value from another day?

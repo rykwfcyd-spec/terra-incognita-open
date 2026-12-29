@@ -8,6 +8,8 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
+![Right answers for all pairs of eight people in four groups of two. Every row has two answers. The table has five, so labels must tell groups apart. Three labels are enough.](figure.svg)
+
 ## Setting
 
 Two different people out of n are picked. Every pair has one right answer. For each person, at most two different answers occur over all partners. Each person sends a label that depends only on who they are, by the same rule for everybody. A receiver sees the two labels without order and names two answers. One of them must be right.

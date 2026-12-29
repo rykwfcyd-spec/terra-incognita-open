@@ -8,6 +8,8 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
+![Hidden states needed for a record with a built-in rotation of p/n of a turn. It is 8n for each fraction in lowest terms, so nearby angles need very different numbers. The number of causes stays at 24.](figure.svg)
+
 ## Setting
 
 A hidden Markov process runs in continuous time and is stationary. An observer sees only one of two letters, A or B, which is a fixed function of the current hidden state. A *model* of a record is any such process that gives exactly the same probabilities for all finite sets of observation times. When the record is read only at multiples of t, a model is a chain that moves one step per reading with fixed probabilities, and it must match reading sequences of every length. *Equilibrium* means detailed balance; nothing changes sign under time reversal.

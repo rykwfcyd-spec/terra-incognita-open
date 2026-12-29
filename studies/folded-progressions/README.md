@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `computation` · `partly known` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Two circles with 32 positions. Copying the best half gives eight points. Choosing three points in one half only gives nine. Neither choice contains three equally spaced points.](figure.svg)
+
 ## The copying bound
 
 Select positions on a circle of length 2d. Forbid three **distinct** positions x, y, z with x+z=2y modulo 2d. How much can we gain by allowing the two halves to differ?

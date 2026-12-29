@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `computation` · `data` · `partly known` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Sine waves at the threshold amplitude for one to four detectors whose efficiency is only known to lie between one half and one. The threshold falls from 60% to about 2.5%.](figure.svg)
+
 [Full proof](PROOF.md) · [Verification script](check.py)
 
 ## Setting
