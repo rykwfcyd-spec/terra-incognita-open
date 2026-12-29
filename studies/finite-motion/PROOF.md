@@ -21,13 +21,7 @@ A competing equilibrium model is a stationary time-homogeneous Markov process $X
 
 **Theorem.** Fix any $\tau>0$. Suppose that the joint law of the colors at $0,\tau,\ldots,(4m-2)\tau$ agrees exactly with the constructed law.
 
-1. Every competing equilibrium model has a measurable map $\phi:S\to A\cup B$ respecting the colors and satisfying, for each $s\in A\cup B$, each $t\ge 0$ and every function $f$ on the finite set,
-
-   ```math
-   \mu(\phi=s)=\pi_s,\qquad P_t(f\circ\phi)=(e^{tH}f)\circ\phi .
-   ```
-
-   The map is unique up to $\mu$-null sets. The current value of $\phi(X_t)$ determines the conditional law of its future values even given the full current hidden state. This is a Markov factor. Its finite-dimensional distributions are those of the stationary chain with generator $H$.
+1. Every competing equilibrium model has a measurable map $\phi:S\to A\cup B$ respecting the colors and satisfying, for each $s\in A\cup B$, each $t\ge 0$ and every function $f$ on the finite set, $\mu(\phi=s)=\pi_s,\qquad P_t(f\circ\phi)=(e^{tH}f)\circ\phi .$ The map is unique up to $\mu$-null sets. The current value of $\phi(X_t)$ determines the conditional law of its future values even given the full current hidden state. This is a Markov factor. Its finite-dimensional distributions are those of the stationary chain with generator $H$.
 
    In the right-continuous version of this factor, the probability of staying red on $[0,u]$ is $Z^{-1}e^{-du}$. Conditional on that event the vertex path on this interval has the law of $Q$ started at $p$.
 2. Among finite state-emitting hidden Markov models matching this joint law the minimum number of states is $2m$. The lower bound holds without reversibility, even when the current state emits a random color. The dimension of the space of prediction vectors of the constructed process is $2m$ at every such spacing.

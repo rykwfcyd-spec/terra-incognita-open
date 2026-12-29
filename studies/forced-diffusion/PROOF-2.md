@@ -119,13 +119,7 @@ The following rules complete $G$. All references to preserving the angular indic
 - Within a flagged center grid use Section 9.1, keeping $k$ fixed. Within an unflagged one use A.2. Use the waiting rules of Section 9.3, preserving the grid and angular indices. At unflagged points there is no flag to change.
 - Across the square keep the weights $a_i x$ to $L_+$ and $a_i$ to $H_+$. On the $L$ to $L_+$ edge increment $k$ by one from red and decrement it by one from blue, modulo $n$. Between $n-1$ on red and 0 on blue use (9) in both directions. Otherwise both ends are unflagged and the angular indices are preserved. The change in $k$ then realizes the rotation exactly.
 - All other square edges preserve $k$ and the angular indices. From a flagged $L$ to $H_+$ use Section 9.2. From $H$, if the destination $L_+$ at this $k$ is flagged, both destination centers are flagged and we use both rules from $H$ in Section 9.2. In the remaining cases choose the destination flag with mean zero whenever present.
-- Use the original leaf and leaf-copy diagonals and the original edges between each leaf and its copy. From center 0 use the weights $a_0 \widetilde b_j(z)/6$. From leaf $j$ use total weight $a_{3+j}$ and first choose the grid with probabilities
-
-  ```math
-       w_k=\min(k+1,n-k),\qquad p_k=w_k^2\Big/\sum_{l=0}^{n-1}w_l^2 .
-  ```
-
-  Here $p_k$ denotes grid weights only. On a flagged destination grid use the return rule of Section 9.3. On an unflagged one use A.6 below.
+- Use the original leaf and leaf-copy diagonals and the original edges between each leaf and its copy. From center 0 use the weights $a_0 \widetilde b_j(z)/6$. From leaf $j$ use total weight $a_{3+j}$ and first choose the grid with probabilities $w_k=\min(k+1,n-k),\qquad p_k=w_k^2\Big/\sum_{l=0}^{n-1}w_l^2 .$ Here $p_k$ denotes grid weights only. On a flagged destination grid use the return rule of Section 9.3. On an unflagged one use A.6 below.
 
 To check the cancellations of Section 9.2, a flagged $L$ reaches two flagged centers, even though their grid indices differ. An unflagged $L$ goes to an unflagged $L_+$ and any destination flag at $H_+$ has mean zero. In a row at $H$, either the two cancellations of Section 9.2 apply or there is only a possible mean-zero flag at $H_+$. Thus in every case the opposite $N,M$ contribute zero. The excess on the indicator and modes of $L_+$ is exactly the source $N,M$, vanishing at unflagged points. The same-center and waiting calculations of (10) hold on flagged points, and both sides vanish on unflagged points for these functions.
 
@@ -435,13 +429,7 @@ Thus $K\subseteq K_\circ$ and the three return moments stay in its interior, sin
 
 Two facts will let us use a finite polytope inside $K$.
 
-- For each center $i$, for all sufficiently small $\sigma\ge0$ and all sufficiently small $t>0$ we have
-
-  ```math
-             [I+t(a_i D+\sigma I)]K+c t\mathbb B\subseteq K
-  ```
-
-  with a common $c>0$. The heat operator on moments $e^{ta_iD}$ preserves inclusion in $K_\circ$ by averaging rotations with the wrapped normal law. It maps $\mathbb B$ into $e^{-ta_i}\mathbb B$, leaving clearance $\epsilon b(1-e^{-ta_i})$. Replacing the exponential by $I+t a_iD$ costs $O(t^2)$ uniformly on $K$. The extra term costs at most $t\sigma\max_K |z|$. This proves the assertion.
+- For each center $i$, for all sufficiently small $\sigma\ge0$ and all sufficiently small $t>0$ we have $[I+t(a_i D+\sigma I)]K+c t\mathbb B\subseteq K$ with a common $c>0$. The heat operator on moments $e^{ta_iD}$ preserves inclusion in $K_\circ$ by averaging rotations with the wrapped normal law. It maps $\mathbb B$ into $e^{-ta_i}\mathbb B$, leaving clearance $\epsilon b(1-e^{-ta_i})$. Replacing the exponential by $I+t a_iD$ costs $O(t^2)$ uniformly on $K$. The extra term costs at most $t\sigma\max_K |z|$. This proves the assertion.
 - For $0<q<1$, the map $C_q(S)=q S+(1-q)I$ sends $K$ a positive distance inside itself. It maps $K_\circ$ into itself by convexity. On the ball the operator norm is strictly below 1 since neither diagonal entry of $S$ is 1. The same holds for $S^{-1}$.
 
 ### C.3. Passing to the other pair

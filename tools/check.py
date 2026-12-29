@@ -39,22 +39,17 @@ def check_math_rendering(page):
     # in forced-diffusion. Count display pairs once and skip literal examples.
     text = page.read_text(encoding="utf-8")
     fences = re.compile(r"^ {0,3}(`{3,}|~{3,})([^\n]*)\n.*?^ {0,3}\1[ \t]*$", re.M | re.S)
-    # A dedented formula line can end a list and turn the closing fence
-    # into a code block that consumes the rest of the proof.
+    # GitHub can parse a nested math fence as code and swallow later sections.
     for block in fences.finditer(text):
-        if block[2].strip() != "math":
-            continue
-        indent = block.start(1) - block.start()
-        for offset, line in enumerate(block[0].splitlines()[1:], 1):
-            if line.strip() and not line.startswith(" " * indent):
-                number = text.count("\n", 0, block.start()) + offset + 1
-                sys.exit(f"{page.relative_to(ROOT)}:{number}: keep the math block indented inside the list.")
+        if block[2].strip() == "math" and block.start(1) != block.start():
+            number = text.count("\n", 0, block.start()) + 1
+            sys.exit(f"{page.relative_to(ROOT)}:{number}: use inline math in lists or move the formula outside.")
     prose = re.sub(r"`[^`\n]*`", "", fences.sub("", text))
     math_blocks = [m[0] for m in fences.finditer(text) if m[2].strip() == "math"]
     if r"\operatorname" in prose or any(r"\operatorname" in b for b in math_blocks):
         sys.exit(f"{page.relative_to(ROOT)}: GitHub rejects \\operatorname. Use \\mathrm for upright names.")
     if re.search(r"^ +\$\$ *$", prose, re.M):
-        sys.exit(f"{page.relative_to(ROOT)}: use a fenced math block for indented equations.")
+        sys.exit(f"{page.relative_to(ROOT)}: use inline math in lists or move the formula outside.")
     # Tagged equations can collapse to a single column in GitHub's preview.
     if any(re.search(r"\\tag\b", part) for part in [prose, *math_blocks]):
         sys.exit(f"{page.relative_to(ROOT)}: use \\qquad\\text{{(1)}} instead of \\tag{{1}} for equation numbers.")
