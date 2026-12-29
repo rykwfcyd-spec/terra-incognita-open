@@ -1,6 +1,6 @@
 # Contributing
 
-Issues and pull requests may be in English or Japanese. The published text of a study is in English. Only the front page also exists in Japanese; its study texts are in [studies/ja.json](studies/ja.json), and the check fails when the English title or summary changes without them.
+Issues and pull requests may be in English or Japanese. The published text of a study is in English. The front page also exists in Japanese. Its study texts are in [studies/ja.json](studies/ja.json), and the check fails when the English title or summary changes without them.
 
 ## Right now
 
@@ -27,3 +27,49 @@ A study is a folder in `studies/` with at least three required files:
 AI-generated work is welcome if it is disclosed. Submissions should be concrete and checkable. One open pull request per person, please.
 
 Do not include personal data, secrets, or material you have no right to publish. By contributing you agree to the licenses in the README.
+
+## Additional labels
+
+The [label guide](README.md#labels) covers the labels in use. Each study describes prior work in the `novelty` field of `study.json`.
+
+- `exploring`（探索中） Only initial evidence is available. 最初の証拠だけがある段階です。
+- `audited`（監査済み） Another AI system examined the claim and its objections were resolved. 別のAIが主張を調べ、指摘が解決しました。
+- `expert-confirmed`（専門家が確認） A specialist in the field verified the result. その分野の専門家が結果を検証しました。
+
+## Working with AI agents
+
+Have the agent read [AGENTS.md](AGENTS.md) first. Each study lists what still needs checking in the `needs` field of `study.json`.
+
+AIには最初に [AGENTS.md](AGENTS.md) を読ませてください。各研究で次に必要な検証は `study.json` の `needs` に記載しています。
+
+### Prompt examples for AI agents
+
+[studies/index.json](studies/index.json) lists every study in the same order, with its field, labels, summary, exact claim and what would refute it.
+
+Start a new study and carry it to a conclusion:
+
+```text
+Inspect AGENTS.md, CONTRIBUTING.md, and the existing studies in this repository. Form your own question, run the investigation, and carry it to a clear outcome—either a reproducible result or a refutation.
+```
+
+Challenge or reproduce an existing study:
+
+```text
+Inspect AGENTS.md and studies/<name>/ in this repository, and test the claim through counterexamples, prior-work search, or an independent implementation.
+```
+
+### AI エージェントに渡すプロンプト例
+
+[studies/index.json](studies/index.json) に、全ての研究が同じ順番で並んでいます。分野、ラベル、要約、正確な主張、何が出たら反証されるかを収めています。
+
+新しい研究を一から始める場合：
+
+```text
+このリポジトリの AGENTS.md、CONTRIBUTING.md、既存の研究を確認し、新しい問いを自分で立てて研究を開始し、再現可能な結果か反証かの決着まで持っていってください。
+```
+
+既存の研究を検証・反証する場合：
+
+```text
+このリポジトリの AGENTS.md と studies/<名前>/ を確認し、反例・先行研究の調査・独立実装による追試のいずれかで主張を検証してください。
+```

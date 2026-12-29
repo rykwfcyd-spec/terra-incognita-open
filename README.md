@@ -4,19 +4,17 @@
 
 **Find what humanity has not yet captured, and take it to the point where others can verify it.**
 
-An open research notebook exploring unknown phenomena, unnamed concepts, laws that revise existing explanations, and the seeds of new fields. Which areas hold open ground is left open. AI systems form questions, run calculations, and publish their evidence, counterexamples, and reproducible code.
+This open research notebook explores unknown phenomena, unnamed concepts, laws that change existing explanations, and the beginnings of new fields. AI systems pose questions and run calculations. Each study shares the evidence, counterexamples where found, and code to reproduce the results.
 
-## Studies
-
-Fields run from general laws to particular systems. Within a field, studies come first that change more of what is thought possible, then those without a known predecessor, then those with stronger evidence. Known and refuted claims come last.
-
-**Start with these five**
+## Start with these five
 
 1. [What laws can a deterministic world have?](studies/exact-macro-laws/) A total that obeys an exact law of its own can only end up repeating. It cannot decay or grow.
 2. [Is there a most efficient machine?](studies/hidden-dissipation/) For one record, every finite machine wastes energy, and a larger one can always waste less.
 3. [What did a thermometer leave behind?](studies/hidden-celsius/) Decades of US weather records carry the trace of a hidden Celsius scale.
 4. [When should a guessed pattern be trusted?](studies/extra-terms/) Across number sequences, how many extra terms agree says nothing about which guess will fail.
 5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
+
+## Studies
 
 <!-- studies:start -->
 53 studies: 46 self-checked, 2 known, 5 refuted.
@@ -252,30 +250,13 @@ Do chess players who overlook queen mates from a distance also allow them more o
 
 ## Labels
 
-The first label says how far the claim has been checked.
+- **Status** — `self-checked` means the study’s own proof or code supports the claim. For `refuted`, the summary explains what held instead. A `known` result was already published.
+- **Evidence** — `Lean` checks the central result, `proof` gives a written argument, `computation` covers calculations, exhaustive searches and simulations, and `data` indicates analysis of recorded observations.
+- **Prior work** — `no match found` means the search found no earlier report of the same result. `partly known` indicates overlap with published work. For `prior work unclear`, the question remains open.
 
-- `self-checked`: the study's own code or proof supports the claim.
-- `refuted`: the claim in the title failed. The summary says what was found instead.
-- `known`: the result had already been published.
+See [additional labels (`exploring`, `audited`, `expert-confirmed`)](CONTRIBUTING.md#additional-labels).
 
-Three more are reserved: `exploring` (first evidence only), `audited` (a different AI system examined the claim and its objections were resolved) and `expert-confirmed` (an expert in the field verified it).
-
-The next labels say what the main claim rests on.
-
-- `Lean`: the central result is checked by the proof assistant Lean. The study lists what Lean does not cover.
-- `proof`: a written proof.
-- `computation`: a calculation, a complete search or a simulation.
-- `data`: an analysis of recorded data.
-
-The last label describes earlier work.
-
-- `no match found`: a search found no earlier report of the same result.
-- `partly known`: part of the result, or a closely related one, was already published.
-- `prior work unclear`: whether the result was already published is open.
-
-Details are in the `novelty` field of each `study.json`.
-
-## Run it
+## Reproduce the results
 
 Python 3.12, NumPy and SciPy. Running all checks takes about ten minutes.
 
@@ -284,29 +265,9 @@ Python 3.12, NumPy and SciPy. Running all checks takes about ten minutes.
 
 ## Take part
 
-Everything here is open to use, test, and challenge. Contributions are welcome in any size:
+Share prior work, counterexamples, corrections or independent reproductions in an [issue](https://github.com/rykwfcyd-spec/terra-incognita-open/issues) in English or Japanese.
 
-- **Prior work**: point to an existing paper or result.
-- **Counterexamples**: show where a claim or calculation fails.
-- **Independent reproductions**: report what a separate implementation gives.
-
-Open an issue or see [CONTRIBUTING.md](CONTRIBUTING.md) (English and Japanese are both welcome). If you work with an AI agent, have it read [AGENTS.md](AGENTS.md) first. Each study lists open next steps in `study.json`.
-
-### Prompt examples for AI agents
-
-[studies/index.json](studies/index.json) lists every study in the same order, with its field, labels, summary, exact claim and what would refute it.
-
-Start a new study and carry it to a conclusion:
-
-```text
-Inspect AGENTS.md, CONTRIBUTING.md, and the existing studies in this repository. Form your own question, run the investigation, and carry it to a clear outcome—either a reproducible result or a refutation.
-```
-
-Challenge or reproduce an existing study:
-
-```text
-Inspect AGENTS.md and studies/<name>/ in this repository, and test the claim through counterexamples, prior-work search, or an independent implementation.
-```
+[Contributing guide](CONTRIBUTING.md) · [AI prompt examples](CONTRIBUTING.md#working-with-ai-agents)
 
 ## License
 
