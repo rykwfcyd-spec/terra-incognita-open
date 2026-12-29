@@ -6,7 +6,7 @@ Can two colors force a hidden Markov process to contain a prescribed motion whil
 
 ## Theorem and construction
 
-Let $Q$ be a conservative generator on $I=\lbrace 1,\ldots,m\rbrace$ with $m\ge 1$. Rows index the departure state and operators act on column functions. Let $p$ be a probability vector with $p_i>0$ and $p_iQ_{ij}=p_jQ_{ji}$. The chain may be reducible. Fix a common $d>0$ and pairwise distinct $\lambda_i>0$. Add a private waiting state $i'$ to each $i$. Write $A=I$ for red, $B=I'$ for blue and $\Lambda=\operatorname{diag}(\lambda_i)$. On $A\cup B$ use
+Let $Q$ be a conservative generator on $I=\lbrace 1,\ldots,m\rbrace$ with $m\ge 1$. Rows index the departure state and operators act on column functions. Let $p$ be a probability vector with $p_i>0$ and $p_iQ_{ij}=p_jQ_{ji}$. The chain may be reducible. Fix a common $d>0$ and pairwise distinct $\lambda_i>0$. Add a private waiting state $i'$ to each $i$. Write $A=I$ for red, $B=I'$ for blue and $\Lambda=\mathrm{diag}(\lambda_i)$. On $A\cup B$ use
 
 $$
 H=\begin{pmatrix}Q-dI_m & dI_m\\ \Lambda & -\Lambda\end{pmatrix},
@@ -200,7 +200,7 @@ $$
 
 A term of zero weight can be omitted. This factors the joint matrix through $k$ coordinates. No reversibility is required of this model. The rank cannot exceed $k$. The sampled target itself attains $k=2m$.
 
-This explains the use of disjoint blocks for stochastic emissions. A one-state machine emitting independent fair colors has rank one across the cut. If the two single-letter words shared one reading instead, their joint matrix would be $\operatorname{diag}(1/2,1/2)$, of rank two. The shared random draw destroys the conditional independence. In Section 3 the color is a function of the state, so the shared letter is fixed under conditioning.
+This explains the use of disjoint blocks for stochastic emissions. A one-state machine emitting independent fair colors has rank one across the cut. If the two single-letter words shared one reading instead, their joint matrix would be $\mathrm{diag}(1/2,1/2)$, of rank two. The shared random draw destroys the conditional independence. In Section 3 the color is a function of the state, so the shared letter is fixed under conditioning.
 
 ## 7. A boundary of the construction
 
@@ -223,7 +223,7 @@ $$
 Here powers mean repeated letters at consecutive samples. Choose odd total lengths $1,3,5,7,9$ to cover the available range. After the first letter use only blue. For a red start replace the length-one word by $AB$ to include a switch in every such word. Form the matrix $G$ with the ten conditional word vectors as columns, red first. It is block diagonal because of the initial letter. This is a concrete choice for the matrix in Section 4, once invertibility is verified below. To make an observable matrix $M$, put the starting letters of the row and column at times $8$ and $10$. Read the row backwards from time $8$ and the column forwards from time $10$. Marginalize every unused sample, including time $9$. All entries of $M$ are therefore sums of probabilities of length-$19$ words. As in Section 3,
 
 $$
-M=G^{\mathsf{T}}\operatorname{diag}(\pi) T^2 G .
+M=G^{\mathsf{T}}\mathrm{diag}(\pi) T^2 G .
 $$
 
 For instance, take the row $AB^8$ and the column $B^9$. In chronological order the row ends with red. An overlapping start for the column is impossible. One step apart the joint event is $B^8AB^9$, using 18 readings. Two steps apart the matrix entry is
@@ -234,7 +234,7 @@ $$
 
 These are the only two complete records for this entry. They differ at time 9.
 
-The matrix $\operatorname{diag}(\pi) T^2$ is positive definite, since $T$ is self-adjoint in the weighted space and invertible. The two diagonal blocks of $G$ have absolute determinants greater than $10^{-16}$ and $10^{-13}$, respectively. The following rational procedure verifies these inequalities. A second calculation evaluates all $100$ observable entries and bounds the determinant directly,
+The matrix $\mathrm{diag}(\pi) T^2$ is positive definite, since $T$ is self-adjoint in the weighted space and invertible. The two diagonal blocks of $G$ have absolute determinants greater than $10^{-16}$ and $10^{-13}$, respectively. The following rational procedure verifies these inequalities. A second calculation evaluates all $100$ observable entries and bounds the determinant directly,
 
 $$
 10^{-94}<\det M<10^{-93}.
@@ -265,12 +265,12 @@ $$
 
 In maximum absolute row sum norm, $H$ has norm ten and $e^{tH}$ has norm one because it is stochastic. Each entry therefore has error at most $10^{N+1}/(N+1)!$, less than $2^{-400}$. Round both bounds outwards to multiples of $2^{-400}$. The lower endpoints remain positive. Also round the bounds from the nonnegative series to the same grid. The two sets of bounds intersect for each transition probability.
 
-To check all three placements from Section 3, take the same row and column words with their starts now at $8$ and $8+j$ for $j=0,1,2$. Write $M_j$ for each joint matrix, so $M_2=M$. For $j=0$ exactly $2\cdot5^2=50$ of the ordered pairs give contradictory colors at the same time. These entries vanish. For the remaining events use the signed Taylor bounds. For each pair of words start a row vector at $\pi$ and read the $19$ positions in chronological order. At a specified position zero out entries of the wrong color. Leave the vector unchanged at an unspecified position. Between each pair of positions multiply by the transition matrix. Summing at the end gives the required marginal probability. Again all operations preserve the bounds. For each $j$ also evaluate the product $G^{\mathsf{T}}\operatorname{diag}(\pi)T^jG$ by the two endpoint recursions with the nonnegative series bounds. In this computation the weights are in units of $1/437$. Conditional words of length $a$ have denominator $2^{400(a-1)}$. Scaling each column to denominator $2^{400\cdot 8}$ and the final product to denominator $437\cdot 2^{400\cdot18}$ gives the same denominator as the chronological calculation. For all $300$ entries the two intervals overlap and their combined span is less than $10^{-110}$. This checks the implementation. The exact identities follow from reversibility as in Section 3.
+To check all three placements from Section 3, take the same row and column words with their starts now at $8$ and $8+j$ for $j=0,1,2$. Write $M_j$ for each joint matrix, so $M_2=M$. For $j=0$ exactly $2\cdot5^2=50$ of the ordered pairs give contradictory colors at the same time. These entries vanish. For the remaining events use the signed Taylor bounds. For each pair of words start a row vector at $\pi$ and read the $19$ positions in chronological order. At a specified position zero out entries of the wrong color. Leave the vector unchanged at an unspecified position. Between each pair of positions multiply by the transition matrix. Summing at the end gives the required marginal probability. Again all operations preserve the bounds. For each $j$ also evaluate the product $G^{\mathsf{T}}\mathrm{diag}(\pi)T^jG$ by the two endpoint recursions with the nonnegative series bounds. In this computation the weights are in units of $1/437$. Conditional words of length $a$ have denominator $2^{400(a-1)}$. Scaling each column to denominator $2^{400\cdot 8}$ and the final product to denominator $437\cdot 2^{400\cdot18}$ gives the same denominator as the chronological calculation. For all $300$ entries the two intervals overlap and their combined span is less than $10^{-110}$. This checks the implementation. The exact identities follow from reversibility as in Section 3.
 
-**Direct sum over all records.** A further check uses all $2^{19}=524288$ strings with the central sample at time $9$. Write each string as $\operatorname{rev}(u)c v$ for nine-letter words $u,v$ and a center color $c$. The words are read outwards from the center, excluding the center itself. Given the central state, the two sides are independent and reversibility gives them the same conditional prediction rule. For $r_w=Tg_w$ this yields
+**Direct sum over all records.** A further check uses all $2^{19}=524288$ strings with the central sample at time $9$. Write each string as $\mathrm{rev}(u)c v$ for nine-letter words $u,v$ and a center color $c$. The words are read outwards from the center, excluding the center itself. Given the central state, the two sides are independent and reversibility gives them the same conditional prediction rule. For $r_w=Tg_w$ this yields
 
 $$
-\Pr(\operatorname{rev}(u)c v)=\sum_{s\in c}\pi_s r_u(s)r_v(s).
+\Pr(\mathrm{rev}(u)c v)=\sum_{s\in c}\pi_s r_u(s)r_v(s).
 $$
 
 Here $s\in c$ means that state $s$ has color $c$. To compute lower bounds, start with $r_{\mathrm{empty}}=\mathbf 1$ and prepend a letter $a$ by $r_{aw}=T E_a r_w$. Take the lower transition bounds from the nonnegative series. Round them and each new vector down to multiples of $2^{-440}$. All operations preserve lower bounds. The products and sums in the display use exact integers with denominator $437\cdot 2^{880}$.
@@ -281,7 +281,7 @@ The sum of these lower bounds falls short of one by less than $10^{-124}$. The s
 
 To enclose the signed determinant efficiently, for each subset $U$ of columns take the minor using the first $|U|$ rows and the columns of $U$ in increasing order. The empty minor is one. Expand along the last row. The sign for column $j\in U$ is $(-1)^{|\lbrace k\in U:k>j\rbrace|}$, and its smaller minor uses $U\setminus\lbrace j\rbrace$. Enclose each product by the smallest and largest of the four products of endpoints, since minors can be negative. With denominator $2^{400|U|}$ throughout that level, integer addition and subtraction suffice. [The script](check.py) verifies both strict determinant bounds by cross multiplication. No numerical rank tolerance is used.
 
-One can check the scale of the determinant separately. In the target, $T$ has eigenvalues $e^\rho$ with $\rho$ running over the eigenvalues of $H$ with multiplicity. Thus $\det T=e^{\operatorname{tr} H}$. The five red exit rates are three each and the blue exit rates sum to fifteen, so $\operatorname{tr} H=-30$. Therefore
+One can check the scale of the determinant separately. In the target, $T$ has eigenvalues $e^\rho$ with $\rho$ running over the eigenvalues of $H$ with multiplicity. Thus $\det T=e^{\mathrm{tr} H}$. The five red exit rates are three each and the blue exit rates sum to fifteen, so $\mathrm{tr} H=-30$. Therefore
 
 $$
 \det M=(\det G_A\det G_B)^2\left(\prod_s\pi_s\right)e^{-60},
@@ -305,7 +305,7 @@ $$
 z=Wb,\qquad S=W M_1 W,\qquad L=\frac{1}{\tau}\log S .
 $$
 
-The logarithm acts on each eigenspace by the real logarithm of its eigenvalue. To justify the formulas, take $T=e^{\tau H}$ and $G$ for the chosen words as in Section 4. Write $D=\operatorname{diag}(\pi)$ and $O=D^{1/2}GW$. Since $G^{\mathsf T}DG=M_0$, the matrix $O$ is orthogonal. It respects the two colors because $G$ and $W$ are block diagonal. Also $b=G^{\mathsf T}\pi$, so
+The logarithm acts on each eigenspace by the real logarithm of its eigenvalue. To justify the formulas, take $T=e^{\tau H}$ and $G$ for the chosen words as in Section 4. Write $D=\mathrm{diag}(\pi)$ and $O=D^{1/2}GW$. Since $G^{\mathsf T}DG=M_0$, the matrix $O$ is orthogonal. It respects the two colors because $G$ and $W$ are block diagonal. Also $b=G^{\mathsf T}\pi$, so
 
 $$
 z=O^{\mathsf T} D^{1/2}\mathbf 1,\qquad
@@ -400,7 +400,7 @@ Multiplying the integral by $dI_m-Q$ verifies the equality by integrating the de
 To compare ranks, use the basis of distinct exponentials $e^{-\lambda_i s}$ in blue and $e^{-dt}$ in red. For a blue spell and the next red spell the coefficients form a single nonzero column with entries $dp_i\lambda_i$. Its rank is one. For the joint density of $S,U$ the coefficients of $e^{-\lambda_i s-\lambda_j u}$ form the matrix
 
 $$
-K=\Lambda\operatorname{diag}(p)R\Lambda .
+K=\Lambda\mathrm{diag}(p)R\Lambda .
 $$
 
 The rank is $m$ because all factors are invertible. This is a concrete instance of [Flomenbom and Silbey's equation (A2)](https://arxiv.org/pdf/q-bio/0703013#page=17), with $R$ supplying the probabilities of returning through each vertex after the intervening spell. Within the constructed family the single-spell densities already give $d$ and the pairs $(\lambda_i,p_i)$ up to ordering, by the same independence of exponentials applied to the union of two candidate rate lists. The joint density of $S,U$ then gives $K$, hence $R$ and $Q=d(I_m-R^{-1})$. This recovery uses complete durations measured at entries.
@@ -408,7 +408,7 @@ The rank is $m$ because all factors are invertible. This is a concrete instance 
 For $d=1$ in the pentagon, $R$ is circulant with first row $(5,2,1,1,2)/11$. Direct multiplication by $I_5-Q$ gives the identity. Put $z_i=\lambda_i/(\lambda_i+1)$, the conditional mean of $e^{-S}$ upon entering room $i'$. Then
 
 $$
-\mathbb E[e^{-S-U}]=z^{\mathsf{T}}\operatorname{diag}(p)Rz
+\mathbb E[e^{-S-U}]=z^{\mathsf{T}}\mathrm{diag}(p)Rz
 =\frac{20161}{39600}.
 $$
 
@@ -435,7 +435,7 @@ $$
 \end{pmatrix}.
 $$
 
-These are cyclic shifts of $(a(a+1),-a,a+1)/(a^2+a+1)$ with $a=100$. The rows have sum one, norm one and zero mutual inner products. Increasing $a$ brings the matrix close to the identity, so strict positivity of the transformed transition matrix is possible. The red masses are equal, hence $U$ commutes with $\operatorname{diag}(\pi)$ and both masks. It fixes $\mathbf 1$ and $\pi$.
+These are cyclic shifts of $(a(a+1),-a,a+1)/(a^2+a+1)$ with $a=100$. The rows have sum one, norm one and zero mutual inner products. Increasing $a$ brings the matrix close to the identity, so strict positivity of the transformed transition matrix is possible. The red masses are equal, hence $U$ commutes with $\mathrm{diag}(\pi)$ and both masks. It fixes $\mathbf 1$ and $\pi$.
 
 Set $T'=U T U^{\mathsf T}$. It has row sums one, is reversible for $\pi$ and has the same positive eigenvalues as $T$. To check entrywise positivity, use the transition bounds above. In each sum $\sum_{k,l}U_{ik}U_{jl}T_{kl}$ take the lower endpoint of $T_{kl}$ for nonnegative coefficients and the upper endpoint for negative ones. The resulting lower bounds all exceed $1/1000$. Thus $T'$ is a valid discrete transition.
 
@@ -531,7 +531,7 @@ $$
 The rate from $s$ to $s'$ is the flow divided by the mass of $s$, so detailed balance holds. Red has probability $300/437$, as in the pentagon. Let $P$ and $R$ be the laws of nineteen consecutive colors at unit spacing for the pentagon and for this chain. Rounded to the digits shown,
 
 $$
-\operatorname{TV}(P,R)=\tfrac12\sum_w|P(w)-R(w)|=0.0002808,
+\mathrm{TV}(P,R)=\tfrac12\sum_w|P(w)-R(w)|=0.0002808,
 \qquad
 h=1-\sum_w\sqrt{P(w)R(w)}=8.60\cdot10^{-8}.
 $$
@@ -571,7 +571,7 @@ For the pentagon this is $2(10-2)+3=19$. Chen's argument bounds a one-letter pre
 It matters which space is used for the two-step test. In the label-only test attributed to Asagiri by [Chen, Section 5](https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#5-relation-to-earlier-results-and-remaining-scope) and described in the [review of that argument](https://github.com/OpenRSI-Foundation/physics-commons/issues/1227), let $K_j$ give the conditional color probabilities $j$ steps after a given color. Write $\Pi_0$ for orthogonal projection onto $V_0$ in the target, and $e_C=E_C\mathbf 1/\sqrt{\pi(C)}$ for its orthonormal basis, $C=A,B$. Then
 
 $$
-\operatorname{tr}(K_2-K_1^2)
+\mathrm{tr}(K_2-K_1^2)
 =\sum_{C=A,B}\lVert (I-\Pi_0)T e_C\rVert_\pi^2 .
 $$
 
@@ -581,13 +581,13 @@ To compare [Chen's Theorems 2 and 3](https://github.com/Yuteng-Chen/openrsi-phys
 
 Learning a prediction representation from small joint-probability matrices is also a standard spectral method. [Hsu, Kakade and Zhang, Condition 1](https://arxiv.org/pdf/0811.4413#page=4) use a single-observation emission matrix of full column rank in their stated [observable representation, Lemma 3](https://arxiv.org/pdf/0811.4413#page=6). They explicitly discuss grouping observations to raise the rank. Here a single letter has emission rank two. The ten selected words give rank ten, and the logarithm on the resulting space separates the return rates within the shared blue color.
 
-Even a full set of long words can fail a geometric hypothesis for identification. For the pentagon let $N_{vs}=g_v(s)$ for all words $v$ of one fixed length. The matrix of pairs read in opposite directions with their starts one step apart has the form $N\Theta N^{\mathsf T}$ with $\Theta=\operatorname{diag}(\pi)T$. This is the factorization in [Huang, Fu and Sidiropoulos, equation (5)](https://proceedings.mlr.press/v80/huang18c/huang18c.pdf#page=4). Columns of $N$ are probability vectors, and $\Theta$ is nonnegative and invertible with row and column sums $\pi$. Their Theorem 1 requires a sufficiently scattered matrix $N$. Part (i) of their Definition 1 requires $Nx\ge 0$ to imply $\lVert x\rVert_2\le\mathbf 1^{\mathsf T}x$.
+Even a full set of long words can fail a geometric hypothesis for identification. For the pentagon let $N_{vs}=g_v(s)$ for all words $v$ of one fixed length. The matrix of pairs read in opposite directions with their starts one step apart has the form $N\Theta N^{\mathsf T}$ with $\Theta=\mathrm{diag}(\pi)T$. This is the factorization in [Huang, Fu and Sidiropoulos, equation (5)](https://proceedings.mlr.press/v80/huang18c/huang18c.pdf#page=4). Columns of $N$ are probability vectors, and $\Theta$ is nonnegative and invertible with row and column sums $\pi$. Their Theorem 1 requires a sufficiently scattered matrix $N$. Part (i) of their Definition 1 requires $Nx\ge 0$ to imply $\lVert x\rVert_2\le\mathbf 1^{\mathsf T}x$.
 
 Choose two different red vertices $i,j$ and put $x=\delta_i-\alpha\delta_j$, with $\alpha=\min_{s,t}T_{st}>0$. The fixed-grid inequality in Section 8 gives $Nx\ge0$ for **every** such word length, yet $\lVert x\rVert_2=\sqrt{1+\alpha^2}>1-\alpha=\mathbf 1^{\mathsf T}x$. Thus this condition fails even after the words have reached full rank. The singleton construction uses the additional transitions obtained from continuous-time reversibility.
 
 ### The equilibrium state count
 
-For irreducible $Q$, [Feng-Yuan Kuang's factorization theorem](https://github.com/fykuang02/PC-90064/blob/e83ee16f0572f6a0c8faa8e602e8c9d3884b89c5/README.md#factorization-and-exact-minimum) also gives the equilibrium minimum directly once Section 1 is established. The hypothesis of zero finite-window dissipation cost holds since the given chain itself is in equilibrium. The theorem uses the closed cone of nonnegative linear combinations of predictions at arbitrary time gaps, separately for each color. In the coordinates obtained by multiplying functions by $D^{1/2}$, with $D=\operatorname{diag}(\pi)$, this cone is the entire nonnegative orthant of that color. Indeed all predictions are nonnegative, and the products and limits of Section 1 supply every coordinate ray.
+For irreducible $Q$, [Feng-Yuan Kuang's factorization theorem](https://github.com/fykuang02/PC-90064/blob/e83ee16f0572f6a0c8faa8e602e8c9d3884b89c5/README.md#factorization-and-exact-minimum) also gives the equilibrium minimum directly once Section 1 is established. The hypothesis of zero finite-window dissipation cost holds since the given chain itself is in equilibrium. The theorem uses the closed cone of nonnegative linear combinations of predictions at arbitrary time gaps, separately for each color. In the coordinates obtained by multiplying functions by $D^{1/2}$, with $D=\mathrm{diag}(\pi)$, this cone is the entire nonnegative orthant of that color. Indeed all predictions are nonnegative, and the products and limits of Section 1 supply every coordinate ray.
 
 Here is the substitution. Write $a_s=D^{1/2}\delta_s$ and take $c=\max_s(-H_{ss})$. The symmetric shifted generator is
 
@@ -658,7 +658,7 @@ $$
 
 Thus both discrete tests hold. Replacing $q_k(A)$ by the probability of uninterrupted red over $[0,k-1]$ would give $Z^{-1}e^{-d(k-1)}$, whose matrix has rank one. The sampled red block includes excursions through the blue rooms.
 
-These discrete tests even hold for the rotated chain in Section 8. Put $K=\operatorname{diag}(K_A(T),K_B(T))$. Its counterpart for $T'=UTU^{\mathsf T}$ is $K'=UK$ because $U$ respects colors and fixes constants. Therefore $(K')^{-1}T'K'=K^{-1}TK$, $\pi^{\mathsf T}K'=\pi^{\mathsf T}K$ and $(K')^{-1}\mathbf 1=K^{-1}\mathbf 1$. The canonical representations agree exactly, while the only possible linear readout $U$ has a negative entry.
+These discrete tests even hold for the rotated chain in Section 8. Put $K=\mathrm{diag}(K_A(T),K_B(T))$. Its counterpart for $T'=UTU^{\mathsf T}$ is $K'=UK$ because $U$ respects colors and fixes constants. Therefore $(K')^{-1}T'K'=K^{-1}TK$, $\pi^{\mathsf T}K'=\pi^{\mathsf T}K$ and $(K')^{-1}\mathbf 1=K^{-1}\mathbf 1$. The canonical representations agree exactly, while the only possible linear readout $U$ has a negative entry.
 
 ### What the observer sees
 

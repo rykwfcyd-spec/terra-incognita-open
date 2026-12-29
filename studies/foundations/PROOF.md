@@ -207,8 +207,8 @@ Indeed $-T\mathbf1=r$, and the adjoint of the red block is the red block of the 
 **A finite-spacing form.** Write $I_s=1_{\{Y_s=B\}}$. Subtracting the product of the conditional means in (7) gives, in every finite equilibrium realization,
 
 $$
- \operatorname{Cov}(I_{-t},I_t\mid Y_0=R)
-   =\operatorname{Var}\big((P_t b)(X_0)\mid Y_0=R\big)
+ \mathrm{Cov}(I_{-t},I_t\mid Y_0=R)
+   =\mathrm{Var}\big((P_t b)(X_0)\mid Y_0=R\big)
    =\tfrac13 e^{-18t}\sinh^2(\sqrt3\,t).
 $$
 
@@ -225,7 +225,7 @@ These are equalities of observed probabilities for the specified law, even in a 
 $$
  \det G_t
    =p\left[(1-p)V(t)-U(t)^2\right]
-   =p(1-p)^2\operatorname{Cov}(I_{-t},I_t\mid Y_0=R).
+   =p(1-p)^2\mathrm{Cov}(I_{-t},I_t\mid Y_0=R).
 $$
 
 Thus the state lower bound and the variance calculation use the same positive quantity. The determinant needs no equilibrium assumption. To interpret the conditional covariance as a variance of *forward* predictions in the candidate one uses detailed balance in (7). At short gaps $U(t)/t\to2$ and $V(t)/t^2\to C''(0)-C'(0)^2/p=20/3$, recovering the determinant coefficient $4/27$.
@@ -392,7 +392,7 @@ $$
 In the reference model write $G_t=AB$ using the three rows and columns of Section 3. Moving the second block one step forward gives $H_t=Ae^{tQ_1}B$. Hence
 
 $$
- \det H_t=e^{t\operatorname{tr}Q_1}\det G_t
+ \det H_t=e^{t\mathrm{tr}Q_1}\det G_t
          =e^{-18t}\det G_t>0 .
 $$
 
@@ -455,7 +455,7 @@ The closest explicit rate formulas are in [Siekmann, Section 3.4, equations (38)
 
 $$
  \begin{aligned}
- T_C &=\operatorname{tr} Q_{RR}=-12,&
+ T_C &=\mathrm{tr} Q_{RR}=-12,&
  D_C &=\det Q_{RR}=26,\\
  S &=q_{13}q_{31}+q_{23}q_{32}=20,&
  T_O &=-q_{31}-q_{32}=-6 .
@@ -523,7 +523,7 @@ Indeed $D_x=S_xD_1$, so the identities follow by multiplication at $x=1$ and the
 
 [Wagner and Timmer, *Testing for detailed balance*](https://jeti.uni-freiburg.de/papers/detailed_balance_printed.pdf#page=3) also describe indistinguishable models with and without detailed balance in a four-state loop with equal open times. Their loop has two open and two closed states and prescribed missing edges. The strictly positive part of (3) has one blue state and two red states, with distinct rates $3-x$ and $3+x$ from red into blue. Both exponents in the red visit density are present. The ambiguity here persists even after fixing all three stationary weights.
 
-[Wu and Jia, Appendix A, equations (20)–(23)](https://arxiv.org/pdf/2406.19586v2#page=6) use a rotation in the two-state class with scalings to recover a detailed-balance generator from the coarse statistics. The rotation relating the two **equilibrium** examples here can be seen directly. On the red coordinates, put $D=\operatorname{diag}(1/3,1/3)$ and $D'=\operatorname{diag}(8/15,2/15)$. The map of Section 5 has red block
+[Wu and Jia, Appendix A, equations (20)–(23)](https://arxiv.org/pdf/2406.19586v2#page=6) use a rotation in the two-state class with scalings to recover a detailed-balance generator from the coarse statistics. The rotation relating the two **equilibrium** examples here can be seen directly. On the red coordinates, put $D=\mathrm{diag}(1/3,1/3)$ and $D'=\mathrm{diag}(8/15,2/15)$. The map of Section 5 has red block
 
 $$
  S_R=\begin{pmatrix}3/4&1/4\\-1/2&3/2\end{pmatrix},\qquad

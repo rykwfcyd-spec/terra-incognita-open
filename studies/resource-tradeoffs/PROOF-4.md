@@ -19,7 +19,7 @@ $$
 
 The same sequence works for every fixed $U>0$. It even matches the sampled law of the original physical states under a refinement of the colour map, with vanishing conditional entropy of the new state given the original state. Thus (B9) is attained on two colours with exact grid agreement. For any number of colours, keeping any fixed path TV gap in $(0,1)$ requires and suffices to use order $(\log(1/s))^2$ states under exact sampling and $\sigma\le s$, with no prescribed activity cap. Indeed choose $\Delta$ with strict slack for sufficiency and apply Theorem E for necessity. The finite equilibrium target satisfies (1) with the usual stationary inner product.
 
-For the next formulation let the states of $B$ themselves be the $d$ colours. Regard $\pi$ as a row, put $P=\operatorname{diag}\pi$ and $f_{ij}=\pi_i B_{ij}$ for $i\ne j$. Choose
+For the next formulation let the states of $B$ themselves be the $d$ colours. Regard $\pi$ as a row, put $P=\mathrm{diag}\pi$ and $f_{ij}=\pi_i B_{ij}$ for $i\ne j$. Choose
 
 $$
  C=\sum_l a_l w_l w_l^{\mathsf T},\qquad
@@ -29,7 +29,7 @@ $$
  \tag{E2}
 $$
 
-The sum is finite, possibly empty. Define $a_*=\mathbf1^{\mathsf T}C\mathbf1$, $\Delta(C)=a_*+\operatorname{tr}C$, $G=B-P^{-1}C$. The matrix $G$ is a generator with killing. Its off-diagonals are nonnegative, its row sums nonpositive.
+The sum is finite, possibly empty. Define $a_*=\mathbf1^{\mathsf T}C\mathbf1$, $\Delta(C)=a_*+\mathrm{tr}C$, $G=B-P^{-1}C$. The matrix $G$ is a generator with killing. Its off-diagonals are nonnegative, its row sums nonpositive.
 
 **Theorem H (intermediate colours).** Under the same state and entropy production bounds and exact sampling as in Theorem G, one can obtain
 
@@ -52,7 +52,7 @@ $$
  \qquad Y_z=\phi^*(zI-B)^{-1}.
 $$
 
-Take $\ell>2\max_i(-B_{ii})$ to avoid poles. On each real two-plane let $H$ multiply by the corresponding upper-half-plane $z$, let $Y$ return the real and imaginary parts of $Y_z v$, and let $X$ sum $2\operatorname{Re}(X_z u_z)$ for complex inputs $u_z$ on those planes. Then
+Take $\ell>2\max_i(-B_{ii})$ to avoid poles. On each real two-plane let $H$ multiply by the corresponding upper-half-plane $z$, let $Y$ return the real and imaginary parts of $Y_z v$, and let $X$ sum $2\mathrm{Re}(X_z u_z)$ for complex inputs $u_z$ on those planes. Then
 
 $$
  XY=0,\qquad X H Y=\phi\phi^*,\qquad X e^{kH}Y=0\quad(k=0,1,\ldots).
@@ -60,7 +60,7 @@ $$
 $$
 
 Indeed pair conjugate terms and apply Lagrange interpolation to
-$\operatorname{adj}(zI-B)\phi\phi^*\operatorname{adj}(zI-B)$
+$\mathrm{adj}(zI-B)\phi\phi^*\mathrm{adj}(zI-B)$
 and to $z$ times this polynomial. The coefficients in degree $2n-1$ are respectively zero and $\phi\phi^*$. Also $e^{kH}=e^{-k\ell}I$. The rows and columns satisfy $Y1=X^*1=0$. By cancelling the resolvents, $XH-BX$ has output supported on $i,j$ and $YB-HY$ uses input only there.
 
 Take a direct sum over all missing unordered pairs in the neighbourhood of $h$, of total real dimension $q$. If $q=0$ there is nothing to do. For each coordinate add a pair of sites of mass $\mu/2$ each in the class $h$, leaving mass $\pi_h-q\mu$ at its representative. Use the pair differences with values $\pm1/\sqrt\mu$ for the $q$ coordinates. For the remaining mean-zero functions constant within each pair use D.4's auxiliary basis, with $P'=\pi_h$, each group of mass $\mu$, and no return site. On this latter space act by
@@ -161,7 +161,7 @@ For Theorem H first apply E.2 with $x=s$ and changes $O(s^4)$. On the retained o
 
 The subtractions are symmetric. On each originally positive ordinary edge the flow difference of the two orientations is $O(s^4)$ throughout, so its entropy production is $o(s)$ by the margin just proved. The remaining changes and costs may each be kept $O(s^2)$ by E.2 and E.3, including the costs of the large return flows. There are a fixed number of splittings. Thus total entropy production is at most $s$ for small enough $s$, with the stated order of state count and vanishing extra conditional entropy. For $C=0$ one can simply use the original generator, or use E.2 if strictly positive rates are desired.
 
-The total direct flow removed between distinct ordinary sites tends to $a_*-\operatorname{tr} C$. The visits contribute $2a_*+o(1)$ switches per time, since $h_l$ differs from every site in the support of $w_l$. Other auxiliary flow is $o(1)$. This proves the first limit in (E3).
+The total direct flow removed between distinct ordinary sites tends to $a_*-\mathrm{tr} C$. The visits contribute $2a_*+o(1)$ switches per time, since $h_l$ differs from every site in the support of $w_l$. Other auxiliary flow is $o(1)$. This proves the first limit in (E3).
 
 Before any brief visit, the remaining ordinary rates tend to $B_{ij}-C_{ij}/\pi_i$ for $i\ne j$. The visit rate at $i$ tends to $\sum_j C_{ij}/\pi_i$. This yields the killed generator $G$, including diagonal $B_{ii}-C_{ii}/\pi_i$. On any fixed interval the submeasure of ordinary paths with no visit converges in TV to that killed path measure. This follows by coupling the finitely many convergent rates including killing. The chance of starting on other sites or of using an unintended auxiliary edge is $o(1)$ by stationarity. The limiting killed law is dominated by the target path law, since both the off-diagonal factors and the holding exponentials are bounded by the corresponding target factors. This gives common mass at least $\pi e^{UG}\mathbf1-o(1)$.
 
@@ -232,7 +232,7 @@ $P_n(T_h^c-K_h^c)/h=C_2+C_3$,
 where $C_2$ counts joint endpoint probabilities divided by $h$ for exactly two switches and $C_3$ for at least three. Each is symmetric and entrywise nonnegative. Put
 
 $$
- C'=C_2+\operatorname{diag}(C_3\mathbf1).
+ C'=C_2+\mathrm{diag}(C_3\mathbf1).
 $$
 
 The difference $C'-(C_2+C_3)$ is a graph Laplacian, hence positive semidefinite. Replacing $K_h^c$ in (E11) by $T_h^c-hP_n^{-1}C'$ decreases the right side by the inverse variational formula. This argument uses the order of inverses and makes no assumption about operator monotonicity of exponentials.
@@ -365,24 +365,24 @@ $$
 
 The identity telescopes. Both $X_l$ are bounded into $L^\infty$, both differ from $J$ by $O_2(\eta)$, and $SX_n$ is bounded into $L^\infty$ with $SX_n-JQ_h=O_2(\eta)$. For $X_k$ the corresponding estimates at this stage have the extra factor $1/t$.
 
-For maps between the two spaces write $\operatorname{diag}$ for the part respecting letters and $\operatorname{off}$ for the rest. Write $E_i$ also for the candidate letter projections when acting on the candidate space, and $c_i=E_i e$ in the target. Set $R=W^k J-JB^k$. We have
+For maps between the two spaces write $\mathrm{diag}$ for the part respecting letters and $\mathrm{off}$ for the rest. Write $E_i$ also for the candidate letter projections when acting on the candidate space, and $c_i=E_i e$ in the target. Set $R=W^k J-JB^k$. We have
 
 $$
- R=O_2(\eta),\qquad \operatorname{off} R=O_2(t\eta),\qquad
+ R=O_2(\eta),\qquad \mathrm{off} R=O_2(t\eta),\qquad
  R c_i=O_2(t\eta)+O_1(t\eta^2).
  \tag{F6}
 $$
 
 The second assertion follows by (30) at gap $2t$. Its proof uses only self-adjointness of the geometric kernel, the eventwise domination by target masses, and the total mass deficit on any number of gaps. All hold for $G^{2k}$ by taking geometric means on full internal paths. The basis at spacing $b$ uses integer multiples of this gap. The target different-letter operator divided by $2t$ stays bounded for $t\le T_0$. For the third assertion use $\sum_i Rc_i=W^k1-1$ to recover the same-letter component. The deficit has mean absolute size at most $t\eta^2$ and magnitude at most one.
 
-We may take $K_0=Ct$ in (F3). In fact put $U_j=\operatorname{off} W^j$, $f_j=U_j1$. By (F4) and the fixed target's bounded rates, $0\le f_j\le Ct+e_j$ for $j\le k$ with $\|e_j\|_2\le C\eta$ and $e_j\ge0$. The self-adjoint operator $U_j$ is a contraction. Thus
+We may take $K_0=Ct$ in (F3). In fact put $U_j=\mathrm{off} W^j$, $f_j=U_j1$. By (F4) and the fixed target's bounded rates, $0\le f_j\le Ct+e_j$ for $j\le k$ with $\|e_j\|_2\le C\eta$ and $e_j\ge0$. The self-adjoint operator $U_j$ is a contraction. Thus
 $\|U_j f_j\|_2\le Ct\|f_j\|_2+\|e_j\|_2\le C(t^2+\eta)\le C't^2$.
 Weighted Cauchy–Schwarz gives $\|U_j f\|_2^2\le\langle U_j f_j,|f|^2\rangle$, and $|[W^j,E_i]f|\le U_j|f|$.
 
 We claim the two improvements
 
 $$
- \operatorname{off}(X_k-J)=O_1(t\eta),\qquad
+ \mathrm{off}(X_k-J)=O_1(t\eta),\qquad
  (X_k-J)c_i=O_1(t\eta).
  \tag{F7}
 $$
@@ -402,7 +402,7 @@ From (F5) at $l=k$ and $B^{1-k}=I+O(t)$,
 $$
  \begin{aligned}
  S X_k-JQ_h&=O_2(\eta/t),\\
- \operatorname{off}(SX_k-JQ_h)&=O_2(\eta),\\
+ \mathrm{off}(SX_k-JQ_h)&=O_2(\eta),\\
  (S X_k-JQ_h)c_i&=O_2(\eta)+O_1(\eta^2),\qquad
  \|S X_k\|_\infty\le C/t.
  \end{aligned}
@@ -419,9 +419,9 @@ $$
 
 with $F$ the uniformly bounded different-letter part. Use **this same $D$** for both averages.
 
-Set $X'_l=(I-DS)X_l$, $L_h=\operatorname{diag} Q_h$, $F_h=\operatorname{off} Q_h$. For $l=k$, $X'_k-J=O_1(\eta)$ by the $C/t$ bound. For $V=\operatorname{off} X'_k$ we have $V=O_1(t\eta)$ since the off part of $S X_k$ is bounded plus $O_2(\eta)$ and $\|D\|_2\le C\sqrt{t\eta}$. Take the off part of $A'X'_k=SX_k$ and use the bound on $F$ to get
+Set $X'_l=(I-DS)X_l$, $L_h=\mathrm{diag} Q_h$, $F_h=\mathrm{off} Q_h$. For $l=k$, $X'_k-J=O_1(\eta)$ by the $C/t$ bound. For $V=\mathrm{off} X'_k$ we have $V=O_1(t\eta)$ since the off part of $S X_k$ is bounded plus $O_2(\eta)$ and $\|D\|_2\le C\sqrt{t\eta}$. Take the off part of $A'X'_k=SX_k$ and use the bound on $F$ to get
 $FJ=JF_h-LV+O_1(\eta)$.
-For the diagonal blocks take $Y=\operatorname{diag} X'_n$ from the long average. It satisfies $Y-J=O_1(\eta)$ and $LY-JL_h=O_1(\eta)$ by the diagonal part of the analogous identity.
+For the diagonal blocks take $Y=\mathrm{diag} X'_n$ from the long average. It satisfies $Y-J=O_1(\eta)$ and $LY-JL_h=O_1(\eta)$ by the diagonal part of the analogous identity.
 
 With $a\ge1$, let $R_a=a(aI-L)^{-1}$, $R_a^0=a(aI-L_h)^{-1}$, now normalized to be contractions. The long-average equation gives $R_aJ=JR_a^0+O_1(\eta)$ uniformly in $a$ by applying $R_a/a$ to $aY-LY$. Apply $R_a$ to the short-average equation using $R_a L=a(R_a-I)$. It follows that
 
@@ -504,7 +504,7 @@ gives the desired difference between the two rates. The multiplier is real and b
 
 For an orthogonal projection $P_1$ commuting with $T$, put $P_0=I-P_1$ and $H(z)=T(P_0+zP_1)$. Then $H(Z)=(TP_0)\otimes I+(TP_1)\otimes Z$. In a word in $H(Z)^k$ and letter projections acting on the first factor, the second-factor dependence is a polynomial in $Z^k$ with exactly the coefficients obtained in the scalar case. In particular (G4) replaces **every** such word in matrix elements, using $A_p,D_p$ at its ends. No commutation of letter projections with $P_1$ is needed.
 
-We also need to decrease one diagonal by order $h$ without changing sampled matrix elements on the original coordinates. On a plane use $F=(1-L_g h)\operatorname{Rot}(2\pi/k)$, with a large fixed $L_g$. Apply the shears of G.1 to $1\oplus F$ with $Y=\kappa(1,0)^{\mathsf T}$, $X=\kappa(0,1)$ and small $\kappa>0$. Call this three-dimensional matrix $G$. Its first diagonal is $1-\kappa^2(1-L_gh)\sin(2\pi/k)=1-b_gh$ with $0<c_g\le b_g\le C_g$ for small $h$. Its links between the first and last two coordinates are $O(\kappa(L_g+1/t_0)h)$. Its last block differs from $(1-L_g h)I$ by $O((1/t_0+\kappa^2(L_g+1/t_0))h)$. These follow from (E5). Since $F^k$ is scalar, $G^k$ preserves the line of $Y$ in the plane and sends the first unit vector $e_0$ to itself plus a vector on that line. Thus in a tensor product with $G$ the two extra coordinates for each original coordinate may be assigned together to another letter. All sampled words between first coordinates remain unchanged. This uses the invariant line and the quotient, also when the assigned letter depends on the original coordinate.
+We also need to decrease one diagonal by order $h$ without changing sampled matrix elements on the original coordinates. On a plane use $F=(1-L_g h)\mathrm{Rot}(2\pi/k)$, with a large fixed $L_g$. Apply the shears of G.1 to $1\oplus F$ with $Y=\kappa(1,0)^{\mathsf T}$, $X=\kappa(0,1)$ and small $\kappa>0$. Call this three-dimensional matrix $G$. Its first diagonal is $1-\kappa^2(1-L_gh)\sin(2\pi/k)=1-b_gh$ with $0<c_g\le b_g\le C_g$ for small $h$. Its links between the first and last two coordinates are $O(\kappa(L_g+1/t_0)h)$. Its last block differs from $(1-L_g h)I$ by $O((1/t_0+\kappa^2(L_g+1/t_0))h)$. These follow from (E5). Since $F^k$ is scalar, $G^k$ preserves the line of $Y$ in the plane and sends the first unit vector $e_0$ to itself plus a vector on that line. Thus in a tensor product with $G$ the two extra coordinates for each original coordinate may be assigned together to another letter. All sampled words between first coordinates remain unchanged. This uses the invariant line and the quotient, also when the assigned letter depends on the original coordinate.
 
 ### G.3. Ordinary sites and the signed coordinates
 
@@ -539,7 +539,7 @@ $$
  T=T_0/(1-rh\sin^2\psi).
 $$
 
-Here $T_0$ in a matrix expression denotes this square matrix. The projection $P_1$ commutes with $\operatorname{diag}(T,T)$. Use the matrix $H(z)$ in G.2 with that doubled $T$. Its blocks are
+Here $T_0$ in a matrix expression denotes this square matrix. The projection $P_1$ commutes with $\mathrm{diag}(T,T)$. Use the matrix $H(z)$ in G.2 with that doubled $T$. Its blocks are
 
 $$
  H_{ww}=T_0,\qquad H_{Uw}=H_{wU}=-\chi h TM,\qquad
@@ -568,7 +568,7 @@ Write $\widehat U_i$ for the formal $U_i$ coordinate inside that tensor. Put
 $$
  \begin{aligned}
  Y_p&=v\sqrt{|b_p|}\sum_i(\widehat U_i\otimes D_p\otimes e_0)f_i^*,\\
- X_p&=v\operatorname{sign}(b_p)\sqrt{|b_p|}
+ X_p&=v\mathrm{sign}(b_p)\sqrt{|b_p|}
             \sum_i f_i(\widehat U_i\otimes A_p\otimes e_0)^* .
  \end{aligned}
 $$

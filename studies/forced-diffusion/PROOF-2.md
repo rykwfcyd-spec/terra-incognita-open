@@ -60,7 +60,7 @@ $$
    (4-\delta)(1-q)+q(1+r/f)=4,\qquad (3-f/r)+(1+f/r)=4.
 $$
 
-Thus the two coordinate functions have exactly the required action $D=\operatorname{diag}(-1,-4)$. Multiplying these internal rates by $a_i$ and adding $-d_i I$ gives the same-center block in the unnormalized matrix $G$ on an unflagged grid.
+Thus the two coordinate functions have exactly the required action $D=\mathrm{diag}(-1,-4)$. Multiplying these internal rates by $a_i$ and adding $-d_i I$ gives the same-center block in the unnormalized matrix $G$ on an unflagged grid.
 
 ### A.3. Where to use flags
 
@@ -83,7 +83,7 @@ $$
           (I+tD)K_\epsilon\subseteq (1-2\epsilon t/r)K_\epsilon .
 $$
 
-For a linear functional $\operatorname{Re}(U z_1+V z_2)$ write $h$ for its maximum on $K_\epsilon$. Then $h\ge r|V|$ by layer 2. On layer 1 the transformed maximum is at most $(1-t)h+3tf|V|$, and on layer 2 it is at most $(1-4t)h$. Use $r-3f=2\epsilon$. Since $K_\epsilon$ contains a fixed ball at zero, the means $B_i z$ in Section 9.1 have clearance at least $c\epsilon$. For (7) the two conditional means from (8) differ from $B_i z$ by $O(\tau)$ uniformly, so a sufficiently small $c_0$ retains this clearance up to a constant factor. The same perturbation of the leaf means $y_j$ leaves a fixed positive clearance.
+For a linear functional $\mathrm{Re}(U z_1+V z_2)$ write $h$ for its maximum on $K_\epsilon$. Then $h\ge r|V|$ by layer 2. On layer 1 the transformed maximum is at most $(1-t)h+3tf|V|$, and on layer 2 it is at most $(1-4t)h$. Use $r-3f=2\epsilon$. Since $K_\epsilon$ contains a fixed ball at zero, the means $B_i z$ in Section 9.1 have clearance at least $c\epsilon$. For (7) the two conditional means from (8) differ from $B_i z$ by $O(\tau)$ uniformly, so a sufficiently small $c_0$ retains this clearance up to a constant factor. The same perturbation of the leaf means $y_j$ leaves a fixed positive clearance.
 
 Second, for either choice of $S$ and $0<t\le1/2$ there is $b>0$ independent of $t,\epsilon$ such that
 
@@ -94,7 +94,7 @@ $$
 It suffices by convexity to prove a uniform strict inclusion at $t=1/2$. Otherwise compactness over unit normals, the curves and $0\le\epsilon\le1/2$ would give a common supporting plane for a curve point and its rotation by $S^{-1}$. On layer 2 this is impossible since $h>0$ and $2\alpha$ is nonzero modulo a turn. On layer 1 the nonnegative trigonometric polynomial
 
 $$
-          h/f-\operatorname{Re}(U e^{\mathrm i x}+V e^{2\mathrm i x})
+          h/f-\mathrm{Re}(U e^{\mathrm i x}+V e^{2\mathrm i x})
 $$
 
 would vanish at two points $x_1,x_2$ separated by $\alpha$ up to sign. It must be a positive multiple of $(1-\cos(x-x_1))(1-\cos(x-x_2))$. Indeed multiplying each expression by $e^{2\mathrm i x}$ gives a polynomial in $e^{\mathrm i x}$ of degree at most four with the same two double roots. Comparing constant and second-harmonic amplitudes gives $V\ne0$ and $(h/f)/|V|=2+\cos\alpha<3$, contrary to $h\ge r|V|$ and $r/f\ge3$.
@@ -133,7 +133,7 @@ To check the cancellations of Section 9.2, a flagged $L$ reaches two flagged cen
 
 On an unflagged destination grid $k$ use a density $\widetilde b'_j/\bar b_j$ with respect to $\nu_k$. We require the same mass and both complex moments as in Section 9.3, together with $\widetilde b'_j/\widetilde b_j=1+O(\epsilon)$ uniformly.
 
-Write $v(z)=(1,\operatorname{Re}z_1,\operatorname{Im}z_1,\operatorname{Re}z_2,\operatorname{Im}z_2)^\top$, $z_\star(x)=(e^{\mathrm i x},e^{2\mathrm i x})$ and
+Write $v(z)=(1,\mathrm{Re}z_1,\mathrm{Im}z_1,\mathrm{Re}z_2,\mathrm{Im}z_2)^\top$, $z_\star(x)=(e^{\mathrm i x},e^{2\mathrm i x})$ and
 
 $$
    e_{j,k}=\int b_j(x)v(z_\star(x))\,\rho(dx)
@@ -155,7 +155,7 @@ $$
       \widetilde b'_j=\widetilde b_j+\chi v^\top M_k^{-1}e_{j,k} .
 $$
 
-Let $M_\circ$ be the uniform circle integral of $\chi vv^\top$ at $z_\star$. With $D_f=\operatorname{diag}(1,f,f,f,f)$ the exact factorization for $n>9$ is
+Let $M_\circ$ be the uniform circle integral of $\chi vv^\top$ at $z_\star$. With $D_f=\mathrm{diag}(1,f,f,f,f)$ the exact factorization for $n>9$ is
 
 $$
  M_k=(1-\eta)D_f M_\circ D_f,\qquad
@@ -176,7 +176,7 @@ $$
 
 There is no assumption that $p_k$ is stationary. Consider the time between entering center 0 from a leaf and next reaching any leaf. Ignore internal moves when counting changes of location. The rate of a location change is bounded above and below by fixed positive constants, as are the rates of the prescribed square and waiting moves and the total rate from center 0 to the leaves. Indeed $x$ and the ratios of $H$ are bounded above and away from zero and $\sum_j \widetilde b_j=6$. These bounds hold in every state even as internal motion speeds up. In detail, take a lower bound $c>0$ on the rate of a prescribed next location along a route to a leaf, with the last step allowed to reach any leaf, and an upper bound $C$ on total location-change rate. The probability of no location change up to time $s$ lies between $e^{-Cs}$ and $e^{-cs}$ by integrating the conditional rate. Hence the expected waiting time is at most $1/c$ and the probability that the desired move occurs next is at least $\int_0^\infty c e^{-Cs}\,ds=c/C$. There is a route of at most four changes from every starting location, including any initial return from a waiting copy. Thus the number of changes before a leaf has a uniform geometric tail.
 
-Each change shifts the grid by at most one in cyclic distance. Starting in grid $l$, the expected occupation time of grid $k$ before hitting a leaf is therefore bounded by $C\theta^{\operatorname{dist}(k,l)}$ for some $0<\theta<1$, by summing the tail from that distance onwards. The stationary rate of entries from leaves to grid $l$ is at most $C p_l$ by the return rule and the bounds on $H$. Multiplying entry fluxes by these occupation times gives the stationary masses. Indeed on the set of centers and their copies the restricted stationary row solves $\widehat\pi_{\rm res}\widehat Q_{\rm res}=-j$ with $j$ the row of entry fluxes, so $\widehat\pi_{\rm res}=j\int_0^\infty e^{t\widehat Q_{\rm res}}\,dt$. The integral is finite by the uniform mean hitting-time bound. Since $w_l\le w_k+\operatorname{dist}(k,l)$ and $w_k\ge1$, summing the geometric bound gives $P_k\le C p_k$. In particular the flagged states have total mass $O(n^{-3})$.
+Each change shifts the grid by at most one in cyclic distance. Starting in grid $l$, the expected occupation time of grid $k$ before hitting a leaf is therefore bounded by $C\theta^{\mathrm{dist}(k,l)}$ for some $0<\theta<1$, by summing the tail from that distance onwards. The stationary rate of entries from leaves to grid $l$ is at most $C p_l$ by the return rule and the bounds on $H$. Multiplying entry fluxes by these occupation times gives the stationary masses. Indeed on the set of centers and their copies the restricted stationary row solves $\widehat\pi_{\rm res}\widehat Q_{\rm res}=-j$ with $j$ the row of entry fluxes, so $\widehat\pi_{\rm res}=j\int_0^\infty e^{t\widehat Q_{\rm res}}\,dt$. The integral is finite by the uniform mean hitting-time bound. Since $w_l\le w_k+\mathrm{dist}(k,l)$ and $w_k\ge1$, summing the geometric bound gives $P_k\le C p_k$. In particular the flagged states have total mass $O(n^{-3})$.
 
 ### A.8. Entropy production
 
@@ -422,7 +422,7 @@ Restrict to any closed irreducible class. The intertwining and the color identit
 For $z\in\mathbb C^2$ let $\mathcal Y_i(z)$ be the functional supported at center $i$ that evaluates the constant and uses the two coordinates of $z$ for its complex modes as in Section 8.1. Write $\mathcal Y_{i'}(z)$ for the corresponding copy. Let
 
 $$
-   K_\circ=\operatorname{conv}\{(e^{\mathrm i x},e^{2\mathrm i x}):0\le x<2\pi\}.
+   K_\circ=\mathrm{conv}\{(e^{\mathrm i x},e^{2\mathrm i x}):0\le x<2\pi\}.
 $$
 
 This is a compact convex set in real dimension four. Its interior contains the origin and the three return moments $y_j$ of Section 9.3. Indeed a supporting plane through one of these averages would, by positivity almost everywhere of the averaging density, contain the whole curve. This contradicts Fourier independence. For a closed unit ball $\mathbb B$ choose $b>0$ with $b\mathbb B\subset K_\circ$. For a small fixed $\epsilon>0$ put

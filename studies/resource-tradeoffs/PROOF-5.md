@@ -99,7 +99,7 @@ Use the ordinary sites, the coordinates $d',U,u^-,w,f$ and the angle $a$ of G.3 
 
 $$
  H_0=\begin{pmatrix}
- \operatorname{diag}(1-hr_i)&-\chi h M\\
+ \mathrm{diag}(1-hr_i)&-\chi h M\\
  -\chi h M&T_0
  \end{pmatrix},\qquad
  Y_0=\sum_i v_i U_i f_i^*,\quad X_0=-Y_0^*,\quad
@@ -123,7 +123,7 @@ $$
  H'=H_0P_s\otimes I+\sum_j P_j\otimes Z_p^j .
 $$
 
-Use $Y_p$ with each $U_i$ in $Y_0$ replaced by $\sqrt{|b_p|}\, U_i\otimes D_p$. In $Y_0^*$ replace $U_i^*$ by $\operatorname{sign}(b_p)\sqrt{|b_p|}\, U_i^*\otimes A_p^*$ to give $X_p$. The second factor carries no new letter. In each sampled word its dependence is polynomial in $Z_p^k$, with the same matrix coefficients as for the substitution $Z_p=z$. Thus (G4) cancels the ordinary term of (G3). All subsequent operations of H.1 preserve the identity with the maps zero on new coordinates.
+Use $Y_p$ with each $U_i$ in $Y_0$ replaced by $\sqrt{|b_p|}\, U_i\otimes D_p$. In $Y_0^*$ replace $U_i^*$ by $\mathrm{sign}(b_p)\sqrt{|b_p|}\, U_i^*\otimes A_p^*$ to give $X_p$. The second factor carries no new letter. In each sampled word its dependence is polynomial in $Z_p^k$, with the same matrix coefficients as for the substitution $Z_p=z$. Thus (G4) cancels the ordinary term of (G3). All subsequent operations of H.1 preserve the identity with the maps zero on new coordinates.
 
 ### H.4. Localizing the links at the auxiliary sites
 

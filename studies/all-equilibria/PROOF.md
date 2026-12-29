@@ -21,7 +21,7 @@ $$
 for the conditional probability of $w$ given the present hidden state. Let $W$ be the countable set of words with rational gaps, with the empty word included and $h_\varnothing=1$. The **prediction vector** of a hidden state $s$ is $z(s)=(h_w(s))_{w\in W}$ in the compact metrizable space $X=[0,1]^W$. Throughout, $P$ is the law of a stationary record that is continuous in probability. Every machine has such a record, because its semigroup is strongly continuous. Let
 
 $$
- \mathcal M(P)\subset\operatorname{Prob}(X)
+ \mathcal M(P)\subset\mathrm{Prob}(X)
 $$
 
 be the set of laws of $z$ under $\pi$ in all equilibrium machines producing $P$. Reversibility gives
@@ -74,10 +74,10 @@ It is enough to test monotone maps polynomial on each $K_i$. The [equilibrium ex
 
 $$
  \sup_{\mu\in\mathcal M}\int g\,d\mu=
- \inf_{H,f}\ \max_{x\in K}\big[g(x)-x^*Hx+\operatorname{tr}H-f(x)\cdot Qx\big], \tag{4}
+ \inf_{H,f}\ \max_{x\in K}\big[g(x)-x^*Hx+\mathrm{tr}H-f(x)\cdot Qx\big], \tag{4}
 $$
 
-over symmetric $H$ and blockwise polynomial monotone $f$, with supremum $-\infty$ over the empty set. In particular $P$ has no equilibrium machine if and only if some such pair satisfies $x^*Hx-\operatorname{tr}H+f(x)\cdot Qx>0$ throughout $K$. If $g$ is blockwise polynomial, (4) is the limit of a decreasing sequence of semidefinite programs.
+over symmetric $H$ and blockwise polynomial monotone $f$, with supremum $-\infty$ over the empty set. In particular $P$ has no equilibrium machine if and only if some such pair satisfies $x^*Hx-\mathrm{tr}H+f(x)\cdot Qx>0$ throughout $K$. If $g$ is blockwise polynomial, (4) is the limit of a decreasing sequence of semidefinite programs.
 
 **Theorem 4 (when a finite chain is forced).** Let $\dim V=r$ and $\mathcal M\ne\varnothing$. The following are equivalent.
 
@@ -86,7 +86,7 @@ over symmetric $H$ and blockwise polynomial monotone $f$, with supremum $-\infty
 3. There is a set $Z\subset K$ of $r$ points such that for every $\varepsilon>0$ some symmetric $H$ and blockwise polynomial monotone $f$ satisfy
 
 $$
- \operatorname{dist}(x,Z)\le\varepsilon+x^*Hx-\operatorname{tr}H+f(x)\cdot Qx\qquad(x\in K). \tag{5}
+ \mathrm{dist}(x,Z)\le\varepsilon+x^*Hx-\mathrm{tr}H+f(x)\cdot Qx\qquad(x\in K). \tag{5}
 $$
 
 [Theorem 6](#71-when-predictions-must-move-as-a-markov-chain) treats larger finite supports, where uniqueness of the law alone can fail to force a factor. Under the conditions of Theorem 4, $r$ is the least number of states among equilibrium machines, and the factor is the chain on $Z$ with masses $|x|^{-2}$ and rates $\langle x,Qy\rangle/|y|^2$ from $x$ to $y\ne x$.
@@ -125,7 +125,7 @@ $$
 
 *The machine.* A densely defined closed form with this contraction property is a Dirichlet form. It generates a strongly continuous self-adjoint Markov semigroup $T_t$ on $L^2(X,\mu)$, conservative because $\mathcal E(1)=0$. Equation (7) says that the generator $A$ satisfies $AJv=JQv$ on $D(Q)$. For $v\in D(Q)$ the function $JB(t)v$ solves $u'=Au$, so $T_tJ=JB(t)$ there and then on all of $V_P$. Multiplying out a word gives the law $P$, and the conditional probability of $w$ given the state $x$ is $(Jg_w)(x)=x_w$. This proves item 2. Item 2 implies item 1. The first step then gives pairs for every rational $h$.
 
-*Convexity and compactness.* Both the Gram identity and the existence of an exchangeable pair satisfying (2) are preserved by mixtures. Let $\mu_n\to\mu$ in $\mathcal M(P)$. For each rational $h$ take a convergent subsequence of the pairs. Equation (2) can be tested with continuous functions of $X_0$, and its two sides are continuous coordinates. It therefore holds in the limit, and item 3 applies to $\mu$. The space $\operatorname{Prob}(X)$ is compact. $\square$
+*Convexity and compactness.* Both the Gram identity and the existence of an exchangeable pair satisfying (2) are preserved by mixtures. Let $\mu_n\to\mu$ in $\mathcal M(P)$. For each rational $h$ take a convergent subsequence of the pairs. Equation (2) can be tested with continuous functions of $X_0$, and its two sides are continuous coordinates. It therefore holds in the limit, and item 3 applies to $\mu$. The space $\mathrm{Prob}(X)$ is compact. $\square$
 
 The state space of a machine is generally larger than its space of prediction vectors, and $z$ of the original hidden process need not be Markov. Item 2 supplies a different Markov process with the same law of $z$ at one time and the same record.
 
@@ -153,7 +153,7 @@ It is closed for pointwise convergence on $\mathcal F$. Indeed $\Phi_{\mathrm{id
 
 $$
  \int f(x)\cdot Qx\,d\mu=-\tfrac12\int_{\widehat K}\Phi_f\,d\rho\qquad(f\in\mathcal F),
- \qquad \rho(\widehat K)=-2\operatorname{tr}Q . \tag{10}
+ \qquad \rho(\widehat K)=-2\mathrm{tr}Q . \tag{10}
 $$
 
 *From the representation to a machine.* For functions $u,v$ on $K$ that are $C^1$ on each cube define
@@ -180,12 +180,12 @@ We can replace $\rho$ by its average under $(x,y,\omega)\mapsto(y,x,-\omega)$ wi
 
 For computation, let a competitor in (4) have value below $\gamma$. Adding a small multiple of the identity to $f$ preserves this and makes $\omega\cdot Df(x)\omega\ge\varepsilon$ for unit $\omega$ tangent to a cube. It also makes $(f(x)-f(y))\cdot(x-y)$ strictly positive on products of different cubes. On a single convex cube monotonicity is equivalent to the derivative condition. All constraints are now strictly positive polynomials on compact sets given by finitely many polynomial inequalities, with quadratic bounds included in the description. Putinar's theorem represents each by sums of squares of some finite degree. Bounding the degree by $1,2,\ldots$ gives semidefinite programs with decreasing values converging to (4). $\square$
 
-Applying (4) to $g$ and $-g$ gives an interval. For $\mathcal M\ne\varnothing$ a hidden average $\int g\,d\mu$ is the same in all machines exactly when the two limiting bounds agree. Neither dual attainment nor a finite stopping rule is required. Quadratic functions $g(x)=x^*Hx$ always have the value $\operatorname{tr}H$. The [variance forced in the foundations study](../foundations/PROOF.md#5-a-property-forced-under-equilibrium) is of this kind.
+Applying (4) to $g$ and $-g$ gives an interval. For $\mathcal M\ne\varnothing$ a hidden average $\int g\,d\mu$ is the same in all machines exactly when the two limiting bounds agree. Neither dual attainment nor a finite stopping rule is required. Quadratic functions $g(x)=x^*Hx$ always have the value $\mathrm{tr}H$. The [variance forced in the foundations study](../foundations/PROOF.md#5-a-property-forced-under-equilibrium) is of this kind.
 
 **Approximate records.** Let a stationary finite jump machine fit the grid of the resource study with total variation error $\xi$ and have hidden dissipation rate at most $s$. Put $\varepsilon=\xi+s\le1$. Use the spanning grid words as the basis defining $K$. Let $z$ be the prediction vector supplied by its [Lemma 1](../resource-tradeoffs/PROOF.md#2-what-a-finite-grid-supplies), using the reversible companion on the same states with the same stationary law. If
 
 $$
- g(x)\le\gamma+x^*Hx-\operatorname{tr}H+f(x)\cdot Qx\quad(x\in K)
+ g(x)\le\gamma+x^*Hx-\mathrm{tr}H+f(x)\cdot Qx\quad(x\in K)
 $$
 
 with $f$ continuous and monotone, then
@@ -213,7 +213,7 @@ Thus $z$ is a Markov factor with the stated rates. Each $x_i$ lies in one letter
 
 *From a factor to an atomic law.* Let a chain with $r$ states be a letter-preserving factor $\phi$ of every machine. Iterating the factor identity through letters and waits shows $h_w=\widehat h_w\circ\phi$, where $\widehat h_w$ is the prediction in the chain. Hence $z$ is a fixed function of $\phi$, and its law is the same in all machines. It has at most $r$ atoms. The identity $\int xx^*d\mu=I$ requires at least $r$.
 
-*Certificates.* If item 2 holds, apply (4) to $g=\operatorname{dist}(\cdot,Z)$, whose maximum over $\mathcal M$ is zero. Conversely (5) shows that every $\mu\in\mathcal M$ is supported on $Z$. The identity $\int xx^*d\mu=I$ requires the $r$ points to be a basis with every mass positive. Since the matrices $xx^*$ are then linearly independent, the masses are unique.
+*Certificates.* If item 2 holds, apply (4) to $g=\mathrm{dist}(\cdot,Z)$, whose maximum over $\mathcal M$ is zero. Conversely (5) shows that every $\mu\in\mathcal M$ is supported on $Z$. The identity $\int xx^*d\mu=I$ requires the $r$ points to be a basis with every mass positive. Since the matrices $xx^*$ are then linearly independent, the masses are unique.
 
 Any machine with $n$ states has at most $n$ prediction vectors and needs $r$ of them to span, so $n\ge r$. The chain on $Z$ attains $r$. $\square$
 
@@ -283,7 +283,7 @@ The same argument gives a description of **every distribution** of the red rate 
 **Proposition (rate distributions).** Write $p=m_1+m_2$. At a stationary time conditional on red, let $m$ and $m_2'$ be the mean and second moment of the reference rate, and write $v=m_2'-m^2>0$. Factor $d(t)=(t-a)(t-b)$ with $a<b$. The possible conditional distributions $\nu$ of the rate $R$ into blue, among all equilibrium machines with this record, are precisely
 
 $$
- \operatorname{supp}\nu\subset[0,b],\qquad
+ \mathrm{supp}\nu\subset[0,b],\qquad
  \int t\,d\nu=m,\qquad \int t^2\,d\nu=m_2'. \tag{16}
 $$
 
@@ -380,7 +380,7 @@ $$
        \sum_{j\ne i}c_{ij}(x_j-x_i)=p_i Qx_i\quad\text{for all }i\right\}. \tag{19}
 $$
 
-Call $j$ a possible neighbor of $i$ if some feasible flow has $c_{ij}>0$. Let $N_i$ collect these indices. One can find them by maximizing each edge separately. The set is bounded, since taking the dot product with $x_i$ and summing gives $\sum_{i<j}c_{ij}|x_i-x_j|^2=-\operatorname{tr}Q$.
+Call $j$ a possible neighbor of $i$ if some feasible flow has $c_{ij}>0$. Let $N_i$ collect these indices. One can find them by maximizing each edge separately. The set is bounded, since taking the dot product with $x_i$ and summing gives $\sum_{i<j}c_{ij}|x_i-x_j|^2=-\mathrm{tr}Q$.
 
 **Theorem 6 (finite support).** In every equilibrium realization with prediction distribution $\mu$, the prediction map is a Markov factor with the same transition law if and only if
 
@@ -456,7 +456,7 @@ $$
 Conditional on the first color at a stationary time, the possible laws $\nu$ of the rate $R$ to the opposite color are precisely
 
 $$
- \operatorname{supp}\nu\subset[s^2/\beta,\beta],\qquad
+ \mathrm{supp}\nu\subset[s^2/\beta,\beta],\qquad
  \int x\,\nu(dx)=m,\qquad \int x^2\,\nu(dx)=s^2. \tag{21}
 $$
 
@@ -516,8 +516,8 @@ Here $r_+=\max(r,0)$. Stationarity gives the equal marginals. The four probabili
 **Proposition (two statistics at a fixed spacing).** Among all stationary finite discrete-time Markov chains with deterministic letters, reversal fixing each state and specified $u,v$, the least entropy production per step in nats is
 
 $$
- L(u,v)=2\delta\left(\operatorname{artanh}\frac{\delta}{u}
-             +\operatorname{artanh}\frac{\delta}{1-u}\right).
+ L(u,v)=2\delta\left(\mathrm{artanh}\frac{\delta}{u}
+             +\mathrm{artanh}\frac{\delta}{1-u}\right).
  \tag{24}
 $$
 
@@ -531,9 +531,9 @@ $$
  \Omega=\sum_{ij}\sqrt{F_{ij}F_{ji}}\le\sum_i\pi_i\sqrt{p_iq_i}\le\sqrt z .
 $$
 
-Use $\Phi(t)=2\sqrt{1-t^2}\operatorname{artanh}\sqrt{1-t^2}$ on $0<t\le1$, with $\Phi(0)=+\infty$. It is strictly decreasing and strictly convex. For $r=\sqrt{1-t^2}$ its second derivative in the interior is $2(r/(1-r^2)-\operatorname{artanh}r)/r^3>0$, by integrating $1/(1-r^2)$. Give each ordered pair weight $(F_{ij}+F_{ji})/2$ and argument $2\sqrt{F_{ij}F_{ji}}/(F_{ij}+F_{ji})$, omitting zero weights. The weighted sum of $\Phi$ is the class contribution to $D(F\|F^\top)$ by symmetry of the class. The weights sum to $w$ and the weighted arguments sum to $\Omega$. Jensen gives at least $w\Phi(\Omega/w)$ when $w>0$. For $z<w^2$ this is at least $w\Phi(\sqrt z/w)$.
+Use $\Phi(t)=2\sqrt{1-t^2}\mathrm{artanh}\sqrt{1-t^2}$ on $0<t\le1$, with $\Phi(0)=+\infty$. It is strictly decreasing and strictly convex. For $r=\sqrt{1-t^2}$ its second derivative in the interior is $2(r/(1-r^2)-\mathrm{artanh}r)/r^3>0$, by integrating $1/(1-r^2)$. Give each ordered pair weight $(F_{ij}+F_{ji})/2$ and argument $2\sqrt{F_{ij}F_{ji}}/(F_{ij}+F_{ji})$, omitting zero weights. The weighted sum of $\Phi$ is the class contribution to $D(F\|F^\top)$ by symmetry of the class. The weights sum to $w$ and the weighted arguments sum to $\Omega$. Jensen gives at least $w\Phi(\Omega/w)$ when $w>0$. For $z<w^2$ this is at least $w\Phi(\sqrt z/w)$.
 
-The two classes have $(w,z)=(u,v)$ and $(1-u,1-2u+v)$, both with $w^2-z=u^2-v$. Adding gives (24). For the numerical lower bound use $\operatorname{artanh}x\ge x$ and $1/u+1/(1-u)\ge4$.
+The two classes have $(w,z)=(u,v)$ and $(1-u,1-2u+v)$, both with $w^2-z=u^2-v$. Adding gives (24). For the numerical lower bound use $\mathrm{artanh}x\ge x$ and $1/u+1/(1-u)\ge4$.
 
 *Attainment in discrete time.* When $\delta>0$, take a sign $Y$ for the displayed color and an auxiliary sign $H$, uniform on their four joint values. At each step replace $H$ by $-H$ and flip $Y$ with probability $u+H\delta$ using the old $H$. The law is stationary. Given the current state, the previous and next flip probabilities are $u-H\delta$ and $u+H\delta$. Thus the two-flip probability is $u^2-\delta^2=v$. The two classes each have constant overlap argument, and direct substitution gives (24), including the case of a missing reverse edge. When $v\ge u^2$ and $u>0$, choose a fixed flip probability $v/u$ with probability $u^2/v$, and zero otherwise. Keep this hidden choice forever and start the displayed sign uniformly. Each component is reversible, and the first two moments of the flip probability are $u,v$. When $u=0$ use a constant sign chosen uniformly. These constructions all have color-exchange symmetry.
 
@@ -543,7 +543,7 @@ The two classes have $(w,z)=(u,v)$ and $(1-u,1-2u+v)$, both with $w^2-z=u^2-v$. 
 
 $$
  b=\sqrt{1-\delta^2/w^2},\qquad
- \lambda=\frac{\pi}{\operatorname{artanh}(\delta/w)},\qquad
+ \lambda=\frac{\pi}{\mathrm{artanh}(\delta/w)},\qquad
  C=1+\lambda+\lambda^2 .
 $$
 
@@ -563,7 +563,7 @@ $$
 
 entrywise on positive mass. The two laws have the same support. The entropy of $D$ relative to $D^-$ is $\mathbb E_\rho\Phi(Z)$ and is at most $\tau\sigma$ by projection of paths. For either endpoint class, summing $\sqrt{D D^-}$ over the middle index gives at most $\sqrt{F_{ik}F_{ki}}$ by Cauchy–Schwarz. Thus the earlier class bounds hold with $Z$ in place of the one-step overlap argument. In particular $\mathbb E_\rho[Z\mid E]\le b$, where $E$ denotes equal endpoint letters.
 
-One more constraint holds under this conditioning. Define $g(t)=t\cos(\lambda\operatorname{arcosh}(1/t))$ for $0<t\le1$, $g(0)=0$. Since $\operatorname{arcosh}(1/Z)=|\log(D/D^-)|/2$,
+One more constraint holds under this conditioning. Define $g(t)=t\cos(\lambda\mathrm{arcosh}(1/t))$ for $0<t\le1$, $g(0)=0$. Since $\mathrm{arcosh}(1/Z)=|\log(D/D^-)|/2$,
 
 $$
  w\mathbb E_\rho[g(Z)\mid E]
@@ -577,15 +577,15 @@ $$
 
 Zero-weight summands are omitted. Indeed $D_{ijk}=\pi_jH^*_{ji}H_{jk}$, so its log ratio to the reverse is the difference of the two half-step log ratios out of $j$. Requiring both ends in the same letter makes the double sum an absolute square. In the four-state optimum with $\delta>0$ and finite cost, the overlap argument is constant at $b$ on equal letters, so the corresponding one-step sum is negative.
 
-Since $\operatorname{arcosh}(1/b)=\operatorname{artanh}(\delta/w)$, we have $g(b)=-b$. The function $g$ is $C$-Lipschitz. With $y=\operatorname{arcosh}(1/t)>0$ the derivative is $\cos(\lambda y)+\lambda\sin(\lambda y)\coth y$. Use $\coth y\le1+1/y$ and $|\sin(\lambda y)|\le\min(1,\lambda y)$. Equation (26) and Cauchy–Schwarz now give
+Since $\mathrm{arcosh}(1/b)=\mathrm{artanh}(\delta/w)$, we have $g(b)=-b$. The function $g$ is $C$-Lipschitz. With $y=\mathrm{arcosh}(1/t)>0$ the derivative is $\cos(\lambda y)+\lambda\sin(\lambda y)\coth y$. Use $\coth y\le1+1/y$ and $|\sin(\lambda y)|\le\min(1,\lambda y)$. Equation (26) and Cauchy–Schwarz now give
 
 $$
  \mathbb E_\rho[(Z-b)^2\mid E]\ \ge\ b^2/C^2 .
 $$
 
-Finally $\Phi''\ge4/3$ by the series for $\operatorname{artanh}$ in the second derivative above. Expand about $b$. The linear term has nonnegative conditional expectation because $\Phi'(b)<0$ and $\mathbb E_\rho[Z\mid E]\le b$. The quadratic term contributes at least $2b^2/(3C^2)$ beyond $\Phi(b)$. Multiply by $w$ and use the original bound for the other class to obtain (25). The proof only needs a stationary Markov midpoint with two equal half-steps and an entropy budget for their joint law. $\square$
+Finally $\Phi''\ge4/3$ by the series for $\mathrm{artanh}$ in the second derivative above. Expand about $b$. The linear term has nonnegative conditional expectation because $\Phi'(b)<0$ and $\mathbb E_\rho[Z\mid E]\le b$. The quadratic term contributes at least $2b^2/(3C^2)$ beyond $\Phi(b)$. Multiply by $w$ and use the original bound for the other class to obtain (25). The proof only needs a stationary Markov midpoint with two equal half-steps and an entropy budget for their joint law. $\square$
 
-For the sensor with $m>s$, expanding the two off-diagonal semigroup blocks at zero yields $u=m\tau+O(\tau^2)$ and $v=s^2\tau^2+O(\tau^3)$ by $M^2=s^2 I$. Then $L/\tau$ tends to $2\sqrt{m^2-s^2}\operatorname{artanh}(\sqrt{m^2-s^2}/m)$, their equation (7) in nats. The equal-letter term vanishes in this limit. At a fixed spacing it contributes even though the jumps between readings are unavailable.
+For the sensor with $m>s$, expanding the two off-diagonal semigroup blocks at zero yields $u=m\tau+O(\tau^2)$ and $v=s^2\tau^2+O(\tau^3)$ by $M^2=s^2 I$. Then $L/\tau$ tends to $2\sqrt{m^2-s^2}\mathrm{artanh}(\sqrt{m^2-s^2}/m)$, their equation (7) in nats. The equal-letter term vanishes in this limit. At a fixed spacing it contributes even though the jumps between readings are unavailable.
 
 **A finite experiment.** Use the score $W=(2-6A)(2-6B)$, fixed in advance. Its value is $4$ when both endpoint comparisons show equal colors, $-8$ for exactly one and $16$ for two. In particular
 

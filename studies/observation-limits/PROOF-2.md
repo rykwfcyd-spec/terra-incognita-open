@@ -66,7 +66,7 @@ Taking the mean uses positive normalized weights on the constant entries only. F
 **Number of records.** Take independent records of all eleven readings, every one from the target or every one from the 110-state chain. A record spans $18\cdot2^{-12}$ time units. The laws $P,R$ of one record on the $2^{11}$ color strings satisfy
 
 $$
- 3.6087\cdot10^{-30}<\operatorname{TV}(P,R)<3.6088\cdot10^{-30},\qquad
+ 3.6087\cdot10^{-30}<\mathrm{TV}(P,R)<3.6088\cdot10^{-30},\qquad
  5.936\cdot10^{-48}<h<5.938\cdot10^{-48},
 $$
 
@@ -232,7 +232,7 @@ $$
               \Pi_{\mathcal L}=X'^*(X'X'^*)^{-1}X'.
 $$
 
-One can use **any** basis of $\ker A$ in forming these rows. Their span is independent of the choice of correction to the stored directions. For the particular basis bounded above, $\|X'\operatorname{vec}(D_0)\|_2<2^{-44}$ and the least singular value of $X'$ exceeds $1/2$. Thus $\|\Pi_{\mathcal L}D_0\|_F<2^{-43}$. The integer test also gives $RR^*\succ 2^{-22}I$. Pulling back after projection gives
+One can use **any** basis of $\ker A$ in forming these rows. Their span is independent of the choice of correction to the stored directions. For the particular basis bounded above, $\|X'\mathrm{vec}(D_0)\|_2<2^{-44}$ and the least singular value of $X'$ exceeds $1/2$. Thus $\|\Pi_{\mathcal L}D_0\|_F<2^{-43}$. The integer test also gives $RR^*\succ 2^{-22}I$. Pulling back after projection gives
 
 $$
               F=R^*(D_0-\Pi_{\mathcal L}D_0)R\succ 2^{-63}I,\qquad
@@ -392,7 +392,7 @@ $$
 
 The [left inverse test](#ranks-and-coefficients) at this precision verifies the claimed bound. The exact change is obtained from the Gram equations, without estimating 29 individual eigenvalues or subtracting rounded probabilities.
 
-Both choices give genuine irreducible continuous-time chains. Use the [finite Jacobi inverse spectral construction of Gesztesy and Simon, Theorem 3.5](https://citeseerx.ist.psu.edu/document?doi=2e011a08a7b6070dbcdbb7f36a2c0014cabf6597&repid=rep1&type=pdf#page=12) with masses $p$ at 0 and $(1-p)w_j^\pm$ at $\lambda_j$. For completeness, orthonormalize $1,\lambda,\ldots,\lambda^{29}$ with positive leading coefficients in this measure. Multiplication by $\lambda$ is represented by a symmetric tridiagonal matrix $B$ because multiplication raises degree by one and is self-adjoint. The adjacent entries are positive by the ratios of leading coefficients. Its top eigenvalue is zero with a positive unit eigenvector $v$, by adding a sufficiently large scalar matrix and applying Perron–Frobenius. Since the first polynomial is 1, $v_1^2=p$. The matrix $\operatorname{diag}(v)^{-1}B\operatorname{diag}(v)$ has zero row sums, nonnegative off-diagonals and stationary reversible weights $v_i^2$. Color only its first state A. The probability of two A readings separated by $k\tau$ is $p(\exp(k\tau B))_{11}$, exactly the prescribed moment. A fixed marginal and this joint probability determine the whole two-color pair.
+Both choices give genuine irreducible continuous-time chains. Use the [finite Jacobi inverse spectral construction of Gesztesy and Simon, Theorem 3.5](https://citeseerx.ist.psu.edu/document?doi=2e011a08a7b6070dbcdbb7f36a2c0014cabf6597&repid=rep1&type=pdf#page=12) with masses $p$ at 0 and $(1-p)w_j^\pm$ at $\lambda_j$. For completeness, orthonormalize $1,\lambda,\ldots,\lambda^{29}$ with positive leading coefficients in this measure. Multiplication by $\lambda$ is represented by a symmetric tridiagonal matrix $B$ because multiplication raises degree by one and is self-adjoint. The adjacent entries are positive by the ratios of leading coefficients. Its top eigenvalue is zero with a positive unit eigenvector $v$, by adding a sufficiently large scalar matrix and applying Perron–Frobenius. Since the first polynomial is 1, $v_1^2=p$. The matrix $\mathrm{diag}(v)^{-1}B\mathrm{diag}(v)$ has zero row sums, nonnegative off-diagonals and stationary reversible weights $v_i^2$. Color only its first state A. The probability of two A readings separated by $k\tau$ is $p(\exp(k\tau B))_{11}$, exactly the prescribed moment. A fixed marginal and this joint probability determine the whole two-color pair.
 
 With the unmodified weights this construction even matches all real-time pairs. The 30 states are necessary for matching every pair in finite equilibrium. Indeed $(m_{i+j})_{0\le i,j\le29}$ has rank 30 by the Vandermonde matrix of the 29 nodes and the constant node 1. In a competing chain this same matrix is the Gram matrix of the 30 predictions of red from the current state. It cannot have rank larger than the number of states.
 
@@ -420,7 +420,7 @@ For either rule every report can be classified correctly below the corresponding
 
 In this pairwise test, keeping only the 696 lower-order entries has **the same threshold as keeping all 705**. The maximizing pattern of six sites lies among those entries, and the same midpoint still works at equality. Retaining the score computed from the full vector in addition to the 696 entries gives that same threshold. This fact for two fixed alternatives is compatible with needing nine more patterns for exact identification against the full sampled class.
 
-The checker also constructs two distinct rational reports giving exactly the same published score. Let $\tilde p_0,\tilde p_1$ be the rational reference probabilities from the program. Give the constant sign zero and put $v_i=\operatorname{sign}\hat\beta_i$ on the rest. Take
+The checker also constructs two distinct rational reports giving exactly the same published score. Let $\tilde p_0,\tilde p_1$ be the rational reference probabilities from the program. Give the constant sign zero and put $v_i=\mathrm{sign}\hat\beta_i$ on the rest. Take
 
 $$
  t=\frac{\hat\beta\cdot(\tilde p_1-\tilde p_0)}{2L},\qquad
@@ -512,7 +512,7 @@ This section concerns continuous-time equilibrium and a **different** supply of 
 Here use $M=K_h$, $M'=P_h$ and let $Q'$ generate $P_t$. Define
 
 $$
- \mathcal C=\operatorname{span}\{Q^j f:j\ge0\},\qquad
+ \mathcal C=\mathrm{span}\{Q^j f:j\ge0\},\qquad
  \mathcal W=\mathcal C+E\mathcal C.
 $$
 
@@ -555,9 +555,9 @@ $$
  F'_t=t^{-1}(E'P_t(I-E')+(I-E')P_t E').
 $$
 
-These maps are self-adjoint, preserve nonnegative functions and are uniformly bounded on $L^2$ near zero. In fact $F'_t1$ is uniformly bounded in supremum norm by the finite-dimensional Taylor expansion on $Jf,J(1-f)$. The Cauchy–Schwarz inequality $|F'_tu|^2\le (F'_t1)F'_t|u|^2$ and symmetry give the assertion first on bounded functions. The commutator $[P_t,E']/t$ has the same bound by changing one output sign. For $u\in\operatorname{Dom}Q'$ the semigroup difference quotients of $E'u$ are therefore bounded in $L^2$. The spectral theorem and Fatou's lemma give $E'u\in\operatorname{Dom}Q'$. Thus $F'_t$ has a strong limit on this dense domain and, by uniform boundedness, everywhere. Write it as $F'$.
+These maps are self-adjoint, preserve nonnegative functions and are uniformly bounded on $L^2$ near zero. In fact $F'_t1$ is uniformly bounded in supremum norm by the finite-dimensional Taylor expansion on $Jf,J(1-f)$. The Cauchy–Schwarz inequality $|F'_tu|^2\le (F'_t1)F'_t|u|^2$ and symmetry give the assertion first on bounded functions. The commutator $[P_t,E']/t$ has the same bound by changing one output sign. For $u\in\mathrm{Dom}Q'$ the semigroup difference quotients of $E'u$ are therefore bounded in $L^2$. The spectral theorem and Fatou's lemma give $E'u\in\mathrm{Dom}Q'$. Thus $F'_t$ has a strong limit on this dense domain and, by uniform boundedness, everywhere. Write it as $F'$.
 
-Then $L'=Q'-F'$ is self-adjoint, nonpositive and diagonal in the two colors on $\operatorname{Dom}Q'$. Its semigroup preserves nonnegative functions. Indeed for $B(t)=\sum_a E'_aP_t E'_a$ the products $B(t/n)^n$ converge strongly to $\exp(tL')$. To see this on a domain vector $u$, telescope along $\exp(sL')u$ for $0\le s\le t$. On each vector of that orbit the one-step difference divided by the step length tends to zero. This holds uniformly since the orbit is compact in the graph norm and both difference quotients are bounded from the graph norm to $L^2$, by the spectral theorem and the bound on $F'_t$. Both steps are contractions, so the telescoping sum tends to zero, and density gives strong convergence.
+Then $L'=Q'-F'$ is self-adjoint, nonpositive and diagonal in the two colors on $\mathrm{Dom}Q'$. Its semigroup preserves nonnegative functions. Indeed for $B(t)=\sum_a E'_aP_t E'_a$ the products $B(t/n)^n$ converge strongly to $\exp(tL')$. To see this on a domain vector $u$, telescope along $\exp(sL')u$ for $0\le s\le t$. On each vector of that orbit the one-step difference divided by the step length tends to zero. This holds uniformly since the orbit is compact in the graph norm and both difference quotients are bounded from the graph norm to $L^2$, by the spectral theorem and the bound on $F'_t$. Both steps are contractions, so the telescoping sum tends to zero, and density gives strong convergence.
 
 On the place indicators and on $c_0$ in both frequencies we have $L'J=JL_c$ and $F'J=JF_c$, since these vectors have a single color and their $Q$ images are in $\mathcal C$. The [waiting-place selection](PROOF.md#locating-the-regions) therefore works on this small span. In detail, the large-time limit of $e^t\exp(tL')$ is used only on the span of the images of the place constants and these two cosines. This includes everything produced by $F'$ acting on the place constants. The limit keeps just the waiting indicators. The two passes through $F'$ with $\exp(tL')$ in between give $D_v e^{-td_v}$ there. Selecting the unique maximum as before shows that all place indicators map to an actual partition. Call its main and waiting regions $O_v,H_v$.
 

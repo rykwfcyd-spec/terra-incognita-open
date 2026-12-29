@@ -45,7 +45,7 @@ A machine is stationary and time homogeneous. The output at each time is a deter
 For a finite continuous-time chain write $q_{xy}$ for its rates, $q_x$ for its total exit rate and $F_{xy}=\pi_x q_{xy}$ for the stationary flow for $x\ne y$. Drop states of zero stationary mass. Its resources are
 
 $$
- m=|\operatorname{supp}\pi|,\qquad
+ m=|\mathrm{supp}\pi|,\qquad
  H(\pi)=\sum_x\pi_x\log(1/\pi_x),\qquad
  A=\sum_x \pi_x q_x,\qquad
  \sigma=\sum_{x\ne y} F_{xy}\log(F_{xy}/F_{yx}).
@@ -109,7 +109,7 @@ $\|G\|\ge \exp[-D(\mathsf P\|\mathsf P^-)/2]\ge \exp(-us/2)$.
 Thus
 
 $$
- \operatorname{TV}\big((\mathsf P+\mathsf P^-)/2,\mathsf R\big)
+ \mathrm{TV}\big((\mathsf P+\mathsf P^-)/2,\mathsf R\big)
  \le 1-e^{-us/2}\le us/2 .
  \tag{5}
 $$
@@ -164,7 +164,7 @@ Choose $0<x_0<\cdots<x_{2a}<1$ and
 $c_j=1/\prod_{i\ne j}(x_j-x_i)$. Taking leading coefficients in Lagrange interpolation gives
 $\sum_j c_j x_j^k=0$ for $0\le k<2a$, and $1$ for $k=2a$. The signs are positive at even $j$ and negative at odd $j$. Normalize the negative and positive parts separately to probability measures, then multiply both by $1-p$ and add $p$ at $1$, where $0<p<1$. Call the resulting measures $\mu$ and $\nu$ in that order. They have $a+1$ and $a+2$ points. Their moments agree through order $2a-1$ and differ at order $2a$.
 
-For each measure, map $x$ to $\lambda=\log(x)/\tau$ and form orthonormal polynomials in $\lambda$ of consecutive degrees with positive leading coefficients. Multiplication by $\lambda$ in that basis is a symmetric tridiagonal matrix $H$. Entries at distance at least two vanish by orthogonality, and consecutive off-diagonal entries are positive ratios of leading coefficients. Its largest eigenvalue is zero. Adding a large scalar to the diagonal and applying Perron–Frobenius gives a strictly positive unit vector $h$ for the zero eigenvalue of $H$. Thus $\operatorname{diag}(h)^{-1}H\operatorname{diag}(h)$ is an irreducible reversible generator with masses $h_i^2$.
+For each measure, map $x$ to $\lambda=\log(x)/\tau$ and form orthonormal polynomials in $\lambda$ of consecutive degrees with positive leading coefficients. Multiplication by $\lambda$ in that basis is a symmetric tridiagonal matrix $H$. Entries at distance at least two vanish by orthogonality, and consecutive off-diagonal entries are positive ratios of leading coefficients. Its largest eigenvalue is zero. Adding a large scalar to the diagonal and applying Perron–Frobenius gives a strictly positive unit vector $h$ for the zero eigenvalue of $H$. Thus $\mathrm{diag}(h)^{-1}H\mathrm{diag}(h)$ is an irreducible reversible generator with masses $h_i^2$.
 
 Mark only state zero with letter one. The first polynomial is the constant one. Its squared projection on the zero eigenspace is $p$, so $h_0^2=p$. The return probability to state zero after $k\tau$ is $\int x^k\,d\mu$ or $\int x^k\,d\nu$. The probability of letter one at specified positions is $p$ times the product of these return probabilities at the intervening gaps. Inclusion-exclusion now gives agreement of all binary words on $2a$ consecutive readings. On $2a+1$ readings the event of letter one at both endpoints separates the laws. The powers of the step applied to the state-zero indicator span all coordinates by the Vandermonde determinant, since the spectral masses are positive at distinct points. These powers lie in the word span by marginalization.
 
@@ -235,7 +235,7 @@ $$
 No absolute continuity of the marginal of $w$ with respect to $\mu$ is imposed here. For a symmetric matrix $H$ and a polynomial vector field $f$ define
 
 $$
- B(H,f)=\min_{x\in K}\{x^*Hx-\operatorname{tr}H+f(x)\cdot Qx\},\quad
+ B(H,f)=\min_{x\in K}\{x^*Hx-\mathrm{tr}H+f(x)\cdot Qx\},\quad
  L(f)=\max_{x,y\in K}\tfrac12(f(x)-f(y))\cdot(y-x).
  \tag{8}
 $$
@@ -330,12 +330,12 @@ Fix an irrational number $\alpha$ and put $\theta=2\pi\alpha$. Four centres $0,1
 - Index a centre's leaves by the permutations $g$ of $(0,1,3)$ and signs $a=\pm1$. Set $u_g=0,1,\mathrm i$ when $g_1=0,1,3$ respectively. For that leaf put
 
 $$
- b_{g,a}(p,z)=g\cdot p+\tfrac a2\operatorname{Re}(\overline{u_g} z).
+ b_{g,a}(p,z)=g\cdot p+\tfrac a2\mathrm{Re}(\overline{u_g} z).
 $$
 
 The outgoing rate is $b_{g,a}/16$. The return rate is one and the return law has density $3b_{g,a}/4$ relative to $\mu$. The functions are nonnegative, their sum is 16 and each has mean $4/3$. The centre has total exit rate three. Give each centre mass $1/8$ and each leaf mass $1/96$. The two directions of a leaf edge then have identical flow. Type selection and the opposite rotations give detailed balance between centres.
 
-Initially read the full site name. There are 52 letters. The real functions spanned by $p_1,p_2,p_3,\operatorname{Re}z,\operatorname{Im}z$ on each centre and constants on each leaf form an invariant space of dimension $4\cdot5+48=68$. In fact the mean on moving to a neighbour is $(\mathbf1/3,e^{\mathrm i\theta_{ij}}z/3)$ and the mean on returning from a leaf is $(g/4,a u_g/16)$. These follow from circle moments $\mathbb Ez=\mathbb Ez^2=0,\ \mathbb E|z|^2=1$ conditional on type one. A leaf's instantaneous rate is obtained by differentiating a two-letter probability vector at zero gap. Sums and differences over its signs span all five coordinates as the leaf varies. Thus the word span is the full displayed space, carrying (1) with the stationary inner product and $e=1$.
+Initially read the full site name. There are 52 letters. The real functions spanned by $p_1,p_2,p_3,\mathrm{Re}z,\mathrm{Im}z$ on each centre and constants on each leaf form an invariant space of dimension $4\cdot5+48=68$. In fact the mean on moving to a neighbour is $(\mathbf1/3,e^{\mathrm i\theta_{ij}}z/3)$ and the mean on returning from a leaf is $(g/4,a u_g/16)$. These follow from circle moments $\mathbb Ez=\mathbb Ez^2=0,\ \mathbb E|z|^2=1$ conditional on type one. A leaf's instantaneous rate is obtained by differentiating a two-letter probability vector at zero gap. Sums and differences over its signs span all five coordinates as the leaf varies. Thus the word span is the full displayed space, carrying (1) with the stationary inner product and $e=1$.
 
 ### 5.2. One physical process and several ways to read it
 
@@ -523,12 +523,12 @@ $$
 
 For nonnegative coordinates use $\sum(P'_j)^2\le\max P'_j$. Two strictly negative components are impossible by choosing the zero of $g$ at the third. If one is $-l<0$, write the others as $v\le w$. Then $v\ge3l$, $w\ge(1+l)/2$ and $w=1+l-v\le1$. The left side is $2(vw-l(1+l))\ge v/3$, and the distance to the vertex of the largest component is $2v$.
 
-By (15), the support bound and boundedness, the integral of the left side of (17) on $C_i$ is $O(\eta)$, since the target types have squared norm one. Round to a nearest vertex and denote the type-one set by $D_i$. On type two or three choose the two permutations vanishing on that type. Their opposite signs control the real and imaginary parts of $Z$. On type one the pair with $g_1=1$ bounds the excess over two of $|\operatorname{Re} Z|$. More explicitly, on a rounded vertex $e_j$, each $|\operatorname{Re}(\overline{u_g}Z)|/2$ is bounded by $g\cdot e_j+C\|P-e_j\|_1+\sum_a(Jb_{g,a})^-$. Therefore, writing $\nu_i=\pi(\,\cdot\,|D_i)$ and $Z_i=Z|_{D_i}$,
+By (15), the support bound and boundedness, the integral of the left side of (17) on $C_i$ is $O(\eta)$, since the target types have squared norm one. Round to a nearest vertex and denote the type-one set by $D_i$. On type two or three choose the two permutations vanishing on that type. Their opposite signs control the real and imaginary parts of $Z$. On type one the pair with $g_1=1$ bounds the excess over two of $|\mathrm{Re} Z|$. More explicitly, on a rounded vertex $e_j$, each $|\mathrm{Re}(\overline{u_g}Z)|/2$ is bounded by $g\cdot e_j+C\|P-e_j\|_1+\sum_a(Jb_{g,a})^-$. Therefore, writing $\nu_i=\pi(\,\cdot\,|D_i)$ and $Z_i=Z|_{D_i}$,
 
 $$
  Jp_1=1_{D_i}+O_1(\eta),\quad Jz=1_{D_i}Z_i+O_1(\eta),\quad
  \mathbb E_{\nu_i}|Z_i|^2=1+O(\eta),\quad
- \mathbb E_{\nu_i}(|\operatorname{Re}Z_i|-2)_+=O(\eta). \tag{18}
+ \mathbb E_{\nu_i}(|\mathrm{Re}Z_i|-2)_+=O(\eta). \tag{18}
 $$
 
 Here and in (18) the $L^1$ bounds extend over all states. The masses $\pi(D_i)$ equal one third of the corresponding target site masses up to $O(\eta)$, by averaging the recovered $Jp_1$. Each stays bounded away from zero. Their sum over centres and their copies is $B_c/3+O(\eta)$.
@@ -566,7 +566,7 @@ $$
  g(\beta\pm\phi)\le g(\beta)+C\phi/N'. \tag{20}
 $$
 
-Take $\psi(z)=|\operatorname{Im} z|$ and $\beta=\arg f(x)$ at a point with $f(x)\ne0$. The sum of the two rotated absolute projections is at least $2\cos\phi$ times the old one, with an excess of $2\sin\phi\,|f(x)|$ at $x$. Thus
+Take $\psi(z)=|\mathrm{Im} z|$ and $\beta=\arg f(x)$ at a point with $f(x)\ne0$. The sum of the two rotated absolute projections is at least $2\cos\phi$ times the old one, with an excess of $2\sin\phi\,|f(x)|$ at $x$. Thus
 
 $$
  2\sin\phi\,\nu_x|f(x)|
@@ -574,7 +574,7 @@ $$
  \le C(\phi/N'+\phi^2).
 $$
 
-Hence $\nu_x |f(x)|\le C/N'$ pointwise. Now take $\psi(z)=(|\operatorname{Re}z|-2)_+$. By (18) $g(0)=O(\eta)$. Iterate (20) at most $2\pi/\phi+1$ times and use boundedness of $f$ to cover the last angle of size at most $\phi$. This gives $g(\beta)=O(1/N')$ in all directions. Among $\lceil\sqrt{N'}\rceil$ equally spaced directions the largest absolute projection is within $O(1/N')$ of $|f|$. Bound the largest positive excess by their sum to obtain
+Hence $\nu_x |f(x)|\le C/N'$ pointwise. Now take $\psi(z)=(|\mathrm{Re}z|-2)_+$. By (18) $g(0)=O(\eta)$. Iterate (20) at most $2\pi/\phi+1$ times and use boundedness of $f$ to cover the last angle of size at most $\phi$. This gives $g(\beta)=O(1/N')$ in all directions. Among $\lceil\sqrt{N'}\rceil$ equally spaced directions the largest absolute projection is within $O(1/N')$ of $|f|$. Bound the largest positive excess by their sum to obtain
 $\mathbb E_\nu(|f|-2)_+=O((N')^{-1/2})$.
 
 On the disjoint $D_i$ put $w(x)=\min(1,|Z_i(x)|^2/4)$, zero elsewhere. Uniform boundedness and (18) now imply

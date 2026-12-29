@@ -478,7 +478,7 @@ $$
 
 For the fully observed Markov target use the same isometry for all three maps, lifting letter functions. The two-time identities through lag $m+d-1$ imply those at every integer by the linear recurrence given by the product of the two step characteristic polynomials. The norm estimate follows by the gluing calculation of (4) using the two-time laws at lags one and two. In either case, transposition gives the reverse of (C2).
 
-Choose $R_0>1+2\|Q\|$. For $z\ge R_0$ outside the decay rates $-\operatorname{Re}\lambda$ of $K,S$, denote by $\Pi_K,\Pi_S$ the spectral projections onto the generalized eigenspaces with decay rate **greater** than $z$. In general $\Pi_K$ is oblique. It is a real polynomial in $e^K$ that can also be chosen to vanish at $e^Q$. Indeed the eigenvalues of $e^K$ inside the circle of radius $e^{-z}$ are precisely those coming from the selected spaces. Even if several logarithms give the same sampled eigenvalue, their real parts agree. Interpolate constants one inside and zero outside, with zero derivatives to the required Jordan orders and conjugate-symmetric data. Thus
+Choose $R_0>1+2\|Q\|$. For $z\ge R_0$ outside the decay rates $-\mathrm{Re}\lambda$ of $K,S$, denote by $\Pi_K,\Pi_S$ the spectral projections onto the generalized eigenspaces with decay rate **greater** than $z$. In general $\Pi_K$ is oblique. It is a real polynomial in $e^K$ that can also be chosen to vanish at $e^Q$. Indeed the eigenvalues of $e^K$ inside the circle of radius $e^{-z}$ are precisely those coming from the selected spaces. Even if several logarithms give the same sampled eigenvalue, their real parts agree. Interpolate constants one inside and zero outside, with zero derivatives to the required Jordan orders and conjugate-symmetric data. Thus
 
 $$
  J_-^*\Pi_K J_+=0,\qquad
@@ -491,14 +491,14 @@ using $\Pi_{K^*}=\Pi_K^*$ and $\Pi_K^2=\Pi_K$.
 
 ### C.2. A finite-dimensional response estimate
 
-If $h(t)$ is a real scalar impulse response of a stable $l$-dimensional system with no instantaneous term, so that $h(t)=v^*e^{tG}w$ for $t\ge0$ with $\operatorname{Re}\operatorname{spec} G<0$, then
+If $h(t)$ is a real scalar impulse response of a stable $l$-dimensional system with no instantaneous term, so that $h(t)=v^*e^{tG}w$ for $t\ge0$ with $\mathrm{Re}\mathrm{spec} G<0$, then
 
 $$
  \int_0^\infty |h(t)|\,dt\le 2l\,\sup_\omega|\widehat h(\omega)|.
  \tag{C4}
 $$
 
-Extend $h$ by zero to negative times. On the positive half-line the integral operator with kernel $h(x+y)$ is reflection followed by convolution and restriction. Its norm on $L^2$ is at most the displayed frequency supremum by Plancherel. Its rank is at most $l$ by factoring the matrix exponential. Multiply the output by $\operatorname{sgn}h(2x)$ and take the trace. Each factor in the finite-rank decomposition consists of square-integrable functions, so the trace is the diagonal integral $\int_0^\infty |h(2x)|dx$. It is bounded by the rank times the operator norm. This proves (C4).
+Extend $h$ by zero to negative times. On the positive half-line the integral operator with kernel $h(x+y)$ is reflection followed by convolution and restriction. Its norm on $L^2$ is at most the displayed frequency supremum by Plancherel. Its rank is at most $l$ by factoring the matrix exponential. Multiply the output by $\mathrm{sgn}h(2x)$ and take the trace. Each factor in the finite-rank decomposition consists of square-integrable functions, so the trace is the diagonal integral $\int_0^\infty |h(2x)|dx$. It is bounded by the rank times the operator norm. This proves (C4).
 
 For $G_0=K_\pm$ or its same-letter part $L_\pm=\sum_i\mathcal E_i K_\pm\mathcal E_i$, put $D_0=I-(G_0+G_0^*)/2$. Write $\|f\|_H=\|H^{1/2}f\|_2$ for a positive definite $H$. We use the estimate
 
@@ -515,8 +515,8 @@ Apply (C4) with generator $G_0-I$. The resolvent $(I+\mathrm i\omega-G_0)^{-1}$ 
 For $H=K,S$ set
 
 $$
- L_H(z)=\prod_{\lambda\in\operatorname{spec}H}
-   \frac{z-\operatorname{Re}\lambda}{|z+\operatorname{Re}\lambda|},
+ L_H(z)=\prod_{\lambda\in\mathrm{spec}H}
+   \frac{z-\mathrm{Re}\lambda}{|z+\mathrm{Re}\lambda|},
 $$
 
 counting algebraic multiplicities. We show
@@ -527,7 +527,7 @@ $$
  \tag{C6}
 $$
 
-Work over the complexified spaces and write $R_H(w)=(wI-H)^{-1}$, $w=-z+\mathrm i\omega$, $w'=z+\mathrm i\omega$. The matrix $(wI-K)(w'I-K)^{-1}$ is a contraction since $\operatorname{Re}\langle f,Kf\rangle_\pi\le0$. Its determinant has modulus at least $1/L_K(z)$ by comparing the distance ratios at each eigenvalue. Every singular value is at most one, hence its least singular value is at least $1/L_K(z)$. The two resolvents commute. Thus for $\|f\|_2=1$ and $g=R_K(w)^* f$,
+Work over the complexified spaces and write $R_H(w)=(wI-H)^{-1}$, $w=-z+\mathrm i\omega$, $w'=z+\mathrm i\omega$. The matrix $(wI-K)(w'I-K)^{-1}$ is a contraction since $\mathrm{Re}\langle f,Kf\rangle_\pi\le0$. Its determinant has modulus at least $1/L_K(z)$ by comparing the distance ratios at each eigenvalue. Every singular value is at most one, hence its least singular value is at least $1/L_K(z)$. The two resolvents commute. Thus for $\|f\|_2=1$ and $g=R_K(w)^* f$,
 
 $$
  \int_{\mathbb R}\|g\|_2^2\,\frac{d\omega}{2\pi}
@@ -551,7 +551,7 @@ Telescope $B_*(a)-B_*(T)$ after dividing by $aI-T$. In each term retain the scal
 
 Row sums of $A'$ vanish. The flow calculation of B.3 and Cauchy–Schwarz yield
 $\|A'g\|_1\le C\sqrt{s}\,\|(-S)^{1/2}g\|_2$.
-Since $(\overline w I-K^*)g=f$, the latter norm is at most $\sqrt z\|g\|_2+\|g\|_2^{1/2}$. The resolvent identity gives $R_K(w)-R_S(w)=R_K(w)A'R_S(w)$. Integrating along the line $\operatorname{Re}w=-z$ gives the difference of the fast projections by closing to the left, since the resolvent difference is $O(|w|^{-2})$ on the large semicircle for each fixed machine. Pair with $f$ on the left and a sup-norm unit vector on the right, using skew-adjointness to put $A'$ on $g$. By (C7) the remaining integral is bounded by
+Since $(\overline w I-K^*)g=f$, the latter norm is at most $\sqrt z\|g\|_2+\|g\|_2^{1/2}$. The resolvent identity gives $R_K(w)-R_S(w)=R_K(w)A'R_S(w)$. Integrating along the line $\mathrm{Re}w=-z$ gives the difference of the fast projections by closing to the left, since the resolvent difference is $O(|w|^{-2})$ on the large semicircle for each fixed machine. Pair with $f$ on the left and a sup-norm unit vector on the right, using skew-adjointness to put $A'$ on $g$. By (C7) the remaining integral is bounded by
 
 $$
  C m^2 L_S(z)\sqrt s
@@ -741,7 +741,7 @@ The coefficients are positive with $a_0=1$ and $a_i\le 2cl a_{i-1}\le a_{i-1}/4$
 In $(z-(1-c))F(z)$ every coefficient except the leading one is negative. Take its companion matrix $C$ with ones on the superdiagonal and the negated lower coefficients in ascending degree on the last row. Its eigenvector at $1-c$ has entries $v_i=(1-c)^{i-1}$ for $1\le i\le n$. Consequently
 
 $$
- T=cI+\operatorname{diag}(v)^{-1} C\operatorname{diag}(v)
+ T=cI+\mathrm{diag}(v)^{-1} C\mathrm{diag}(v)
 $$
 
 is irreducible and stochastic, with simple eigenvalues $1$ and $\pm i\gamma_j$. In every row before the last it holds with probability $c$ and moves one place right with probability $1-c$. For its stationary vector $\nu$ the flow out of the first $i<n$ sites is $(1-c)\nu_i\le \nu_n$, hence $\nu_n\ge (1-c)/n$.

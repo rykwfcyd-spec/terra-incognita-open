@@ -18,7 +18,9 @@ A study is a folder in `studies/` with at least three required files:
 
 `tools/check.py --write` copies the summary and labels into the front page, the top of the study and [studies/index.json](studies/index.json). Do not edit those parts by hand. A new study appears last in its field; a maintainer places it in [studies/order.json](studies/order.json). Run `python tools/check.py --write` and `python tools/check.py --run NAME` before opening a pull request.
 
-### Long proofs on GitHub
+### Math on GitHub
+
+Use `\mathrm{dist}` for upright function names. GitHub rejects `\operatorname{dist}` in rendered math.
 
 GitHub stopped displaying even simple formulas after roughly 1,500 expressions on one page of the diffusion proof. The existing check flags pages at that count. Split a long proof at section boundaries, keep `PROOF.md` as the entry point, and link the parts in reading order. Update section links and the evidence paths in `study.json`.
 

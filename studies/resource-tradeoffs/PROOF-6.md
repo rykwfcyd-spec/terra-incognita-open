@@ -23,7 +23,7 @@ The extra difficulty is the direct edge from a centre to its waiting copy. On th
 Write $C_i,W_i$ for centre $i$ and its wait, and $L_i,D_i$ for the lists of its twelve leaves and their respective waits. The lists are block indices only. Every entry in either list has its own letter. Use the stationary orthonormal coordinates of Section 10.2. Denote the letter masses by $\pi_x$, and put $\kappa_i=\sqrt{d_i/2}$ at a centre, so $\pi_{W_i}=\kappa_i^2\pi_{C_i}$. The same rule holds at leaves. Use the unmodified target coordinates $V$ and transition $B=e^{hQ}$ in these coordinates. At $C,W$ use G.3's choice of polygon, zero point and types. The four nonconstant target coordinates in conditional normalization are
 
 $$
- x=d,\ e',\ \sqrt6\operatorname{Re}z_{\rm ph},\ \sqrt6\operatorname{Im}z_{\rm ph},
+ x=d,\ e',\ \sqrt6\mathrm{Re}z_{\rm ph},\ \sqrt6\mathrm{Im}z_{\rm ph},
 $$
 
 where $z_{\rm ph}$ is the phase coordinate of radius $2-\sqrt h$ on the polygon and zero elsewhere. The additional contrast $w$ of G.3 and the higher harmonics complete the space before splitting types two and three. The polygons, including the waits, have the same size $n$.
@@ -40,7 +40,7 @@ $$
 
 where $J$ is a large fixed positive integer. This small subtraction will agree to leading order with a change on all four nonconstant target coordinates there.
 
-On a list of $U$ coordinates write $F=\operatorname{diag}(r_j)$ for positive rates close to $Jr$, and $G=(F-I)^{-1}$. On each list and its $U_0$ when present use the symmetric blocks
+On a list of $U$ coordinates write $F=\mathrm{diag}(r_j)$ for positive rates close to $Jr$, and $G=(F-I)^{-1}$. On each list and its $U_0$ when present use the symmetric blocks
 
 $$
  H_{UU}=I-hF,\qquad H_{U,U_0}=h\kappa_i b,\qquad
@@ -201,7 +201,7 @@ $$
  \|\mathcal L R+(T_w-1)\mathcal D\|\le C h L v . \tag{I12}
 $$
 
-Use the blocks $\mathcal L,\mathcal D,Y_W$ for each row, multiplied on the right by $D_p\sqrt{|b_p|}$ to obtain $Y_p$. For $X_p$ interchange the list and target indices and multiply the **same matrix functions** on the left by $\operatorname{sign}(b_p)\sqrt{|b_p|} A_p^*$. The interpolation matrices are not transposed. Before routing, take $H'=H_0 P_s\otimes I+\sum_j P_j\otimes Z_p^j$ with the projections for the present $H_0$. For any sampled word the interior contributes a polynomial in $Z_p^k$. The two endpoint factors contribute powers of $q(Z_p)$ of total degree at most four. They commute on that factor. Thus (I9) gives (G3) after summing the copies and using $X_0=-Y_0^*$. All maps kill the unit in the required direction.
+Use the blocks $\mathcal L,\mathcal D,Y_W$ for each row, multiplied on the right by $D_p\sqrt{|b_p|}$ to obtain $Y_p$. For $X_p$ interchange the list and target indices and multiply the **same matrix functions** on the left by $\mathrm{sign}(b_p)\sqrt{|b_p|} A_p^*$. The interpolation matrices are not transposed. Before routing, take $H'=H_0 P_s\otimes I+\sum_j P_j\otimes Z_p^j$ with the projections for the present $H_0$. For any sampled word the interior contributes a polynomial in $Z_p^k$. The two endpoint factors contribute powers of $q(Z_p)$ of total degree at most four. They commute on that factor. Thus (I9) gives (G3) after summing the copies and using $X_0=-Y_0^*$. All maps kill the unit in the required direction.
 
 We next specify some directions to which a smaller link bound applies. In (I11) replace $c$ by $X/r$, replace $Y_L$ by $L_0$, and retain only $V(w_*)$. At each centre let $E$ be the span of the images of its two coefficient matrices for $1/w_*,1/w_*^2$ on the fast rows. Take direct sums across centres and tensor with the interpolation coordinates when needed. Denote its projection by $P_E$. Put $A=(I-H_0)/h$ and let $J_0$ be its block from the fast coordinate space $U$ to all other coordinates. Here $U$ is the span of the original fast signs and can differ from the fast eigenspace. By I.3 we have
 
@@ -219,7 +219,7 @@ A bound on $H'-I$ alone would give an error of order $h v$ at the extra leaf ste
 
 $$
  \left\|\left[\frac{(I-H')_{UU}}{h}
-        -\operatorname{diag}_j(\psi(r_j/r) w_*)\right]\mathcal D(w_*)\right\|
+        -\mathrm{diag}_j(\psi(r_j/r) w_*)\right]\mathcal D(w_*)\right\|
        \le C h L v . \tag{I14}
 $$
 
@@ -299,7 +299,7 @@ Move entries at distances at least two as in H.4. Also route every interletter e
 
 There is one special edge. A $U$ list and the $w_W$ of its own wait have coefficient at most $\xi h/r^2$ by the own-wait tail and the absence of a direct link. On $E$ it is also bounded by $\xi h^2$ by (I16). Route this edge through one group at $C$. Its link to $w_W$ can have size $\xi' h$, and its link to $U$ can use $\xi' h\min(\tau,L/r)$, with the further bound $\xi' h^2 L$ on $E$. Indeed the product divided by $hL$ allows $h\min(\tau/L,1/r)$ before the small coefficient, and in the restricted case also $h^2$. These suffice since $r^{-2}\le\tau/L$ and $r\ge1$. For a route to a different parent the added groups at the $U$ and $w_W$ ends are distinct. Between them there is at least one centre edge.
 
-Call the new matrix $H_p$. Its $U$ rows and columns have support only at the same centre. Restore the original basis in $U$. Its same-centre $UU$ blocks retain the old values, differing from $\operatorname{diag}_j Z_p^j$ by $O(\xi h/r)$ by the fast tails. The diagonal losses are comparable to $JhL$, and off-diagonals in those blocks can be made smaller than any fixed multiple of $hL$. The remaining local links from $U$ have size at most $\xi h L^2/r$, or $\xi h^2 L^2$ on $E$. In particular the weaker $O(\xi h/r)$ bounds at $w_C$ and slow additions use the improvement on $E$ from (I16) or the exact zero of (I13) as appropriate. For the estimates on $\mathcal D$ we have
+Call the new matrix $H_p$. Its $U$ rows and columns have support only at the same centre. Restore the original basis in $U$. Its same-centre $UU$ blocks retain the old values, differing from $\mathrm{diag}_j Z_p^j$ by $O(\xi h/r)$ by the fast tails. The diagonal losses are comparable to $JhL$, and off-diagonals in those blocks can be made smaller than any fixed multiple of $hL$. The remaining local links from $U$ have size at most $\xi h L^2/r$, or $\xi h^2 L^2$ on $E$. In particular the weaker $O(\xi h/r)$ bounds at $w_C$ and slow additions use the improvement on $E$ from (I16) or the exact zero of (I13) as appropriate. For the estimates on $\mathcal D$ we have
 
 $$
  \|h\mathcal L R+(I-H_p-hI)\mathcal D\|\le C h^2 L v .

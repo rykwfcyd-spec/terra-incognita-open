@@ -10,8 +10,8 @@ For the target (1) define subspaces of its minimal symmetric representation by
 
 $$
  \begin{gathered}
- A_1=\operatorname{span}\{E_i e\},\quad H_0=\operatorname{span}\{e\},\quad
- H_j=\operatorname{span}_{t\ge0} B(t) A_j,\qquad
+ A_1=\mathrm{span}\{E_i e\},\quad H_0=\mathrm{span}\{e\},\quad
+ H_j=\mathrm{span}_{t\ge0} B(t) A_j,\qquad
  A_{j+1}=\sum_i E_i H_j\quad(j\ge1),\\
  m_*=\min\{j:A_j=V\},\qquad
  p_*=2m_*-\mathbf1_{\{H_{m_*-1}=V\}} .
@@ -53,7 +53,7 @@ With exact laws for all schedules of at most $p_*$ times, the two-time laws give
 We retain $2m_*$ readings. Choose the even-case basis as above irrespective of $p_*$. For each basis word other than a single letter, average its first gap uniformly over a sufficiently small fixed positive interval around the chosen gap. One may choose the original nontrivial gaps positive since zero gaps can be eliminated. The new vectors remain a basis by continuity. When joining words average the two first gaps independently.
 
 Form $J_\pm,J$ with these averaged words. They preserve the letter projections. Define
-$G(t)=J_-^*e^{tK_+}J_+$, $z=v-v_0$ and $T=\operatorname{tr}(Q-G'(0+))$. The matrices $G(t)$ are determined in the target coordinates by the joined word probabilities via a fixed basis change, and $v=-\sum_i\langle c_i^0,G'(0+)c_i^0\rangle$. If $\xi$ bounds $\|G(a)-B(a)\|$ at $a=0,1,2$, then for some fixed $a_*>0$
+$G(t)=J_-^*e^{tK_+}J_+$, $z=v-v_0$ and $T=\mathrm{tr}(Q-G'(0+))$. The matrices $G(t)$ are determined in the target coordinates by the joined word probabilities via a fixed basis change, and $v=-\sum_i\langle c_i^0,G'(0+)c_i^0\rangle$. If $\xi$ bounds $\|G(a)-B(a)\|$ at $a=0,1,2$, then for some fixed $a_*>0$
 
 $$
  \mathcal D_U\le C_U\big[s+\xi+(T+a_* z)_+\big].
@@ -156,7 +156,7 @@ $$
 
 The sine eigenvectors of $A$ have entries $\sin(lj\pi/(p+1))$ for $1\le l\le p$ at frequency $j$, with eigenvalues $2\cos(j\pi/(p+1))$. Thus $T_1$ has both endpoints zero and one simple, while $T_1/2$ reaches only zero of these endpoints. For each eigenvector $u_a$ of $T$ with eigenvalue $0<a<1$, choose a different orthonormal mean-zero white direction $w_a$. This uses exactly $r'-p-1$ directions. Form the orthogonal projection $\Pi$ onto the span of $\sqrt a\,u_a+\sqrt{1-a}\,w_a$ and any eigenvector at one. Then $\Pi e=0$ and the compression to the $b$ space is $T$. The generator $Q=-\beta(I-ee^*)+\Pi$ has strictly positive off-diagonals for large fixed $\beta$.
 
-The black compression of $\Pi$ in the basis starting with the normalized black indicator and followed by the $b_j$ for $j\ge1$ is $D T D$ with $D=\operatorname{diag}(1/\sqrt2,1,\ldots,1)$. It is tridiagonal with positive neighbour entries. Its first coordinate is cyclic, so every black direction is reached, and $e$ supplies $b_0$ together with the black indicator. Applying $\Pi$ and projecting onto white now supplies every $w_a$ since $\sqrt{a(1-a)}>0$. The minimal space is the full physical space.
+The black compression of $\Pi$ in the basis starting with the normalized black indicator and followed by the $b_j$ for $j\ge1$ is $D T D$ with $D=\mathrm{diag}(1/\sqrt2,1,\ldots,1)$. It is tridiagonal with positive neighbour entries. Its first coordinate is cyclic, so every black direction is reached, and $e$ supplies $b_0$ together with the black indicator. Applying $\Pi$ and projecting onto white now supplies every $w_a$ since $\sqrt{a(1-a)}>0$. The minimal space is the full physical space.
 
 To check the required depth, let $T_i$ denote the compression of $\Pi$ to colour $i$ and $S_{ij}=E_i\Pi E_j$ for the two distinct colours. We have
 
@@ -166,7 +166,7 @@ $$
 $$
 
 These follow from $\Pi e=0$ and $\Pi^2=\Pi$. Since $e\in A_l$, $H_l=A_l+\Pi A_l$ by the generator formula. Induction now gives
-$E_i A_l=\operatorname{span}\{c_i^0,T_i c_i^0,\ldots,T_i^{l-1}c_i^0\}$.
+$E_i A_l=\mathrm{span}\{c_i^0,T_i c_i^0,\ldots,T_i^{l-1}c_i^0\}$.
 The two identities keep every cross contribution within the next span and the same-letter contribution supplies the next power. Thus reaching the last black direction needs $p$ readings.
 
 For $d>2$ add $d-2$ singleton letters of positive mass, rescaling the two-colour part by the remaining positive mass. First leave them isolated. The larger spaces are direct sums with those singleton directions. Add a positive rate of independent stationary redraws as in Section 2.2 to make every rate positive. Since every $A_j$ contains the unit, adjoining the projection onto it to the generator with this rate and subtracting the same multiple of identity does not change the invariant span defining $H_j$. Thus the dimension is $r$ and $m_*=p=1+\lceil(r-d)/2\rceil$. This completes Theorem P. $\square$
@@ -180,7 +180,7 @@ $$
  f=(1,-1,1,-1),\quad g=(1,-1,-1,1).
 $$
 
-Put $Q_\theta=-4(I-ee^*)+cf^*+fc^*+\theta gg^*$ for $0\le\theta\le1$. All off-diagonal rates are at least $1-2/4-1/4=1/4$. Here $H_1=\operatorname{span}\{e,c,f\}$, whereas $E_{\rm black}f=(f+g)/2$ supplies the missing direction to $A_2$. Thus $m_*=2$ and $p_*=4$. Every three-time law is independent of $\theta$ because the vectors on either side of the middle letter belong to $H_1$ and evolve identically there.
+Put $Q_\theta=-4(I-ee^*)+cf^*+fc^*+\theta gg^*$ for $0\le\theta\le1$. All off-diagonal rates are at least $1-2/4-1/4=1/4$. Here $H_1=\mathrm{span}\{e,c,f\}$, whereas $E_{\rm black}f=(f+g)/2$ supplies the missing direction to $A_2$. Thus $m_*=2$ and $p_*=4$. Every three-time law is independent of $\theta$ because the vectors on either side of the middle letter belong to $H_1$ and evolve identically there.
 
 At four readings with gaps $t,u,t$, multiply the two outer signs $c$ and require black at both middle times. Its expectation is the pairing of $E_{\rm black}e^{tQ_\theta}c$ with its evolution for $u$. Since $e^{tQ_\theta}c=e^{-4t}(\cosh(t)c+\sinh(t)f)$, the only term involving $\theta$ is
 
@@ -206,7 +206,7 @@ $$
  \begin{split}
  Y_a &=\mathbf1_{\{\text{constant colour throughout }[0,a]\}}\,
        W^-(0)^*G^{-1}W^+(a),\\
- H&=\mathbb E Y_a,\qquad H_0=\operatorname{tr}e^{aL_0}.
+ H&=\mathbb E Y_a,\qquad H_0=\mathrm{tr}e^{aL_0}.
  \end{split} \tag{M1}
 $$
 
@@ -310,7 +310,7 @@ $$
           \begin{pmatrix} -2&\sigma/2\\ \sigma/2&-4+\theta/2\end{pmatrix}
 $$
 
-in this pair. Its operator norm is at most $9/2$ by absolute row sums. Thus $a\le1/(1+\max_j r_j)$ as required. By reflection between the colours, the mean of (M9) is $2\operatorname{tr}e^{aB_{+,\theta}}$ and the ordinary no-switch probability is $(e^{aB_{+,\theta}})_{11}$.
+in this pair. Its operator norm is at most $9/2$ by absolute row sums. Thus $a\le1/(1+\max_j r_j)$ as required. By reflection between the colours, the mean of (M9) is $2\mathrm{tr}e^{aB_{+,\theta}}$ and the ordinary no-switch probability is $(e^{aB_{+,\theta}})_{11}$.
 
 For the score, differentiation in $\theta$ gives $a(e^{aB_{+,\theta}})_{22}\ge a e^{-9a/2}>1/24$. For the probability, the derivative is
 $\tfrac12\int_0^a (e^{uB_{+,\theta}})_{12}(e^{(a-u)B_{+,\theta}})_{12}\,du$.
@@ -618,7 +618,7 @@ As $v\downarrow0$ the Haar probability of $b(t)<v$ is asymptotic to $K_{lm} v^\a
 
 $$
  K_{lm}=\frac{(l\,2^{2m-1})^\alpha}{(2\pi)^l}
-            \operatorname{vol}\{u\in\mathbb R^l:\sum_j|u_j|^{2m}<1\}.
+            \mathrm{vol}\{u\in\mathbb R^l:\sum_j|u_j|^{2m}<1\}.
 $$
 
 Indeed $b$ is bounded away from zero off any neighbourhood of the origin, while near zero it is asymptotic to $\sum|t_j|^{2m}/(l\,2^{2m-1})$. Rescale by $v^{1/(2m)}$. This proves (O2) with $c_*=P K_{lm}\lambda^\alpha$. In the construction all rates except the main phase rate sum to a uniformly bounded quantity, so this constant is attained. Tail integration gives the threshold $p<\alpha$ for a finite $p$-th moment of $q$ in some realization. In particular for $\alpha\le1$ activity is infinite. The expectation of the number of jumps is $U\int q\,d\pi$ even when infinite, by integrating the conditional jump rate first with a bounded truncation on the starting rate and then by monotone convergence.

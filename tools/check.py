@@ -34,15 +34,17 @@ LISTS = ("closest_prior", "weaknesses", "ai", "needs")
 LIMIT = 300  # seconds per study
 
 
-def check_math_size(page):
+def check_math_rendering(page):
     # On GitHub even single variables failed after roughly 1,500 expressions
     # in forced-diffusion. Count display pairs once and skip literal examples.
     text = page.read_text(encoding="utf-8")
     fences = re.compile(r"^ {0,3}(`{3,}|~{3,})([^\n]*)\n.*?^ {0,3}\1[ \t]*$", re.M | re.S)
-    blocks = sum(m[2].strip() == "math" for m in fences.finditer(text))
     prose = re.sub(r"`[^`\n]*`", "", fences.sub("", text))
+    math_blocks = [m[0] for m in fences.finditer(text) if m[2].strip() == "math"]
+    if r"\operatorname" in prose or any(r"\operatorname" in b for b in math_blocks):
+        sys.exit(f"{page.relative_to(ROOT)}: GitHub rejects \\operatorname. Use \\mathrm for upright names.")
     delimiters = re.findall(r"(?<!\\)\$\$?", prose)
-    count = blocks + len(delimiters) // 2
+    count = len(math_blocks) + len(delimiters) // 2
     if count >= 1500:
         sys.exit(f"{page.relative_to(ROOT)}: about {count} math expressions. "
                  "Split at a section boundary and update links before publishing.")
@@ -69,7 +71,7 @@ def load():
         if bad:
             sys.exit(f"{d.name}: missing or invalid: {', '.join(bad)}")
         for page in d.rglob("*.md"):
-            check_math_size(page)
+            check_math_rendering(page)
         problems += [f"{d.name}: {p}" for p in text_problems(d, m)]
         out[d.name] = m
     for f in ("README.md", "README.ja.md", "CONTRIBUTING.md", "studies/ja.json"):

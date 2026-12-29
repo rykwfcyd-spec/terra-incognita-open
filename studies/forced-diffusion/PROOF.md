@@ -243,15 +243,15 @@ Isometry gives $\mathbb E(|Z|^2\mid O_i)=\mathbb E(|W|^2\mid O_i)=1$. Applying $
 
 $$
  \begin{split}
-      1-\operatorname{Re}(e^{\mathrm i\phi}Z)&\ge0,\\
-      \tfrac32-2\operatorname{Re}(e^{\mathrm i\phi}Z)
-               +\tfrac12\operatorname{Re}(e^{2\mathrm i\phi}W)&\ge0 .
+      1-\mathrm{Re}(e^{\mathrm i\phi}Z)&\ge0,\\
+      \tfrac32-2\mathrm{Re}(e^{\mathrm i\phi}Z)
+               +\tfrac12\mathrm{Re}(e^{2\mathrm i\phi}W)&\ge0 .
  \end{split}
 $$
 
-The first inequality gives $|Z|\le1$ and the second moment forces equality almost surely. Take $e^{\mathrm i\phi}=\overline Z$ in the second inequality. Then $\operatorname{Re}(\overline Z^2 W)\ge1$. The conditional mean of $|W-Z^2|^2$ is at most $1+1-2=0$. Thus $W=Z^2$ almost surely. We write $Z_i$ for this $Z$ and extend it by zero off $O_i$.
+The first inequality gives $|Z|\le1$ and the second moment forces equality almost surely. Take $e^{\mathrm i\phi}=\overline Z$ in the second inequality. Then $\mathrm{Re}(\overline Z^2 W)\ge1$. The conditional mean of $|W-Z^2|^2$ is at most $1+1-2=0$. Thus $W=Z^2$ almost surely. We write $Z_i$ for this $Z$ and extend it by zero off $O_i$.
 
-**Why the second inequality matters.** Consider two independent uniform fourth roots of unity $Z,W$. Replace them independently by fresh uniform roots at rates $a$ and $4a$, respectively. This finite reversible chain has the same inner products of $1,\operatorname{Re}Z,\operatorname{Im}Z,\operatorname{Re}W,\operatorname{Im}W$ as the corresponding five circle functions. Its two coordinates decay at the two rates used below, since each has mean zero after a refresh. Even the first inequality holds in every orientation. But $Z=1,W=-1$ occurs with positive probability, and at $\phi=0$ the second left-hand side is $-1$. This example fails the leaf test. It shows why orthogonality, norms and decay rates alone would not identify the motion.
+**Why the second inequality matters.** Consider two independent uniform fourth roots of unity $Z,W$. Replace them independently by fresh uniform roots at rates $a$ and $4a$, respectively. This finite reversible chain has the same inner products of $1,\mathrm{Re}Z,\mathrm{Im}Z,\mathrm{Re}W,\mathrm{Im}W$ as the corresponding five circle functions. Its two coordinates decay at the two rates used below, since each has mean zero after a refresh. Even the first inequality holds in every orientation. But $Z=1,W=-1$ occurs with positive probability, and at $\phi=0$ the second left-hand side is $-1$. This example fails the leaf test. It shows why orthogonality, norms and decay rates alone would not identify the motion.
 
 ### 5.4. Evaluating the angle from conditional predictions
 
@@ -426,13 +426,13 @@ Despite the equal rank and persistence, the 91-time laws differ at every positiv
 
 $$
            h^{-1}\log\frac{\det\Gamma_1}{\det\Gamma_0}
-             =h^{-1}\log\det B=\operatorname{tr}Q=-72221/3 .
+             =h^{-1}\log\det B=\mathrm{tr}Q=-72221/3 .
 $$
 
-Indeed each main center contributes $-5d_i-10a_i$, each leaf contributes $-d_v$, and the waiting copies contribute $-23$ in total. If the jump model matched the same 91-time law, the same words would be a basis there since $\Gamma_0$ is positive definite and its space also has dimension 46. The expression would then also equal $\operatorname{tr}Q_b$. But each of the four main circles has two second-harmonic directions, giving
+Indeed each main center contributes $-5d_i-10a_i$, each leaf contributes $-d_v$, and the waiting copies contribute $-23$ in total. If the jump model matched the same 91-time law, the same words would be a basis there since $\Gamma_0$ is positive definite and its space also has dimension 46. The expression would then also equal $\mathrm{tr}Q_b$. But each of the four main circles has two second-harmonic directions, giving
 
 $$
-        \operatorname{tr}(Q_b-Q)
+        \mathrm{tr}(Q_b-Q)
              = 2(4-b)\sum_{i=0}^3 a_i = \tfrac{508}{3}(4-b)>0 .
 $$
 
@@ -495,7 +495,7 @@ The reversed chain has reciprocal edges and the same observed law by symmetry of
 
 ### 8.1. Coordinates and parameters
 
-Group the centers by color into $(L,H)=(0,2)$ and $(L,H)=(1,3)$. In a pair $L$ denotes the lower indexed center and $H$ the higher indexed center. Both waiting copies have the opposite color to their pair. Put $S=\operatorname{diag}(e^{\mathrm i\alpha},e^{2\mathrm i\alpha})$ for a move from the red pair, and use its inverse for a move from the blue pair. Thus the original transport to the other $L$ from $L$ is $S$, and the other three transports between the pairs are identities. Treat $\mathbb C^2$ as a real four-dimensional vector space. Use the constants
+Group the centers by color into $(L,H)=(0,2)$ and $(L,H)=(1,3)$. In a pair $L$ denotes the lower indexed center and $H$ the higher indexed center. Both waiting copies have the opposite color to their pair. Put $S=\mathrm{diag}(e^{\mathrm i\alpha},e^{2\mathrm i\alpha})$ for a move from the red pair, and use its inverse for a move from the blue pair. Thus the original transport to the other $L$ from $L$ is $S$, and the other three transports between the pairs are identities. Treat $\mathbb C^2$ as a real four-dimensional vector space. Use the constants
 
 $$
     n=128,\quad r_1=17/25,\quad r_2=9/50,\quad
@@ -506,7 +506,7 @@ Use the $n^2$ pairs $z=(z_1,z_2)$ of vertices of the two regular $n$-gons center
 
 $$
  \begin{gathered}
-   D=\operatorname{diag}(-1,-4),\qquad T_S=(1-\tau)S+\tau I,\qquad
+   D=\mathrm{diag}(-1,-4),\qquad T_S=(1-\tau)S+\tau I,\qquad
    V_S(x)=x T_S-S,\\
    \gamma=128\ \text{in the red pair},\qquad
    \gamma=512\ \text{in the blue pair},\qquad
@@ -526,9 +526,9 @@ $$
                     w_k=s_0 v_0+s_1 v_1,\qquad s_0,s_1\ge0.
 $$
 
-For example $s_1=\operatorname{Im}(\overline v_0 w_k)/\operatorname{Im}(\overline v_0 v_1)$ and $s_0=\operatorname{Im}(\overline w_k v_1)/\operatorname{Im}(\overline v_0 v_1)$. The projection on the outward unit normal to that side is $(s_0+s_1)r_k\cos(\pi/n)$, so $s_0+s_1<1$. Give the two vertices masses $s_0,s_1$ and distribute the remainder uniformly among all $n$ vertices, whose sum is zero. This yields the exact mean with full support. On a sector boundary the two choices coincide. Choose the components independently given the two-point variable. Section 10 checks all strict inequalities needed for this rule.
+For example $s_1=\mathrm{Im}(\overline v_0 w_k)/\mathrm{Im}(\overline v_0 v_1)$ and $s_0=\mathrm{Im}(\overline w_k v_1)/\mathrm{Im}(\overline v_0 v_1)$. The projection on the outward unit normal to that side is $(s_0+s_1)r_k\cos(\pi/n)$, so $s_0+s_1<1$. Give the two vertices masses $s_0,s_1$ and distribute the remainder uniformly among all $n$ vertices, whose sum is zero. This yields the exact mean with full support. On a sector boundary the two choices coincide. Choose the components independently given the two-point variable. Section 10 checks all strict inequalities needed for this rule.
 
-Define $J_0:V\to\mathbb R^{262150}$ by evaluating the constant at each appropriate location and replacing $\cos(kx_{\rm angle}),\sin(kx_{\rm angle})$ there by $\operatorname{Re}z_k,\operatorname{Im}z_k$. This linear map respects colors and sends 1 to 1. It is injective. On either regular polygon the constant and the two Cartesian coordinates are independent because three distinct vertices are noncollinear. Varying one component at a time gives independence of the five affine functions on the product. We will construct a real matrix $G$ with nonnegative off-diagonal entries and a subspace $\mathcal N$ such that
+Define $J_0:V\to\mathbb R^{262150}$ by evaluating the constant at each appropriate location and replacing $\cos(kx_{\rm angle}),\sin(kx_{\rm angle})$ there by $\mathrm{Re}z_k,\mathrm{Im}z_k$. This linear map respects colors and sends 1 to 1. It is injective. On either regular polygon the constant and the two Cartesian coordinates are independent because three distinct vertices are noncollinear. Varying one component at a time gives independence of the five affine functions on the product. We will construct a real matrix $G$ with nonnegative off-diagonal entries and a subspace $\mathcal N$ such that
 
 $$
           GJ_0 f-J_0Q f\in\mathcal N,\qquad G\mathcal N\subseteq\mathcal N .
@@ -607,8 +607,8 @@ Again the two contributions cancel. On $J_0V$ the prescribed weight and angle tr
 In the rates to leaves, use the affine extensions
 
 $$
-   b_1(z)=1-\operatorname{Re}z_1,\qquad
-   b_2(z)=3/2-2\operatorname{Re}z_1+\operatorname{Re}z_2/2,\qquad
+   b_1(z)=1-\mathrm{Re}z_1,\qquad
+   b_2(z)=3/2-2\mathrm{Re}z_1+\mathrm{Re}z_2/2,\qquad
    b_3(z)=6-b_1(z)-b_2(z).
 $$
 
@@ -657,7 +657,7 @@ $$
 
 for both normalized conditional means in (7) and for both means on return from a leaf. It also bounds the means inside $H$.
 
-For (9), let $s$ denote either diagonal entry of $S$, put $q=1-\operatorname{Re}s$, $y=\operatorname{Im}s$ and $D_s=1+\tau(s-1)$. Then $1/2\le q\le2$. Indeed $2/5<\sqrt2-1<5/12$ by squaring, so the two fractions of a turn are between $2/5$ and $5/12$ and between $4/5$ and $5/6$, with signs irrelevant to the cosine. In this paragraph read $T_S,U_S$ as their respective entries in this component. The two conditional means at $x'=2$ and $x'=x_{\min}$ act by the respective multipliers
+For (9), let $s$ denote either diagonal entry of $S$, put $q=1-\mathrm{Re}s$, $y=\mathrm{Im}s$ and $D_s=1+\tau(s-1)$. Then $1/2\le q\le2$. Indeed $2/5<\sqrt2-1<5/12$ by squaring, so the two fractions of a turn are between $2/5$ and $5/12$ and between $4/5$ and $5/6$, with signs irrelevant to the cosine. In this paragraph read $T_S,U_S$ as their respective entries in this component. The two conditional means at $x'=2$ and $x'=x_{\min}$ act by the respective multipliers
 
 $$
             C_2=(U_S-x_{\min} T_S)/(m-x_{\min}),\qquad C_{\min}=(2T_S-U_S)/(2-m).
@@ -697,11 +697,11 @@ $$
 The function $H$ is strictly positive. In either pair the negative part of $N$ or $N'$ is at most $\max(3a_L/4,a_H/2)$, strictly less than $\gamma-\lambda_L$, and the supports in this sum are disjoint. Thus
 
 $$
-              \widehat Q=\operatorname{diag}(H)^{-1}
-                              G\operatorname{diag}(H)
+              \widehat Q=\mathrm{diag}(H)^{-1}
+                              G\mathrm{diag}(H)
 $$
 
-has zero row sums, nonnegative off-diagonal entries, and the same reciprocal support. Let $\widehat\pi$ be its stationary row probability and $\ell=\widehat\pi\operatorname{diag}(H)^{-1}$. Then $\ell G=0$ and $\ell H=1$. Invertibility in (10) gives $\ell\mathcal N=0$, so $\ell1=1$. Equation (6) gives $\ell J_0 Q=0$. Since $Q$ has a one-dimensional kernel, $\ell J_0$ equals the reference stationary functional on $V$.
+has zero row sums, nonnegative off-diagonal entries, and the same reciprocal support. Let $\widehat\pi$ be its stationary row probability and $\ell=\widehat\pi\mathrm{diag}(H)^{-1}$. Then $\ell G=0$ and $\ell H=1$. Invertibility in (10) gives $\ell\mathcal N=0$, so $\ell1=1$. Equation (6) gives $\ell J_0 Q=0$. Since $Q$ has a one-dimensional kernel, $\ell J_0$ equals the reference stationary functional on $V$.
 
 Here is the probability calculation explicitly. Define the linear map $\Pi:J_0 V\oplus\mathcal N\to V$ by $\Pi(J_0 f+n)=f$. Denote the chain's color projections by $\widehat E_c$. On this space
 
@@ -736,7 +736,7 @@ $$
       \frac{21y+8y^2}{29}\quad(u=3).
 $$
 
-The first exceeds $y$ and the second is below $y$ at every $t>0$. To compute them, let $G_{\rm same}=\sum_c\widehat E_c G\widehat E_c$. The no-switch probability column is $\operatorname{diag}(H)^{-1}e^{tG_{\rm same}}H$, by the killed matrix formula in Section 5.1 and diagonal similarity. On center 2 the normalizer is $1+8u/63$. By Section 9.1 the constant at this center has eigenvalue $-d_2=-64$ for $G_{\rm same}$, while the flag has eigenvalue $-\gamma=-128$. Thus the answer there is $(y+8u y^2/63)/(1+8u/63)$.
+The first exceeds $y$ and the second is below $y$ at every $t>0$. To compute them, let $G_{\rm same}=\sum_c\widehat E_c G\widehat E_c$. The no-switch probability column is $\mathrm{diag}(H)^{-1}e^{tG_{\rm same}}H$, by the killed matrix formula in Section 5.1 and diagonal similarity. On center 2 the normalizer is $1+8u/63$. By Section 9.1 the constant at this center has eigenvalue $-d_2=-64$ for $G_{\rm same}$, while the flag has eigenvalue $-\gamma=-128$. Thus the answer there is $(y+8u y^2/63)/(1+8u/63)$.
 
 The color record does not specify this center. In the red pair the coefficient of $e^{-128t}$ in $e^{tG_{\rm same}}H$ on the main centers is the whole vector $N/(\gamma-\lambda_0)$, supported on 0 and 2. It disappears when paired with $\ell$, even with the red projection inserted. The extra terms from the waiting copies and the other pair disappear in the same manner. With further readings, the word calculation removes every contribution in $\mathcal N$. What disappears is a particular vector. The exponent alone cannot identify it, since $d_2+4a_2=128$ is also the visible second-harmonic decay including killing at center 2.
 
@@ -782,7 +782,7 @@ $$
      \le T\sigma_n/4 .
 $$
 
-For the inequality set $z=|f-g|/(f+g)<1$. Subtract the summand from $(f-g)\log(f/g)/4$ and divide by $f+g$. The difference vanishes at zero and has derivative $\tfrac12(z/(1-z^2)-\operatorname{arctanh}z)\ge0$, by integrating $1/(1-z^2)$ from zero. For an event with respective probabilities $p,q$, Jensen's inequality on the event and its complement gives the lower bound $p\log(p/q)+(1-p)\log((1-p)/(1-q))$ on the divergence. As a function of $p$ this is minimized at $q$ and has second derivative at least 4, so the bound is at least $2(p-q)^2$ with boundary cases by continuity. Taking $T=90h$, the companion's block error is at most $\delta_n+\sqrt{90h\sigma_n/8}$. It tends to zero. The size and activity remain unchanged.
+For the inequality set $z=|f-g|/(f+g)<1$. Subtract the summand from $(f-g)\log(f/g)/4$ and divide by $f+g$. The difference vanishes at zero and has derivative $\tfrac12(z/(1-z^2)-\mathrm{arctanh}z)\ge0$, by integrating $1/(1-z^2)$ from zero. For an event with respective probabilities $p,q$, Jensen's inequality on the event and its complement gives the lower bound $p\log(p/q)+(1-p)\log((1-p)/(1-q))$ on the divergence. As a function of $p$ this is minimized at $q$ and has second derivative at least 4, so the bound is at least $2(p-q)^2$ with boundary cases by continuity. Taking $T=90h$, the companion's block error is at most $\delta_n+\sqrt{90h\sigma_n/8}$. It tends to zero. The size and activity remain unchanged.
 
 Choose a basis of 46 word vectors as in Section 4 with at most 44 steps, including the two single-letter words. Write $J_n$ for the linear map sending those basis words to the corresponding conditional predictions of the new chains, and $K_n$ for their time-$h$ operators. Then $J_n1=1$ and $J_n$ intertwines color projections exactly. The three Gram comparisons in (1) converge entrywise on this fixed basis, so
 
@@ -819,8 +819,8 @@ $$
 Here we require just the two endpoints to lie in $O$. If $D_r(s)$ is the integral of $|Z(y)-Z(x)|^r$ over $O\times O$, then
 
 $$
-  D_2=2 I_0-2\operatorname{Re}I_1=2pa_i s+O(s^2),\qquad
-  D_4=6 I_0-8\operatorname{Re}I_1+2\operatorname{Re}I_2=O(s^2).
+  D_2=2 I_0-2\mathrm{Re}I_1=2pa_i s+O(s^2),\qquad
+  D_4=6 I_0-8\mathrm{Re}I_1+2\mathrm{Re}I_2=O(s^2).
 $$
 
 This rules out either kind of bounded subsequence.
@@ -847,7 +847,7 @@ In the reference this rotates by $\alpha$ on the main circle at 0 and vanishes e
 
 Suppose one replaces self-adjointness by $P_t^{\ast}=\mathcal R P_t\mathcal R$ for a stationary-measure-preserving involution $\mathcal R$ that leaves colors unchanged. There is a finite counterexample to forced diffusion under this different hypothesis.
 
-Take two copies of the chain of Section 11 with the same color map. Use $\widehat Q$ on the positive copy and its stationary time reverse $\widehat Q^\dagger=\operatorname{diag}(\widehat\pi)^{-1}\widehat Q^\top\operatorname{diag}(\widehat\pi)$ on the negative copy. Give either copy of $x$ the weight $\widehat\pi_x/2$. Then add one link. The waiting room $z=6'$ of leaf 6 is a single state of the chain. Join its two copies by transitions at rate one in each direction. The resulting chain has $2\cdot262150=524300$ states and is irreducible. The stated weights remain stationary because the link carries equal flows.
+Take two copies of the chain of Section 11 with the same color map. Use $\widehat Q$ on the positive copy and its stationary time reverse $\widehat Q^\dagger=\mathrm{diag}(\widehat\pi)^{-1}\widehat Q^\top\mathrm{diag}(\widehat\pi)$ on the negative copy. Give either copy of $x$ the weight $\widehat\pi_x/2$. Then add one link. The waiting room $z=6'$ of leaf 6 is a single state of the chain. Join its two copies by transitions at rate one in each direction. The resulting chain has $2\cdot262150=524300$ states and is irreducible. The stated weights remain stationary because the link carries equal flows.
 
 Let $\mathcal R$ act on functions by exchanging the copies. The adjoint swaps the two generator blocks and fixes the link, so $P_t^{\ast}=\mathcal R P_t\mathcal R$.
 
@@ -881,7 +881,7 @@ His short-block estimate for finite equilibrium candidates of unrestricted size 
 
 For a fixed state-count ceiling the problem statement already gives a relevant [baseline under “What has been tried”](https://github.com/OpenRSI-Foundation/physics-commons/issues/1009). Equilibrium approximations of all finite blocks with one common ceiling would imply an exact finite equilibrium model on the grid. In the irreducible setting of that problem, apply the arithmetic companion on the same states and Chen's extrapolation to each fixed length. Vanishing entropy production and vanishing error on the 91 readings would give precisely these approximations, contradicting Section 7. Thus the state-count conclusion of Section 11 is consistent with, and in that setting follows from, the stated baseline. Section 11 gives a direct argument using the distances between angle values, and separately rules out bounded activity when the state counts are unrestricted.
 
-Chen’s Theorems 2–3 about **finite equilibrium reconstruction** have additional rank hypotheses. In our example the two color subspaces both have dimension 23, since each main basis element occurs with a copy of the other color. These are the conditional word ranks by Section 4. Both incoming ranks are also 23. Indeed $h^{-1}\log B=Q$, and in the block $E_c Q(I-E_c)$ order the target rows as mains followed by copies. Order the opposite-color columns as the corresponding copies followed by mains. The matrix between these spaces is block triangular with diagonal blocks $\operatorname{diag}(\lambda_v)$, repeated by mode, and $I$. Thus neither label has conditional rank at most two or incoming rank at most one.
+Chen’s Theorems 2–3 about **finite equilibrium reconstruction** have additional rank hypotheses. In our example the two color subspaces both have dimension 23, since each main basis element occurs with a copy of the other color. These are the conditional word ranks by Section 4. Both incoming ranks are also 23. Indeed $h^{-1}\log B=Q$, and in the block $E_c Q(I-E_c)$ order the target rows as mains followed by copies. Order the opposite-color columns as the corresponding copies followed by mains. The matrix between these spaces is block triangular with diagonal blocks $\mathrm{diag}(\lambda_v)$, repeated by mode, and $I$. Thus neither label has conditional rank at most two or incoming rank at most one.
 
 [Kuang, *A generator factorization that permits equilibrium reconstruction beyond the prediction rank*, v1](https://github.com/fykuang02/PC-90064/blob/v1/README.md#factorization-and-exact-minimum) allows higher ranks. His sufficient condition asks, in particular, that each off-diagonal label block be a finite sum of operators $u\langle v,\cdot\rangle_\pi$ with factors in the corresponding prediction cones. For this law every vector in either cone is a nonnegative function in the reference representation. Indeed their generators are probabilities with arbitrary nonnegative time gaps since $B^s=e^{shQ}$, and the nonnegative cone is closed.
 
@@ -913,13 +913,13 @@ In a different setting, the [near-equilibrium cost calculation](https://github.c
 
 #### Constructing a point on a circle
 
-There is a close precedent for the radius argument in Section 5.3. [Petkov, (60)–(61)](https://hexagonmath.org/pdf/2611.00658v1#page=17) and the [proof of his Corollary D.3](https://hexagonmath.org/pdf/2611.00658v1#page=19) use nonnegative rates to several observable probe labels. These force a planar prediction vector $\xi$ into a polygon inscribed in the unit circle. Its conditional second moment is $17/35+18/35=1$, so it is concentrated on the vertices. In our notation the corresponding point is $\xi=(\operatorname{Re}Z,\operatorname{Im}Z)$ and the first family of probes is
+There is a close precedent for the radius argument in Section 5.3. [Petkov, (60)–(61)](https://hexagonmath.org/pdf/2611.00658v1#page=17) and the [proof of his Corollary D.3](https://hexagonmath.org/pdf/2611.00658v1#page=19) use nonnegative rates to several observable probe labels. These force a planar prediction vector $\xi$ into a polygon inscribed in the unit circle. Its conditional second moment is $17/35+18/35=1$, so it is concentrated on the vertices. In our notation the corresponding point is $\xi=(\mathrm{Re}Z,\mathrm{Im}Z)$ and the first family of probes is
 
 $$
                     1-(\cos\phi,-\sin\phi)\cdot \xi\ge0 .
 $$
 
-The probes here come from one leaf and repeated hidden transports. The allowed set is the whole disk, so the same second-moment argument puts $\xi$ on the circle but leaves a continuum of possible angles. The other leaf constrains a second vector. At the direction of equality in the first probe it forces $\operatorname{Re}(\overline Z^2W)\ge1$. The norm identity for $W$ then yields the multiplication relation.
+The probes here come from one leaf and repeated hidden transports. The allowed set is the whole disk, so the same second-moment argument puts $\xi$ on the circle but leaves a continuum of possible angles. The other leaf constrains a second vector. At the direction of equality in the first probe it forces $\mathrm{Re}(\overline Z^2W)\ge1$. The norm identity for $W$ then yields the multiplication relation.
 
 One must distinguish the Gram matrix in Section 4 from a **pointwise** trigonometric moment matrix. In [the classical Vandermonde decomposition as stated by Yang and Xie, Theorem 1, (5)](https://arxiv.org/pdf/1605.02431v3#page=4), take $N=3$ and first column $(1,Z,W)^\top$. The criterion for $Z,W$ to be the first two moments of a probability on the unit circle is
 
@@ -950,14 +950,14 @@ There is a second way to see the role of the two harmonics using [Lévy's charac
 Write $Z_t$ for this version of the angle as a real unit vector, and use its history together with $X_0$ as the filtration $\mathcal F_t$. With $a=a_i$, the first harmonic and Section 6.1 give $\mathbb E[Z_t\mid\mathcal F_s]=e^{-a(t-s)}Z_s$ for $s\le t$. It suffices to test against finitely many past coordinates and the initial state, so the modification preserves this identity. The usual augmentation preserves the identity by boundedness and continuity. Integrating in time shows that $M_t=Z_t-Z_0+a\int_0^t Z_s\,ds$ is a continuous martingale. Apply [the vector Itô formula following (53) in Pitman and Yor](https://arxiv.org/pdf/1802.09679#page=27) to the squared norm. With $[M]$ the matrix of quadratic covariations,
 
 $$
-          0=2\int_0^t Z_s\cdot dM_s-2at+\operatorname{tr}[M]_t .
+          0=2\int_0^t Z_s\cdot dM_s-2at+\mathrm{tr}[M]_t .
 $$
 
-The stochastic integral is a continuous local martingale of finite variation, so it vanishes. Let $J_\perp(y_1,y_2)=(-y_2,y_1)$. Resolving $dM$ in the orthonormal frame $Z,J_\perp Z$ leaves only the tangent component. The sum of the two component brackets equals $\operatorname{tr}[M]$, so the tangent projection gives
+The stochastic integral is a continuous local martingale of finite variation, so it vanishes. Let $J_\perp(y_1,y_2)=(-y_2,y_1)$. Resolving $dM$ in the orthonormal frame $Z,J_\perp Z$ leaves only the tangent component. The sum of the two component brackets equals $\mathrm{tr}[M]$, so the tangent projection gives
 
 $$
  B_t=(2a)^{-1/2}\int_0^t J_\perp Z_s\cdot dM_s,\qquad
- [B]_t=\operatorname{tr}[M]_t/(2a)=t .
+ [B]_t=\mathrm{tr}[M]_t/(2a)=t .
 $$
 
 Thus $B_t$ and $B_t^2-t$ are martingales on the finite interval. Lévy's criterion gives Brownian motion relative to this filtration, with increments independent of the initial hidden state. Reconstructing $dM=\sqrt{2a} J_\perp Z\,dB$ gives, in complex notation, $dZ=-aZ\,dt+\mathrm i\sqrt{2a}Z\,dB$, so $Z_t=Z_0 e^{\mathrm i\sqrt{2a} B_t}$ by Itô's formula. The additional harmonic supplies the continuity estimate here. Section 6 proves the same conclusion by elementary moment estimates without stochastic calculus.

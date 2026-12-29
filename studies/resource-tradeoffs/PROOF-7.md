@@ -37,7 +37,7 @@ Along this sequence a machine of order $M$ can place probability tending to one 
 Set $U=(K+K^\dagger)/2$, $T=K^2$, $P=U^2$. All norms below use the stationary weights. For $0<b<1/4$ put $\rho=1-b$ and avoid eigenvalue moduli of $T,P$. Let $\Pi_C$ project onto the generalized eigenspaces inside this circle for $C=T,P$, using the projection along the other generalized eigenspaces. Put
 
 $$
- D_C=\prod_{\lambda\in\operatorname{spec} C}
+ D_C=\prod_{\lambda\in\mathrm{spec} C}
        \frac{1-\rho|\lambda|}{|\rho-|\lambda||}
 $$
 
@@ -81,7 +81,7 @@ $$
 $$
 
 Indeed $\sum_{ij}\pi_i A_{ij}^2/U_{ij}\le C h\eta^2$, omitting zero denominators, by $(a-b)\log(a/b)\ge2(a-b)^2/(a+b)$. Subtract $Uf(i)$ from $f(j)$ within row $i$ and use Cauchy–Schwarz. The second factor is the averaged row variance. Also
-$\operatorname{Re}\langle y,T^\dagger y\rangle=\|Uy\|_2^2-\|Ay\|_2^2$
+$\mathrm{Re}\langle y,T^\dagger y\rangle=\|Uy\|_2^2-\|Ay\|_2^2$
 by expanding $(U-A)^2$. For $g=R_T(z)^*f$ with $\|f\|_2=1$, either $y=g$ or $y=K^\dagger g$ satisfies $T^\dagger y=\bar z y-f'$ with $\|f'\|_2\le1$. Since $T-P=KA+AU$, (J7) gives
 
 $$
@@ -131,7 +131,7 @@ $$
 
 For the second estimate split the speeds between $R_0$ and $a$ into dyadic intervals. Multiply the upper speed on each by the projection bound at its lower end and sum a geometric series. Below $R_0$ use $X-J=O_2(\eta)$. The same argument up to $1/h$, including the endpoint, gives $\|SZ_i\|_2\le C\eta H_m/\sqrt h$.
 
-Decompose $S=L+F$ into its same-letter and different-letter blocks and likewise $Q_h=L_h+F_h$. The different-letter row sum $k_F=F1$ has bounded $L^2$ norm since (F4) at $j=1$ gives error $O_2(\eta/h)$ in $S J c_i-JQ_h c_i$ and $\eta\le h$. By symmetry $F$ maps $L^2$ boundedly into $L^1$. For $Y=\operatorname{diag} X$, $V=\operatorname{off} X$, the diagonal and off-diagonal equations are therefore
+Decompose $S=L+F$ into its same-letter and different-letter blocks and likewise $Q_h=L_h+F_h$. The different-letter row sum $k_F=F1$ has bounded $L^2$ norm since (F4) at $j=1$ gives error $O_2(\eta/h)$ in $S J c_i-JQ_h c_i$ and $\eta\le h$. By symmetry $F$ maps $L^2$ boundedly into $L^1$. For $Y=\mathrm{diag} X$, $V=\mathrm{off} X$, the diagonal and off-diagonal equations are therefore
 
 $$
  LY=J L_h+O_1(\eta),\qquad FJ=J F_h-LV+O_1(\eta),
@@ -270,8 +270,8 @@ The internal two-plane rotation in such an added block can depend slightly on $y
 For links between categories of groups use the row-stochastic symmetric weights
 
 $$
- W_{ij}=\frac{2^{-\operatorname{dist}(i,j)/2}}
-                 {\sum_b 2^{-\operatorname{dist}(i,b)/2}},
+ W_{ij}=\frac{2^{-\mathrm{dist}(i,j)/2}}
+                 {\sum_b 2^{-\mathrm{dist}(i,b)/2}},
 $$
 
 where distance is cyclic on $q_p$ indices. The denominator is independent of $i$ and bounded above and below by positive constants. Multiply the small positive off-diagonal link coefficients in H.5 and I.10 by these weights. Keep the main transported components such as $T_{CW}$, its prescribed fractional increase and the extra corresponding-$w$ coefficient between neighbouring centres on the identical index only. For a mixing within one category omit the true diagonal from the links and subtract the resulting row sum on the diagonal. For a new link between distinct indices of the same category use the corresponding small same-letter coefficient, with this zero-row-sum convention. Thus the absolute loss used by that extra mixing is bounded by that small coefficient. In particular on paired waits take it small relative to $\alpha_W \tau^3$ in the units of $W_W$. Terms moving an index in a plane or between groups are covered because (J13) decays faster than the positive weights, and the diagonal plane rotations were made a small fraction of their prescribed mixing after fixing the scalar dimension. The split blocks at waits use the preceding $C\xi' h\tau$ estimate. The equal-index main links retain their original margins.
@@ -790,7 +790,7 @@ This is Duhamel expanded twice, uniformly over $t\le U$ and the unit sphere. For
 
 With two black sites $g_u$ is a nonzero multiple of the difference of two real exponentials. The eigenvalues are distinct, $g_u(0)=0$ and $g_u'(0)\ne0$. Hence $I_u(U)>0$ for every $U>0$. This gives a path gap of order $1/R$ by (K1) and (K24) while $v=v_0$.
 
-With three black sites $L=\mathbf1\mathbf1^\top-\operatorname{diag}(4,5,6)$ in ordinary coordinates. No eigenvector is perpendicular to $f$, since it would then be an eigenvector of the diagonal matrix with distinct entries and have zero sum. Thus the three eigenvalues are simple and $f$ is cyclic on black. In particular the target dimension is four by invariance under $L$ on this letter. There is a unit $u_+$ perpendicular to $f$ with $I_{u_+}(T)>0$, by using a difference of just two of the three exponentials. Take a unit $u_-$ perpendicular to both $f$ and $e^{(T/2)L}f$. The nonzero combination $g_{u_-}$ has zeros at $0,T/2$. A nonzero combination of three distinct real exponentials has at most two zeros counting multiplicities, by division by one exponential followed by Rolle's theorem and the corresponding fact for two exponentials. Both zeros are simple, so $g_{u_-}(z)g_{u_-}(T-z)<0$ for $0<z<T$ except at the midpoint. Thus $I_{u_-}(T)<0$.
+With three black sites $L=\mathbf1\mathbf1^\top-\mathrm{diag}(4,5,6)$ in ordinary coordinates. No eigenvector is perpendicular to $f$, since it would then be an eigenvector of the diagonal matrix with distinct entries and have zero sum. Thus the three eigenvalues are simple and $f$ is cyclic on black. In particular the target dimension is four by invariance under $L$ on this letter. There is a unit $u_+$ perpendicular to $f$ with $I_{u_+}(T)>0$, by using a difference of just two of the three exponentials. Take a unit $u_-$ perpendicular to both $f$ and $e^{(T/2)L}f$. The nonzero combination $g_{u_-}$ has zeros at $0,T/2$. A nonzero combination of three distinct real exponentials has at most two zeros counting multiplicities, by division by one exponential followed by Rolle's theorem and the corresponding fact for two exponentials. Both zeros are simple, so $g_{u_-}(z)g_{u_-}(T-z)<0$ for $0<z<T$ except at the midpoint. Thus $I_{u_-}(T)<0$.
 
 At each sufficiently large $R$, vary $u$ continuously on the unit circle perpendicular to $f$ in black. By (K24) and the white estimate, the two signs force an intermediate $u_R$ with $h(T)=h_0(T)$ exactly. For every unit $u$ on this circle, analyticity and cyclicity imply a fixed nonzero sign of $g_u$ just to the right of zero, so $\max_{0\le t\le U}I_u(t)>0$. This maximum is continuous in $u$ and has a strictly positive minimum on the circle. The probability of an entirely black subinterval therefore gives $\mathcal D_U\ge c_U/R$ even for $u_R$.
 
