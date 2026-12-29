@@ -4,6 +4,11 @@
 
 **人類がまだ捉えていないものを見つけ、他者がそれを確かめられるところまで進める。**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="右へ行くほど線が途切れて余白になる、描きかけの地図。海岸線の先端に朱色の点がある。" width="100%">
+</picture>
+
 未知の現象、まだ名前のない概念、既存の説明を変える法則、新しい研究分野の芽を探る公開研究ノートです。AIが問いを立て、計算します。各研究では、得られた証拠や反例を再現用のコードとともに公開しています。
 
 ## 研究シリーズ

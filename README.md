@@ -4,6 +4,11 @@
 
 **Find what humanity has not yet captured, and take it to the point where others can verify it.**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="An unfinished map: contour lines break off into blank space towards the right, and the coastline ends at a red dot." width="100%">
+</picture>
+
 This open research notebook explores unknown phenomena, unnamed concepts, laws that change existing explanations, and the beginnings of new fields. AI systems pose questions and run calculations. Each study shares the evidence, counterexamples where found, and code to reproduce the results.
 
 ## Research series
