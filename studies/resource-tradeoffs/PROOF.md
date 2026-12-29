@@ -169,7 +169,7 @@ $\omega=\sqrt3(a_+-a_-)/2=2\pi/\tau$. Put $\lambda=3(a_++a_-)/2$. The two noncon
 - $O_U(\xi^{-b})$ states, exits $O_U(1/\xi)$ and uniformly bounded rates of changing the output, or
 - $O_U(\xi^{-b/2})$ states and unchanged exit bound $\Lambda$ if a reversible jump realization with exits bounded by $\Lambda$ is available.
 
-If the essential prediction set within each letter can be covered by $O(\delta^{-a})$ balls of radius $\delta$, one can replace $b$ by $a$ in the corresponding construction. These are sufficient counts. The theorem makes no assertion of optimal exponents for a given law.
+If the essential prediction set within each letter can be covered by $O(\delta^{-a})$ balls of radius $\delta$, one can replace $b$ by $a$ in the corresponding construction. These are sufficient counts.
 
 *Proof.* Take an exact isometry $J$ as in Section 2. Within each letter the prediction vector lies in an affine space of dimension $\dim E_i V-1$. Partition by prediction vectors into positive-mass cells of diameter at most $\delta$, using $O(\delta^{-b})$ cells by boundedness. For the cover variant use a cover of radius $\delta/2$ and assign points successively. Write $\Pi$ for conditional expectation onto these cells. It is an orthogonal projection, preserves constants, commutes with letters, and satisfies $\|(I-\Pi)J\|_2\le\delta$ by the bound on each conditional range.
 
@@ -237,7 +237,7 @@ $$
  A\ \ge\ B(H,f)-C_{H,f}(\xi+s)^{1/4} . \tag{9}
 $$
 
-The constant also depends on the fixed target and grid. No optimality of this error exponent is needed.
+The constant also depends on the fixed target and grid.
 
 *Proof, from an exact process to (7).* The exact isometry in Section 2 gives $\mu$ as the law of $z$. Push the stationary jump flow to $(z(x),z(y))$ to obtain $w$. Differentiating the identity $P_tJ=JB(t)$ gives the second constraint. In detail, for a bounded coordinate function the first-jump decomposition gives the pointwise derivative $\int (Jv(y)-Jv(x))q(x,dy)$ almost everywhere. The difference quotient is bounded in absolute value by $2\|Jv\|_\infty q_x$, integrable at finite activity. Multiply by bounded functions of $z$ and pass to the limit. The first constraint is isometry. Diagonal mass of $w$ may be removed.
 
@@ -342,7 +342,7 @@ $$
 
 All three observations with copies have the same word dimension 136. To see this it suffices to treat the two colours. On the doubled space write $Q=F_0-D_0$, with $D_0$ the exit multiplier and $F_0$ the off-colour blocks. The word span is invariant under $Q$ by differentiation, hence under $F_0$ and $D_0$ by colour projections. The distinct eigenvalues $1,d_v$ give the projection onto all copies and every individual original site by interpolation. Acting on the unit gives the original indicators. Applying the jump operator and restricting to copies gives every copy indicator. The leaf rates recover the centre coordinates as before, and the return edge transfers them to the copies. This exhausts the doubled space. Intermediate observations preserve it and refine the two colours. For any positive reading interval the logarithm argument of Section 1 gives the same span. Gluing past and future gives its Gram matrix, so the rank at a cut is also 136. A gap of one reading step at the cut inserts the positive definite $B(\tau)$ and preserves rank.
 
-**Short grid.** Except for the two-colour reading, depth one suffices at every sufficiently small fixed $\tau>0$. The coefficient of $\tau$ in a centre-to-leaf word gives the rate to the accessible member of a pair, or the sum if both are at the same centre. The leaves with $g_1=0$ are singletons. Together with the centre indicator they recover the three $p_j$ through $p_2+3p_3$ and $3p_2+p_3$. Sign differences recover both components of $z$, as a pair has common $g_1$ and sign. At a waiting centre the same argument uses the coefficient of $\tau^2$ for returning then visiting the leaf. On a pair of original leaves, remaining in the pair has linear coefficients $-d_v$ that differ. On a pair of waiting leaves, the linear terms agree but the quadratic coefficients $(1+d_v/2)/2$ differ. In each case the other paired site is unreachable in these leading terms. Subtracting constants and scaling yields vectors with linearly independent limits within every letter. Thus five readings suffice at fixed short spacing. For the binary reading the general bound is 271. These are sufficient lengths for a grid **law**. No assertion of minimal length is needed.
+**Short grid.** Except for the two-colour reading, depth one suffices at every sufficiently small fixed $\tau>0$. The coefficient of $\tau$ in a centre-to-leaf word gives the rate to the accessible member of a pair, or the sum if both are at the same centre. The leaves with $g_1=0$ are singletons. Together with the centre indicator they recover the three $p_j$ through $p_2+3p_3$ and $3p_2+p_3$. Sign differences recover both components of $z$, as a pair has common $g_1$ and sign. At a waiting centre the same argument uses the coefficient of $\tau^2$ for returning then visiting the leaf. On a pair of original leaves, remaining in the pair has linear coefficients $-d_v$ that differ. On a pair of waiting leaves, the linear terms agree but the quadratic coefficients $(1+d_v/2)/2$ differ. In each case the other paired site is unreachable in these leading terms. Subtracting constants and scaling yields vectors with linearly independent limits within every letter. Thus five readings suffice at fixed short spacing. For the binary reading the general bound is 271. These are sufficient lengths for a grid **law**.
 
 ### 5.3. Precision and stationary memory
 
@@ -811,7 +811,7 @@ and the following values of $p$.
 - $p=2$ for 52 and 104 letters, and for 72 letters with no fixed centre of $\omega$.
 - $p=1$ for the two colours, and for 72 letters when $\omega$ has a fixed centre.
 
-In this statement the matching constructions leave outside a bounded set mass $B_c/12+o(1)$. At every fixed $t>0$ at least one finite reversible discrete chain works. For $\alpha=\sqrt2-1$ the two 72-letter regimes at equilibrium have orders $t^{-2/3}$ and $t^{-1/3}$ despite having the same number of pairs and singletons and the same rank at a cut. Equating $t^p$ and $\sqrt{s}$ gives crossover scales $s\asymp t^4$ and $s\asymp t^2$. No precise location of a jump in a finite optimum is implied.
+In this statement the matching constructions leave outside a bounded set mass $B_c/12+o(1)$. At every fixed $t>0$ at least one finite reversible discrete chain works. For $\alpha=\sqrt2-1$ the two 72-letter regimes at equilibrium have orders $t^{-2/3}$ and $t^{-1/3}$ despite having the same number of pairs and singletons and the same rank at a cut. Equating $t^p$ and $\sqrt{s}$ gives crossover scales $s\asymp t^4$ and $s\asymp t^2$.
 
 For either $p=1$ reading one can impose a finer clock. Let the same matrix run $k\ge1$ steps per reading with step duration $h=t/k$, charge entropy production for **each** step, and require exact output only at readings. Uniformly for $0<t\le T_0$ with $T_0$ fixed, the same conclusions hold with $N=\mathcal A_\alpha(h+\sqrt s)$ as $h+\sqrt s\to0$. Appendix F analyzes the $p=2$ readings under a finer clock.
 
@@ -930,7 +930,7 @@ $$
 
 Use the transpose on the reverse edge. The roots of unity sum to zero, as do their squares for $n\ge3$. The correction fixes the first harmonic and its conjugate while leaving all other modes unchanged. Some corrected rates can be negative. The exponential and, when required, the within-letter rotation have to be taken before interpreting the result as transition probabilities.
 
-The offline calculation uses $n=29$, the smallest denominator from the continuous examples, and $t=1/8$ as a fixed dyadic interval. The split type adds one zero point and two other types to each $n$-point circle. With twelve leaves at each centre this gives $4(n+15)=176$ states and 352 with waits. Evaluate the matrices for the full names and then for each possible transformed endpoint $0,3$ in the doubled model using $\lambda=1/100000$. This is one positive setting of the rotation strength for a finite example. It is not a bound on $\lambda$ or $t$ in the asymptotic proof.
+The offline calculation uses $n=29$, the smallest denominator from the continuous examples, and $t=1/8$ as a fixed dyadic interval. The split type adds one zero point and two other types to each $n$-point circle. With twelve leaves at each centre this gives $4(n+15)=176$ states and 352 with waits. Evaluate the matrices for the full names and then for each possible transformed endpoint $0,3$ in the doubled model using $\lambda=1/100000$. This is one positive setting of the rotation strength for a finite example.
 
 **Enclosing the entries.** In ordinary rate coordinates let $G$ be the signed generator above, $c=\max_x(-G_{xx})$ and $v$ the vector of square roots of individual stationary probabilities. Work in Euclidean coordinates. With $D=\operatorname{diag}v$ put
 
@@ -986,7 +986,7 @@ There is **no** fixed $m$. States may have arbitrarily large finite exits. The n
 
 ### 11.1. Compactness for finite observations
 
-**Proposition 7.** Suppose the two bounds $A_j,S_j$ converge to $A,S$. From any sequence of laws in $\mathcal C(A_j,S_j)$ one can extract a subsequence converging to a law in $\mathcal C(A,S)$ in finite-dimensional distributions. Convergence is uniform in TV for at most $k$ readings in $[0,U]$, for every fixed $k,U$. A minimum of path TV to a given output law on a fixed compact interval is attained in $\mathcal C(A,S)$. Compactness in path TV itself is not asserted.
+**Proposition 7.** Suppose the two bounds $A_j,S_j$ converge to $A,S$. From any sequence of laws in $\mathcal C(A_j,S_j)$ one can extract a subsequence converging to a law in $\mathcal C(A,S)$ in finite-dimensional distributions. Convergence is uniform in TV for at most $k$ readings in $[0,U]$, for every fixed $k,U$. A minimum of path TV to a given output law on a fixed compact interval is attained in $\mathcal C(A,S)$.
 
 *Proof.* A finite stationary flow has equal marginals by equality of expected entries and exits for each measurable set. Consequently the reversed kernel obtained by disintegrating $F^\top$ over the stationary law has the same exits. The stationary reversed trajectory has that jump kernel by reversing each finite-jump path. The holding factors cancel. The log likelihood ratio increments are the log densities of $F$ against $F^\top$ at the jumps. Their negative part is integrable since $x\log x$ is bounded below on $[0,1]$ and the reference flow is finite. Thus the stationary hidden path divergence on $[0,u]$ is $uD(F\|F^\top)$, using the expected jump measure. This extends the formula in Section 1.
 
@@ -1067,7 +1067,7 @@ $$
  +n\left(\frac{N_0^3}{M}+(1-\rho)a+\frac{N_0 a}{\lambda M}\right). \tag{35}
 $$
 
-Choose $B$ large, $\lambda$ small, $\rho$ close to one, then $H$ and finally $M$ large enough to meet (34) and the requested error. These are finite arithmetic choices, even at zero budget. No practical running time for the enumeration follows from this bound.
+Choose $B$ large, $\lambda$ small, $\rho$ close to one, then $H$ and finally $M$ large enough to meet (34) and the requested error. These are finite arithmetic choices, even at zero budget.
 
 ### 11.3. A finite list at specified physical times
 
@@ -1179,7 +1179,7 @@ For the sum of errors accept on $E_j$. For the maximum accept with probability $
 
 ## 13. Relation to prior results
 
-The comparisons below specify the objects being optimized. The proofs above do not rely on the novelty of any of the methods.
+The comparisons below specify the objects being optimized.
 
 **Finite words and intermediate times.** [Schönhuth, equations (6.11)–(6.12)](https://arxiv.org/pdf/1101.3712#page=17) gives the determining length $2r-1$ for process functions of rank at most $r$. For two letters the length $2(r-d)+3$ coincides numerically. Here the rank of a competitor is unrestricted, and Proposition 1a controls off-grid probabilities in physical time with error. The return probability in Section 2.2 is the classical [Karlin–McGregor formula as given by van Doorn](https://link.springer.com/article/10.1007/s10959-015-0659-z), $P_{00}(t)=\int e^{-yt}\psi(dy)$, with $y=-\log(x)/\tau$. The pairing of two such return laws uses truncated moment matching.
 
@@ -1211,7 +1211,7 @@ For a finite irreducible step $P$ with strongly connected common support of $P$ 
 
 **A trace of correlations.** [McGibbon and Pande, equations (13)–(15)](https://arxiv.org/pdf/1407.8083#page=4) give a generalized matrix Rayleigh quotient taking the trace of a projected time correlation against an inverse overlap matrix. With the coefficient matrix equal to identity the expression is $\operatorname{tr}(CS^{-1})$ in their notation. In (M1) the analogous correlation matrix has entries $\mathbb E[\mathbf1_{\{\text{constant}\}}W_\ell^-(0) W_k^+(a)]$ and the overlap matrix is fixed at the target $G$. The propagation is killed at a switch. For nonequilibrium candidates the exterior words have opposite orientations and the observed correlation matrix may be nonsymmetric. The conclusion in (M2) is a bound on the complete path law from observable errors and dissipation. Its proof uses a separate energy projection and the scalar bound in (M6).
 
-**Three observations.** [Gassiat, Cleynen and Robin, Theorem 2.1](https://arxiv.org/pdf/1306.4657#page=3) identify the parameters up to permutation from three consecutive observations of a stationary hidden Markov model of known size with a full-rank transition and linearly independent emission distributions. Two states showing the same fixed colour have identical emission distributions. In Appendix L the hidden size of the candidate is unrestricted and we seek the output law. We allow any gaps. The [indexed abstract](https://portal.mardi4nfdi.de/wiki/Correlation_functions_of_a_function_of_a_finite-state_Markov_process_with_application_to_channel_kinetics) of [Fredkin and Rice (1987)](https://doi.org/10.1016/0025-5564(87)90072-1) describes recovery of lagged moments of all orders from the first three. We could not check the hypotheses in the full text. For binary colours, all three-time probabilities are equivalent to all moments up to order three at arbitrary lags, by inclusion and exclusion. Within the present symmetric class $H_1=V$ suffices for equilibrium identification by triples. The pair in L.6 has a direction absent from $H_1$ even at $\theta=0$, where the four generator eigenvalues are distinct. This gives an explicit limit on unconditional use of a three-moment rule. We make no inference about whether that pair satisfies the hypotheses of the 1987 result.
+**Three observations.** [Gassiat, Cleynen and Robin, Theorem 2.1](https://arxiv.org/pdf/1306.4657#page=3) identify the parameters up to permutation from three consecutive observations of a stationary hidden Markov model of known size with a full-rank transition and linearly independent emission distributions. Two states showing the same fixed colour have identical emission distributions. In Appendix L the hidden size of the candidate is unrestricted and we seek the output law. We allow any gaps. The [indexed abstract](https://portal.mardi4nfdi.de/wiki/Correlation_functions_of_a_function_of_a_finite-state_Markov_process_with_application_to_channel_kinetics) of [Fredkin and Rice (1987)](https://doi.org/10.1016/0025-5564(87)90072-1) describes recovery of lagged moments of all orders from the first three. We could not check the hypotheses in the full text. For binary colours, all three-time probabilities are equivalent to all moments up to order three at arbitrary lags, by inclusion and exclusion. Within the present symmetric class $H_1=V$ suffices for equilibrium identification by triples. The pair in L.6 has a direction absent from $H_1$ even at $\theta=0$, where the four generator eigenvalues are distinct. This gives an explicit limit on unconditional use of a three-moment rule.
 
 **Equivalence of hidden generators.** [Rydén's abstract](https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/on-identifiability-and-order-of-continuoustime-aggregated-markov-chains-markovmodulated-poisson-processes-and-phasetype-distributions/FE3D6254299BA201DF0943B2817B4A74) defines the order of an aggregated Markov chain by minimizing the number of hidden states representing its observable law. Equation (14) constrains dissipation as well and permits a finite error. The changes of basis in Section 10.3 have the block structure described in [Kienker's abstract](https://pubmed.ncbi.nlm.nih.gov/2471201/) and in [Wagner and Timmer, equation (1)](https://jeti.uni-freiburg.de/papers/detailed_balance_printed.pdf#page=2). In their stochastic coordinates use $S=D_{Jv}^{-1}U^*D_{v'}$, where $D_f$ denotes multiplication by $f$. This matrix fixes the unit and commutes with every letter projection. Conjugation by $S$ takes the operator $D_{Jv}^{-1} B_n D_{Jv}$ to the stochastic matrix in Section 10.4. Here the operator before conjugation can have negative entries. Section 10.3 needs entrywise estimates showing how the transformation restores positivity under the stated arithmetic condition. The shears of (D5) have a different role. They can mix letters, and equality of sampled words follows on a quotient from the cancellations in (D3). Their continuous-time output paths can differ.
 
@@ -1696,7 +1696,7 @@ $$
  \tag{C1}
 $$
 
-Here $C$ depends on the target and $U$. For a finite reversible target on the letters themselves, the **bound** (C1) also holds given just the two-time laws at lags $0,1,\ldots,m+d-1$. We make no all-word inference from this weaker hypothesis. In particular a discrepancy bounded below by a fixed positive number as $s\downarrow0$ requires at least order $(\log(1/s))^2$ states. For a general target the theorem does not assume that a finite exact sampled realization exists at every $s$.
+Here $C$ depends on the target and $U$. For a finite reversible target on the letters themselves, the **bound** (C1) also holds given just the two-time laws at lags $0,1,\ldots,m+d-1$. In particular a discrepancy bounded below by a fixed positive number as $s\downarrow0$ requires at least order $(\log(1/s))^2$ states. For a general target the theorem does not assume that a finite exact sampled realization exists at every $s$.
 
 The proof uses all-word agreement to constrain fast decay rates that are invisible to approximate samples. We give a continuous-time resolvent argument, and include the response estimate used both there and for paths.
 
@@ -2962,9 +2962,9 @@ The additional groups have total mass $O(v^2)$ and entropy $O(v^2(1+|\log |v||))
 
 ### G.9. An interpolation identity and three arithmetic scales
 
-For a finite example of the polynomial identity in G.2 use $k=4$ and one conjugate pair. Take diagonal $14/16,15i/16,-15i/16$ and superdiagonal $1/16$. Multiplication of the top-right element of the $j$th power by 421 gives $(14/16)^j-(15/16)^j$ when $4$ divides $j$, since $421=14^2+15^2$. At $j=1$ the matrix element vanishes and the difference is $-1/16$. The routine **finer_clock** checks the five multiples of four from zero through sixteen and the first power, using rational real and imaginary parts. This example isolates the interpolation. It uses a smaller degree than the decay estimate in (G4) and makes no claim of a stochastic realization at $k=4$.
+For a finite example of the polynomial identity in G.2 use $k=4$ and one conjugate pair. Take diagonal $14/16,15i/16,-15i/16$ and superdiagonal $1/16$. Multiplication of the top-right element of the $j$th power by 421 gives $(14/16)^j-(15/16)^j$ when $4$ divides $j$, since $421=14^2+15^2$. At $j=1$ the matrix element vanishes and the difference is $-1/16$. The routine **finer_clock** checks the five multiples of four from zero through sixteen and the first power, using rational real and imaginary parts. This example isolates the interpolation. It uses a smaller degree than the decay estimate in (G4).
 
-For (G2) the same routine uses $k=2^8,2^{12},2^{16}$, successive equal increments on a logarithmic scale with $h^{3/2}$ rational. It computes the first integer in (13) at both $2h^2$ and $2h^2+h^{3/2}$ by testing every integer from three up to success. For each $n$ let $b=\lfloor\sqrt{2n^2}\rfloor$. At tolerance $u$, accept exactly if $(b+un^2)^2\ge2n^2$ or $(b+1-un^2)_+^2\le2n^2$. The three ordered pairs $(N_0,N_1)$ are $(29,12),(169,70),(985,239)$. They evaluate the arithmetic scales in the bounds. Neither the exact state minimum at an individual step nor the constants in the asymptotic inequalities are estimated by these pairs.
+For (G2) the same routine uses $k=2^8,2^{12},2^{16}$, successive equal increments on a logarithmic scale with $h^{3/2}$ rational. It computes the first integer in (13) at both $2h^2$ and $2h^2+h^{3/2}$ by testing every integer from three up to success. For each $n$ let $b=\lfloor\sqrt{2n^2}\rfloor$. At tolerance $u$, accept exactly if $(b+un^2)^2\ge2n^2$ or $(b+1-un^2)_+^2\le2n^2$. The three ordered pairs $(N_0,N_1)$ are $(29,12),(169,70),(985,239)$. They evaluate the arithmetic scales in the bounds.
 
 ## Appendix H. Short observation intervals for the 52 names
 
@@ -4777,7 +4777,7 @@ $$
  \end{split} \tag{M1}
 $$
 
-A stationary record covering the times in (M1) suffices to compute one value. The inverse Gram matrix depends only on the target. Each summand uses at most $2m_*$ readings in addition to the test for no switches, counting the endpoints among the readings. The score is bounded and may have either sign. Its bound depends on the basis. No bound on sampling variability uniform in the target or the choice of basis is asserted.
+A stationary record covering the times in (M1) suffices to compute one value. The inverse Gram matrix depends only on the target. Each summand uses at most $2m_*$ readings in addition to the test for no switches, counting the endpoints among the readings. The score is bounded and may have either sign. Its bound depends on the basis.
 
 **Theorem Q.** Let $\xi$ bound the absolute errors in $\mathbb E[W^-_\ell(0) W^+_k(t)]$ for every $\ell,k$ and $t=0,1,2$. If dissipation is at most $s$, then, on every fixed horizon $U$,
 
@@ -4911,7 +4911,7 @@ Empty infima are infinite. All three minima exist when the common value is finit
 
 There is a corresponding statement for simultaneous upper bounds on probabilities $\Pr(N_U\ge n)$ at specified pairs $U,n$. Suppose these include all $n$ for one positive $U$ with bounds tending to zero as $n\to\infty$. Attainability by one member of $\mathcal J$, by one member of $\mathcal R$ using $\mathcal N_U$, and by a single sequence in condition 2 with the bounds on the respective upper limits are equivalent.
 
-Finally fix **any** realization in $\mathcal J$. There is a sequence of finite equilibrium machines approximating, in TV on every fixed interval, the joint record of the initial colour, every hidden jump time and the colour just after every jump. For each $p>0$ with finite $p$-th moment of the original count, the integral of $1+N_U^p$ against the variation measure of the difference also tends to zero. One can include any fixed finite-valued measurable label of the original state. The approximation concerns times and labels, with no claim of TV convergence of the hidden state values on a continuum.
+Finally fix **any** realization in $\mathcal J$. There is a sequence of finite equilibrium machines approximating, in TV on every fixed interval, the joint record of the initial colour, every hidden jump time and the colour just after every jump. For each $p>0$ with finite $p$-th moment of the original count, the integral of $1+N_U^p$ against the variation measure of the difference also tends to zero. One can include any fixed finite-valued measurable label of the original state. The approximation concerns times and labels.
 
 ### N.1. Rational trajectories and tail constraints
 
@@ -5023,7 +5023,7 @@ Restore the Poisson count. Given the count the clock times have the same law ind
 For $h=1/j$ choose $l=l(j)$ to make the latter variation error on $[0,j]$ with weight $1+K_j^j$ less than $1/j$. Restriction to any fixed $[0,U]$ for large $j$ only reduces the unweighted error, and $1+N_U^p\le1+K_j^j$ whenever $j\ge p$. Combining with N.4 gives the simultaneous approximation claimed in Theorem R. In particular TV convergence of the count implies uniform tightness, since every finite prefix of the sequence has tight counts. It gives the upper bound on the middle term of (N1) whenever finite and all prescribed simultaneous tail bounds in the limit. Equations (N2)–(N3) and N.2 give the reverse directions. This proves Theorem R. $\square$
 
 **Example.** For a rate-one two-colour flip the count of visible changes has the Poisson law of mean $U$. Every exact realization has at least that many hidden changes on its own path. The two-state chain attains equality simultaneously at all thresholds. Thus for any $p>0$ the three values in (N1) are
-$e^{-U}\sum_{n\ge1}n^p U^n/n!$. In particular the minimum probability of at least one hidden change is $1-e^{-U}$. This conclusion uses the output path and the count inequality. It would be insufficient to minimize the mean and infer optimality for other losses without that argument.
+$e^{-U}\sum_{n\ge1}n^p U^n/n!$. In particular the minimum probability of at least one hidden change is $1-e^{-U}$. This conclusion uses the output path and the count inequality.
 
 ## Appendix O. Binary laws forcing heavy tails of hidden motion
 

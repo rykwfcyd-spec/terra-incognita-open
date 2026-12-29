@@ -143,7 +143,7 @@
     "The comparisons with Pagès and Pham, Rydén and Kienker use their abstracts. For the block similarity formula we use Wagner and Timmer, equation (1). The separate manuscript cited as reference 10 in Aznagulov v2 was unavailable for direct comparison.",
     "The sharp state, entropy and testing comparisons concern a specified rotation family. The asymptotic constants in the testing theorem are not numerical calibrations. A single-record stationary mixture is allowed among the competitors.",
     "The finite sign enclosures in Section 10.5 concern four matrices at a single spacing. They give no numerical spacing threshold for the asymptotic construction. Balance and transfer of the projected vectors follow from the algebra, with floating-point comparisons in the script.",
-    "The finite rational lists in Sections 11.2 and 11.3 can be very large. No claim of computational practicality or an exact boundary decision from a finite tolerance is made.",
+    "The finite rational lists in Sections 11.2 and 11.3 can be very large. A finite tolerance leaves an exact boundary value undecided.",
     "Related Zenodo manuscripts 23721621 and 25439141 were inaccessible for direct comparison.",
     "The single-score result assumes exact basis selection. The word-indicator count does not bound numerical conditioning or provide a calibrated finite-state rejection threshold.",
     "Each independent start is free and draws from stationarity. The divergence between preset and sequential allocations in (A5) requires increasing confidence. The calculation checks the allocation formula, not finite-sample performance.",

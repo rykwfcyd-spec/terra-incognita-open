@@ -1088,7 +1088,7 @@ $$
  \text{stationary mean jump rate}=\Theta(n^2).
 $$
 
-Here $\sigma_n$ is the entropy production rate of Section 11. Thus even an arbitrarily small positive allowance for this rate admits a finite jump realization if there is no common bound on its size or activity. The infimum is zero and is never attained. The same follows for exact matching at all multiples of any fixed $h>0$, and even for its 91-time block, since either includes the equilibrium obstruction of Section 1. The estimates give one sequence, with no optimality assertion for its rate of convergence.
+Here $\sigma_n$ is the entropy production rate of Section 11. Thus even an arbitrarily small positive allowance for this rate admits a finite jump realization if there is no common bound on its size or activity. The infimum is zero and is never attained. The same follows for exact matching at all multiples of any fixed $h>0$, and even for its 91-time block, since either includes the equilibrium obstruction of Section 1. The estimates give one sequence.
 
 We use the finite construction of Sections 8–11 only at the ends of a row of angular grids. On the other grids, two layers reproduce the two decay rates exactly. The index of the grid changes by one on the twisted edge. Returns from leaves put little mass at either end. This keeps the stationary flux through the exceptional states small.
 
