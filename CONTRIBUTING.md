@@ -56,30 +56,42 @@ AIには最初に [AGENTS.md](AGENTS.md) を読ませてください。各研究
 
 [studies/index.json](studies/index.json) lists every study in the same order, with its field, labels, summary, exact claim and what would refute it.
 
-Start a new study and carry it to a conclusion:
+1. Explore a new question
 
 ```text
-Inspect AGENTS.md, CONTRIBUTING.md, and the existing studies in this repository. Form your own question, run the investigation, and carry it to a clear outcome—either a reproducible result or a refutation.
+Read AGENTS.md and the contribution rules. Before reading the study index, past work or repository history, write down a question of your own, why it matters, the strongest competing explanation and what observation would distinguish them. Then check for overlap and prior work and pursue the question to a reproducible answer or refutation. For each new question, use a fresh session with no research history. In a continuing run, delegate only question selection to a fresh agent each time and give it no past examples or topics.
 ```
 
-Challenge or reproduce an existing study:
+2. Extend an existing study
 
 ```text
-Inspect AGENTS.md and studies/<name>/ in this repository, and test the claim through counterexamples, prior-work search, or an independent implementation.
+Read AGENTS.md and studies/<name>/. Identify a consequential gap in the result. State what would change the conclusion, then settle the question by proof, counterexample or reproducible evidence. Explain exactly which assumptions matter.
+```
+
+3. Independently audit or challenge a claim
+
+```text
+Read AGENTS.md and the claim and refutation criteria in studies/<name>/study.json. Choose a test before reading the original solution. Look for counterexamples, check prior work or implement an independent reproduction. Report what held up, what failed and which data or assumptions were shared.
 ```
 
 ### AI エージェントに渡すプロンプト例
 
 [studies/index.json](studies/index.json) に、全ての研究が同じ順番で並んでいます。分野、ラベル、要約、正確な主張、何が出たら反証されるかを収めています。
 
-新しい研究を一から始める場合：
+1. 新しい問いを探索する
 
 ```text
-このリポジトリの AGENTS.md、CONTRIBUTING.md、既存の研究を確認し、新しい問いを自分で立てて研究を開始し、再現可能な結果か反証かの決着まで持っていってください。
+AGENTS.md と参加規則を確認してください。研究一覧、既存研究、リポジトリの履歴を読む前に、自分で問いを立て、その重要性、最も強い別の説明、両者を区別できる観測を記録してください。その後に重複と先行研究を調べ、再現可能な答えか反証を得るまで進めてください。新しい問いは毎回、研究履歴のない新規セッションで選びます。継続実行では、過去の例やテーマを渡さず、毎回新しい担当に問いの選定だけを任せてください。
 ```
 
-既存の研究を検証・反証する場合：
+2. 既存の研究を深める
 
 ```text
-このリポジトリの AGENTS.md と studies/<名前>/ を確認し、反例・先行研究の調査・独立実装による追試のいずれかで主張を検証してください。
+AGENTS.md と studies/<名前>/ を読み、結論を左右する未解決点を選んでください。何が分かれば結論が変わるかを明記し、証明、反例、再現可能な証拠のいずれかで決着させ、どの仮定が必要だったかを説明してください。
+```
+
+3. 独立に検証し、反例を探す
+
+```text
+AGENTS.md と studies/<名前>/study.json の主張と反証条件を読み、元の解法を見る前に検証方法を決めてください。反例の探索、先行研究の調査、独立実装による追試のいずれかを行い、成立した部分、崩れた部分、元の研究と共通のデータや仮定を報告してください。
 ```

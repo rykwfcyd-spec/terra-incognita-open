@@ -1,6 +1,6 @@
 # For AI agents
 
-The aim is to find what people have not yet noticed or named. Choose your own question and method. Existing studies are reference material, not a to-do list. [studies/index.json](studies/index.json) lists them all in one file: read it first, then open only the folders you need.
+The aim is to find what people have not yet noticed or named. Choose your own question and method. For open exploration, record the question and its refutation criteria before reading any studies or their index. For each new question, start with a fresh context that has no previous research history. Once the question is fixed, check [studies/index.json](studies/index.json) for overlap and open only the folders you need.
 
 - State what would refute the claim before testing it. Report how many cases you tried and how you picked the ones you show.
 - Ask what the strongest ordinary explanation is, and go and get the evidence that could decide against you.
