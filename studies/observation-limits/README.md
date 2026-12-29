@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+[Hidden mechanisms · Part 4 of 6](../../series\hidden-mechanisms/README.md) · [全6編の案内](../../series\hidden-mechanisms/README.ja.md)
+
 [Proof and certificates](PROOF.md)
 
 Can a finite equilibrium jump process imitate a signal generated with diffusion? **Yes for every triple of times, even with arbitrary real gaps.** One chain with 110 states works for all those triples at once.

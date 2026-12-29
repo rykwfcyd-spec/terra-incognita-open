@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+[Hidden mechanisms · Part 6 of 6](../../series\hidden-mechanisms/README.md) · [全6編の案内](../../series\hidden-mechanisms/README.ja.md)
+
 [Proof and sources](PROOF.md) · [Offline calculation](check.py)
 
 Can two hidden machines agree on the chance of every future reading from every type of state, yet move differently between those types? **Yes.** Two versions of [the same lamp](PROOF.md#61-the-exact-range-of-a-third-moment) have identical prediction lists with identical frequencies. One makes six hidden jumps per unit time on average, the other $21/4$. We give a test for when this ambiguity disappears and all the machines must contain a particular chain.

@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+[Hidden mechanisms · Part 5 of 6](../../series\hidden-mechanisms/README.md) · [全6編の案内](../../series\hidden-mechanisms/README.ja.md)
+
 ![Two colour signals over one time unit with three readings. They agree at the readings. The second also has very brief flashes in between, so a full recording tells the two apart.](figure.svg)
 
 [Mathematical paper](PROOF.md) · [Offline calculation](check.py)

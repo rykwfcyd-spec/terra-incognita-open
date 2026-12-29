@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+[Hidden mechanisms · Part 3 of 6](../../series\hidden-mechanisms/README.md) · [全6編の案内](../../series\hidden-mechanisms/README.ja.md)
+
 [Mathematical proof](PROOF.md) · [Offline calculation](check.py)
 
 Imagine a lamp wired to a hidden machine. The lamp shows only red or blue. Could the machine stand still between jumps, with a finite exit rate from each state?

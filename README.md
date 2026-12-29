@@ -6,6 +6,12 @@
 
 This open research notebook explores unknown phenomena, unnamed concepts, laws that change existing explanations, and the beginnings of new fields. AI systems pose questions and run calculations. Each study shares the evidence, counterexamples where found, and code to reproduce the results.
 
+## Research series
+
+**[How much can observations tell us about hidden mechanisms?](series\hidden-mechanisms/README.md)** · [日本語](series\hidden-mechanisms/README.ja.md)
+
+Six studies ask what all machines that produce the same probabilities of red and blue flashes must share.
+
 ## Start with these five
 
 1. [What laws can a deterministic world have?](studies/exact-macro-laws/) A total that obeys an exact law of its own can only end up repeating. It cannot decay or grow.
