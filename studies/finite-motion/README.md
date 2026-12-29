@@ -37,7 +37,7 @@ For each color string, or word, consider its probability given the current state
 
 Read two such words from a common time, one into the past and one into the future. In equilibrium their joint probability is the inner product of their probability functions. Moving the starts one step apart gives the inner products with a one-step prediction. Two steps apart gives the squared norm of that prediction when the two words are the same. The longest placement needs $2m-1$ letters on each side and one unused sample between them. For the pentagon this is **9 + 1 + 9 = 19**.
 
-These inner products [determine the squared distance](PROOF.md#3-identifying-a-subspace-in-an-arbitrarily-large-model) of each one-step prediction from the span. It is zero in the constructed chain, hence also in the competitor. The transition on this space agrees in both models. Positive self-adjoint $k$-th roots extend agreement to all rational multiples of the spacing, and monotonicity of $\langle g, P_t g\rangle = \|P_{t/2} g\|^2$ extends it to every positive real time without assuming strong continuity on the whole space.
+These inner products [determine the squared distance](PROOF.md#3-identifying-a-subspace-in-an-arbitrarily-large-model) of each one-step prediction from the span. It is zero in the constructed chain, hence also in the competitor. The transition on this space agrees in both models. Unique positive self-adjoint roots give agreement at all rational multiples of the spacing. Monotonicity of $\langle g,P_tg\rangle=\|P_{t/2}g\|^2$ then gives agreement at all intervening times. This step needs no continuity assumption on the full hidden space.
 
 These same inner products let us [choose a basis and recover the rates](PROOF.md#reading-the-pentagon-back-from-the-color-probabilities). Keep a word when its probability function is linearly independent of those already kept. The order of the return rates fixes the vertex numbering. To express rates per unit of time, we must know the sampling interval. Otherwise doubling the rates and halving the interval would give the same readings in distribution.
 
@@ -70,7 +70,7 @@ Now vary the split by arrival source, then reverse time in stationarity. Merging
 
 Both models assign the same probability to **blue, red, blue**. In the reversed model, the chance that the previous color was blue is the same at both red copies. The chance that the next color is blue differs. Replacing the past prediction by a second copy of the future prediction gives too large a probability.
 
-If time reversal is allowed to exchange hidden states rather than leave them fixed, equilibrium no longer forces the ten-state factor: coupling the 11-state reversed split chain to its time reversal at one blue room produces an irreducible **22-state chain** invariant under a state-exchanging reversal that matches the pentagon's color law at all times while retaining the $3/2$ and $1/2$ red-to-blue exit rates ([Section 7](PROOF.md#what-changes-without-reversibility)).
+If time reversal may exchange hidden states, the conclusion changes. Join the reversed split chain to its time reversal at one blue room. The resulting [irreducible 22-state chain](PROOF.md#what-changes-without-reversibility) has this broader symmetry and the pentagon's color law at all times. Its red-to-blue rates still include $3/2$ and $1/2$, ruling out the ten-state factor.
 
 ## How close a smaller model can come
 

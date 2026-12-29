@@ -18,6 +18,8 @@ An **observation law** lists probabilities for a specified set of readings. Here
 
 A **realization** is a candidate giving precisely that law. Two candidates are **observationally equivalent** if all the specified probabilities agree. A realization is **state-minimal** if no realization in the class has fewer states of positive stationary mass. A property is **forced** if realizations exist and every one of them has the property. A quantity is **identified** when realizations exist and all give it the same value. Asking what is forced only at minimum size restricts the comparison to the minimizers. Two of them with different currents already settle the opening question.
 
+The same quantifier appears in [partial identification](https://tamer.scholars.harvard.edu/sites/g/files/omnuum7756/files/tamer/files/klinetamer-are-aug2022.pdf#page=5) and [data informativity](https://arxiv.org/pdf/1908.00468#page=3). Here a candidate includes a continuous-time clock and a map from hidden states to colors. The [prediction-law study](../all-equilibria/PROOF.md#8-relation-to-prior-work) explains how reversibility constrains the whole set.
+
 ## Two machines that pass every color test
 
 Call the red states 1 and 2, and the blue state 3. The following rates are per unit time. All three states have stationary probability 1/3 in both machines.
@@ -40,6 +42,8 @@ Knowing the minimum size leaves open which machine generated the record. Among t
 ## What equilibrium adds
 
 Pick a time at stationarity, condition on red, and ask for the total rate from the actual hidden state into blue. This is a random variable because the red state is hidden. **Its mean is 3 and its variance is 1 in every finite equilibrium realization of this law**, including ones with additional states. In the circulating example the mean is still 3 and the variance is 4.
+
+How much freedom remains? The [sharp bounds for this lamp](../all-equilibria/PROOF.md#61-the-exact-range-of-a-third-moment) determine exactly which distributions of the rate occur when the stationary masses are free. Even fixing that distribution leaves room for different mean numbers of jumps.
 
 The extra information comes from a three-time probability. Under detailed balance, given the hidden present, the states one short step before and after have the same conditional distribution and are independent. The probability of blue on both sides of red, divided by the squared step and the probability of red, therefore tends to the second moment as the step shrinks. Without detailed balance it measures a product of two different predictions.
 

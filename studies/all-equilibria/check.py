@@ -83,11 +83,12 @@ def word_span(q, colors):
 def same_law(target, other):
     """Each machine is (generator, masses, colors, functions).
 
-    The target functions form a basis. Equality of all inner products, masks and
-    generator actions gives an isometry intertwining the whole color law.
+    The target functions are a basis of an invariant space containing one.
+    Matching inner products, masks and generator actions then intertwines
+    every word prediction, including when the basis has fewer functions than states.
     """
     (q, p, a, f), (r, m, b, g) = target, other
-    require(len(f) == len(q) == len(g), "basis size")
+    require(len(f) == len(g) <= len(q) and set(a) == set(b), "basis size and letters")
     ip = lambda w, u, v: sum((x * y * z for x, y, z in zip(w, u, v, strict=True)), F(0))
     for i, j in product(range(len(f)), repeat=2):
         require(ip(p, f[i], f[j]) == ip(m, g[i], g[j]), "inner products")
@@ -159,6 +160,43 @@ def three_states():
         same_law(target, lamp(atoms, masses, inner))
         count += 1
     print("Three-state lamps replaced by a four-state machine:", count)
+
+
+def lamp_bounds():
+    """Sections 6.1 and 7.1. All masses below are stationary."""
+    p = F(1, 3)
+    target = lamp((F(2), F(4)), (p, p), {(0, 1): 1})
+    low = lamp((F(0), F(10, 3)), (F(1, 15), F(3, 5)), {(0, 1): F(13, 25)})
+    same_law(target, low)
+    q, masses, colors, basis = low
+    require((q[0][1], q[1][0], q[2][1]) == (F(39, 5), F(13, 15), 6), "lower endpoint rates")
+    r = basis[-1]
+    red = sum(masses[:-1])
+    m, second, lower = (dot(masses, tuple(x**k for x in r)) / red for k in (1, 2, 3))
+    require((m, second, lower) == (3, 10, F(100, 3)), "lower endpoint moments")
+    require(lower * m == second**2, "sharp Cauchy bound")
+    # At the two roots of t^2 - 12t + 26 the drift is zero. The unique
+    # weights of mean m are positive because the polynomial is negative at m.
+    aa, bb = F(12), F(26)
+    require(aa**2 / 4 - bb == 10 and m*m - aa*m + bb < 0, "roots straddle the mean")
+    require(aa*m - bb == second, "upper endpoint second moment")
+    upper = aa*second - bb*m
+    require(upper == 42, "upper endpoint third moment")
+    print("Stationary red moments", m, second, "third moment range", lower, upper)
+    print("Zero-rate endpoint: conditional masses", *(w / red for w in masses[:-1]),
+          "generator", q)
+
+    rates = tuple(map(F, (1, 3, 5)))
+    weights = (F(1, 12), F(1, 2), F(1, 12))
+    activity = []
+    for numerators in ((5, 3, 0), (3, 1, 1)):
+        flow = {edge: F(n, 8) for edge, n in zip(((0, 1), (1, 2), (0, 2)), numerators)}
+        copy = lamp(rates, weights, flow)
+        same_law(target, copy)
+        q, mass = copy[:2]
+        activity.append(-sum(w * q[i][i] for i, w in enumerate(mass)))
+        print("Red flows", *flow.values(), "mean activity", activity[-1])
+    require(activity == [6, F(21, 4)], "same predictions but different activity")
 
 
 def polynomial(*c):
@@ -249,10 +287,187 @@ def turned_room():
     require(sorted(results[0]) != sorted((1, 0, 2)), "different room")
     print("Room rates after one turn", *results[0])
     print("Room rates after the opposite turn", *results[1])
+    # At the second set of five orthogonal atoms, w = (1, -32, 0, 0, 0).
+    q12, q13, q23 = results[1]
+    q11, q22 = -2-q12-q13, -2-q12-q23
+    hit = q11 - 32*q12
+    certificate = hit * (F(33, 32)**193 - 1) - (q12 - 32*q22)
+    require((q11, q22, hit) == (F(-157, 49), F(-180, 49), F(5, 7)), "hinge field")
+    require(certificate > 0 and q12 - 32*q22 == F(5754, 49), "polynomial field")
+    print("Separating field", hit, "polynomial of degree 193 positive", certificate > 0)
+
+
+def corner_machine(speed, split_corner=False):
+    """The four private probes come first. Each corner shows the same letter."""
+    corners = list(product((1, -1), repeat=2))
+    if split_corner:
+        corners.append((1, 1))
+    mass = tuple(F(1, 16) if split_corner and i in (4, 8) else F(1, 8)
+                 for i in range(4 + len(corners)))
+    flows = {}
+    for i, (u, v) in enumerate(corners, 4):
+        flows[0 if u > 0 else 1, i] = mass[i]
+        flows[2 if v > 0 else 3, i] = mass[i]
+    for i in range(4, len(mass)):
+        for j in range(i + 1, len(mass)):
+            hamming = sum(a != b for a, b in zip(corners[i - 4], corners[j - 4]))
+            if not hamming:
+                continue
+            if not split_corner:
+                flows[i, j] = mass[i] * speed * (hamming == 1)
+            elif i == 4 or j == 8:
+                rate = F(3, 4) if (i == 4) == (hamming == 1) else F(1, 4)
+                flows[i, j] = F(1, 16) * rate
+            else:
+                flows[i, j] = F(1, 16)
+    colors = tuple(range(4)) + (4,) * len(corners)
+    indicators = tuple(tuple(F(c == i) for c in colors) for i in range(5))
+    signs = tuple((F(0),)*4 + tuple(F(v[k]) for v in corners) for k in (0, 1))
+    q = chain(mass, flows)
+    require(connected(q) and word_span(q, colors) == 7, "rank and connectivity of the room model")
+    return q, mass, colors, indicators + signs
+
+
+def eight_points():
+    """Independence is unchanged by writing the points in any word-span basis."""
+    static = corner_machine(0)
+    q, p, colors, basis = static
+    points = list(zip(*basis))
+    require(len(set(points)) == 8 and len(set(colors)) == 5, "eight points and five letters")
+    require(2*(len(basis) - len(set(colors))) + 3 == 7, "grid length")
+    for i, row in enumerate(q):
+        directions = [tuple(y-x for x, y in zip(points[i], points[j]))
+                      for j, value in enumerate(row) if value > 0]
+        require(len(directions) == 2, "two forced neighbors")
+        require(solve(directions, (0,)*7) == (0, 0), "independence")
+    u, v = basis[-2:]
+    require(dot(p, u) == dot(p, v) == dot(p, tuple(a*b for a, b in zip(u, v))) == 0,
+            "sign means and mixed moment")
+    moving = corner_machine(1)
+    split_machine = corner_machine(1, True)
+    same_law(moving, split_machine)
+    r, weights, _, funcs = split_machine
+    require(tuple(row[4] for row in funcs) == tuple(row[8] for row in funcs),
+            "copies have the same prediction coordinates")
+    require(weights[4] + weights[8] == p[4], "same combined mass")
+    require(all(points[4][i] + points[7][i] == points[5][i] + points[6][i]
+                for i in range(7)), "dependent displacements")
+    require(r[4][5:8] == (F(3, 4), F(3, 4), F(1, 4)) and
+            r[8][5:8] == (F(1, 4), F(1, 4), F(3, 4)), "unequal exit rows")
+    print("Room corners: rank", len(basis), "points", len(points), "states after split", len(r))
+    print("Split rates", *r[4][5:8], "and", *r[8][5:8])
+
+
+def switching_sensor():
+    """Example in Section 7.3. Order each color by its partner across a flip."""
+    def make(rates, first):
+        other = tuple(F(4)/x for x in rates)
+        second = tuple(w*x*x/4 for w, x in zip(first, rates))
+        p = tuple(w/2 for w in first + second)
+        cross = rates + other
+        flows = {(i, i+2): p[i]*rates[i] for i in (0, 1)}
+        for i in (0, 2):
+            x, y = cross[i:i+2]
+            flows[i, i+1] = p[i]*(x*x-10*x+12)/(y-x)
+        q = chain(p, flows)
+        colors = (0, 0, 1, 1)
+        basis = tuple(tuple(F(c == k)*x**j for c, x in zip(colors, cross))
+                      for k in (0, 1) for j in (0, 1))
+        require(connected(q) and word_span(q, colors) == 4, "sensor rank")
+        for i in range(4):
+            j = (i+2) % 4
+            require(q[i][j] == cross[i] and q[i][j]*q[j][i] == 4, "switching product")
+            require(dot(q[i], basis[2*colors[i]+1]) == 12-10*cross[i], "within-color action")
+        return q, p, colors, basis
+
+    original = make((F(1), F(4)), (F(4, 5), F(1, 5)))
+    require(original[0][0][:2] == (-2, 1) and original[0][1][:2] == (4, -8),
+            "aligned and misaligned rates")
+    rates = (F(4, 5), F(17, 5))
+    first = (F(9, 13), F(4, 13))
+    other = make(rates, first)
+    same_law(original, other)
+    require(dot(first, rates) == F(8, 5) and dot(first, tuple(x*x for x in rates)) == 4,
+            "rate moments")
+    require(tuple(2*w for w in other[1][2:]) == (F(36, 325), F(289, 325)), "partner masses")
+    print("Sensor: rates", *rates, "and", *other[3][-1][2:], "conditional masses",
+          *(2*w for w in other[1]), "mean", dot(first, rates), "switching product", 4)
+
+
+def three_readings():
+    """Section 7.4. Exact flow ratios and alternating bounds, no sampled data."""
+    # An interior point of (24) with nonzero cost. Each state is (color, sign).
+    u, delta = F(1, 3), F(1, 6)
+    v = u*u - delta*delta
+    states = tuple(product((-1, 1), repeat=2))
+    flow = {}
+    for (color, sign), (other, hidden) in product(states, repeat=2):
+        flip = u + sign*delta
+        flow[color, sign, other, hidden] = (F(0) if hidden == sign else
+                                          (flip if color != other else 1-flip) / 4)
+    for x, h in states:
+        row = sum(flow[x, h, y, k] for y, k in states)
+        col = sum(flow[y, k, x, h] for y, k in states)
+        require(row == col == F(1, 4), "stationary alternating sign")
+        forward, backward = flow[x, h, -x, -h]/row, flow[-x, -h, x, h]/col
+        require((forward, backward) == (u+h*delta, u-h*delta), "conditional flips")
+        require(forward*backward == v, "two consecutive flips")
+    for w, flip in ((u, True), (1-u, False)):
+        edges = [(mass, flow[y, k, x, h]) for (x, h, y, k), mass in flow.items()
+                 if mass and (x != y) == flip]
+        require(sum(a for a, b in edges) == w, "class mass")
+        require(all(max(a, b)/min(a, b) == (w+delta)/(w-delta) for a, b in edges),
+                "common absolute log ratio in one class")
+        require(sum(abs(a-b) for a, b in edges)/2 == delta, "coefficient of log ratio")
+    print("Alternating sign: states", len(states), "change", u, "two changes", v, "delta", delta)
+
+    # Sum the first ten and eleven terms of exp(-x) and cos(x).
+    def bounds(x, cosine):
+        term = total = F(1)
+        for j in range(1, 11):
+            term *= -x*x / ((2*j-1)*(2*j)) if cosine else -x / j
+            total += term
+        require(0 < x < 2 and 0 < total-term < total, "positive alternating bounds")
+        return total-term, total
+
+    a, b, c, d = 19, 1, 1, 19
+    tau = F(1, 25)
+    m = F(a*d + b*c + 2*c*d, a+b+c+d)
+    require(m == 10 and c*d == 19 and a+c == b+d == 20 and a-c == d-b == 18,
+            "sensor mean, product and generator on signs")
+    def correlation(t):
+        return tuple(x*y for x, y in zip(bounds((a+c)*t, False), bounds((a-c)*t, True),
+                                        strict=True))
+
+    c1, c2 = correlation(tau), correlation(2*tau)
+    require(c1[0] > F(1, 3) and 0 < c2[0] < c2[1] < F(1, 36), "two positive correlations")
+    scores = [(2-6*x)*(2-6*y) for x, y in product((0, 1), repeat=2)]
+    width = max(scores) - min(scores)
+    require(scores == [4, -8, -8, 16] and width == 24, "score range")
+    gap, size = F(3, 4), 8192
+    require(1-6*c1[0]+9*c2[1] < -gap, "negative score expectation")
+    require(gap/width == F(1, 32) and 2*gap/(9*tau) == F(25, 6), "TV and rate lower bounds")
+    exponent = 2*size*(gap/2)**2/width**2
+    require(exponent == 4, "one-sided Hoeffding exponent")
+    # e^4 exceeds its positive partial sum through order five.
+    term = total = F(1)
+    for j in range(1, 6):
+        term *= exponent/j
+        total += term
+    require(2/total < F(1, 20), "sum of tail bounds")
+    print("Sensor a,b,c,d", a, b, c, d, "m", m, "s squared", c*d, "spacing", tau)
+    print("Correlations C(tau) > 1/3 and 0 < C(2 tau) < 1/36, scores", *scores,
+          "mean below", -gap, "TV above", gap/width, "dissipation above", 2*gap/(9*tau))
+    print("Independent triples", size, "threshold", -gap/2, "tail exponent", exponent,
+          "sum of errors below 1/20")
 
 
 if __name__ == "__main__":
     three_states()
+    lamp_bounds()
     diffusing_lamp()
     path_room()
     turned_room()
+    eight_points()
+    switching_sensor()
+    three_readings()

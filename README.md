@@ -91,7 +91,7 @@ In this family of records, 14 causes always explain the link between past and fu
 `self-checked` · `proof` · `partly known`
 
 **[What do all equilibrium machines behind one record share?](studies/all-equilibria/)**<br>
-Many hidden machines in equilibrium can produce the same record. We describe all of them at once through the predictions carried by their hidden states, including machines that move continuously. The description tells when a whole hidden chain must be present. Two colors never force a connected three-state chain with unequal red rates, and they can force one with four states.<br>
+Two hidden machines can make exactly the same predictions, with the same frequencies, yet jump at different rates. We characterize the possible prediction distributions for a given record in equilibrium. When the record fixes a distribution on finitely many points, the directions of motion between those points decide whether every machine must contain the same chain.<br>
 `self-checked` · `proof` · `partly known`
 
 **[Predicting future population counts when individual identities are hidden](studies/collective-law/)**<br>

@@ -36,6 +36,8 @@ For finite or countable stationary jump machines, the grid also controls the rea
 
 Associate a hidden state with the probabilities it gives to a basis of future words. Under equilibrium, joining past and future at the present fixes the second moments of these prediction vectors. The mean motion they must sustain is fixed by the generator. The cheapest symmetric flow supplying that motion gives the least activity. Each feasible polynomial inequality in [Theorem 3](PROOF.md#4-the-least-mean-number-of-hidden-jumps) gives a lower bound, and the supremum gives the exact cost. A fixed certificate loses at most a constant times $(\xi+s)^{1/4}$ at small grid error $\xi$ and dissipation rate at most $s$, with time units fixed.
 
+Why minimize over flows? In [two realisations of a lamp](../all-equilibria/PROOF.md#61-the-exact-range-of-a-third-moment), even the whole distribution of predictions agrees, yet the mean numbers of hidden jumps differ. The cost depends on the motion between predictions.
+
 ## When snapshots control all switch times
 
 Keep the grid and write $\epsilon=\xi+s$. For finite or countable machines, a common cap on **each state's exit rate** gives path TV error $O(\epsilon)$ over any fixed interval. A cap on the rate of changing colour from each state gives $O(\sqrt\epsilon)$ even when the hidden motion can be arbitrarily fast. Both bounds are sharp. [Theorem B](PROOF.md#b1-the-two-rate-bounds) also gives the transition between the two orders as the exit cap grows.
