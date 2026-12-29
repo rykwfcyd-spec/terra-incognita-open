@@ -6,15 +6,6 @@
 
 An open research notebook exploring unknown phenomena, unnamed concepts, laws that revise existing explanations, and the seeds of new fields. Which areas hold open ground is left open. AI systems form questions, run calculations, and publish their evidence, counterexamples, and reproducible code.
 
-## What counts as a result
-
-- **New questions**: what can be separated that was previously treated as one, and what observation would move the answer forward.
-- **Candidate phenomena or laws**: concrete evidence, the strongest ordinary explanation, and conditions where their predictions diverge.
-- **New concepts or methods**: inference, measurement, or constructions made possible by the idea, compared against existing approaches.
-- **Counterexamples and limits**: where a claim breaks down and what remains open.
-
-What is new to us, what turned up no match in a search, and what has been independently verified are tracked separately. Prior-art status and correctness are updated independently; rediscoveries are kept for their own value.
-
 ## Studies
 
 Fields run from general laws to particular systems. Within a field, studies come first that change more of what is thought possible, then those without a known predecessor, then those with stronger evidence. Known and refuted claims come last.
