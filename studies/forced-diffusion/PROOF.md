@@ -25,10 +25,10 @@ For an interval we define survival by equality to the initial color on a countab
 1. The matrix of past and future word probabilities at spacing $h$, with the present time shared, has rank 46 as defined in Section 4. The same is true when arbitrary time gaps are allowed.
 2. Suppose an equilibrium realization satisfies
 
-   $$
+   ```math
      \mathcal L(C_0,C_h,\ldots,C_{90h})
        =\mathcal L(Y_0,Y_h,\ldots,Y_{90h}).
-   $$
+   ```
 
    Its color law then agrees at all times. Its state space has four disjoint positive-mass sets $O_i$, $0\le i\le3$, and a measurable circle coordinate $Z_i$ on each. Write $d_i=4^{i+1}$ and $(a_0,a_1,a_2,a_3)=(2/3,4,16,64)$. For each fixed $t>0$ and finite set of intermediate times, the following holds for almost every starting state in $O_i$. Survival in the starting color for time $t$ has probability $e^{-d_i t}$. Conditional on survival, the state is in $O_i$ at each specified intermediate time and at the endpoint. The conditional joint laws of $Z_i$ are those of Brownian motion on the unit circle with generator $a_i\partial_x^2$, started at the given coordinate. The stationary distribution conditional on $O_i$ gives this coordinate uniform angle.
 3. In particular no countable equilibrium realization, and no equilibrium pure jump realization with finite exit rates even on an uncountable space, can agree. Section 7 also excludes a pure jump energy representation with possibly infinite jump measure when the test functions have common representatives respecting their pointwise relations.
@@ -579,12 +579,12 @@ From $(i,x,z)$ give total weight $a_i x$ to $L_+$ and $a_i$ to $H_+$. Preserve $
 * From $H$ choose $\mathbb E x'=1/(1-\tau)$ at $L_+$ and $\mathbb E u'=-c_+ x\tau/(1-\tau)$ at $H_+$.
 * From $L$ choose $\mathbb E u'=c_+ x(1-m)$ at $H_+$. At $L_+$ take $\mathbb E x'=m$ and impose
 
-  $$
+  ```math
         \mathbb E z'=T_S z,\qquad
         \mathbb E[x'z']=U_S z,\qquad
         U_S=T_{S^{-1}}^{-1}\big[mI+\tau(S^{-1}-I)\big].
  \qquad\text{(9)}
-  $$
+  ```
 
   The conditional means use (8) with $b=m$.
 

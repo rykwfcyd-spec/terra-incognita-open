@@ -23,9 +23,9 @@ A competing equilibrium model is a stationary time-homogeneous Markov process $X
 
 1. Every competing equilibrium model has a measurable map $\phi:S\to A\cup B$ respecting the colors and satisfying, for each $s\in A\cup B$, each $t\ge 0$ and every function $f$ on the finite set,
 
-   $$
+   ```math
    \mu(\phi=s)=\pi_s,\qquad P_t(f\circ\phi)=(e^{tH}f)\circ\phi .
-   $$
+   ```
 
    The map is unique up to $\mu$-null sets. The current value of $\phi(X_t)$ determines the conditional law of its future values even given the full current hidden state. This is a Markov factor. Its finite-dimensional distributions are those of the stationary chain with generator $H$.
 
