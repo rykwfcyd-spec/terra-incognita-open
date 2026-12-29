@@ -8,6 +8,8 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
+![Map of waiting times by net flow r and total traffic tau. Above a rising curve the three-state machine is the best of all. Below it every finite machine can be beaten.](figure.svg)
+
 ## Setting
 
 A machine is a stationary, irreducible Markov chain in continuous time with finitely many hidden states, each showing letter A or B. No state changes its name under time reversal. Its dissipation is the entropy production rate: the sum over pairs of states of (F − F′)·log(F/F′), with F and F′ the stationary flows in the two directions and natural logarithms. In every record here the stays in A and B are independent and alternate, and A is exponential. Costs are per visit to B, and the mean stay in B is the unit of time. Machines must reproduce the whole record exactly; the number of states and the rates are free.

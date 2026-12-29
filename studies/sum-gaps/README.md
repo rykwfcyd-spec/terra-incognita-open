@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `computation` · `partly known` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![The sets 0, 1, 2, 6, 9 and 0, 3, 7, 8, 9. Their sums cover all nineteen values from 0 to 18. Their differences cover only fourteen of the nineteen values from minus 9 to 9.](figure.svg)
+
 ## Changing the second set
 
 For nonempty finite sets A and B count distinct values of a+b and subtract the count of distinct a−b. The span is the larger of the two diameters. Translating either set preserves both counts.

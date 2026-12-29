@@ -8,6 +8,8 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
+![Services to observe together and hidden states needed, against the number of phases N. With one loop both grow in proportion to N. With two loops the states grow in proportion and the services only like the square root.](figure.svg)
+
 ## Setting
 
 Take a connected simple graph B with b independent loops. Give each edge a shift in Z_N and replace each vertex by N copies, its *phases*; walking along an edge changes the phase by its shift. The result is a cover G of B. A closed walk of B closes in G only if its shifts add up to zero. Let λ be the length of the shortest closed walk that goes round the loops of B on balance and has total shift zero.

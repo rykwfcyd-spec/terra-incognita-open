@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `computation` · `partly known` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Two clocks with period 12 and six departures each. Gaps and time differences agree. After the worst single cancellation the longest gap is 5 in the first and 6 in the second.](figure.svg)
+
 ## Example
 
 Period 12: departures {0,1,2,4,7,8} and {0,1,2,5,6,8}. The gaps agree as a multiset, and so does the number of departure pairs at every time difference. After the worst single cancellation the longest gap is 5 in the first and 6 in the second.

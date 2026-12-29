@@ -6,6 +6,8 @@
 `refuted` · `data` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Share of five-day intervals in which cosmic rays and earthquakes lie on the same side of their medians. About two thirds in the published windows, about half in all other years.](figure.svg)
+
 ## Question
 
 [Homola and co-authors (2023)](https://arxiv.org/abs/2204.12310) divide time into intervals of five days. For cosmic rays they take the absolute change of the mean rate from one interval to the next; for earthquakes the sum of all magnitudes of 4 and above in the interval 15 days later. In a window of 335 intervals they count how often both lie on the same side of their medians. A binomial formula turns the counts into more than 6σ, and the strength rises and falls with a period close to that of the solar cycle. Does the link hold outside the years in which it was found?

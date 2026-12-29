@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `computation` · `partly known` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Four layers of a cube with four points along each edge. Fourteen chosen points contain no parallelogram. Counting along parallel lines would allow nineteen.](figure.svg)
+
 ## What a single direction tells us
 
 Select points with coordinates from 0 through n−1. A forbidden figure consists of four distinct points with a+d=b+c that do not all lie on a line. The equal sums say that the diagonals share a midpoint.

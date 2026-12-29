@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Five red vertices in a ring, each with a private blue room. All walking and entry rates are one. The return rates from the rooms are 1 to 5, which makes the vertices distinguishable.](figure.svg)
+
 [Proof](PROOF.md) · [Offline calculation](check.py)
 
 A particle walks on a pentagon. The lamp stays red at every vertex. Could another equilibrium model reproduce the lamp's behavior without containing that walk? **We can make this impossible** by giving each vertex a private blue waiting room with its own return rate.

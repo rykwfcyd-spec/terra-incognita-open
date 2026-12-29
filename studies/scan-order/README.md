@@ -8,7 +8,7 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
-![On the complete three-by-three bipartite network, the alternating order overtakes the two-block order near inverse temperature 0.419.](figure.svg)
+![On the complete three-by-three bipartite network, the speed of alternating updates divided by that of two-block updates. It passes 1 near inverse temperature 0.419 and rises towards 5/3.](figure.svg)
 
 ## Setting
 

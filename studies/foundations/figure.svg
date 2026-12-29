@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Same lamp, same number of states, but only one runs in a circle</title>
+<desc>Two machines with three states, two red and one blue. Both give the same colour probabilities. The first has equal rates in both directions on every link. The second carries a net current of one half.</desc>
+<rect width="720" height="400" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Same lamp, same number of states, but only one runs in a circle</text>
+<text x="190.0" y="62.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">In equilibrium</text>
+<polyline points="122.0,119.0 258.0,119.0" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="250.0,114.5 258.0,119.0 250.0,123.5" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<text x="190.0" y="108.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">3</text>
+<polyline points="258.0,133.0 122.0,133.0" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="130.0,137.5 122.0,133.0 130.0,128.5" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<text x="190.0" y="154.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">3</text>
+<polyline points="279.3,157.0 212.6,266.3" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="220.6,261.8 212.6,266.3 213.0,257.1" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<text x="259.6" y="225.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">4</text>
+<polyline points="200.7,259.0 267.4,149.7" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="259.4,154.2 267.4,149.7 267.0,158.9" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<text x="220.4" y="201.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">4</text>
+<polyline points="167.4,266.3 100.7,157.0" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="101.0,166.1 100.7,157.0 108.7,161.5" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<text x="120.4" y="225.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">2</text>
+<polyline points="112.6,149.7 179.3,259.0" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="179.0,249.9 179.3,259.0 171.3,254.5" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<text x="159.6" y="201.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">2</text>
+<circle cx="90.0" cy="126.0" r="25" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="90.0" y="131.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">red</text>
+<circle cx="290.0" cy="126.0" r="25" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="290.0" y="131.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">red</text>
+<circle cx="190.0" cy="290.0" r="25" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="190.0" y="295.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">blue</text>
+<text x="190.0" y="350.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">no net current</text>
+<text x="530.0" y="62.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">With a steady current</text>
+<polyline points="462.0,119.0 598.0,119.0" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="590.0,114.5 598.0,119.0 590.0,123.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
+<text x="530.0" y="108.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">15/4</text>
+<polyline points="598.0,133.0 462.0,133.0" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="470.0,137.5 462.0,133.0 470.0,128.5" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<text x="530.0" y="154.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">9/4</text>
+<polyline points="619.3,157.0 552.6,266.3" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="560.6,261.8 552.6,266.3 553.0,257.1" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
+<text x="599.6" y="225.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">5</text>
+<polyline points="540.7,259.0 607.4,149.7" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="599.4,154.2 607.4,149.7 607.0,158.9" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<text x="560.4" y="201.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">7/2</text>
+<polyline points="507.4,266.3 440.7,157.0" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="441.0,166.1 440.7,157.0 448.7,161.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
+<text x="460.4" y="225.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">5/2</text>
+<polyline points="452.6,149.7 519.3,259.0" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="519.0,249.9 519.3,259.0 511.3,254.5" fill="none" stroke="#a5a5a5" stroke-width="2" stroke-linejoin="round"/>
+<text x="499.6" y="201.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">1</text>
+<circle cx="430.0" cy="126.0" r="25" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="430.0" y="131.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">red</text>
+<circle cx="630.0" cy="126.0" r="25" fill="#d8453a" stroke="#fff" stroke-width="1.5"/>
+<text x="630.0" y="131.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">red</text>
+<circle cx="530.0" cy="290.0" r="25" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="530.0" y="295.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">blue</text>
+<text x="530.0" y="350.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">net current 1/2</text>
+<text x="24.0" y="384.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Numbers are jump rates. The probability of every sequence of colours at every choice of times is the same.</text>
+</svg>

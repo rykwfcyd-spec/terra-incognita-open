@@ -8,6 +8,8 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
+![Least dissipation per change of letter against the variance of the stay, for two, three, five and unlimited hidden states. Each curve with n states rises without limit at variance 1/n.](figure.svg)
+
 ## Setting
 
 A stationary finite Markov chain in continuous time shows letter A or B. For letter C, let v be the variance of a complete stay divided by the squared mean, and n the number of hidden states available. Let Λ be the entropy production per change of letter. Stays may be correlated and the wiring is free.
