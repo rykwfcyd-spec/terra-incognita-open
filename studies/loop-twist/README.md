@@ -8,7 +8,7 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
-![Services to observe together and hidden states needed, against the number of phases N. With one loop both grow in proportion to N. With two loops the states grow in proportion and the services only like the square root.](figure.svg)
+![Shortest winding length and hidden states needed, against the number of phases N. With one loop both grow in proportion to N. With two loops the states grow in proportion and the largest shortest winding length only like the square root.](figure.svg)
 
 ## Setting
 

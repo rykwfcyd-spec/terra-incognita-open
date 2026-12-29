@@ -21,7 +21,7 @@
 <text x="258.0" y="145.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">order matters</text>
 <rect x="270.0" y="120.0" width="226.8" height="26.0" rx="2" fill="#257de0"/>
 <text x="504.8" y="138.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">0.60</text>
-<text x="258.0" y="179.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Elo, games in actual order</text>
+<text x="258.0" y="179.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Elo, games in file order</text>
 <text x="258.0" y="195.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">order matters</text>
 <rect x="270.0" y="170.0" width="242.0" height="26.0" rx="2" fill="#257de0"/>
 <text x="520.0" y="188.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">0.64</text>

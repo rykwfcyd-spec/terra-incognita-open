@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-<title>One loop ties counting to memory; a second loop separates them</title>
-<desc>Services to observe together and hidden states needed, against the number of phases N. With one loop both grow in proportion to N. With two loops the states grow in proportion and the services only like the square root.</desc>
+<title>With one loop length and memory agree; with two they separate</title>
+<desc>Shortest winding length and hidden states needed, against the number of phases N. With one loop both grow in proportion to N. With two loops the states grow in proportion and the largest shortest winding length only like the square root.</desc>
 <rect width="720" height="390" fill="#fff"/>
-<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">One loop ties counting to memory; a second loop separates them</text>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">With one loop length and memory agree; with two they separate</text>
 <text x="76.0" y="62.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">One loop of length 3</text>
 <polyline points="76.0,300.0 344.0,300.0" fill="none" stroke="#666666" stroke-width="1.0" stroke-linejoin="round"/>
 <text x="68.0" y="304.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
@@ -72,7 +72,7 @@
 <text x="671.1" y="76.7" font-size="13" fill="#257de0" text-anchor="end" font-weight="600">727</text>
 <text x="671.1" y="275.0" font-size="13" fill="#f47230" text-anchor="end" font-weight="600">51</text>
 <circle cx="30.0" cy="366.0" r="6" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
-<text x="42.0" y="371.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">services to observe together</text>
+<text x="42.0" y="371.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">shortest winding length</text>
 <circle cx="252.0" cy="366.0" r="6" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
 <text x="264.0" y="371.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">hidden states needed to reproduce the record</text>
 </svg>
