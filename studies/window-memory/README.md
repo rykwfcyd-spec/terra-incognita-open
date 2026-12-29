@@ -6,6 +6,8 @@
 `self-checked` · `computation` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![With no random moves, 41 beats 65, 65 beats 111 and 111 beats 41 on average. Arrows run from winner to loser.](figure.svg)
+
 ## Setting
 
 Two players repeat matching pennies. Player 1 wants equal moves, player 2 wants different ones. Each counts the opponent's last W1 (or W2) moves with equal weight and plays the best reply to the majority. Both windows are odd, so ties do not occur. Moves are +1 and −1, and the payoff of player 1 is the product.

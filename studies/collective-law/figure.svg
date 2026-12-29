@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 334" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>One person is in state 1 today. How many tomorrow?</title>
+<desc>With today&#x27;s count fixed at one, changing yesterday&#x27;s count from zero to two swaps the probabilities of zero and two tomorrow.</desc>
+<rect width="720" height="334" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">One person is in state 1 today. How many tomorrow?</text>
+<rect x="66.0" y="52.0" width="15.0" height="15.0" rx="2" fill="#257de0"/>
+<text x="89.0" y="65.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Yesterday’s count was 0</text>
+<rect x="386.0" y="52.0" width="15.0" height="15.0" rx="2" fill="#f47230"/>
+<text x="409.0" y="65.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Yesterday’s count was 2</text>
+<polyline points="65.0,260.0 690.0,260.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="264.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<polyline points="65.0,233.3 690.0,233.3" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="237.3" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10%</text>
+<polyline points="65.0,206.7 690.0,206.7" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="210.7" font-size="12" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<polyline points="65.0,180.0 690.0,180.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="184.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">30%</text>
+<polyline points="65.0,153.3 690.0,153.3" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="157.3" font-size="12" fill="#666666" text-anchor="end" font-weight="400">40%</text>
+<polyline points="65.0,126.7 690.0,126.7" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="130.7" font-size="12" fill="#666666" text-anchor="end" font-weight="400">50%</text>
+<polyline points="65.0,100.0 690.0,100.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="104.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">60%</text>
+<text x="169.2" y="283.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">0 tomorrow</text>
+<rect x="99.2" y="185.3" width="64.0" height="74.7" rx="2" fill="#257de0"/>
+<text x="131.2" y="177.3" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">28.00%</text>
+<rect x="175.2" y="226.3" width="64.0" height="33.7" rx="2" fill="#f47230"/>
+<text x="207.2" y="218.3" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">12.62%</text>
+<text x="377.5" y="283.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">1 tomorrow</text>
+<rect x="307.5" y="101.7" width="64.0" height="158.3" rx="2" fill="#257de0"/>
+<text x="339.5" y="93.7" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">59.38%</text>
+<rect x="383.5" y="101.7" width="64.0" height="158.3" rx="2" fill="#f47230"/>
+<text x="415.5" y="93.7" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">59.38%</text>
+<text x="585.8" y="283.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">2 tomorrow</text>
+<rect x="515.8" y="226.3" width="64.0" height="33.7" rx="2" fill="#257de0"/>
+<text x="547.8" y="218.3" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">12.62%</text>
+<rect x="591.8" y="185.3" width="64.0" height="74.7" rx="2" fill="#f47230"/>
+<text x="623.8" y="177.3" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">28.00%</text>
+<text x="24.0" y="316.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Probability of each count tomorrow for two people with retention probabilities ¼ and ¾.</text>
+</svg>

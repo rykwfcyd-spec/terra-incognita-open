@@ -8,6 +8,8 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
+![For two request streams the miss rate rises from 41.19% to 46.23% and from 40.11% to 48.85% when capacity grows from four pages to five.](figure.svg)
+
 ## Example
 
 Pages 0–6, with these transitions: 0→1→2→3; 3→0 (3/5) or 4 (2/5); 4→5 (99/100) or 6 (1/100); 5→0 (7/10), 1 (1/30) or 2 (4/15); 6→0.

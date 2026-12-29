@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 334" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>A larger FIFO cache misses more requests</title>
+<desc>For two request streams the miss rate rises from 41.19% to 46.23% and from 40.11% to 48.85% when capacity grows from four pages to five.</desc>
+<rect width="720" height="334" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">A larger FIFO cache misses more requests</text>
+<rect x="66.0" y="52.0" width="15.0" height="15.0" rx="2" fill="#257de0"/>
+<text x="89.0" y="65.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Room for 4 pages</text>
+<rect x="386.0" y="52.0" width="15.0" height="15.0" rx="2" fill="#f47230"/>
+<text x="409.0" y="65.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Room for 5 pages</text>
+<polyline points="65.0,260.0 690.0,260.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="264.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<polyline points="65.0,228.0 690.0,228.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="232.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10%</text>
+<polyline points="65.0,196.0 690.0,196.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="200.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<polyline points="65.0,164.0 690.0,164.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="168.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">30%</text>
+<polyline points="65.0,132.0 690.0,132.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="136.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">40%</text>
+<polyline points="65.0,100.0 690.0,100.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="53.0" y="104.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">50%</text>
+<text x="221.2" y="283.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">First request stream</text>
+<rect x="151.2" y="128.2" width="64.0" height="131.8" rx="2" fill="#257de0"/>
+<text x="183.2" y="120.2" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">41.19%</text>
+<rect x="227.2" y="112.1" width="64.0" height="147.9" rx="2" fill="#f47230"/>
+<text x="259.2" y="104.1" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">46.23%</text>
+<text x="533.8" y="283.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">Second request stream</text>
+<rect x="463.8" y="131.7" width="64.0" height="128.3" rx="2" fill="#257de0"/>
+<text x="495.8" y="123.7" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">40.11%</text>
+<rect x="539.8" y="103.7" width="64.0" height="156.3" rx="2" fill="#f47230"/>
+<text x="571.8" y="95.7" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">48.85%</text>
+<text x="24.0" y="316.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Long-run share of requests that miss. Within each pair, only the cache capacity changes.</text>
+</svg>

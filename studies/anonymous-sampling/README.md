@@ -8,6 +8,8 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
+![Two four-rung ladders differ only in how the ends connect. The total variation distance is zero through three services and positive from four on.](figure.svg)
+
 ## Setting
 
 A closed ladder has m ≥ 3 rungs and 2m servers. Its 3m edges are services, and a service stops only when both of its servers fail. Servers fail independently with probability p. The second network is the same except that the two links closing the circle are crossed. In each round, k services are drawn at random without replacement, and only "running" or "stopped" is recorded, without names.

@@ -8,6 +8,8 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
+![In the 16-point example the opposite point outranks the direct copy below a restart probability of 2/9. The copy leads above it.](figure.svg)
+
 ## Setting
 
 A walker starts at s. At each step it returns to s with probability α, otherwise it moves to a random neighbour. The personalized PageRank of a point is the long-run share of time spent there. It is widely used as a measure of closeness to s.

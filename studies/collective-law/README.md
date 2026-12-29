@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![With today's count fixed at one, changing yesterday's count from zero to two swaps the probabilities of zero and two tomorrow.](figure.svg)
+
 [Full proof](PROOF.md) · [Verification script](check.py)
 
 ## Setting

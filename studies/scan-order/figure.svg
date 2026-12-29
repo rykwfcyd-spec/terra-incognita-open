@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Which update order is faster as the magnet cools?</title>
+<desc>On the complete three-by-three bipartite network, the alternating order overtakes the two-block order near inverse temperature 0.419.</desc>
+<rect width="720" height="366" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Which update order is faster as the magnet cools?</text>
+<text x="24.0" y="58.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Spectral gap per sweep for alternating updates minus the gap for two blocks on K₃,₃</text>
+<polyline points="90.0,270.0 678.0,270.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="274.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">-0.014</text>
+<polyline points="90.0,252.0 678.0,252.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="256.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">-0.012</text>
+<polyline points="90.0,234.0 678.0,234.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="238.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">-0.010</text>
+<polyline points="90.0,216.0 678.0,216.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="220.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">-0.008</text>
+<polyline points="90.0,198.0 678.0,198.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="202.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">-0.006</text>
+<polyline points="90.0,180.0 678.0,180.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="184.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">-0.004</text>
+<polyline points="90.0,162.0 678.0,162.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="166.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">-0.002</text>
+<polyline points="90.0,144.0 678.0,144.0" fill="none" stroke="#666666" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="148.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<polyline points="90.0,126.0 678.0,126.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="130.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">+0.002</text>
+<polyline points="90.0,108.0 678.0,108.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="79.0" y="112.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">+0.004</text>
+<text x="90.0" y="292.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.3</text>
+<text x="163.5" y="292.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.35</text>
+<text x="237.0" y="292.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.4</text>
+<text x="310.5" y="292.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.45</text>
+<text x="384.0" y="292.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.5</text>
+<text x="457.5" y="292.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.55</text>
+<text x="531.0" y="292.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.6</text>
+<text x="604.5" y="292.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.65</text>
+<text x="678.0" y="292.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.7</text>
+<polyline points="264.9,102.0 264.9,270.0" fill="none" stroke="#666666" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polyline points="90.0,252.2 92.7,249.8 95.5,247.4 98.2,245.0 100.9,242.6 103.7,240.3 106.4,237.9 109.1,235.6 111.9,233.4 114.6,231.1 117.3,228.9 120.1,226.7 122.8,224.5 125.5,222.3 128.3,220.2 131.0,218.1 133.7,216.0 136.5,213.9 139.2,211.9 141.9,209.8 144.7,207.8 147.4,205.9 150.1,203.9 152.9,202.0 155.6,200.1 158.3,198.3 161.1,196.4 163.8,194.6 166.5,192.8 169.3,191.0 172.0,189.3 174.7,187.6 177.5,185.9 180.2,184.2 182.9,182.5 185.7,180.9 188.4,179.3 191.1,177.7 193.8,176.2 196.6,174.7 199.3,173.2 202.0,171.7 204.8,170.2 207.5,168.8 210.2,167.4 213.0,166.0 215.7,164.7 218.4,163.3 221.2,162.0 223.9,160.7 226.6,159.5 229.4,158.2 232.1,157.0 234.8,155.8 237.6,154.6 240.3,153.5 243.0,152.3 245.8,151.2 248.5,150.1 251.2,149.0 254.0,148.0 256.7,147.0 259.4,146.0 262.2,145.0 264.9,144.0" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round"/>
+<text x="177.5" y="88.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">Two blocks faster</text>
+<polyline points="94.0,97.0 260.9,97.0" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="264.9,144.0 271.4,141.8 277.8,139.7 284.3,137.7 290.7,135.8 297.2,134.0 303.6,132.4 310.1,130.8 316.5,129.3 323.0,127.9 329.4,126.5 335.9,125.3 342.4,124.1 348.8,123.1 355.3,122.1 361.7,121.1 368.2,120.3 374.6,119.5 381.1,118.8 387.5,118.1 394.0,117.5 400.5,117.0 406.9,116.5 413.4,116.1 419.8,115.7 426.3,115.4 432.7,115.1 439.2,114.8 445.6,114.6 452.1,114.5 458.5,114.4 465.0,114.3 471.5,114.3 477.9,114.2 484.4,114.3 490.8,114.3 497.3,114.4 503.7,114.5 510.2,114.6 516.6,114.8 523.1,115.0 529.5,115.2 536.0,115.4 542.5,115.6 548.9,115.9 555.4,116.2 561.8,116.4 568.3,116.7 574.7,117.0 581.2,117.4 587.6,117.7 594.1,118.0 600.5,118.4 607.0,118.7 613.5,119.1 619.9,119.5 626.4,119.8 632.8,120.2 639.3,120.6 645.7,121.0 652.2,121.4 658.6,121.8 665.1,122.2 671.5,122.6 678.0,123.0" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round"/>
+<text x="471.5" y="88.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">Alternating faster</text>
+<polyline points="268.9,97.0 674.0,97.0" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="264.9" cy="144.0" r="5" fill="#191919" stroke="#fff" stroke-width="1.5"/>
+<text x="384.0" y="317.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">Inverse temperature β   →   colder</text>
+<text x="384.0" y="349.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">The gaps cross near β = 0.418982. A larger gap means faster convergence.</text>
+</svg>

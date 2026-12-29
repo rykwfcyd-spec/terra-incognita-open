@@ -8,6 +8,8 @@
 The full proofs are written in Japanese.
 <!-- summary:end -->
 
+![On the complete three-by-three bipartite network, the alternating order overtakes the two-block order near inverse temperature 0.419.](figure.svg)
+
 ## Setting
 
 Ferromagnetic Ising model with coupling 1 and inverse temperature β on a network whose sites split into two sides. One sweep updates every site once by the heat-bath rule in a fixed order. For the crossing calculation we use the absolute spectral gap of one sweep, one minus the second largest eigenvalue modulus. A larger gap means faster convergence by this measure. The **two-block** order (red-black, checkerboard) updates one side and then the other. The **alternating** order switches sides after every single update.

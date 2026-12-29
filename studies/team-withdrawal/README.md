@@ -6,6 +6,8 @@
 `self-checked` · `proof` · `computation` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
+![Team 1 plays twice with two matches between. Removing teams 2 and 3 in turn leaves one match of rest and then none.](figure.svg)
+
 ## Setting
 
 Matches are played one after another in one place. The *rest* of a team is the number of matches between two of its own. When teams withdraw before the start, their matches are removed and the others move up in the same order. A *back-to-back* is a rest of 0.
