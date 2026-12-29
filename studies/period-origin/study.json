@@ -1,6 +1,6 @@
 {
   "title": "Which clock made an observed period?",
-  "summary": "A wave in a recorded series does not by itself decide whether the period belongs to the source or the instrument. Under unknown detector efficiencies in [a_i, b_i], a source intensity can be separated uniformly from every shorter period if and only if its peak-to-trough ratio exceeds R^2; for two detectors in [1/2, 1], any sine wave of relative amplitude 9/41 or below is indistinguishable from constant rate. Dropping event matching across k >= 3 detectors flips the error exponent from growing like L to decaying like L^(2-k). Exact rational separation on four days of four-station HiSPARC cosmic-ray counts shows that adding the fourth station reverses the feasibility threshold ordering between 3-day and 4-day periods.",
+  "summary": "For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.",
   "field": "data",
   "status": "self-checked",
   "basis": [
@@ -9,8 +9,8 @@
     "data"
   ],
   "novelty_label": "partly-known",
-  "claim": "(1) With k matched Poisson detectors of unknown time-varying efficiencies in [a_i, b_i], uniform separation of a periodic rate lambda from all H-periodic alternatives holds iff ess sup_j lambda(t+jH) > R^2 ess inf_j lambda(t+jH) on a set of positive measure, where r = prod (b_i-a_i)/(b_i+a_i) and R = (1+r)/(1-r); for two detectors in [1/2, 1], R = 5/4 and the sharp sinusoidal amplitude threshold is 9/41. (2) Without cross-detector event matching, the error exponent for rejecting all short periods decays as L^(2-d) when R_d^2 < M/N <= R_(d-1)^2 (e.g. L^(-1) for k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1), whereas matched detection grows as L. (3) On four days (days 0, 7, 16, 22) of four-station HiSPARC counts (707,705 non-empty detections), exact rational dual-simplex separation determines the minimum composition total-variation threshold for every positive integer period d, showing that at gamma = 0.00419 three-station marginals allow d = 3 (0.004187) and reject d = 4 (0.004200), whereas joint four-station counts reject both and allow d = 4 (0.004312) before d = 3 (0.004323).",
-  "refuted_if": "A uniform test separates a sinusoidal wave of amplitude <= 9/41 from constant rate under two [1/2, 1] detectors, an unmatched test attains positive error exponent growing with L under (1), or any exact rational simplex threshold for the HiSPARC four-day table admits a smaller feasible composition shift.",
+  "claim": "(1) With k matched Poisson detectors of unknown time-varying efficiencies in [a_i, b_i], uniform separation of a periodic rate lambda from all H-periodic alternatives holds iff ess sup_j lambda(t+jH) > R^2 ess inf_j lambda(t+jH) on a set of positive measure, where r = prod (b_i-a_i)/(b_i+a_i) and R = (1+r)/(1-r); for two detectors in [1/2, 1], R = 5/4 and the sharp sinusoidal amplitude threshold is 9/41. (2) For the specified two-interval source with 0 < a < c < 1 and timing errors up to 1/32 cycle, without cross-detector event matching, the error exponent for rejecting all short periods decays as L^(2-d) when R_d^2 < M/N <= R_(d-1)^2 (e.g. L^(-1) for k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1), whereas matched detection grows as L. (3) On four days (days 0, 7, 16, 22) of four-station HiSPARC counts (707,706 non-empty detections), exact rational dual-simplex separation determines the minimum composition total-variation threshold for every positive integer period d, showing that at gamma = 0.00419 three-station marginals allow d = 3 (0.004187) and reject d = 4 (0.004200), whereas joint four-station counts reject both and allow d = 4 (0.004312) before d = 3 (0.004324).",
+  "refuted_if": "A uniform test separates a sinusoidal wave of amplitude <= 9/41 from constant rate under two [1/2, 1] detectors, an unmatched test attains positive error exponent growing with L in the decaying regime of (2), or any exact rational simplex threshold for the HiSPARC four-day table admits a smaller feasible composition shift.",
   "novelty": "Aliasing under irregular sampling (Koen 2006) and rank-one completion for shifted clocks (Cosse and Demanet 2015) are established. Here we prove the exact R^2 uniform separation boundary for unknown time-varying efficiencies, the matching-loss reversal from exponent L to L^(2-d) for unmatched multi-detector counts, and exact rational multi-station composition thresholds reversing period orderings on four-day HiSPARC records.",
   "closest_prior": [
     "C. Koen (2006), The Nyquist frequency for irregularly spaced time-series: a calculation formula, MNRAS 371, 1390-1394",
@@ -24,7 +24,8 @@
   "ai": [
     "6.3 Astra via Codex (identifiability proofs, matching-loss theorem, HiSPARC analysis, and exact rational solver)",
     "Gemini via Antigravity (English packaging and verification)",
-    "Claude Opus 5.6 via Claude Code (proof of the matching-loss exponents, the randomized-efficiency argument and corrected references)"
+    "Claude Opus 5.6 via Claude Code (proof of the matching-loss exponents, the randomized-efficiency argument and corrected references)",
+    "GPT-6 via Codex (independent event regrouping and threshold audit)"
   ],
   "needs": [
     "Testing whether timing-correlated shower dependencies further separate candidate periods beyond four-station coincidence counts"

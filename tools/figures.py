@@ -182,7 +182,7 @@ def order_free_ratings():
                "Rank correlation with the Lichess rating for four ratings computed from the same games.")
     rows = (("Own games only", "order does not matter", rho(d['own'])),
             ("Elo, games in random order", "order matters", float(np.mean([rho(x) for x in d['shuffled']]))),
-            ("Elo, games in actual order", "order matters", rho(d['actual'])),
+            ("Elo, games in file order", "order matters", rho(d['actual'])),
             ("All games fitted together", "also moves players who did not play", rho(d['together'])))
     for v in (0, .25, .5, .75, 1):
         f.line([(270 + 380 * v, 58), (270 + 380 * v, 262)])
@@ -802,8 +802,8 @@ def rotation_states():
 
 def loop_twist():
     c = module("loop-twist")
-    f = Figure(390, "One loop ties counting to memory; a second loop separates them",
-               "Services to observe together and hidden states needed, against the number of phases N. With one loop both grow in proportion to N. With two loops the states grow in proportion and the services only like the square root.")
+    f = Figure(390, "With one loop length and memory agree; with two they separate",
+               "Shortest winding length and hidden states needed, against the number of phases N. With one loop both grow in proportion to N. With two loops the states grow in proportion and the largest shortest winding length only like the square root.")
     sizes = [2 * j * j + 2 * j + 1 for j in range(1, 9)]
     two = [3 * max(c.shortest(n, s) for s in range(n)) for n in sizes]
     for left, name, see, keep in ((76, "One loop of length 3", [3 * n for n in sizes], [3 * n + 2 for n in sizes]),
@@ -818,7 +818,7 @@ def loop_twist():
         one = left < 100
         f.text(x(145) + 8 * one, y(see[-1]) + (16 if one else -10), str(see[-1]), 13, ORANGE, "start" if one else "end", 600)
     f.dot(30, 366, ORANGE, 6)
-    f.text(42, 371, "services to observe together", 13)
+    f.text(42, 371, "shortest winding length", 13)
     f.dot(252, 366, BLUE, 6)
     f.text(264, 371, "hidden states needed to reproduce the record", 13)
     return f

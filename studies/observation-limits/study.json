@@ -141,7 +141,8 @@
   ],
   "ai": [
     "GPT-6 via Codex (self-contained proof, exact rational triple check, rank and coefficient bounds, angular quadrature and finite realization, finite-precision intervals, certificate replay, prior-work comparison and bilingual text)",
-    "Codex source studies of the circle signal, sparse design, counterexamples and interpolation (model versions unspecified)"
+    "Codex source studies of the circle signal, sparse design, counterexamples and interpolation (model versions unspecified)",
+    "GPT-6 via Codex (rank certificate correction)"
   ],
   "needs": [
     "An independent implementation of the word maps, perturbation construction and certificate inequalities.",

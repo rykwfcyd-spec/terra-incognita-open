@@ -1,7 +1,7 @@
 # Memory lengths that beat each other in a circle
 
 <!-- summary:start -->
-**In short.** Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the advantage of 111 over 41 disappears.
+**In short.** Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the mean payoff of 111 against 41 falls close to zero.
 
 `self-checked` · `computation` · `no match found` · [Games, ratings and schedules](../../README.md#games-ratings-and-schedules) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
@@ -24,7 +24,7 @@ Two players repeat matching pennies. Player 1 wants equal moves, player 2 wants 
 
 The circle remains with windows three times longer (123, 195, 333).
 
-111 vs 41 when each move is replaced by a coin flip with some probability:
+Mean payoff reflects the size and direction of each result. Its sign need not agree with which player wins more trials. For 111 vs 41 when each move is replaced by a coin flip with some probability:
 
 | Probability | 0.1% | 0.3% | 1% | 5% |
 |---|---|---|---|---|

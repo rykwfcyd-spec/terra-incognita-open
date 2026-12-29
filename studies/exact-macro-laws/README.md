@@ -35,7 +35,7 @@ Pack N^d copies of a configuration into a box at a fixed spacing. Placed far apa
 
 Ten of the 88 classes, among them rules 30, 90 and 150, have no closed total up to width 8 except the number of cells.
 
-In the Game of Life, put a block 260 cells ahead of a glider, or 260 cells behind it. All statistics of 5 × 5 windows agree up to step 1015. At step 1027 the populations are 11 and 9. No finite list of statistics and past values predicts the next population.
+In the Game of Life, put a block 260 cells ahead of a glider, or 260 cells behind it. All statistics of 5 × 5 windows agree up to step 1015. At step 1027 the populations are 11 and 9. Counts of local neighbourhoods suffice for the next population alone. No finite list of local totals including population, even with a fixed finite history, supplies a closed update for the whole list.
 
 ## What follows
 

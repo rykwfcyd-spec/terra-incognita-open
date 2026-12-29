@@ -7,9 +7,9 @@
     "data"
   ],
   "novelty_label": "no-match",
-  "summary": "If a rating updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.",
-  "claim": "If a rating updates only the two players of each game and its result does not depend on the order of the games, then a player's final state is determined by the results of the player's own games and the initial states. If players up to distance k are updated, exactly the games within distance k can matter.",
-  "refuted_if": "A rule that updates only the two players gives the same result in every order and still depends on a game in which the player took no part, or a step of the proof fails.",
+  "summary": "If a rating reads and updates only the two players of each game and the order of games does not matter, it cannot take the strength of opponents into account. To do so, it must depend on the order or also update players who did not play. In 5,273,971 Lichess games, the median effect of judging opponents was 25.7 points, about the same as the 24.4 points caused by reordering the games.",
+  "claim": "If a rating reads and updates only the two players of each game and its result does not depend on the order of the games, then a player's final state is determined by the results of the player's own games and the initial states. If players up to distance k are updated, exactly the games within distance k can matter.",
+  "refuted_if": "A rule that reads and updates only the two players gives the same result in every order and still depends on a game in which the player took no part, or a step of the proof fails.",
   "evidence": {
     "Theorem": [
       "argument",

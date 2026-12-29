@@ -1,7 +1,7 @@
 # Fourteen causes at any cut, but no limit on the hidden states
 
 <!-- summary:start -->
-**In short.** In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.
+**In short.** In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the record indexed by a positive multiple n of three from everything that 13 states can produce takes an observation time of order n^4.
 
 `self-checked` · `proof` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 

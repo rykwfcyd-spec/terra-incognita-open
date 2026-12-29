@@ -110,12 +110,21 @@ def repair_files():
         i = 2 if y != 1900 else 6                                   # another source in an empty cell: March 31 gets its own value back, July 31 too
         t = (i + 1, 31)
         dly[i] = dly[i][:261] + '  777  S'
-        kept = ghcn(dly, series())[i]
+        conflicts = []
+        kept = ghcn(dly, series(), conflicts)[i]
+        assert conflicts == [(row['GHCN'], y * 10000 + (i + 1) * 100 + 31, '  777  S', kept[261:269])]
         assert int(kept[261:266]) == want[t] and kept[268] == 'E'
+        # Preserve the full original ECA&D source and flags at the same collision.
+        k = days.index(t) + 1
+        lines[k] = f"{row['STAID']:>6},{int(row['SOUID']) + 1:6d},{y}{i+1:02d}31,  777,    0"
+        conflicts = []
+        repaired = eca(lines, series(), conflicts)
+        assert conflicts == [(str(row['STAID']).strip(), int(lines[k].split(',')[2]), lines[k], repaired[k])]
+        assert int(repaired[k].split(',')[3]) == want[t]
         dly = [row['GHCN'] + f'{y}10TMIN' + '-9999   ' * 30 + '  777  S']
         assert ghcn(dly, series()) == dly                           # and where no own value arrives, it stays
         assert move({t: v for t, v in bad.items() if v != -9999}, y) == {t: v for t, v in want.items() if v != -9999}
-    print('made-up files in both formats are mended, also for 1900 and for a leap year; values of other sources stay')
+    print('made-up files in both formats are mended, also for 1900 and for a leap year; displaced source fields are recorded')
 
 
 def galway():

@@ -1,7 +1,7 @@
 # On the first of the month, weather records repeat the day before
 
 <!-- summary:start -->
-**In short.** In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show no such surplus, which points to rows copied or shifted by a day at the turn of the month.
+**In short.** In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show a much smaller excess. The contrast is consistent with rows copied or shifted by a day at the turn of the month.
 
 `self-checked` · `data` · `no match found` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
@@ -26,7 +26,7 @@ A repeat is a day on which both the daily high and the daily low equal those of 
 
 The surplus is 11,773 repeats among 3.32 million first days, or 0.36%. It is present in every decade from the 1950s to the 2000s, between +19.6% and +34.5%, and it stays at +26.8% without January.
 
-Two equal temperatures can be chance. Three equal numbers, with rainfall among them, hardly are. After a wet day, all three equal those of the day before in this share of cases:
+The rainfall comparison uses all stations with all three observations on both days, without the station-history or temperature-unit filters of the temperature comparison. After a wet day, all three equal those of the day before in this share of cases:
 
 | | day 1 | day 2 | days 5–25 |
 |---|---|---|---|

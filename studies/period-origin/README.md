@@ -1,7 +1,7 @@
 # Which clock made an observed period?
 
 <!-- summary:start -->
-**In short.** A wave in a recorded series does not by itself decide whether the period belongs to the source or the instrument. Under unknown detector efficiencies in [a_i, b_i], a source intensity can be separated uniformly from every shorter period if and only if its peak-to-trough ratio exceeds R^2; for two detectors in [1/2, 1], any sine wave of relative amplitude 9/41 or below is indistinguishable from constant rate. Dropping event matching across k >= 3 detectors flips the error exponent from growing like L to decaying like L^(2-k). Exact rational separation on four days of four-station HiSPARC cosmic-ray counts shows that adding the fourth station reverses the feasibility threshold ordering between 3-day and 4-day periods.
+**In short.** For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.
 
 `self-checked` · `proof` · `computation` · `data` · `partly known` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
@@ -34,7 +34,7 @@ At δ ≤ 9/41, no finite number of cycles can uniformly rule out a constant sou
 
 ## Dropping event matching reverses the error exponent
 
-Suppose each detector outputs its own list of detection times per cycle (with timing error up to 1/32 of a cycle), and we compare keeping event-level correspondence across detectors against discarding which detections came from the same event. For k detectors with common efficiency range [a, c], let R_j be the sharp ratio for matching all j-way coincidence rates simultaneously.
+Suppose each detector outputs its own list of detection times per cycle (with timing error up to 1/32 of a cycle), and we compare keeping event-level correspondence across detectors against discarding which detections came from the same event. For k detectors with common efficiency range [a, c] with 0 < a < c < 1, let R_j be the sharp ratio for matching all j-way coincidence rates simultaneously.
 
 Consider a source concentrated on two short intervals I₁, I₂ (width 1/32, half a cycle apart) with intensities L M and L N satisfying R_d² < M/N ≤ R_(d−1)² for some 2 ≤ d ≤ k, tested against all shorter-period alternatives (including constant rate).
 
@@ -45,20 +45,20 @@ For k = d = 3, a = 1/3, c = 2/3, M = 5/4, and N = 1, we have R₂ = 7/6 and R₃
 
 ## Exact rational period thresholds on four-station HiSPARC data
 
-The [HiSPARC public database](https://docs.hisparc.nl/publicdb/data_access.html) gives event times of cosmic-ray stations under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We use stations 501, 510, 512 and 513 on 14, 21 and 30 May and 5 June 2019 (days 0, 7, 16 and 22, full days in GPS time). Events of different stations at most 2 μs apart are chained into one group. The table in `check.py` lists, for each day, the number of groups for each non-empty set of stations.
+The [HiSPARC public database](https://docs.hisparc.nl/publicdb/data_access.html) gives event times of cosmic-ray stations under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We use stations 501, 510, 512 and 513 on 14, 21 and 30 May and 5 June 2019 (days 0, 7, 16 and 22, full days in GPS time). Events of different stations at most 2 μs apart are chained into one group. To rebuild the counts, combine seconds and nanoseconds into integer times for each day. Form connected components including singletons and count each by the union of its station bits in the listed order, least significant bit first. The table in `check.py` lists, for each day, the number of groups for each non-empty set of stations.
 
-Over the four days the stations recorded 707,705 groups across the 15 non-empty station subsets (163,253, 176,903, 176,611 and 190,938 per day). Under independent station detection efficiencies in [1/100, 9/10] per shower type, we ask for the smallest total-variation shift γ in shower-type composition across days that allows a candidate minimal period d ≥ 1 to reproduce the observed counts.
+Over the four days the stations recorded 707,706 groups across the 15 non-empty station subsets (163,253, 176,903, 176,611 and 190,939 per day). Under independent station detection efficiencies in [1/100, 9/10] per shower type, we ask for the smallest total-variation shift γ in shower-type composition across days that allows a candidate minimal period d ≥ 1 to reproduce the observed counts.
 
 Because two observed days share a residue modulo d only when d divides one of the pairwise gaps {6, 7, 9, 15, 16, 22}, solving the exact rational dual simplex over every divisor of these gaps plus the collision-free representative d = 23 determines the sharp threshold γ(d) for **every positive integer period d** (`check.py:hisparc_thresholds`). Comparing full four-station counts against all three-station marginals reveals a threshold-order reversal:
 
 | Candidate period d | 3-station marginals γ | 4-station joint γ |
 | --- | --- | --- |
-| d = 1, 2, 11, 22 | 0.008673 | 0.008925 |
-| d = 3 | 0.004187 | 0.004323 |
+| d = 1, 2, 11, 22 | 0.008673 | 0.008926 |
+| d = 3 | 0.004187 | 0.004324 |
 | d = 4, 8, 16 | 0.004200 | 0.004312 |
-| d = 5, 15 | 0.004167 | 0.004291 |
-| d = 6 | 0.004123 | 0.004253 |
+| d = 5, 15 | 0.004167 | 0.004292 |
+| d = 6 | 0.004124 | 0.004253 |
 | d = 7 | 0.004272 | 0.004382 |
 | d = 9, 23 (all other d) | 0.000822 | 0.000894 |
 
-At γ = 0.00419, three-station marginals admit period d = 3 (0.0041865) while rejecting d = 4 (0.0041999). Adding the fourth station rejects both at 0.00419 and reverses their order: d = 4 becomes feasible at 0.0043123 before d = 3 at 0.0043233.
+At γ = 0.00419, three-station marginals admit period d = 3 (0.0041868) while rejecting d = 4 (0.0041999). Adding the fourth station rejects both at 0.00419 and reverses their order: d = 4 becomes feasible at 0.0043123 before d = 3 at 0.0043236.

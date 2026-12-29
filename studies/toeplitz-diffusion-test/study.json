@@ -23,7 +23,8 @@
   "ai": [
     "6.3 Astra via Codex (r = 18m + 10 family, non-circular word extraction, and Toeplitz proofs)",
     "Gemini via Antigravity (English packaging and full generator/Toeplitz numerical verification)",
-    "Claude Opus 5.6 via Claude Code (check of the proofs and references)"
+    "Claude Opus 5.6 via Claude Code (check of the proofs and references)",
+    "GPT-6 via Codex (phase extraction and singular-limit proof)"
   ],
   "needs": [
     "Characterizing minimum pure-jump rates when the hidden phase space is a higher-dimensional torus or non-abelian compact group"

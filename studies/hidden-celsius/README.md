@@ -55,19 +55,11 @@ The size is a property of the station. Among 2,108 MMTS periods measured to bett
 
 The display showed tenths of °F and the observer wrote a whole number. Different habits would move the pattern along the scale. Of 2,702 stations with a clear position, 2,465 sit where the instructions put them: the display cuts to tenths and the observer rounds a half up. At 166 stations the pattern is shifted by 80°, at 71 by 160°.
 
-Above 0 °F, a shift of 80° could come from the display or from the observer. Below 0 °F the two part ways, because an observer who drops the decimal moves toward zero while the display keeps going down. Stations were sorted by their values at or above 0 °F, and the predicted shape was then fitted below 0 °F. A positive size supports the explanation, a negative one contradicts it.
+The sign of the temperature matters. The [NWS instructions, Appendix B §3.1.2](https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf#page=91) round −3.5 to −3. Whether individual observers used that convention throughout the record is unknown.
 
-| shift | explanation | all | held out |
-|---|---|---|---|
-| none | display cuts, observer rounds a half up | +0.71 ± 0.13 | +0.73 ± 0.15 |
-| 80° | display cuts, observer drops the decimal or always rounds up | +0.60 ± 0.15 | +0.28 ± 0.21 |
-| 80° | display rounds to nearest | −0.47 ± 0.16 | −0.44 ± 0.20 |
-| 160° | display cuts, observer rounds a half down | +0.77 ± 0.16 | +0.12 ± 0.25 |
-| 160° | display rounds up | +0.66 ± 0.18 | +0.34 ± 0.27 |
+Sort stations using nonnegative temperatures and fit the predicted nine-bin pattern below zero. At 80°, rounding the display to nearest and then applying the NWS rule gives exactly the same bin counts on either side of zero as cutting the display and dropping the decimal. Their common fitted size is +0.60 ± 0.15 overall and +0.28 ± 0.21 on held-out stations. The negative fit (−0.47 ± 0.16 and −0.44 ± 0.20) for a nearest display applies when observers round ties away from zero. The pattern cannot distinguish the two mechanisms with the NWS convention.
 
-For 80°, both columns speak against a display that rounds to nearest. The size for an observer who drops the decimal or always rounds up is clear over all stations, but among the 53 held-out stations alone it cannot be told from zero.
-
-For 160°, the cause is open. Over all stations both explanations fit equally well, and the 19 held-out stations confirm neither.
+At 160°, the held-out data likewise leave the cause open.
 
 The link to the instrument is thus confirmed on separate stations. What moves the pattern at the 237 shifted stations is known less well.
 

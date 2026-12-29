@@ -58,7 +58,7 @@ For one group, E[Y | x] = n(1 − r̄)/2 + sum_i r_i x_i gives the exact mean sh
 
     E_+[Y] − E_0[Y] = (1/n) sum_{i < j} [(r_i − r_j)² / (1 − r_i r_j)] π_+(x_i ≠ x_j) ≍_δ n w V,
 
-since every pair probability π_+(x_i ≠ x_j) is within constant factors of the average 2k(n − k)/(n(n − 1)) by (2). Under π_+, π_-, π_0, the conditional variance of Y given x is O(n) and its centered fourth moment is O(n²); pairing two independent copies x, y and conditioning on x + y expresses sum r_i(x_i − y_i) as a bounded-coefficient independent sign sum, bounding the unconditional variance by C n and centered fourth moment by C n².
+since every pair probability π_+(x_i ≠ x_j) is within constant factors of the average 2k(n − k)/(n(n − 1)) by (2). Under π_+, π_-, π_0, the conditional variance of Y given x is O(n) and its centered fourth moment is O(n²); pairing two independent copies x, y and conditioning on x + y and on a uniform perfect matching of the disagreement sites expresses sum r_i(x_i − y_i) as a bounded-coefficient independent sign sum, since the product weights are fixed by x + y and independent fair orientations of the pairs give the uniform balanced signs after averaging over matchings. This bounds the unconditional variance by C n and centered fourth moment by C n².
 
 Now form the weighted linear statistic F = sum_g w_g V_g Y_g across all groups (assuming I = I(k) > 0). Between P_+^1 and P_-^1 (and similarly P_+^1 vs P_0^1), the mean gap is Θ_δ(I), the variance is O(I), and the centered fourth moment is O(I²). For large I, thresholding at the midpoint yields TV ≥ 1 − C/I. For 0 < I ≤ 1, center F at the midpoint of the two means and divide by √I to form Z, which has mean gap Θ_δ(√I) and fourth moment O(1) under both laws. Truncating Z to [−B, B] loses at most C Hellinger(P_+^1, P_-^1)/B ≤ C' √I/B in expected difference by Cauchy–Schwarz (using the upper bound Hellinger ≤ C_1 √I). Choosing B a sufficiently large constant leaves an expected difference ≥ c √I for a bounded function of range 2B, proving TV(P_+^1, P_-^1) ≥ c min(1, √I(k)).
 
@@ -70,7 +70,19 @@ Under History B (all +1 at t = −2, and yesterday's average spin y ∈ (−1, 1
 
     M_s(y) = s (y + s) / (1 + y s) + O(1/√n).
 
-The conditional expectation of Z is g_n(y) = (1/4) M_{1/4} + (3/4) M_{3/4} → g(y) = sum_{s ∈ {1/4, 3/4}} s² (y + s)/(1 + y s). Solving g(y) = 0 gives 24 y² + 95 y + 56 = 0, with unique root y_* = (−95 + √3649)/48 ≈ −0.7206884741 in (−3/4, −1/4). Choosing yesterday's integer count closest to n(1 + y_n)/2 matches E[Z] between Histories A and B to O(1/n).
+The conditional expectation of Z is g_n(y) = (1/4) M_{1/4} + (3/4) M_{3/4} → g(y) = sum_{s ∈ {1/4, 3/4}} s² (y + s)/(1 + y s). Solving g(y) = 0 gives 24 y² + 95 y + 56 = 0, with unique root y_* = (−95 + √3649)/48 ≈ −0.7206884741 in (−3/4, −1/4). To specify the correction, put m = √n, b_s = (y+s)/(1+ys) and sum over the two slow classes, each of size m. Match the two expected totals under exponential tilts. Their fields are (atanh y, 0) + (d₁,d₂)/m + O(m⁻²). Indeed the slow means at leading order are (b_s,s b_s), and the fast Jacobian per person is diagonal with entries 1−y² and 1. Hence
+
+    d₁ = −Σ_s s/(1+ys),    d₂ = −Σ_s s b_s,
+    g₁ = d₁ Σ_s s²(1−b_s²) + d₂ Σ_s s(1−s² b_s²),
+    y_n = y_* − g₁(y_*)/(m g′(y_*)).
+
+The two derivatives of today's mean in class s are the covariance s(1−b_s²) with yesterday and the variance 1−s² b_s². Thus the tilted mean of Z is g(y)+g₁(y)/m+O(m⁻²). Conditioning on the exact totals preserves this expansion. Write Δ_j for the centered slow counts and N = n−2m for the fast population. Its two independent binomial probabilities of filling the deficits, divided by their modal probabilities, have product
+
+    R = 1 − Σ_j Δ_j²/(2N p_j(1−p_j)) + O((1+‖Δ‖)/N + (1+‖Δ‖⁴)/N²),
+
+by summing log ratios of adjacent masses about their means N p_j. The probabilities stay away from zero and one and ‖Δ‖ = O(m). For the centered slow contribution U to tomorrow's unscaled sum, E[U Δ_j²] = O(m) because only equal individual indices survive. Centered absolute moments of order l ≥ 2 are O(m^(l/2)) by expansion of even powers and interpolation. Thus E R = 1+O(1/m), E[UR] = O(1/m) and reweighting by R/E R changes the unscaled variance by O(1). The fast spins tomorrow are fresh fair signs.
+
+Choosing yesterday's integer count closest to n(1 + y_n)/2 matches E[Z] between Histories A and B to O(1/n).
 
 However, each spin with nonzero conditional mean M_s loses M_s² from its conditional variance: the normalized variance gap of Z is
 

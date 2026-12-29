@@ -16,7 +16,7 @@ Volunteers of the US cooperative network read a thermometer and wrote down the d
 
 **Records.** For each day with at least 30 earlier years, take the difference between the value and the record of that calendar day. Compare how often each difference occurs with the differences to the records of the days one week before and one week after. Those are not today's records, so nobody has a reason to touch them. Last-digit habits and the season cancel. A smooth curve through the differences further away removes what is left of the trend.
 
-**100 °F.** Compare the counts around 100 with the counts around 90 at stations and months where both lie at the same place in the upper tail. A general liking for zeros cancels.
+**100 °F.** The comparison estimates net excess counts. It cannot identify intent or rule out changes to individual readings. Compare the counts around 100 with the counts around 90 at stations and months where both lie at the same place in the upper tail. A general liking for zeros cancels.
 
 Intervals are 95%, from resampling states. On made-up data in which 20% of ties were moved to new records, the method returns −20.1% for ties and +25.5% for records broken by 1 °F. In data without a bias, both stay within 2%. With 10% of 99s moved to 100, it returns −10.3% for 99.
 

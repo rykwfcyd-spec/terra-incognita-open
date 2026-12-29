@@ -18,7 +18,7 @@ With room for 4 pages the cache misses 41.19% of requests. With room for 5 it mi
 
 For both sizes the full set of cache states has a single closed class, so the long-run rate does not depend on the initial cache. The script verifies the exact rates and the independence of the start.
 
-Replacing each request by a uniform one with probability 0.3% keeps the effect in both chains; with 1% it is gone.
+Starting the next transition from the actual page requested, replacing each request by a uniform one with probability 0.3% keeps the effect in both chains; with 1% it is gone.
 
 A second chain widens the gap: 40.11% for size 4 and 48.85% for size 5, a ratio of 1.218 instead of 1.122. It uses 3→0 (23/40) or 4 (17/40); 4→5 (9999/10000) or 6 (1/10000); 5→0 (293/400), 1 (1/100) or 2 (103/400).
 

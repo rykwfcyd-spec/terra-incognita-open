@@ -180,7 +180,7 @@ def two_loops():
         n = 2 * j * j + 2 * j + 1
         best = max(shortest(n, s) for s in range(n))
         assert best == 2 * j + 1
-        print(f'two loops of length 3, N = {n}: largest threshold {3 * best}, hidden states {5 * n + 2}')
+        print(f'two loops of length 3, N = {n}: largest shortest relation {3 * best}, hidden states {5 * n + 2}')
 
 
 def record():

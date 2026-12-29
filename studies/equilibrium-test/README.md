@@ -1,7 +1,7 @@
 # Could an equilibrium machine have made this record? A test for any number of hidden states
 
 <!-- summary:start -->
-**In short.** Some records look the same forwards and backwards but still cannot come from a machine in equilibrium. This study gives a test that decides the question from the record alone, even if the machine may have infinitely many hidden states. When the test fails, it also gives a lower limit on the energy that every finite machine must waste.
+**In short.** Some records look the same forwards and backwards but still cannot come from a machine in equilibrium. This study gives a sequence of finite tests. Passing every test is necessary and sufficient, even if the machine may have infinitely many hidden states. When the test fails, it also gives a lower limit on the energy that every finite machine must waste.
 
 `self-checked` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 
@@ -39,7 +39,7 @@ So every record without an equilibrium realisation comes with a positive bound f
 
 ## One certificate
 
-Suppose that the probabilities of the record have the form of products of a symmetric matrix exponential exp(tH) and projections, in finitely many dimensions. Then the possible predictions of a hidden state form an explicit compact set K.
+Suppose that the probabilities of the record have the form of products of a symmetric matrix exponential exp(tH) and projections, in finitely many dimensions. Then an explicit compact set K contains the possible predictions of a hidden state. Membership alone does not guarantee realizability.
 
 **Theorem 3.** There is no equilibrium realisation if and only if some symmetric matrix A and some polynomial vector field F, strongly monotone on a fixed ball around K, satisfy
 

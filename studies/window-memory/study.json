@@ -6,7 +6,7 @@
     "computation"
   ],
   "novelty_label": "no-match",
-  "summary": "Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the advantage of 111 over 41 disappears.",
+  "summary": "Two players learn a simple guessing game by the same rule and differ only in how many past moves they count. On average 41 beats 65, 65 beats 111, and 111 beats 41. If 1% of the moves are random, the mean payoff of 111 against 41 falls close to zero.",
   "claim": "Two players learn matching pennies by the same rule and differ only in how many past moves they count. From random starts, 41 beats 65, 65 beats 111, and 111 beats 41 on average.",
   "novelty": "no match found for a circle among memory lengths; unequal memory lengths have been studied",
   "refuted_if": "Any of the three mean payoffs is zero or negative in a fresh run with random starting histories and both seats played equally often, or a listed orbit fails to repeat.",
@@ -30,7 +30,7 @@
   ],
   "weaknesses": [
     "Averages over random starts: single games can go the other way.",
-    "At 1% random moves the advantage of 111 over 41 is gone; at 5% it is reversed."
+    "At 1% random moves the mean payoff of 111 against 41 is near zero; at 5% it is reversed."
   ],
   "ai": [
     "Gemini (question, theorem, first experiments)",

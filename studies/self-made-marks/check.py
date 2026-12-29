@@ -216,7 +216,7 @@ def looking(sizes=(6, 12, 24, 48), trials=40):
             ok, rounds, values = sum(x[0] for x in r), np.mean([x[1] for x in r]), max(x[2] for x in r)
             mean.append(rounds)
             print(f"  m={m:2d}: right in {ok} of {trials}, {values} mark values, {rounds:.2e} rounds", flush=True)
-            assert ok >= .95 * trials and values <= 12
+            assert ok == trials and values == 10
     slope = np.polyfit(np.log(sizes), np.log(mean), 1)[0]
     print(f"  rounds grow like m^{slope:.2f}; blind bound with ten values at m = 48: {.9**48:.4f}")
     assert slope <= 5

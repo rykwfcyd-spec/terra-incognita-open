@@ -9,7 +9,7 @@ warnings.filterwarnings('ignore', message='All-NaN')
 D = np.load(Path(__file__).with_name('data.npz'))
 FAR = 146                                             # two years of five-day intervals
 at = lambda *d: int(round((T(*d) - T0) / STEP))
-CHOSEN = (at(2013, 11, 14), at(2018, 11, 2))          # the years used to choose the settings
+CHOSEN = (at(2013, 11, 14), at(2018, 11, 2))          # the selected window
 
 
 def signs(x, n):
@@ -69,7 +69,7 @@ def shifted(a, b):
 
 def score(pairs, mask):
     """z of the agreement in the masked intervals for every shift of the earthquakes, averaged over the 20 ways to cut time."""
-    z, n = np.zeros(N), 0
+    z, n = np.zeros(len(mask)), 0
     for a, b in pairs:
         m = shifted(abs(a) * mask, abs(b))
         z += shifted(a * mask, b) / np.sqrt(np.maximum(m, 1)) / len(pairs)
@@ -84,7 +84,7 @@ def other_years():
     inside = (t >= CHOSEN[0]) & (t < CHOSEN[1])
     for k in ('OULU', 'MOSC'):
         pairs = [(fast(a), b) for a, b in zip(D[k], q)]
-        for name, m in (('all other years', ~inside), ('1973-2013', t < CHOSEN[0]), ('from November 2018', t >= CHOSEN[1]), ('2013-18, used for the choice', inside)):
+        for name, m in (('all other years', ~inside), ('1973-2013', t < CHOSEN[0]), ('from November 2018', t >= CHOSEN[1]), ('2013-18, selected window', inside)):
             z, n = score(pairs, m.astype(float))
             sd = z[far].std()
             r = [50 + 50 * x / n ** .5 for x in (z[0], z[0] - 1.96 * sd, z[0] + 1.96 * sd)]
@@ -92,6 +92,17 @@ def other_years():
             print(f'{k}, {name}: {n:.0f} intervals, same side {r[0]:.1f}% ({r[1]:.1f} to {r[2]:.1f}), z {z[0]:.2f}, p {p:.2f}')
             if m[0] and m[-1]:
                 assert r[1] < 50 and r[2] < 53 and p > .05
+        # Exclude the start-time scan and its windows, including the full
+        # running median, differencing, phase offsets and earthquake lag.
+        start = T0 + t * STEP
+        keep = (start + 41 * STEP <= T(2005, 3, 25)) | (start - 37 * STEP >= T(2019, 2, 1))
+        trimmed = [(a[keep], b[keep]) for a, b in pairs]
+        z, n = score(trimmed, np.ones(keep.sum()))
+        sd = z[FAR:len(z) - FAR + 1].std()
+        rate = 50 + 50 * z[0] / np.sqrt(n)
+        half = 1.96 * 50 * sd / np.sqrt(n)
+        print(f'{k}, outside scan: {rate:.2f}% ({rate-half:.2f} to {rate+half:.2f})')
+        assert rate - half < 50 < rate + half < 66
         # does the link come and go, or change sign? mean z^2 over separate windows
         w = [(i, i + 335) for i in [*range(CHOSEN[0] % 335, CHOSEN[0], 335), *range(CHOSEN[1], N - 334, 335)]]
         s2 = np.zeros(N)

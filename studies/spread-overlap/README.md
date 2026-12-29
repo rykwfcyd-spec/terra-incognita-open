@@ -10,7 +10,7 @@
 
 ## Setting
 
-Let L = GF(Q), K = GF(Q^r) with Q > 2 and r ≥ 3, σ(x) = x^Q, and N = N_{K/L}. Each standard regular spread D_i (i mod r) consists of the vertical axis `{0} × K` together with the graphs `y = z σ^i(x)` for z ∈ K. Given I : L× → Z/r, the André spread A_I selects the vertical axis and the graph from D_{I(N(z))} for each z ∈ K×.
+Let L = GF(Q), K = GF(Q^r) with Q > 2 and r ≥ 3, σ(x) = x^Q, and N = N_{K/L}. Each standard regular spread D_i (i mod r) consists of the vertical axis `{0} × K` together with the graphs `y = z σ^i(x)` for z ∈ K. Given I : L× → Z/r, the André spread A_I selects both coordinate axes and the graph from D_{I(N(z))} for each z ∈ K×.
 
 In [Dover (2024, JCMCC 120)](https://arxiv.org/pdf/2105.07439#page=12), Lemma 2 (Lemma 4.1 in the arXiv version) states that any regular spread sharing at least Q² subspaces with A_I must be one of the defining spreads D_i in the image of I, and Proposition 6 uses this to show that any isomorphism between non-regular André spreads preserves both (1) the pair of axes and (2) the family of norm surfaces. Separately, when a GF(q)-subspace U ⊂ GF(q^n)² of dimension n − 1 is projected onto PG(1, q^n), we ask when the point set L_U alone, without the dimension of U over each point, determines U up to simultaneous scaling.
 
