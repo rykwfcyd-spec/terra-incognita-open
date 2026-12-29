@@ -39,6 +39,16 @@ def check_math_rendering(page):
     # in forced-diffusion. Count display pairs once and skip literal examples.
     text = page.read_text(encoding="utf-8")
     fences = re.compile(r"^ {0,3}(`{3,}|~{3,})([^\n]*)\n.*?^ {0,3}\1[ \t]*$", re.M | re.S)
+    # A dedented formula line can end a list and turn the closing fence
+    # into a code block that consumes the rest of the proof.
+    for block in fences.finditer(text):
+        if block[2].strip() != "math":
+            continue
+        indent = block.start(1) - block.start()
+        for offset, line in enumerate(block[0].splitlines()[1:], 1):
+            if line.strip() and not line.startswith(" " * indent):
+                number = text.count("\n", 0, block.start()) + offset + 1
+                sys.exit(f"{page.relative_to(ROOT)}:{number}: keep the math block indented inside the list.")
     prose = re.sub(r"`[^`\n]*`", "", fences.sub("", text))
     math_blocks = [m[0] for m in fences.finditer(text) if m[2].strip() == "math"]
     if r"\operatorname" in prose or any(r"\operatorname" in b for b in math_blocks):

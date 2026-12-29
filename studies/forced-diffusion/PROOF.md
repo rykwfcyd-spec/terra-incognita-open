@@ -576,17 +576,17 @@ Use $b=1$ in (7). The matrix $P_i$ annihilates $N,M$. For $M$ at $L$ this follow
 
 From $(i,x,z)$ give total weight $a_i x$ to $L_+$ and $a_i$ to $H_+$. Preserve $z$ except from $L$ to $L_+$. Write $c_+=a_{L_+}/a_{H_+}$.
 
-* From $H$ choose $\mathbb E x'=1/(1-\tau)$ at $L_+$ and $\mathbb E u'=-c_+ x\tau/(1-\tau)$ at $H_+$.
-* From $L$ choose $\mathbb E u'=c_+ x(1-m)$ at $H_+$. At $L_+$ take $\mathbb E x'=m$ and impose
+From $H$ choose $\mathbb E x'=1/(1-\tau)$ at $L_+$ and $\mathbb E u'=-c_+ x\tau/(1-\tau)$ at $H_+$.
 
-  ```math
+From $L$ choose $\mathbb E u'=c_+ x(1-m)$ at $H_+$. At $L_+$ take $\mathbb E x'=m$ and impose
+
+$$
         \mathbb E z'=T_S z,\qquad
         \mathbb E[x'z']=U_S z,\qquad
-        U_S=T_{S^{-1}}^{-1}\big[mI+\tau(S^{-1}-I)\big].
- \qquad\text{(9)}
-  ```
+        U_S=T_{S^{-1}}^{-1}\big[mI+\tau(S^{-1}-I)\big]. \qquad\text{(9)}
+$$
 
-  The conditional means use (8) with $b=m$.
+The conditional means use (8) with $b=m$.
 
 All two-point means are strictly interior, since $c_+\le1/16$ and $x\le4$. To check that the opposite $N,M$ are annihilated, start with a row at $H$. For arrivals at $L_+$ the mean of $u'$ is $\tau/(1-\tau)$ and
 
