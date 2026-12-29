@@ -43,6 +43,10 @@ def check_math_rendering(page):
     math_blocks = [m[0] for m in fences.finditer(text) if m[2].strip() == "math"]
     if r"\operatorname" in prose or any(r"\operatorname" in b for b in math_blocks):
         sys.exit(f"{page.relative_to(ROOT)}: GitHub rejects \\operatorname. Use \\mathrm for upright names.")
+    # Markdown can strip the backslash from \# before GitHub parses the math.
+    expressions = re.finditer(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$", prose)
+    if any("#" in m[0] for m in expressions) or any("#" in b for b in math_blocks):
+        sys.exit(f"{page.relative_to(ROOT)}: avoid # in math. Write the count in words or use cardinality bars.")
     delimiters = re.findall(r"(?<!\\)\$\$?", prose)
     count = len(math_blocks) + len(delimiters) // 2
     if count >= 1500:

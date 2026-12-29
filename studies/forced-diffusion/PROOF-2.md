@@ -7,7 +7,7 @@
 The following sharpens the role of equilibrium in the theorem. For each sufficiently large even $n$ there is an irreducible finite chain with reciprocal edges and the **exact** color law at all times, with
 
 $$
- \#\text{states}=16n^2+24n+6,\qquad
+ \text{state count}=16n^2+24n+6,\qquad
  0<\sigma_n=O(n^{-2}),\qquad
  \text{stationary mean jump rate}=\Theta(n^2).
 $$
