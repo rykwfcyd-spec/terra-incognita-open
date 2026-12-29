@@ -18,6 +18,10 @@ A study is a folder in `studies/` with at least three required files:
 
 `tools/check.py --write` copies the summary and labels into the front page, the top of the study and [studies/index.json](studies/index.json). Do not edit those parts by hand. A new study appears last in its field; a maintainer places it in [studies/order.json](studies/order.json). Run `python tools/check.py --write` and `python tools/check.py --run NAME` before opening a pull request.
 
+### Long proofs on GitHub
+
+GitHub stopped displaying even simple formulas after roughly 1,500 expressions on one page of the diffusion proof. The existing check flags pages at that count. Split a long proof at section boundaries, keep `PROOF.md` as the entry point, and link the parts in reading order. Update section links and the evidence paths in `study.json`.
+
 ## How a pull request is judged
 
 1. Automatic: all fields are present, the script passes, every section names its evidence, every decimal number and percentage in the README is printed by `check.py` or is one of its inputs, and the text contains no working history or guesses ([rules](tools/evidence.py)).

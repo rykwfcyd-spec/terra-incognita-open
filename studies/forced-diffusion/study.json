@@ -29,6 +29,7 @@
     ],
     "What changes without equilibrium?": [
       "PROOF.md",
+      "PROOF-2.md",
       "check:finite_action",
       "check:feasibility",
       "check:cycle_ratio",

@@ -29,7 +29,7 @@ Given the hidden state at the middle reading, the other two readings are indepen
 
 Four equally spaced readings already distinguish these two models. At sites 0, 6, 12 and 18 on the schedule below, the finite chain's probability of four A readings exceeds the target's by between 2.9654 × 10⁻³² and 2.9655 × 10⁻³². This comparison concerns one competing chain.
 
-The [direct calculation](PROOF.md#repeating-the-four-site-calculation-on-all-110-states) uses all 110 states. To inspect the finite model, call `r, d, p, colors = examples.rational_chain()` after `import examples`. The generator is r divided by d and the stationary probabilities are p divided by its sum. A 1 in colors means red. This uses a rational approximation to the angle. The proof bounds the error from that approximation and the subsequent probability calculation.
+The [direct calculation](PROOF-2.md#repeating-the-four-site-calculation-on-all-110-states) uses all 110 states. To inspect the finite model, call `r, d, p, colors = examples.rational_chain()` after `import examples`. The generator is r divided by d and the stationary probabilities are p divided by its sum. A 1 in colors means red. This uses a rational approximation to the angle. The proof bounds the error from that approximation and the subsequent probability calculation.
 
 In continuous time the full law forces a uniformly distributed phase with the circle heat law during residence on each of the four circles. A finite chain cannot contain this coordinate. The conclusion concerns the law of the hidden motion within those regions. It gives no way to read the realized phase from the lamp and leaves room for additional hidden variables.
 
@@ -37,7 +37,7 @@ In continuous time the full law forces a uniformly distributed phase with the ci
 
 Choose any positive spacing. Take all sets of up to four sites among 67 consecutive sites with this spacing. The probabilities of red at every chosen site determine the law at all real times. In particular the 110-state chain cannot reproduce all these probabilities.
 
-The [proof for this schedule](PROOF.md#four-readings-with-a-longer-schedule) pairs two past readings with two future readings. This reveals the time evolution of all the relevant coordinates. This leaves open how the color partitions some of these coordinates. The rates into the waiting places distinguish the two routes around the square, and the phase shift lets us separate what each route contributes. This recovers the missing color information. The proof gives a sufficient site count of 67. The minimum it establishes concerns readings per event.
+The [proof for this schedule](PROOF-2.md#four-readings-with-a-longer-schedule) pairs two past readings with two future readings. This reveals the time evolution of all the relevant coordinates. This leaves open how the color partitions some of these coordinates. The rates into the waiting places distinguish the two routes around the square, and the phase shift lets us separate what each route contributes. This recovers the missing color information. The proof gives a sufficient site count of 67. The minimum it establishes concerns readings per event.
 
 ## Nine patterns on eleven sites
 
@@ -54,13 +54,13 @@ For example, omitting 0, 9 and 18 leaves 2, 4, 6, 8, 10, 12, 14 and 16. Measure 
 
 ### A prediction for a missing pair
 
-To see what these data predict, try to find two sites 11 steps apart. The only odd site is 9 and the longest odd gap is 9. Yet agreement on the 705 probabilities determines even the probability of red at both 0 and 11τ. It lies between 0.5521479454 and 0.5521479455. The higher-order data matter here. Two [30-state continuous-time equilibrium chains](PROOF.md#why-the-measured-pairs-alone-cannot-predict-this-gap) match the target at every other integer gap through 18. At gap 11 one is above the target and the other below it by exactly 2⁻³¹⁰. Both still lie within the displayed decimal interval.
+To see what these data predict, try to find two sites 11 steps apart. The only odd site is 9 and the longest odd gap is 9. Yet agreement on the 705 probabilities determines even the probability of red at both 0 and 11τ. It lies between 0.5521479454 and 0.5521479455. The higher-order data matter here. Two [30-state continuous-time equilibrium chains](PROOF-2.md#why-the-measured-pairs-alone-cannot-predict-this-gap) match the target at every other integer gap through 18. At gap 11 one is above the target and the other below it by exactly 2⁻³¹⁰. Both still lie within the displayed decimal interval.
 
 The [proof](PROOF.md#why-the-nine-patterns-suffice) covers all color probabilities on the entire τ-grid. In continuous time, equilibrium also fixes the color probabilities between grid points.
 
 Even the complete grid law has an exact [4,102-state reversible realization](PROOF.md#preserving-every-word-under-finite-compression) in discrete time. The need for a diffusing coordinate arises when an equilibrium process must also run between those grid points.
 
-The construction puts 512 equally spaced phases on each circle and builds a half-step matrix L. For paths avoiding the three point leaves, set aside uninterrupted waiting. Use five angular offsets per pair of circles to match the remaining mass and the first two Fourier modes. On returns to the same circle, average this rule with its reflection. Paths that visit a point are accounted for separately. With `import examples`, call `examples.grid_half_row(0)` for the first row of L. Divide the integers by 2⁵⁰⁰ to obtain probabilities with [entry error below 2⁻³²⁰](PROOF.md#checking-the-angular-rules). The exact step uses L squared with a correction that leaves the color probabilities unchanged.
+The construction puts 512 equally spaced phases on each circle and builds a half-step matrix L. For paths avoiding the three point leaves, set aside uninterrupted waiting. Use five angular offsets per pair of circles to match the remaining mass and the first two Fourier modes. On returns to the same circle, average this rule with its reflection. Paths that visit a point are accounted for separately. With `import examples`, call `examples.grid_half_row(0)` for the first row of L. Divide the integers by 2⁵⁰⁰ to obtain probabilities with [entry error below 2⁻³²⁰](PROOF-2.md#checking-the-angular-rules). The exact step uses L squared with a correction that leaves the color probabilities unchanged.
 
 ### Why eight patterns fail
 
@@ -76,13 +76,13 @@ A matrix with positive eigenvalues can have a [logarithm with a negative off-dia
 
 ## Finite precision
 
-For the unmeasured gap of 11 steps, there is an [explicit error bound](PROOF.md#a-numerical-prediction-bound-at-an-unobserved-gap). If a sampled candidate's 705 probabilities are each within 10⁻¹² of the target's, its probability of two reds 11 steps apart is within 7 × 10⁻⁶ of the target's. This guarantee concerns the true probabilities. Measurement uncertainty must be included when establishing the premise.
+For the unmeasured gap of 11 steps, there is an [explicit error bound](PROOF-2.md#a-numerical-prediction-bound-at-an-unobserved-gap). If a sampled candidate's 705 probabilities are each within 10⁻¹² of the target's, its probability of two reds 11 steps apart is within 7 × 10⁻⁶ of the target's. This guarantee concerns the true probabilities. Measurement uncertainty must be included when establishing the premise.
 
 Across the 705 nonempty patterns of the eleven-site test, the 110-state model's largest absolute error in the all-A probability is between 1.9411 × 10⁻³¹ and 1.9412 × 10⁻³¹. When comparing the whole distribution of strings for each pattern, the largest total variation is between 2.5675 × 10⁻³⁰ and 2.5676 × 10⁻³⁰.
 
 If the signal is known to be one of these two, each maximum gives a resolution threshold. In the corresponding distance, a guaranteed error strictly below half the maximum lets us distinguish the pair in every case. At half the maximum the midpoint of the predictions is compatible with both.
 
-From independent records of all eleven readings, deciding between the two with error probabilities summing to at most 1/10 [takes more than 1.39 × 10⁴⁷ records](PROOF.md#how-close-is-the-triple-model-on-this-schedule), and 4 × 10⁴⁷ suffice.
+From independent records of all eleven readings, deciding between the two with error probabilities summing to at most 1/10 [takes more than 1.39 × 10⁴⁷ records](PROOF-2.md#how-close-is-the-triple-model-on-this-schedule), and 4 × 10⁴⁷ suffice.
 
 In continuous-time equilibrium, errors at most ε in the listed probabilities give prediction errors of order at most ε at any fixed number of other times in a bounded window. The constant depends on the design and window. One [linear combination with exact weights](PROOF.md#compression-to-one-nonnegative-number) also identifies the law by vanishing. If only that statistic is known within ε of zero, prediction errors can be of order √ε.
 
@@ -92,15 +92,15 @@ No positive tolerance on these measurements rules out every finite equilibrium j
 
 [score.json](score.json) gives weights for all 705 probabilities and a constant. In `weights`, each site list is paired with an integer numerator. The common denominator is 2²⁰⁸. The empty list contributes the constant. To evaluate the score you need only [score.py](score.py), the weight file and the Python standard library. After `import score`, call `score.evaluate(probabilities)` with a dictionary keyed by the nonempty site tuples. Use decimal strings or exact fractions for the values. Each value is the probability of red at all sites in the tuple.
 
-The [coefficient certificate](PROOF.md#a-coefficient-file-for-direct-evaluation) gives an error bound. If each input probability has absolute error at most η, the returned value is within **2⁻¹⁸⁵ + 2¹⁵ η** of the exact score. A result above this bound rules out the target. A result below the negative of the bound means that the model assumptions and the reported error bound cannot both hold. An interval containing zero leaves equality undecided. With this normalization, the exact score is zero for the target and between 1.30836 × 10⁻⁴⁰ and 1.30837 × 10⁻⁴⁰ for the 110-state chain.
+The [coefficient certificate](PROOF-2.md#a-coefficient-file-for-direct-evaluation) gives an error bound. If each input probability has absolute error at most η, the returned value is within **2⁻¹⁸⁵ + 2¹⁵ η** of the exact score. A result above this bound rules out the target. A result below the negative of the bound means that the model assumptions and the reported error bound cannot both hold. An interval containing zero leaves equality undecided. With this normalization, the exact score is zero for the target and between 1.30836 × 10⁻⁴⁰ and 1.30837 × 10⁻⁴⁰ for the 110-state chain.
 
 ### What to retain
 
-There is a middle option between keeping the whole vector and keeping just the score. Retain the 696 entries through order seven and the score computed from all 705. If the maximum error in those 696 probabilities is ξ and the exact score is at most e, the error at gap 11 is at most **320e + 6100ξ**. For e use the returned value plus the coefficient and input error bound above. Include any measurement uncertainty in ξ. The [prediction argument](PROOF.md#prediction-from-the-measured-marginals) also gives a linear bound in e + ξ for continuous-time predictions at fixed order in a bounded window.
+There is a middle option between keeping the whole vector and keeping just the score. Retain the 696 entries through order seven and the score computed from all 705. If the maximum error in those 696 probabilities is ξ and the exact score is at most e, the error at gap 11 is at most **320e + 6100ξ**. For e use the returned value plus the coefficient and input error bound above. Include any measurement uncertainty in ξ. The [prediction argument](PROOF-2.md#prediction-from-the-measured-marginals) also gives a linear bound in e + ξ for continuous-time predictions at fixed order in a bounded window.
 
-For the target and the 110-state chain, suppose each reported probability may be off by up to 10⁻⁴⁰ in either direction, with no constraint tying the errors together. Keeping all 705 numbers guarantees that we can tell the models apart. For this particular pair, the largest all-A difference occurs at six sites, so the 696 lower-order entries alone give the same threshold. If we keep just the weighted sum, two different reports can give exactly the same value. The checker constructs such reports with rational entries. The [two error thresholds](PROOF.md#resolution-after-retaining-only-the-rounded-score) explain why the way we retain the measurements matters.
+For the target and the 110-state chain, suppose each reported probability may be off by up to 10⁻⁴⁰ in either direction, with no constraint tying the errors together. Keeping all 705 numbers guarantees that we can tell the models apart. For this particular pair, the largest all-A difference occurs at six sites, so the 696 lower-order entries alone give the same threshold. If we keep just the weighted sum, two different reports can give exactly the same value. The checker constructs such reports with rational entries. The [two error thresholds](PROOF-2.md#resolution-after-retaining-only-the-rounded-score) explain why the way we retain the measurements matters.
 
-Even if each report must come from [one continuous-time equilibrium process](PROOF.md#if-every-report-must-be-a-law), the score can agree at that tolerance. Mix the target with a two-state chain, choosing the component once. A mixing probability between 2.975 × 10⁻⁴¹ and 2.976 × 10⁻⁴¹ makes the reported score equal to that of the 110-state chain. This works for the published weights and for the exact statistic, with the mixing probability chosen for the weights in use.
+Even if each report must come from [one continuous-time equilibrium process](PROOF-2.md#if-every-report-must-be-a-law), the score can agree at that tolerance. Mix the target with a two-state chain, choosing the component once. A mixing probability between 2.975 × 10⁻⁴¹ and 2.976 × 10⁻⁴¹ makes the reported score equal to that of the 110-state chain. This works for the published weights and for the exact statistic, with the mixing probability chosen for the weights in use.
 
 ### An example with bounded errors
 
@@ -133,7 +133,7 @@ print(low < 0 < high)
 print(float((a + b) / 2), float((b - a) / 2))
 ```
 
-The score interval contains zero. The lower-order entries exclude the target, and the [prediction interval for gap 11](PROOF.md#using-the-interval-functions) has radius below 1.2 × 10⁻²⁷. It covers every sampled candidate consistent with the retained data and error bound. The finite model itself agrees with the target on every pair. Compute the radius before converting to floating point, since the endpoints round to the same displayed number.
+The score interval contains zero. The lower-order entries exclude the target, and the [prediction interval for gap 11](PROOF-2.md#using-the-interval-functions) has radius below 1.2 × 10⁻²⁷. It covers every sampled candidate consistent with the retained data and error bound. The finite model itself agrees with the target on every pair. Compute the radius before converting to floating point, since the endpoints round to the same displayed number.
 
 ## Limits
 
@@ -147,10 +147,10 @@ To check the sufficiency and precision calculations without the compressed files
 
     python -B -c "import check; check.identification()"
 
-This uses the [direct coefficient argument](PROOF.md#a-coefficient-file-for-direct-evaluation) for sufficiency. The full run also checks a second proof that the nine patterns suffice and covers every choice below nine. The shorter command alone cannot verify the minimum pattern count.
+This uses the [direct coefficient argument](PROOF-2.md#a-coefficient-file-for-direct-evaluation) for sufficiency. The full run also checks a second proof that the nine patterns suffice and covers every choice below nine. The shorter command alone cannot verify the minimum pattern count.
 
 ## Prior work
 
-[Identification from three observations](https://arxiv.org/pdf/1306.4657#page=3) assumes independent emission laws in the linear-algebraic sense. Here many states have exactly the same emission. [Results on pairs of dwell times](https://nvlpubs.nist.gov/nistpubs/jres/090/jresv90n6p517_A1b.pdf#page=3) use the absence of intervening exits, information absent from three isolated readings. [Rank-based reconstruction](https://arxiv.org/pdf/1101.3712#page=17) assumes a rank bound on competing process functions. The [comparison in the proof](PROOF.md#relation-to-earlier-results) also covers positive matrix completion and finite Markov realization.
+[Identification from three observations](https://arxiv.org/pdf/1306.4657#page=3) assumes independent emission laws in the linear-algebraic sense. Here many states have exactly the same emission. [Results on pairs of dwell times](https://nvlpubs.nist.gov/nistpubs/jres/090/jresv90n6p517_A1b.pdf#page=3) use the absence of intervening exits, information absent from three isolated readings. [Rank-based reconstruction](https://arxiv.org/pdf/1101.3712#page=17) assumes a rank bound on competing process functions. The [comparison in the proof](PROOF-2.md#relation-to-earlier-results) also covers positive matrix completion and finite Markov realization.
 
 [Petkov's manuscript](https://hexagonmath.org/pdf/2611.00658v1#page=4) gives a six-label example for which the expected value of a statistic stays a positive distance from all finite equilibrium predictions. For the present signal the finite approximations rule out such a margin for the expectation of any statistic of finitely many readings. The distinction is between exact identification and uniform separation.

@@ -19,6 +19,7 @@
     ],
     "What triples miss": [
       "PROOF.md",
+      "PROOF-2.md",
       "examples.py",
       "check:certify_triples",
       "check:precision_of_triple_model",
@@ -28,6 +29,7 @@
     ],
     "Nine patterns on eleven sites": [
       "PROOF.md",
+      "PROOF-2.md",
       "check:patterns",
       "check:split_at_nine",
       "check:precision_of_triple_model",
@@ -57,6 +59,7 @@
     ],
     "Finite precision": [
       "PROOF.md",
+      "PROOF-2.md",
       "check:precision_bound",
       "check:certify_upper",
       "check:precision_of_triple_model",
@@ -70,6 +73,7 @@
     "What the script checks": [
       "check:main",
       "PROOF.md",
+      "PROOF-2.md",
       "check:identification",
       "check:certify_score",
       "score.json",
@@ -77,19 +81,22 @@
       "check:certify_grid"
     ],
     "Prior work": [
-      "PROOF.md"
+      "PROOF.md",
+      "PROOF-2.md"
     ],
     "Limits": [
       "PROOF.md"
     ],
     "Four readings on a longer schedule": [
       "PROOF.md",
+      "PROOF-2.md",
       "check:certify_four",
       "model.py",
       "systems.py"
     ],
     "Using the score": [
       "PROOF.md",
+      "PROOF-2.md",
       "score.json",
       "score.py",
       "check:certify_score",

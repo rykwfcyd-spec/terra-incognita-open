@@ -19,6 +19,7 @@
     ],
     "Short flashes between readings": [
       "PROOF.md",
+      "PROOF-3.md",
       "check:fast_returns",
       "check:activity_certificate",
       "check:exponential_interval"
@@ -30,6 +31,9 @@
     ],
     "When snapshots control all switch times": [
       "PROOF.md",
+      "PROOF-3.md",
+      "PROOF-4.md",
+      "PROOF-7.md",
       "check:fast_hidden_motion",
       "check:fast_returns",
       "check:exact_returns",
@@ -40,6 +44,7 @@
     ],
     "Choosing the gaps": [
       "PROOF.md",
+      "PROOF-8.md",
       "check:free_times",
       "check:row_rank",
       "check:weighted_interval",
@@ -50,6 +55,7 @@
     ],
     "Counting every hidden jump": [
       "PROOF.md",
+      "PROOF-8.md",
       "check:heavy_tails",
       "check:row_rank"
     ],
@@ -61,11 +67,18 @@
     ],
     "From accuracy to observation time": [
       "PROOF.md",
+      "PROOF-2.md",
+      "PROOF-3.md",
       "check:score",
       "check:independent_starts"
     ],
     "When the machine only has to run at readings": [
       "PROOF.md",
+      "PROOF-2.md",
+      "PROOF-4.md",
+      "PROOF-5.md",
+      "PROOF-6.md",
+      "PROOF-7.md",
       "check:sampled_labels",
       "check:site_weights",
       "check:short_grid_rank",
@@ -86,6 +99,7 @@
     ],
     "Two budgets with no state cap": [
       "PROOF.md",
+      "PROOF-2.md",
       "check:two_budgets"
     ]
   },
