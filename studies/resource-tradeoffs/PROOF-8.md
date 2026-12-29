@@ -130,9 +130,9 @@ To count arbitrary times write the generator in its original block coordinates v
  \end{pmatrix}, \qquad\text{(L5)}
 ```
 
-because $XY=XFY=0$. The extra space has a single letter. The unit and its adjoint are unchanged. The path through the upper left blocks alone gives the target word. In any term visiting the added space, consider the first entry from the right through $FY-YE$. With no letters to its right the input is the unit and gives zero. With $1\le j<q$ letters to its right the input belongs to $H_{q-1}\subset A_q$, so it and its projection by $E$ are perpendicular to $u$. This contribution is zero too. Thus at least $q$ readings must lie strictly to its right. The final exit needs at least $q$ readings strictly to its left by the transposed argument, since the old generator is self-adjoint. Entry and exit occupy two further readings. Hence **all** schedules through $2q+1=2m_*-1$ times agree exactly.
+because $XY=XFY=0$. The extra space has a single letter. The unit and its adjoint are unchanged. The path through the upper left blocks alone gives the target word. In any term visiting the added space, consider the first entry from the right through $FY-YE$. With no letters to its right the input is the unit and gives zero. With $1\le j< q$ letters to its right the input belongs to $H_{q-1}\subset A_q$, so it and its projection by $E$ are perpendicular to $u$. This contribution is zero too. Thus at least $q$ readings must lie strictly to its right. The final exit needs at least $q$ readings strictly to its left by the transposed argument, since the old generator is self-adjoint. Entry and exit occupy two further readings. Hence **all** schedules through $2q+1=2m_*-1$ times agree exactly.
 
-To detect a short visit, choose a small $a>0$ with $a<U/3$ and require no change out of $i$ throughout the central interval of length $a$. Use a bounded linear combination of word indicators from either end, in reversed time at the earlier end, to synthesize $u$ in the target. All gaps can be chosen short enough for the total record to fit in $U$, by the span argument after (L1). In the candidate the endpoint functions, restricted to $i$, differ from $u$ by $O(R^{-2})$ on the old space. Indeed the similarity gives semigroup compressions $e^{tQ}-X e^{t\mathcal H}Y$ and off-diagonal blocks of norm $O(R^{-1})$, since $`\|x\|+\|y\|=O(R^{-1})`$ and $e^{t\mathcal H}$ is a contraction. The latter follows from the row and column bounds of D.1 and symmetry and nonpositive row sums for $M$. Each return to the old space needs two off-diagonal factors, and letter $i$ kills all the added coordinates. The same argument works for the past by transposition.
+To detect a short visit, choose a small $a>0$ with $a< U/3$ and require no change out of $i$ throughout the central interval of length $a$. Use a bounded linear combination of word indicators from either end, in reversed time at the earlier end, to synthesize $u$ in the target. All gaps can be chosen short enough for the total record to fit in $U$, by the span argument after (L1). In the candidate the endpoint functions, restricted to $i$, differ from $u$ by $O(R^{-2})$ on the old space. Indeed the similarity gives semigroup compressions $e^{tQ}-X e^{t\mathcal H}Y$ and off-diagonal blocks of norm $O(R^{-1})$, since $`\|x\|+\|y\|=O(R^{-1})`$ and $e^{t\mathcal H}$ is a contraction. The latter follows from the row and column bounds of D.1 and symmetry and nonpositive row sums for $M$. Each return to the old space needs two off-diagonal factors, and letter $i$ kills all the added coordinates. The same argument works for the past by transposition.
 
 On the central interval the compressed generator on letter $i$ is exactly $L_i-d_R uu^*$ where $L_i=E_i Q E_i$ restricted to the letter. Thus the target expectation minus the candidate expectation equals
 
@@ -152,7 +152,7 @@ $$
  T=T_1\ \text{if }r'=2p-1,\qquad T=T_1/2\ \text{if }r'=2p .
 $$
 
-The sine eigenvectors of $A$ have entries $\sin(lj\pi/(p+1))$ for $1\le l\le p$ at frequency $j$, with eigenvalues $2\cos(j\pi/(p+1))$. Thus $T_1$ has both endpoints zero and one simple, while $T_1/2$ reaches only zero of these endpoints. For each eigenvector $u_a$ of $T$ with eigenvalue $0<a<1$, choose a different orthonormal mean-zero white direction $w_a$. This uses exactly $r'-p-1$ directions. Form the orthogonal projection $\Pi$ onto the span of $`\sqrt a\,u_a+\sqrt{1-a}\,w_a`$ and any eigenvector at one. Then $\Pi e=0$ and the compression to the $b$ space is $T$. The generator $Q=-\beta(I-ee^*)+\Pi$ has strictly positive off-diagonals for large fixed $\beta$.
+The sine eigenvectors of $A$ have entries $\sin(lj\pi/(p+1))$ for $1\le l\le p$ at frequency $j$, with eigenvalues $2\cos(j\pi/(p+1))$. Thus $T_1$ has both endpoints zero and one simple, while $T_1/2$ reaches only zero of these endpoints. For each eigenvector $u_a$ of $T$ with eigenvalue $0< a<1$, choose a different orthonormal mean-zero white direction $w_a$. This uses exactly $r'-p-1$ directions. Form the orthogonal projection $\Pi$ onto the span of $`\sqrt a\,u_a+\sqrt{1-a}\,w_a`$ and any eigenvector at one. Then $\Pi e=0$ and the compression to the $b$ space is $T$. The generator $Q=-\beta(I-ee^*)+\Pi$ has strictly positive off-diagonals for large fixed $\beta$.
 
 The black compression of $\Pi$ in the basis starting with the normalized black indicator and followed by the $b_j$ for $j\ge1$ is $D T D$ with $D=\mathrm{diag}(1/\sqrt2,1,\ldots,1)$. It is tridiagonal with positive neighbour entries. Its first coordinate is cyclic, so every black direction is reached, and $e$ supplies $b_0$ together with the black indicator. Applying $\Pi$ and projecting onto white now supplies every $w_a$ since $\sqrt{a(1-a)}>0$. The minimal space is the full physical space.
 
@@ -198,7 +198,7 @@ In (K1) the probability of one constant interval can leave a square-root error. 
 
 Use the target (1), $`m_*`$ of (L1), and the finite stationary candidates of Appendix K. Choose a basis $`b_\ell`$ of $`A_{m_*}=V`$ from future words, grouped by starting letter and including each single letter, with fixed positive gaps within each longer word. Write $W_\ell^+(t)$ for the indicator of seeing that word from $t$ forwards, $W_\ell^-(t)$ for seeing it from $t$ backwards. The components of the two column vectors $W^\pm$ use identical lists of times relative to their starts, in opposite directions. Define the positive definite matrix $G_{\ell k}=\langle b_\ell,b_k\rangle$. It is block diagonal by starting letter.
 
-For $L_0=\sum_i E_i Q E_i$ let $-r_j$ be its eigenvalues with multiplicity. Fix one duration $0<a\le1/(1+\max_j r_j)$. Use the score and target mean
+For $L_0=\sum_i E_i Q E_i$ let $-r_j$ be its eigenvalues with multiplicity. Fix one duration $0< a\le1/(1+\max_j r_j)$. Use the score and target mean
 
 ```math
  \begin{split}
@@ -356,7 +356,7 @@ These are closed affine conditions, using integrals of squared discrepancies for
 Set
 
 ```math
- \mathcal N_U=\sup_{\substack{0<t_0<\cdots<t_k<U\\t_j\in\mathbb Q}}
+ \mathcal N_U=\sup_{\substack{0< t_0<\cdots< t_k< U\\t_j\in\mathbb Q}}
              \sum_{j=1}^k\mathbf1_{\{Y_{t_j}\ne Y_{t_{j-1}}\}} .
  \qquad\text{(N2)}
 ```
@@ -403,7 +403,7 @@ The same subsequence works for all thresholds and durations, as every open event
 Fix an exact equilibrium jump process $X_t$ of semigroup $P_t$ and take an independent Poisson process $K_t$ of rate $1/h$. Observing $X_{hK_t}$ gives the bounded-rate equilibrium generator $(P_h-I)/h$. Its count through time $U$ is at most $N_{hK_U}(X)$. We show TV convergence of the record of jumps and labels as $h\downarrow0$. Mere proximity of jump times under a coupling would not suffice.
 
 Given a count $k$ and one label string of length $k+1$, the joint subprobability of the ordered jump times has an integrable density on
-$`D_k=\{0<t_1<\cdots<t_k<U\}`$ for $k>0$. Condition on the sequence of destinations, use exponential holding densities and final survival, then integrate over the states. For $k=0$ use a single atom. Transfer $t_i$ to the $j_i$-th arrival of the same Poisson process for each $i$, with $j_i=\lceil t_i/h\rceil$. Discard the list if two indices coincide or the last arrival is at least $U$. This gives a subprobability kernel $R_h(t,ds)$ on $D_k$ satisfying
+$`D_k=\{0< t_1<\cdots< t_k< U\}`$ for $k>0$. Condition on the sequence of destinations, use exponential holding densities and final survival, then integrate over the states. For $k=0$ use a single atom. Transfer $t_i$ to the $j_i$-th arrival of the same Poisson process for each $i$, with $j_i=\lceil t_i/h\rceil$. Discard the list if two indices coincide or the last arrival is at least $U$. This gives a subprobability kernel $R_h(t,ds)$ on $D_k$ satisfying
 
 ```math
              \int_{D_k}R_h(t,ds)\,dt\le ds .
@@ -431,7 +431,7 @@ $$
  \mathbb E N_t^p\le C_{p,U}(1+t)^{\max(1,p)}\mathbb E N_U^p .
 $$
 
-The variables $hK_U$ have uniformly bounded exponential moments of any fixed positive order for $0<h\le1$. Independence controls the contribution of $hK_U>T$ to $\mathbb E N_{hK_U}^p$ uniformly as $T\to\infty$ by this polynomial bound. On the complementary event $N_T^p$ dominates. Thus the powers of the random-clock counts are uniformly integrable. Truncating the weight now proves convergence in variation weighted by $1+N_U^p$.
+The variables $hK_U$ have uniformly bounded exponential moments of any fixed positive order for $0< h\le1$. Independence controls the contribution of $hK_U>T$ to $\mathbb E N_{hK_U}^p$ uniformly as $T\to\infty$ by this polynomial bound. On the complementary event $N_T^p$ dominates. Thus the powers of the random-clock counts are uniformly integrable. Truncating the weight now proves convergence in variation weighted by $1+N_U^p$.
 
 ### N.5. Finite states and actual changes
 
@@ -611,7 +611,7 @@ $$
 
 In an exact jump realization with finite exits almost everywhere, condition now on the starting state. The probability of a second jump by $h$ is $o(h)$ at almost every fixed start by conditioning on the first destination and using bounded convergence of its probability of exiting within $h$. A destination in the exceptional set of infinite rates can be excluded, since visited states persist over a positive interval and stationarity excludes visits to null sets. Push the rate to other states within centre zero forward by $y=1-\cos\theta$ to get a measure $\nu$. Dividing (O6) by $h$ in the last two terms yields $`\int y\,d\nu=\lambda`$ and $`\int y^2\,d\nu=\lambda b(t)`$. Thus $`q\ge\nu\{y>0\}\ge\lambda/b(t)`$ by Cauchy–Schwarz.
 
-As $v\downarrow0$ the Haar probability of $b(t)<v$ is asymptotic to $K_{lm} v^\alpha$, where
+As $v\downarrow0$ the Haar probability of $b(t)< v$ is asymptotic to $K_{lm} v^\alpha$, where
 
 ```math
  K_{lm}=\frac{(l\,2^{2m-1})^\alpha}{(2\pi)^l}
@@ -657,7 +657,7 @@ $$
 
 Indeed take the negative real part after multiplying the increment in (O8) by $e^{it_j}$ and sum.
 
-Choose a fixed rational length $T<U$ small enough that $CT\le1/8$, and a rational starting time strictly inside $(0,U-T)$. For an integer threshold $n$ use $J=\lceil Kn\rceil$ steps of size $h=T/J$. Let $`R_*=(\varepsilon/n)^{1/m}`$. Start in the original centre zero with $`R\le\zeta R_*`$ and stop at the first rejected step or the first kept step ending above $`R_*`$, or after $`J`$ steps. Assign zero to the terminal value of $`R`$ on rejection and freeze it after crossing the boundary. Iterating (O9) gives expected final value at most $`e^{CT}(\zeta R_*+CTh)`$. Rejection has probability at most $1/8$, and the probability of crossing first is at most $e^{CT}(\zeta+CTh/R_*)$.
+Choose a fixed rational length $T< U$ small enough that $CT\le1/8$, and a rational starting time strictly inside $(0,U-T)$. For an integer threshold $n$ use $J=\lceil Kn\rceil$ steps of size $h=T/J$. Let $`R_*=(\varepsilon/n)^{1/m}`$. Start in the original centre zero with $`R\le\zeta R_*`$ and stop at the first rejected step or the first kept step ending above $`R_*`$, or after $`J`$ steps. Assign zero to the terminal value of $`R`$ on rejection and freeze it after crossing the boundary. Iterating (O9) gives expected final value at most $`e^{CT}(\zeta R_*+CTh)`$. Rejection has probability at most $1/8$, and the probability of crossing first is at most $e^{CT}(\zeta+CTh/R_*)$.
 
 For clarity, choose the constants in this order. While still active the event in (O7) has conditional probability at least
 
@@ -671,7 +671,7 @@ First take $\varepsilon$ small, then $K$ large, so this lower bound exceeds $4n$
 Count a success for a true event in (O7) on each active step, including a possible stopping step, and a success on every subsequent step by convention. Conditional on the past each success probability is at least $p_n$. For their sum $S_J$,
 
 $$
- \Pr(S_J<n)\le e^n\mathbb E e^{-S_J}
+ \Pr(S_J< n)\le e^n\mathbb E e^{-S_J}
       \le\exp(n-(1-e^{-1})Jp_n)\le e^{-c_3 n}.
 $$
 
@@ -708,7 +708,7 @@ Let $J_M$ evaluate the proposed finite representation on these grids. It preserv
 
 by the computations above, where $V$ is the target space. The killed semigroups are sup-norm contractions in physical coordinates. Integrating the first residual compares their actions on translated columns over time $u$ with error $C u M^{-2}$ on bounded intervals. The cross-colour parts have uniformly bounded row sums. Telescope products in (3) and pair with the stationary mean to bound the density error for $k$ switches by $C_U C^k(U+k)M^{-2}$. Summing the simplex integrals gives path TV error $O_U(M^{-2})$.
 
-Finally the fraction of any half-shifted auxiliary grid within radius $u$ of zero is at most $C u$, since there are no points closer than $\pi/M$. The condition $b(t)<v$ requires every $|t_j|\le C v^{1/(2m)}$ using representatives in $[-\pi,\pi]$. Thus uniformly on these grids $\Pr(b(t)<v)\le C v^\alpha$. Equation (O11) and the argument of (O10) give the required uniform count tail. This proves Theorem S. $\square$
+Finally the fraction of any half-shifted auxiliary grid within radius $u$ of zero is at most $C u$, since there are no points closer than $\pi/M$. The condition $b(t)< v$ requires every $|t_j|\le C v^{1/(2m)}$ using representatives in $[-\pi,\pi]$. Thus uniformly on these grids $\Pr(b(t)< v)\le C v^\alpha$. Equation (O11) and the argument of (O10) give the required uniform count tail. This proves Theorem S. $\square$
 
 The marked version uses $O(M^{l+2})$ states. Its activity is at most $O(M^{2(1-\alpha)})$ for $\alpha<1$, $O(\log M)$ for $\alpha=1$ and $O(1)$ for $\alpha>1$, by integrating the uniform rate tail up to the cutoff $O(M^2)$ in (O11).
 

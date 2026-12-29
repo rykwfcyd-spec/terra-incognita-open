@@ -6,7 +6,7 @@
 
 The constants in G.2 and G.5 used a positive lower bound on the time between observations. We now allow it to decrease to zero. The difficulty is that changing a sampled power without changing the corresponding one-step entry can require an internal motion at rate at least of order $1/t$. Allocating the same mass to all parts of that motion would give the wrong entropy production bound.
 
-**Theorem L.** For the 52 names, uniformly for $0<t\le T_0$ and $h+\eta\to0$ in Appendix F, the entropy and tail bounds (F2) are sharp up to $O(1)$ in entropy and $o(1)$ in mass outside a bounded set. The state bounds (G1) hold. Thus for every angle with the power lower bound on rational approximation in Theorem K the minimum state count has order $N_1$ of (F1).
+**Theorem L.** For the 52 names, uniformly for $0< t\le T_0$ and $h+\eta\to0$ in Appendix F, the entropy and tail bounds (F2) are sharp up to $O(1)$ in entropy and $o(1)$ in mass outside a bounded set. The state bounds (G1) hold. Thus for every angle with the power lower bound on rational approximation in Theorem K the minimum state count has order $N_1$ of (F1).
 
 Use the time unit $\tau=\min(t,1)$. All sampled powers below use the actual integer $k=t/h$. It will be convenient to keep this convention also when $t>1$. Outside the range
 
@@ -15,7 +15,7 @@ Use the time unit $\tau=\min(t,1)$. All sampled powers below use the actual inte
  \qquad\text{(H1)}
 ```
 
-with fixed large $`U_*`$ and small $`b_*>0`$, the conclusion already follows from Appendix F. Indeed $`u<U_*`$ gives $`h\tau\le U_*^2\eta`$, and $`rh>b_*`$ gives $`\eta<h^3/(\tau b_*^2)`$. Include $\eta=0$ in the latter case. In (H1) put
+with fixed large $`U_*`$ and small $`b_*>0`$, the conclusion already follows from Appendix F. Indeed $`u< U_*`$ gives $`h\tau\le U_*^2\eta`$, and $`rh>b_*`$ gives $`\eta< h^3/(\tau b_*^2)`$. Include $\eta=0$ in the latter case. In (H1) put
 
 $$
  a=\epsilon h/r,\qquad v=a/r=\epsilon\tau\eta,\qquad z=1-rh .
@@ -76,7 +76,7 @@ $$
 
 for distinct positive integers $b$. For a bounded number of applications choose disjoint frequency indices $b$ at each use with the same $R$. The real parts equal $-\Lambda+O(x)$, and the imaginary parts are bounded and separated, since $\lceil R\rceil/R$ and $\tau\lceil t/\tau\rceil/t$ are between one and two. These estimates are for sufficiently small $x$ after the frequencies and $\Lambda$ are fixed. Earlier added eigenvalues are exactly the prescribed $\zeta_j$ by the determinant identity. It suffices to separate the real parts from the original spectrum at each scale. The new diagonal loss is $x(\Lambda+O(x+|\theta|))$. Its plane rotation costs at most $C_b x+O(|\theta|x)$ with $C_b$ fixed by the frequencies. As a result the latter can be made a small fraction of the diagonal loss.
 
-For example, suppose the desired route has successive link bounds $x d_1,\ldots,x d_m$ with $0<d_i\le1$. An original entry at most $\xi x\prod_i d_i$ in absolute value can be moved onto that route, with each link at most $C\xi^{1/m} x d_i$, for small $\xi$ and bounded $m$. Split off the first link in (H2) using $|l|=\xi^{1/m}d_1$, leaving a rank-one link for the rest, and iterate. The direction at each new end has support in its assigned letter. The dimension at most triples at each operation. This argument applies to one directed entry at a time and leaves the other old entries unchanged.
+For example, suppose the desired route has successive link bounds $x d_1,\ldots,x d_m$ with $0< d_i\le1$. An original entry at most $\xi x\prod_i d_i$ in absolute value can be moved onto that route, with each link at most $C\xi^{1/m} x d_i$, for small $\xi$ and bounded $m$. Split off the first link in (H2) using $|l|=\xi^{1/m}d_1$, leaving a rank-one link for the rest, and iterate. The direction at each new end has support in its assigned letter. The dimension at most triples at each operation. This argument applies to one directed entry at a time and leaves the other old entries unchanged.
 
 ### H.2. Three copies of a space of group means
 
@@ -188,7 +188,7 @@ $$
 
 before the following symmetric additions of row sum zero. Inside the slow additions add $c_5\Lambda_0/\tau$ at each distinct pair and subtract the row sum on the diagonal. Inside the fast additions do the same with $c_5 J L$. Between adjacent centres give all pairs $c_4 h$, adding a further $h/2$ at corresponding $w$ coordinates. Use zero between opposite centres.
 
-Choose $q_0 c_4<1/8$ and $q_0 c_5<1/16$. The dimensions precede those choices. Take $\Lambda_0,J$ large enough for the plane rotations to cost less than half the corresponding $c_5$ term. Take $\delta$ small for the $C\sqrt\delta h$ links between centres, then $0<c_2<\min(1,\delta)/16$, $0<q_0 c_3<c_2/4$. In H.4 choose $\xi$ small and $U_*$ large enough that the remaining same-letter off-diagonals fit within half the $c_3$ terms, using $1/r=\tau/u$. All noncorresponding intercentre entries then fit within half the $c_4$ term, and corresponding $w$ entries within a strict fraction of $h/2$. On the diagonal the loss in $C$ relative to $e^{-3h}$ is smaller by a fixed fraction than the corresponding sign loss.
+Choose $q_0 c_4<1/8$ and $q_0 c_5<1/16$. The dimensions precede those choices. Take $\Lambda_0,J$ large enough for the plane rotations to cost less than half the corresponding $c_5$ term. Take $\delta$ small for the $C\sqrt\delta h$ links between centres, then $0< c_2<\min(1,\delta)/16$, $0< q_0 c_3< c_2/4$. In H.4 choose $\xi$ small and $U_*$ large enough that the remaining same-letter off-diagonals fit within half the $c_3$ terms, using $1/r=\tau/u$. All noncorresponding intercentre entries then fit within half the $c_4$ term, and corresponding $w$ entries within a strict fraction of $h/2$. On the diagonal the loss in $C$ relative to $e^{-3h}$ is smaller by a fixed fraction than the corresponding sign loss.
 
 As in G.4 compare densities per conditional destination probability. For pairs of distinct sites inside one letter subtract the common $e^{-3h}I$. In (G10) use as one block the combination of a level and a copy, since within this combination every group has the same mass. Its row sums before multiplication by $h$ satisfy $w_a\le-3 c_2\lambda_a/4$ and $|w_a|\le c_2\lambda_a$. The constant correction has magnitude at most
 

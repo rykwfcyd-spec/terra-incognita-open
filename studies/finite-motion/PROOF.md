@@ -86,7 +86,7 @@ For the dimension alone there is a short calculation. The same interpolation, no
 
 $$
 (-E_BHE_B)^k E_B\mathbf{1}
-=\left(0,(\lambda_i^k)_{i=1}^m\right),\qquad 0\le k<m .
+=\left(0,(\lambda_i^k)_{i=1}^m\right),\qquad 0\le k< m .
 $$
 
 These vectors span the blue block. A linear dependence would give a polynomial of degree less than $m$ vanishing at the $m$ distinct rates. Applying the block $H_{AB}=dI_m$ from blue to red gives the red block as well. This calculation allows signed linear combinations. Section 1 gives the additional control of signs needed for a partition.
@@ -633,7 +633,7 @@ How can a single exponential holding time coexist with five independent predicti
 K_C(M)=\left[\mathbf 1,\,M_{CC}\mathbf 1,\,\ldots,\,(M_{CC})^{m-1}\mathbf 1\right].
 ```
 
-Condition C7 requires invertibility in each color. Condition C6 asks the same of the matrix whose rows are $\pi_C^{\mathsf T}(M_{CC})^j$ for $0\le j<m$, where $\pi_C$ is the restriction of $\pi$. By detailed balance the latter matrix equals $K_C(M)^{\mathsf T}D_C$. These are the hypotheses of the direct canonical construction in [Theorem 2](https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=8) and its [discrete version](https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=9).
+Condition C7 requires invertibility in each color. Condition C6 asks the same of the matrix whose rows are $\pi_C^{\mathsf T}(M_{CC})^j$ for $0\le j< m$, where $\pi_C$ is the restriction of $\pi$. By detailed balance the latter matrix equals $K_C(M)^{\mathsf T}D_C$. These are the hypotheses of the direct canonical construction in [Theorem 2](https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=8) and its [discrete version](https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=9).
 
 For the generator, $H_{AA}\mathbf 1=-d\mathbf 1$, so $K_A(H)$ has rank one. Both tests fail for $m>1$. The blue matrix $K_B(H)$ is a Vandermonde matrix and has rank $m$. The more general word conditions C1 and C2 do hold in both colors. Section 2 supplies the column spans using both letters. Reversing the words and weighting by the positive stationary masses supplies the row spans.
 

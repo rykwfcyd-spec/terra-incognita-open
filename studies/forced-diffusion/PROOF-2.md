@@ -25,7 +25,7 @@ $$
  \delta=\epsilon^2,\quad f=1-\epsilon,\quad r=3-\epsilon .
 $$
 
-On grid $k$, $0\le k<n$, let $\phi=k\alpha+l\Delta$ with $0\le l<n$. Use both layers
+On grid $k$, $0\le k< n$, let $\phi=k\alpha+l\Delta$ with $0\le l< n$. Use both layers
 
 $$
    z^{(1)}(\phi)=(f e^{\mathrm i\phi}, f e^{2\mathrm i\phi}),\qquad
@@ -71,13 +71,13 @@ Use the red and blue pairs $(L,H)$ of Section 8.1. Every center and its waiting 
 
 At other points put $u=0$, $x=1$. This gives $8\cdot n\cdot 2n$ points before flags, $2\cdot6\cdot 2n$ additional points from flags and six singletons. Evaluate $J_0$ on the new coordinates. Use $N,M,N',M'$ exactly as in Section 8.2 on flagged grids and set them to zero everywhere else, including at unflagged $L$. They remain independent modulo $J_0 V$ by the two flag values at each flagged $H$ and Fourier independence on layer 1. For $n>4$ the frequencies $0,\pm1,\pm2$ are distinct modulo $n$.
 
-For this family replace the constants of Section 8.1 as follows. Keep $\beta=1/4$. Fix $\gamma$ so large that $0<a_i/(\gamma-d_i)<1/4$ at every center and the normalizer in Section 11 lies between $1/2$ and $2$ for all allowed flags. Take a sufficiently small fixed $m>0$, $x_{\min}=m/2$, then $\tau=c_0\epsilon$ with a sufficiently small fixed $c_0>0$. All two-point means in Section 9 are interior with probabilities bounded below independently of $n$. Indeed as $\tau\to0$ the prescribed low-center means tend to 1 or $m$, and the high-center means tend to 0 or $c_+x(1-m)$ with $c_+\le1/16$, $x\le 4$. The waiting rule at $H$ is unchanged.
+For this family replace the constants of Section 8.1 as follows. Keep $\beta=1/4$. Fix $\gamma$ so large that $0< a_i/(\gamma-d_i)<1/4$ at every center and the normalizer in Section 11 lies between $1/2$ and $2$ for all allowed flags. Take a sufficiently small fixed $m>0$, $x_{\min}=m/2$, then $\tau=c_0\epsilon$ with a sufficiently small fixed $c_0>0$. All two-point means in Section 9 are interior with probabilities bounded below independently of $n$. Indeed as $\tau\to0$ the prescribed low-center means tend to 1 or $m$, and the high-center means tend to 0 or $c_+x(1-m)$ with $c_+\le1/16$, $x\le 4$. The waiting rule at $H$ is unchanged.
 
 ### A.4. Means needed at flagged points
 
 Two estimates ensure the strict interior conditions used in A.1. Use $\mathbb B$ for the unit ball in $\mathbb C^2$ with its real Euclidean norm.
 
-First, for $0<t<1/4$,
+First, for $0< t<1/4$,
 
 $$
           (I+tD)K_\epsilon\subseteq (1-2\epsilon t/r)K_\epsilon .
@@ -85,7 +85,7 @@ $$
 
 For a linear functional $\mathrm{Re}(U z_1+V z_2)$ write $h$ for its maximum on $K_\epsilon$. Then $h\ge r|V|$ by layer 2. On layer 1 the transformed maximum is at most $(1-t)h+3tf|V|$, and on layer 2 it is at most $(1-4t)h$. Use $r-3f=2\epsilon$. Since $K_\epsilon$ contains a fixed ball at zero, the means $B_i z$ in Section 9.1 have clearance at least $c\epsilon$. For (7) the two conditional means from (8) differ from $B_i z$ by $O(\tau)$ uniformly, so a sufficiently small $c_0$ retains this clearance up to a constant factor. The same perturbation of the leaf means $y_j$ leaves a fixed positive clearance.
 
-Second, for either choice of $S$ and $0<t\le1/2$ there is $b>0$ independent of $t,\epsilon$ such that
+Second, for either choice of $S$ and $0< t\le1/2$ there is $b>0$ independent of $t,\epsilon$ such that
 
 $$
        [I+t(S^{-1}-I)]K_\epsilon + bt\mathbb B\ \subseteq\ K_\epsilon .
@@ -269,7 +269,7 @@ Distinct pairs in this expansion are independent over polynomial coefficients. F
 
 Set $d_7=\infty$. Work over the complex numbers and let $\mathcal E_j$ be the generalized eigenspace of $\widehat{\mathcal A}$ at $\lambda_j$. Its spectral projection $\widehat S_j$ is a real polynomial in $\widehat{\mathcal A}$. Prescribe 1 modulo the full power of the factor at $\lambda_j$ in the minimal polynomial and 0 modulo each other factor. These factors are coprime, and conjugate conditions agree. By B.1 this projection induces the reference projection $S_j$ onto all modes at $j'$.
 
-Split $\mathcal E_j=G_j\oplus D_j$ according to components $C$ with $c_C<d_{j+1}$ and $c_C\ge d_{j+1}$, respectively. A component contributing to $G_j$ has $b_C\ge\lambda_j$. The claim in B.2 forces $b_C=\lambda_j$ and $c_C\ge d_j$, since the index dominating it must be exactly $j$. Let $\widehat Z_j$ be $\widehat S_j$ on these components and zero elsewhere. This matrix is nonnegative. On the retained components it equals the limit of $(\widehat{\mathcal A}/\lambda_j)^n$. Its image $G_j$ has a basis of nonnegative vectors with disjoint supports, one per retained irreducible block of spectral radius $\lambda_j$. We do **not** yet know whether $\widehat Z_j$ induces $S_j$.
+Split $\mathcal E_j=G_j\oplus D_j$ according to components $C$ with $c_C< d_{j+1}$ and $c_C\ge d_{j+1}$, respectively. A component contributing to $G_j$ has $b_C\ge\lambda_j$. The claim in B.2 forces $b_C=\lambda_j$ and $c_C\ge d_j$, since the index dominating it must be exactly $j$. Let $\widehat Z_j$ be $\widehat S_j$ on these components and zero elsewhere. This matrix is nonnegative. On the retained components it equals the limit of $(\widehat{\mathcal A}/\lambda_j)^n$. Its image $G_j$ has a basis of nonnegative vectors with disjoint supports, one per retained irreducible block of spectral radius $\lambda_j$. We do **not** yet know whether $\widehat Z_j$ induces $S_j$.
 
 On $\mathcal E_j$ consider
 
@@ -278,7 +278,7 @@ $$
                     \big|_{\mathcal E_j}.
 $$
 
-It preserves both summands. On $\widehat S_j W^+$ it induces the action on the waiting copy $j'$ via the restriction of $\Phi$. Thus its characteristic polynomial contains the factors for all $r_j$ reference modes there, with multiplicity, where $r_j=5$ at a center and $r_j=1$ at a leaf. On $D_j$ its norm is $O(e^{-d_{j+1}t})$ by B.2, with $D_6=0$. All reference decay rates at $j'$ are strictly below $d_{j+1}$ since $d_j+4a_j\le2d_j<d_{j+1}$ at centers. For all sufficiently large $t$ every reference eigenvalue must therefore occur on $G_j$, with its full multiplicity. In particular $\dim G_j\ge r_j$.
+It preserves both summands. On $\widehat S_j W^+$ it induces the action on the waiting copy $j'$ via the restriction of $\Phi$. Thus its characteristic polynomial contains the factors for all $r_j$ reference modes there, with multiplicity, where $r_j=5$ at a center and $r_j=1$ at a leaf. On $D_j$ its norm is $O(e^{-d_{j+1}t})$ by B.2, with $D_6=0$. All reference decay rates at $j'$ are strictly below $d_{j+1}$ since $d_j+4a_j\le2d_j< d_{j+1}$ at centers. For all sufficiently large $t$ every reference eigenvalue must therefore occur on $G_j$, with its full multiplicity. In particular $\dim G_j\ge r_j$.
 
 Choose $t_0$ so the preceding separation of the **reference** eigenvalues from $D_j$ holds at all seven locations for $t\ge t_0$. If $\dim G_j=r_j$, the spectra of the two summands are disjoint for such $t$. More generally, suppose that for one $t\ge t_0$ the spectra of $B_j(t)$ on $G_j$ and $D_j$ are disjoint. Polynomial interpolation on $B_j(t)$, again including generalized eigenspaces, gives identity on $G_j$ and zero on $D_j$. Composing with $\widehat S_j$ on the full space gives precisely $\widehat Z_j$, and induces $S_j$ since the polynomial is identity on the reference modes. The same conclusion holds trivially when $D_j=0$. The interpolation does not require positive coefficients. Positivity of the resulting matrix came from its block limits.
 
@@ -430,7 +430,7 @@ Thus $K\subseteq K_\circ$ and the three return moments stay in its interior, sin
 Two facts will let us use a finite polytope inside $K$.
 
 - For each center $i$, for all sufficiently small $\sigma\ge0$ and all sufficiently small $t>0$ we have $[I+t(a_i D+\sigma I)]K+c t\mathbb B\subseteq K$ with a common $c>0$. The heat operator on moments $e^{ta_iD}$ preserves inclusion in $K_\circ$ by averaging rotations with the wrapped normal law. It maps $\mathbb B$ into $e^{-ta_i}\mathbb B$, leaving clearance $\epsilon b(1-e^{-ta_i})$. Replacing the exponential by $I+t a_iD$ costs $O(t^2)$ uniformly on $K$. The extra term costs at most $t\sigma\max_K |z|$. This proves the assertion.
-- For $0<q<1$, the map $C_q(S)=q S+(1-q)I$ sends $K$ a positive distance inside itself. It maps $K_\circ$ into itself by convexity. On the ball the operator norm is strictly below 1 since neither diagonal entry of $S$ is 1. The same holds for $S^{-1}$.
+- For $0< q<1$, the map $C_q(S)=q S+(1-q)I$ sends $K$ a positive distance inside itself. It maps $K_\circ$ into itself by convexity. On the ball the operator norm is strictly below 1 since neither diagonal entry of $S$ is 1. The same holds for $S^{-1}$.
 
 ### C.3. Passing to the other pair
 

@@ -204,7 +204,7 @@ It is the same under exact agreement of sampled words of every length. This is a
 
 *Proof.* Stopped-record TV is $`\int_0^\infty \lambda e^{-\lambda t}D_{\rm path}(t)\,dt`$ since the duration is observed and has a common density, and the conditional path laws have the joint densities of switches including no-switch atoms. Passing to equilibrium companions changes this integral by $o(1)$ by bounded convergence, preserving $v$. Write $Q_n,\mu_n$ for these companions and $P_n$ for their diagonal matrices of colour probabilities.
 
-Fix $0<h<1/\lambda$. Superpose the stopping clock with an independent Poisson clock of rate $1/h-\lambda$. The pieces have independent exponential lengths of mean $h$, with independent geometric count on the positive integers of parameter $\alpha=\lambda h$. Let $T_h=(I-hQ_n)^{-1}$ be the full transition over a piece and $K_h$ the transition keeping at most one switch in that piece. These are self-adjoint contractions by reversibility, positivity of the entries and row sums at most one. The probability of at most one switch in every piece equals
+Fix $0< h<1/\lambda$. Superpose the stopping clock with an independent Poisson clock of rate $1/h-\lambda$. The pieces have independent exponential lengths of mean $h$, with independent geometric count on the positive integers of parameter $\alpha=\lambda h$. Let $T_h=(I-hQ_n)^{-1}$ be the full transition over a piece and $K_h$ the transition keeping at most one switch in that piece. These are self-adjoint contractions by reversibility, positivity of the entries and row sums at most one. The probability of at most one switch in every piece equals
 
 $$
  S_{n,h}=\langle1,\alpha K_h(I-(1-\alpha)K_h)^{-1}1\rangle_{\mu_n}.
@@ -268,7 +268,7 @@ Then $p u^2=p-q\mu$, giving rational values for every basis function. The large 
 
 ## Appendix F. A discrete clock finer than the observations
 
-Return to Section 10 and the $p=2$ readings. These are 52 or 104 letters, or 72 with no fixed centre. Write $K$ for the candidate transition, $k$ for the number of steps between readings, $t$ for the observation gap, and $h=t/k$ for the step duration. We require every word of the projected $K^k$ chain to match the target at spacing $t$. The hidden one-step flow relative entropy is at most $hs$. We retain the same $K$ and the same deterministic labels at every step. Fix $0<t\le T_0$ with $h+\sqrt s\to0$. Put
+Return to Section 10 and the $p=2$ readings. These are 52 or 104 letters, or 72 with no fixed centre. Write $K$ for the candidate transition, $k$ for the number of steps between readings, $t$ for the observation gap, and $h=t/k$ for the step duration. We require every word of the projected $K^k$ chain to match the target at spacing $t$. The hidden one-step flow relative entropy is at most $hs$. We retain the same $K$ and the same deterministic labels at every step. Fix $0< t\le T_0$ with $h+\sqrt s\to0$. Put
 
 $$
  \eta=\sqrt s,\qquad
@@ -317,7 +317,7 @@ Then uniformly in $j,k$,
 
 We give details since a bound only in $L^2$ would lose the short-time factor. Put $D=W^k$, $X=W^j$, $q=j/k$ and let $p_q$ be the degree-six Taylor polynomial of $x^q$ at one. The remainder $X-p_q(D)$ has an absolutely summable expansion in products of at least seven and at most a fixed number of factors $I-W^b$, $0\le b\le k$, with the total absolute coefficient sum uniformly bounded.
 
-For the expansion use $L(x)=-\sum_{a=1}^6(1-x)^a/a$. For $j<k$ write $2j=ek+j'$ with $e=0,1$ and $0\le j'<k$, and set $X'=W^{j'}$. Then
+For the expansion use $L(x)=-\sum_{a=1}^6(1-x)^a/a$. For $j< k$ write $2j=ek+j'$ with $e=0,1$ and $0\le j'< k$, and set $X'=W^{j'}$. Then
 
 $$
  2(L(X)-qL(D))-(L(X')-(j'/k)L(D))=
@@ -502,7 +502,7 @@ gives the desired difference between the two rates. The multiplier is real and b
 
 For an orthogonal projection $P_1$ commuting with $T$, put $P_0=I-P_1$ and $H(z)=T(P_0+zP_1)$. Then $H(Z)=(TP_0)\otimes I+(TP_1)\otimes Z$. In a word in $H(Z)^k$ and letter projections acting on the first factor, the second-factor dependence is a polynomial in $Z^k$ with exactly the coefficients obtained in the scalar case. In particular (G4) replaces **every** such word in matrix elements, using $A_p,D_p$ at its ends. No commutation of letter projections with $P_1$ is needed.
 
-We also need to decrease one diagonal by order $h$ without changing sampled matrix elements on the original coordinates. On a plane use $F=(1-L_g h)\mathrm{Rot}(2\pi/k)$, with a large fixed $L_g$. Apply the shears of G.1 to $1\oplus F$ with $Y=\kappa(1,0)^{\mathsf T}$, $X=\kappa(0,1)$ and small $\kappa>0$. Call this three-dimensional matrix $G$. Its first diagonal is $1-\kappa^2(1-L_gh)\sin(2\pi/k)=1-b_gh$ with $0<c_g\le b_g\le C_g$ for small $h$. Its links between the first and last two coordinates are $O(\kappa(L_g+1/t_0)h)$. Its last block differs from $(1-L_g h)I$ by $O((1/t_0+\kappa^2(L_g+1/t_0))h)$. These follow from (E5). Since $F^k$ is scalar, $G^k$ preserves the line of $Y$ in the plane and sends the first unit vector $e_0$ to itself plus a vector on that line. Thus in a tensor product with $G$ the two extra coordinates for each original coordinate may be assigned together to another letter. All sampled words between first coordinates remain unchanged. This uses the invariant line and the quotient, also when the assigned letter depends on the original coordinate.
+We also need to decrease one diagonal by order $h$ without changing sampled matrix elements on the original coordinates. On a plane use $F=(1-L_g h)\mathrm{Rot}(2\pi/k)$, with a large fixed $L_g$. Apply the shears of G.1 to $1\oplus F$ with $Y=\kappa(1,0)^{\mathsf T}$, $X=\kappa(0,1)$ and small $\kappa>0$. Call this three-dimensional matrix $G$. Its first diagonal is $1-\kappa^2(1-L_gh)\sin(2\pi/k)=1-b_gh$ with $0< c_g\le b_g\le C_g$ for small $h$. Its links between the first and last two coordinates are $O(\kappa(L_g+1/t_0)h)$. Its last block differs from $(1-L_g h)I$ by $O((1/t_0+\kappa^2(L_g+1/t_0))h)$. These follow from (E5). Since $F^k$ is scalar, $G^k$ preserves the line of $Y$ in the plane and sends the first unit vector $e_0$ to itself plus a vector on that line. Thus in a tensor product with $G$ the two extra coordinates for each original coordinate may be assigned together to another letter. All sampled words between first coordinates remain unchanged. This uses the invariant line and the quotient, also when the assigned letter depends on the original coordinate.
 
 ### G.3. Ordinary sites and the signed coordinates
 
@@ -618,7 +618,7 @@ $$
  W_{aa}=-c_2\lambda_a,\qquad W_{ab}=c_3\min(\lambda_a,\lambda_b)\quad(a\ne b).
 $$
 
-At distance $j=1,2$ take $h^j(b_j I+c_4\mathbf1\mathbf1^*)$ with $b_1=1/2,b_2=1/4$ in this formula only, matching corresponding coordinates. Choose $c_2$ below one quarter of the diagonal lower constant. For the maximum group count $q$ per centre at one level, take $q c_3<c_2/4$, $q c_4<1/20$ and $\delta$ sufficiently below $c_3,c_4$.
+At distance $j=1,2$ take $h^j(b_j I+c_4\mathbf1\mathbf1^*)$ with $b_1=1/2,b_2=1/4$ in this formula only, matching corresponding coordinates. Choose $c_2$ below one quarter of the diagonal lower constant. For the maximum group count $q$ per centre at one level, take $q c_3< c_2/4$, $q c_4<1/20$ and $\delta$ sufficiently below $c_3,c_4$.
 
 Subtract $e^{-3h}I$ on the **whole centre** when considering off-diagonal entries there. If $w_b$ is the row sum of $W$ at group $b$, then $-w_b\ge3 c_2\lambda_b/4$. For two auxiliary groups $b,c$ the conditional density contributed by the remaining group means divided by $h$ equals
 

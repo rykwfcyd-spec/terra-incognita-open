@@ -328,7 +328,7 @@ for all integers $n$, using conjugation for negative $n$.
 
 These are precisely the moments of $`Z(x)\exp(\mathrm i\sqrt{2at}\,G)`$ for a standard real normal $G$. Trigonometric polynomials are dense in continuous functions on the circle, so they determine probability measures. Write $p_t(z,\cdot)$ for this wrapped normal law starting at $z$, and let $\Phi f(x)=f(Z(x))$ on $O_i$. For each fixed $t$ the countably many moment identities hold on a common full-measure set. Thus $S_t\Phi=\Phi p_t$ for bounded Borel functions. The transition of the angle given the full hidden state depends on it only through $Z(x)$.
 
-Explicitly, fix $0=t_0<t_1<\cdots<t_m\le T$ and $z_0=Z(x)$. For almost every $x\in O_i$ the following is an equality of measures on the product of $m$ circles,
+Explicitly, fix $0=t_0< t_1<\cdots< t_m\le T$ and $z_0=Z(x)$. For almost every $x\in O_i$ the following is an equality of measures on the product of $m$ circles,
 
 $$
  \Pr_x\big(\mathcal S_T,\ Z(X_{t_j})\in dz_j,\ 1\le j\le m\big)
@@ -441,7 +441,7 @@ Use the following rates.
 - For the twist write $\alpha=(m+\theta)\Delta$ with integer $m$ and $0\le\theta<1$. Shift by $m$ or $m+1$ vertices with probabilities $1-\theta,\theta$. Use the negative shifts with the same probabilities on the reverse edge.
 - Evaluate the leaf rates on the grid. On return from leaf $j$, use the density $b_j/\bar b_j$ relative to the uniform grid law. Keep the remaining moves as in Section 2.
 
-Discrete uniform averaging is exact on harmonics through order four since $\sum_{l=0}^{n-1}e^{2\pi\mathrm i kl/n}=0$ for $0<|k|<n$. Thus the return densities are normalized, the return action on the two modes is exact, and evaluation embeds $V$ isometrically into the grid functions. Products used in each of these statements have degree at most four. The stationary location masses remain $\pi$, with uniform mass at every circle of vertices. The flux checks of Section 2 hold since the two shift kernels are transposes and the nearest-neighbor rates are symmetric. The chain is irreducible since the nearest-neighbor moves connect each main circle, the square connects the circles and every leaf has a positive incoming rate somewhere. In particular zeros of $b_j$ at individual vertices cause no problem.
+Discrete uniform averaging is exact on harmonics through order four since $\sum_{l=0}^{n-1}e^{2\pi\mathrm i kl/n}=0$ for $0<|k|< n$. Thus the return densities are normalized, the return action on the two modes is exact, and evaluation embeds $V$ isometrically into the grid functions. Products used in each of these statements have degree at most four. The stationary location masses remain $\pi$, with uniform mass at every circle of vertices. The flux checks of Section 2 hold since the two shift kernels are transposes and the nearest-neighbor rates are symmetric. The chain is irreducible since the nearest-neighbor moves connect each main circle, the square connects the circles and every leaf has a positive incoming rate somewhere. In particular zeros of $b_j$ at individual vertices cause no problem.
 
 The grid generator and its color blocks preserve this copy of $V$. Write $L_n,F_n$ for the restrictions corresponding to $L,F$. In the stationary norm,
 
@@ -513,7 +513,7 @@ $$
              4\cdot 2\cdot n^2\cdot 2+6=262150 .
 $$
 
-The following rule fixes the probabilities whenever we prescribe a mean $w$ with $|w_k|<r_k\cos(\pi/n)$. Take the vertices at angles $2\pi j/n$, $0\le j<n$. In component $k$, if $w_k=0$ use the uniform distribution. Otherwise choose consecutive vertices $v_0,v_1$ whose sector contains $w_k$ in counterclockwise order, and solve
+The following rule fixes the probabilities whenever we prescribe a mean $w$ with $|w_k|< r_k\cos(\pi/n)$. Take the vertices at angles $2\pi j/n$, $0\le j< n$. In component $k$, if $w_k=0$ use the uniform distribution. Otherwise choose consecutive vertices $v_0,v_1$ whose sector contains $w_k$ in counterclockwise order, and solve
 
 $$
                     w_k=s_0 v_0+s_1 v_1,\qquad s_0,s_1\ge0.
@@ -645,7 +645,7 @@ Formula (8) with $b=1$ therefore gives the upper bound
 
 $$
            \max(50/51,185/186)
-                \left(1+\frac43\frac{2\tau}{1-2\tau}\right)<c_n \qquad\text{(11)}
+                \left(1+\frac43\frac{2\tau}{1-2\tau}\right)< c_n \qquad\text{(11)}
 $$
 
 for both normalized conditional means in (7) and for both means on return from a leaf. It also bounds the means inside $H$.

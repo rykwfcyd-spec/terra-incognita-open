@@ -106,7 +106,7 @@ Use $b$ of a fixed positive direction. With $\widetilde D(X)=X^{n_*-1-d_0}D(X)$ 
 ```math
  \begin{aligned}
  b^*F^l\widetilde D(F)^{-1}p&=0\quad(0\le l\le n_*-2),\qquad b^*p=e_0>0,\\  (p')^*p&=1,\qquad (p')^*G b=0,\qquad
- (p')^*F^l D(F)^{-1}p=0\quad(0\le l<d_0).
+ (p')^*F^l D(F)^{-1}p=0\quad(0\le l< d_0).
  \end{aligned} \qquad\text{(I7)}
 ```
 

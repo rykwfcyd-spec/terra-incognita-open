@@ -36,7 +36,7 @@ $$
 F(k)/h=k-r(k).
 $$
 
-Indeed, a selection using $a$ rows can occupy at most $\min(k,S_a)$ columns when $a\le b$. If $a<r(k)$, the missing $r(k)-a$ widths account for at least that many columns up to k, since $S_{r(k)-1}\le k-1$. Thus $S_a-a\le k-r(k)$. Using at least $r(k)$ rows also gives the claimed upper bound. To attain it, take one row on each of the largest $r(k)$ boards and pick one token in each of k different columns, filling the larger boards first.
+Indeed, a selection using $a$ rows can occupy at most $\min(k,S_a)$ columns when $a\le b$. If $a< r(k)$, the missing $r(k)-a$ widths account for at least that many columns up to k, since $S_{r(k)-1}\le k-1$. Thus $S_a-a\le k-r(k)$. Using at least $r(k)$ rows also gives the claimed upper bound. To attain it, take one row on each of the largest $r(k)$ boards and pick one token in each of k different columns, filling the larger boards first.
 
 For $m\le k\le N$ the answer is
 

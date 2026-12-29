@@ -30,7 +30,7 @@ For $\alpha=\sqrt2-1$, (A2) reads $M\asymp d^{-1/6}$. In the sequential experime
 
 ### A.1. Controlling a run
 
-Use the score in (28a). Let $Z(L)$ be its mean in $L+1$ readings and $n(L)=L-2\ell-1$. Suppose every equilibrium competitor with at most $m$ states has mean score at least $D$, where $0<D\le1$. For $0<u\le D/2$ and sufficiently large $L$, (28c) and (24) give
+Use the score in (28a). Let $Z(L)$ be its mean in $L+1$ readings and $n(L)=L-2\ell-1$. Suppose every equilibrium competitor with at most $m$ states has mean score at least $D$, where $0< D\le1$. For $0< u\le D/2$ and sufficiently large $L$, (28c) and (24) give
 
 ```math
  \Pr_*\{Z(L)>u\}\le e^{-n(L)u^2/(2b_0 M_f^2)},\qquad
@@ -61,7 +61,7 @@ $$
 
 The last inequality uses $k=K$ or $U/k\le2$.
 
-Imagine independent infinite runs drawn in advance, and let $J_i$ be the first passing block on run $i$, possibly infinite. On the target, $n(jL)\ge jn(L)$ and (A3) give $\Pr_*(J_i>j)\le e^{-8jU/k}$ for $j\ge1$. The bound holds at zero as well. If $\sum_i J_i>2k$, there are nonnegative integers $q_i<J_i$ with sum $k$, since $\sum_i(J_i-1)>k$. There are $\binom{2k-1}{k-1}\le4^k$ such possible vectors. Independence and the union bound give target rejection probability at most $4^k e^{-8U}\le\varepsilon$.
+Imagine independent infinite runs drawn in advance, and let $J_i$ be the first passing block on run $i$, possibly infinite. On the target, $n(jL)\ge jn(L)$ and (A3) give $\Pr_*(J_i>j)\le e^{-8jU/k}$ for $j\ge1$. The bound holds at zero as well. If $\sum_i J_i>2k$, there are nonnegative integers $q_i< J_i$ with sum $k$, since $\sum_i(J_i-1)>k$. There are $\binom{2k-1}{k-1}\le4^k$ such possible vectors. Independence and the union bound give target rejection probability at most $4^k e^{-8U}\le\varepsilon$.
 
 On a competitor, (A3) bounds $\Pr(J_i=j)$ by $\Pr(Z(jL)\le u)\le e^{-U/k}/8$ uniformly in $j\ge1$ after choosing $B$ large enough. This uses $U/k\ge1$. The number of vectors of $k$ positive integers with sum at most $2k$ is $\binom{2k}{k}\le4^k$. Multiplying probabilities along each vector and adding gives an acceptance probability at most $4^k(e^{-U/k}/8)^k\le\varepsilon$. No independence of windows inside a run was used.
 
@@ -106,7 +106,7 @@ The decision to draw each new sequence precedes using its destination. One may i
 
 ### A.5. Limits on every allocation
 
-Fix $0<c_0<1/12$ in A.4. Assume the target rejection probability is at most $\varepsilon$. Under any law of divergence at most $c_0 U$ from the target, the rejection probability $q$ satisfies
+Fix $0< c_0<1/12$ in A.4. Assume the target rejection probability is at most $\varepsilon$. Under any law of divergence at most $c_0 U$ from the target, the rejection probability $q$ satisfies
 
 $$
  qU-\log2\le c_0U
@@ -121,7 +121,7 @@ For $d=d_{\rm pre}$ take $\gamma=\min(1,s/(c_0d))$. If $\gamma=1$ the output agr
 The remaining $K-j$ runs have total length at most $T(K-j)/K$. By maximality of $j$,
 
 $$
- s e^{U/(j+1)}<4c_0 d<d.
+ s e^{U/(j+1)}<4c_0 d< d.
 $$
 
 Use $a=j+1$ in (A1). Its first term must therefore be at least $d$, giving $d^2 T(K-j)/K\le U$. The long runs match exactly. On the others apply (A4) for the specified durations and use convexity of divergence in its first argument for the mixture. Thus the conditional divergence from the target is at most $c_0U$. The unconditional probability of passing is at least $\gamma^j/3\ge4\varepsilon/3$. This proves the impossibility side even for randomized, unequal preset allocations.
@@ -137,7 +137,7 @@ $$
  \qquad\text{(A5)}
 $$
 
-Then $d_{\rm seq}=K^{-2}$. At $a=K$ the first preset term is $K^{-3/2}$. At any $a<K$ the second is at least $K^{-2}\exp(K^2/(K-1))$ for $K>1$. Thus $d_{\rm pre}=K^{-3/2}$ and the two caps have orders $K^{1/3}$ and $K^{1/4}$ respectively. This attains the upper order while both $d$ tend to zero.
+Then $d_{\rm seq}=K^{-2}$. At $a=K$ the first preset term is $K^{-3/2}$. At any $a< K$ the second is at least $K^{-2}\exp(K^2/(K-1))$ for $K>1$. Thus $d_{\rm pre}=K^{-3/2}$ and the two caps have orders $K^{1/3}$ and $K^{1/4}$ respectively. This attains the upper order while both $d$ tend to zero.
 
 For any other fixed irrational angle the largest order attainable by choosing the budgets is $K^{1/4}$. Indeed for $c\ge1$, $\mathcal A_\alpha(x)\le\lceil c\rceil\mathcal A_\alpha(cx)$ by multiplication of the denominator. This gives the upper bound with $c=K^{1/4}$. Conversely let $k=\lfloor K^{1/4}\rfloor$ and take coprime $p,q$ with $q\ge3$, $e_0=|q\alpha-p|$ and $kqe_0<1/4$. Such $q$ can be arbitrarily large by failure of bad approximability, reducing fractions if necessary. With $x=e_0/(kq^2)$,
 
@@ -273,7 +273,7 @@ All the resulting finite equilibrium machines have letter-change rates at most $
 
 ### B.6. A four-state family attaining both orders
 
-Use the rate-one flip of Section 4.1 as target. On the four states $`(y,z)\in\{-1,1\}^2`$ with uniform law, let $z$ flip at rate $R/2$ and $y$ at rate $1+a+bz$. Observe $y$. Take $R$ large, $0<b\le1/2$, and
+Use the rate-one flip of Section 4.1 as target. On the four states $`(y,z)\in\{-1,1\}^2`$ with uniform law, let $z$ flip at rate $R/2$ and $y$ at rate $1+a+bz$. Observe $y$. Take $R$ large, $0< b\le1/2$, and
 
 $$
  \rho(c)=(\sqrt{R^2+4c^2}-R)/2,\qquad a=\rho(2b)/2.
@@ -312,7 +312,7 @@ There is no bound on state count, rates or mean activity. Agreement of the lette
 
 *Proof.* It suffices to prove that the first condition implies the third. Reduce to finite equilibrium machines by the companion comparison and finite restriction in B.5, this time without deleting any different-letter edges. We may take intervals increasing to infinity with the sequence and errors of finite restriction tending to zero. The companion comparison itself is required only on each fixed interval. Keep the notation $K,L,F$ of Appendix B and let $c_i=\mathcal E_i1$, $c_i^0=E_i e$.
 
-First, $\limsup h(a)\le h_0(a)$ for each $a>0$. The event is bounded above by constancy on any finite mesh including both endpoints. Pass to the candidate limit by Proposition 1a and then to nested dense meshes of the target path. To prove the reverse bound for $0<a<t_0$, extract from any subsequence a further one on which
+First, $\limsup h(a)\le h_0(a)$ for each $a>0$. The event is bounded above by constancy on any finite mesh including both endpoints. Pass to the candidate limit by Proposition 1a and then to nested dense meshes of the target path. To prove the reverse bound for $0< a< t_0$, extract from any subsequence a further one on which
 $J^*e^{aL}c_i\to v_i$ for each $i$. These vectors are bounded in the fixed finite space. By reversibility $e^{aL}c_i$ is the conditional probability that the preceding interval of length $a$ was entirely $i$, given the hidden state at its end. For any fixed future word with target vector $w$, (4) and the letter identities give a conditional word function $Jw+o_2(1)$ on the candidate. Thus the limiting joint probability for this past event and future word is $\langle v_i,w\rangle$.
 
 The target counterpart is $\langle e^{aL_0}c_i^0,w\rangle$. Its excess over the limit is nonnegative for every future cylinder event. Indeed relax the past event to a finite mesh on the candidate, take the limit and then refine the mesh on the target. This argument applies to unions and differences of cylinders by specifying all their times. The excess therefore decreases on passing to smaller events.
@@ -346,7 +346,7 @@ To see this, split at the first and last switches on the event of at least two. 
 
 Here the middle evolves freely, including zero further switches. Since $K$ is self-adjoint nonpositive, this matrix in $i,j$ is positive semidefinite. Its entry sum is at most $d$ times its trace, and equal endpoints with a switch require at least two. This proves (B7) even for more than two letters where a pair of switches can end at a different letter.
 
-Take $\lambda=1/t$. By monotonicity the left side of (B7) is at least $`e^{-1}\Pr\{N(t)\ge2\}`$. On the right, for $0<u<t_0$ the difference $p(u)-h(u)$ tends to its target value by Proposition 1a and B.7. That value is $O(u^2)$ by integrating (3) for at least two switches. The tail integral beyond $t_0$ is at most $e^{-t_0/t}$ before multiplication by $d$. Bounded convergence for each fixed $t$, and $1-h_0(t)=O(t)$, give for all sufficiently small such $t$
+Take $\lambda=1/t$. By monotonicity the left side of (B7) is at least $`e^{-1}\Pr\{N(t)\ge2\}`$. On the right, for $0< u< t_0$ the difference $p(u)-h(u)$ tends to its target value by Proposition 1a and B.7. That value is $O(u^2)$ by integrating (3) for at least two switches. The tail integral beyond $t_0$ is at most $e^{-t_0/t}$ before multiplication by $d$. Bounded convergence for each fixed $t$, and $1-h_0(t)=O(t)$, give for all sufficiently small such $t$
 
 ```math
  \limsup \Pr\{N(t)\ge2\}\le Ct^2,\qquad
@@ -436,7 +436,7 @@ Mean switch convergence therefore suffices for path TV convergence under the sma
 
 ### B.11. A finite bound for the opening example
 
-For the rate-one target and the indicator of Section 4.1, take $U=\lambda=1$. For any $0<w<1$ the target's switch times form a unit Poisson process. Its expected number of chronological pairs within $w$ of one another is $`\int_0^1\min(w,1-t)\,dt=w-w^2/2`$. This follows by integrating the constant joint intensity for distinct ordered times with the earlier time first. The chance of such a pair is at most this expectation. Using the first indicator excursion as above gives
+For the rate-one target and the indicator of Section 4.1, take $U=\lambda=1$. For any $0< w<1$ the target's switch times form a unit Poisson process. Its expected number of chronological pairs within $w$ of one another is $`\int_0^1\min(w,1-t)\,dt=w-w^2/2`$. This follows by integrating the constant joint intensity for distinct ordered times with the earlier time first. The chance of such a pair is at most this expectation. Using the first indicator excursion as above gives
 
 $$
  (1-p)(1-e^{-(1-w)})(1-e^{-(1-p)w/p})-w+w^2/2
@@ -740,7 +740,7 @@ $$
  T=cI+\mathrm{diag}(v)^{-1} C\mathrm{diag}(v)
 $$
 
-is irreducible and stochastic, with simple eigenvalues $1$ and $\pm i\gamma_j$. In every row before the last it holds with probability $c$ and moves one place right with probability $1-c$. For its stationary vector $\nu$ the flow out of the first $i<n$ sites is $(1-c)\nu_i\le \nu_n$, hence $\nu_n\ge (1-c)/n$.
+is irreducible and stochastic, with simple eigenvalues $1$ and $\pm i\gamma_j$. In every row before the last it holds with probability $c$ and moves one place right with probability $1-c$. For its stationary vector $\nu$ the flow out of the first $i< n$ sites is $(1-c)\nu_i\le \nu_n$, hence $\nu_n\ge (1-c)/n$.
 
 Set $D_{ii}=d_*^{n-i}$ and $H_R=-R I+\delta R D^{-1}TD$. The forward off-diagonal is at most $R/32$ and the total backward contribution of the last row is at most $\delta R$. This gives the stated row and column bounds. Since $H_R+RI$ is entrywise nonnegative, $e^{uH_R}$ is entrywise nonnegative at every $u\ge0$. At integer times all eigenvalues $-R\pm 2\pi i j$ have the same exponential. Thus for $\Pi=D^{-1}b_n\nu D$,
 
@@ -753,7 +753,7 @@ The choice of the multiple in $n$ gives (D2). The cancellation uses integer time
 
 ### D.2. Linking the speeds
 
-Choose a constant $S_0$ large enough for D.1 and greater than $1000(1+\beta+a)$. Let $R_j=R(1-\delta)^j$, stopping at $S=R_J\in[S_0,S_0/(1-\delta))$. Use the matrices $H_j$ of D.1 at $R_j$ for $j<J$, with sizes $n_j$, columns $b_j$ and coefficients $L_j$. Put
+Choose a constant $S_0$ large enough for D.1 and greater than $1000(1+\beta+a)$. Let $R_j=R(1-\delta)^j$, stopping at $S=R_J\in[S_0,S_0/(1-\delta))$. Use the matrices $H_j$ of D.1 at $R_j$ for $j< J$, with sizes $n_j$, columns $b_j$ and coefficients $L_j$. Put
 
 $$
  w_0=1,\qquad
@@ -764,17 +764,17 @@ $$
 Multiplying (D2) by $t_j^2$ gives two consecutive terms with opposite signs upon summation. In particular
 
 $$
- e^{-kR}+\sum_{j<J}t_j^2 b_j^* e^{kH_j} b_j-w_J e^{-kS}=0
+ e^{-kR}+\sum_{j< J}t_j^2 b_j^* e^{kH_j} b_j-w_J e^{-kS}=0
  \quad(k=0,1,\ldots).
  \qquad\text{(D3)}
 $$
 
-Since $\log w_J\le\sum_{j<J} n_j R_j^{-6}$, summing along the geometric sequence back from $S$ gives
+Since $\log w_J\le\sum_{j< J} n_j R_j^{-6}$, summing along the geometric sequence back from $S$ gives
 
 $$
  1\le w_J\le C,\quad
- \sum_{j<J}n_j=O((\log R)^2),\quad
- \sum_{j<J} n_j t_j^2 R_j^p(1+\log R_j)\le C_p
+ \sum_{j< J}n_j=O((\log R)^2),\quad
+ \sum_{j< J} n_j t_j^2 R_j^p(1+\log R_j)\le C_p
  \quad(0\le p\le4).
  \qquad\text{(D4)}
 $$
@@ -786,10 +786,10 @@ Also $t_j\ge R_j^{-C}$ by the upper bound in (D2).
 We use real functions with the stationary inner product. Give each colour $\sigma=\pm1$ mass $P=1/2$. The subspace $V$ of functions of the colour has orthonormal basis $1,f$, where $f(\sigma)=\sigma$, and target generator $B=-\beta f f^*$. Here $\sigma$ as a sign is local to the construction. In the mean-zero space within each colour use the following matrices and column vectors in orthonormal coordinates, to be specified in D.4,
 
 ```math
- H=(-R)\oplus\bigoplus_{j<J} H_j\oplus(-S),\qquad
- y=\sqrt{a/R}\begin{pmatrix}1\\ (t_j b_j)_{j<J}\\ \sqrt{w_J}\end{pmatrix},
+ H=(-R)\oplus\bigoplus_{j< J} H_j\oplus(-S),\qquad
+ y=\sqrt{a/R}\begin{pmatrix}1\\ (t_j b_j)_{j< J}\\ \sqrt{w_J}\end{pmatrix},
  \qquad
- x=\sqrt{a/R}\begin{pmatrix}1\\ (t_j b_j)_{j<J}\\ -\sqrt{w_J}\end{pmatrix}.
+ x=\sqrt{a/R}\begin{pmatrix}1\\ (t_j b_j)_{j< J}\\ -\sqrt{w_J}\end{pmatrix}.
 ```
 
 By (D3), $x^*e^{kH}y=0$ at all nonnegative integers, including zero. Let $\mathcal H$ be the direct sum on the two colours and let $\mathcal x,\mathcal y$ have coordinates $-\sigma x,-\sigma y$ in colour $\sigma$. Define
@@ -947,7 +947,7 @@ $$
  -d_i \sum_{l\ {\rm aux}}\mu_l(u_l,A_l,B_l) .
 $$
 
-At zero it is $\tau_*z(1,R-d,R-\beta)$. Use $P'/P\le z\le1$. The checked bounds $P'>49/100$ and $\sum_{\rm aux}\mu_i<P'/4$ imply $1\le d_i\le3$. Each component is enclosed by using these bounds and the sum of the absolute contributions of the last term. Round outwards to multiples of $2^{-80}$. Evaluate the two endpoints of each factor in $(1-y(i))L(j)$ in all four combinations. For $i,j\ne0$, $i\ne j$, the explicit same-colour lower bound used for $H(i,j)$ is
+At zero it is $\tau_*z(1,R-d,R-\beta)$. Use $P'/P\le z\le1$. The checked bounds $P'>49/100$ and $\sum_{\rm aux}\mu_i< P'/4$ imply $1\le d_i\le3$. Each component is enclosed by using these bounds and the sum of the absolute contributions of the last term. Round outwards to multiples of $2^{-80}$. Evaluate the two endpoints of each factor in $(1-y(i))L(j)$ in all four combinations. For $i,j\ne0$, $i\ne j$, the explicit same-colour lower bound used for $H(i,j)$ is
 
 $$
  (4/5)(R_i+R_j)-R\mu_0/(PP')-9\sum_{l\ {\rm aux}}\mu_l R_l .

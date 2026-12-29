@@ -67,7 +67,7 @@ Taking the mean uses positive normalized weights on the constant entries only. F
 
 $$
  3.6087\cdot10^{-30}<\mathrm{TV}(P,R)<3.6088\cdot10^{-30},\qquad
- 5.936\cdot10^{-48}<h<5.938\cdot10^{-48},
+ 5.936\cdot10^{-48}< h<5.938\cdot10^{-48},
 $$
 
 where $h=1-\sum_w\sqrt{P(w)R(w)}$. For $n$ records the least sum of the two error probabilities lies between $1-\sqrt{1-(1-h)^{2n}}$ and $(1-h)^n$. A sum of at most $1/10$ needs $(1-h)^{2n}\le19/100$, which fails for $n\le1.39\cdot10^{47}$. The likelihood ratio test attains it with $4\cdot10^{47}$ records.
@@ -360,7 +360,7 @@ Write $p=\langle 1,f\rangle$. The [orbit rank of 30](#what-is-already-determined
 $$
  m_k=\langle f,K^kf\rangle
    =p^2+p(1-p)\sum_{j=1}^{29}w_j x_j^k,\qquad
- 0<x_j<1,\quad w_j>0,\quad\sum_j w_j=1 .
+ 0< x_j<1,\quad w_j>0,\quad\sum_j w_j=1 .
 $$
 
 This is the finite spectral expansion of a reversible correlation, as in [Aldous and Fill, equations (3.50)–(3.52)](https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch3.S5.html), here on the invariant space.
@@ -433,7 +433,7 @@ The scores coincide at the arithmetic mean of the reference scores. All nonconst
 
 The preceding box of possible errors makes the threshold computable, but its extremal reports need not be consistent. The loss at tolerance $10^{-40}$ persists even if each report must itself come from **one continuous-time equilibrium process**. There is no need to coordinate errors of opposite signs across the entries.
 
-Take a two-state chain which redraws its state at Poisson rate $\log(16)/\tau$, choosing A with probability $p=1/4$ and B otherwise. The two off-diagonal rates are proportional to the destination probabilities, so the chain is reversible. Its probability of A at every site in $t_1<\cdots<t_k$ in grid units is
+Take a two-state chain which redraws its state at Poisson rate $\log(16)/\tau$, choosing A with probability $p=1/4$ and B otherwise. The two off-diagonal rates are proportional to the destination probabilities, so the chain is reversible. Its probability of A at every site in $t_1<\cdots< t_k$ in grid units is
 
 $$
        p\prod_{j=2}^k \big(p+(1-p)16^{-(t_j-t_{j-1})}\big)
@@ -441,7 +441,7 @@ $$
 
 since a gap either contains a redraw or preserves the previous state. All these numbers are rational.
 
-Use one set of weights throughout, either the published weights or the exact statistic $\Psi$. Write $s_0,s_1,s_2$ for the values on the exact probability vectors of the target, the 110-state model and the two-state model. The computation gives $s_0<s_1<s_2$, $4<s_2<5$, and
+Use one set of weights throughout, either the published weights or the exact statistic $\Psi$. Write $s_0,s_1,s_2$ for the values on the exact probability vectors of the target, the 110-state model and the two-state model. The computation gives $s_0< s_1< s_2$, $4< s_2<5$, and
 
 $$
              2.975\cdot10^{-41}<\alpha=

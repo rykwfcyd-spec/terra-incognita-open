@@ -34,7 +34,7 @@ Along this sequence a machine of order $M$ can place probability tending to one 
 
 ### J.1. An estimate for spectral projections
 
-Set $U=(K+K^\dagger)/2$, $T=K^2$, $P=U^2$. All norms below use the stationary weights. For $0<b<1/4$ put $\rho=1-b$ and avoid eigenvalue moduli of $T,P$. Let $\Pi_C$ project onto the generalized eigenspaces inside this circle for $C=T,P$, using the projection along the other generalized eigenspaces. Put
+Set $U=(K+K^\dagger)/2$, $T=K^2$, $P=U^2$. All norms below use the stationary weights. For $0< b<1/4$ put $\rho=1-b$ and avoid eigenvalue moduli of $T,P$. Let $\Pi_C$ project onto the generalized eigenspaces inside this circle for $C=T,P$, using the projection along the other generalized eigenspaces. Put
 
 $$
  D_C=\prod_{\lambda\in\mathrm{spec} C}
@@ -117,7 +117,7 @@ $$
  X-J=O_2(\eta),\qquad SX-JQ_h=O_2(\eta).
 $$
 
-Both $J,X$ are uniformly bounded into $L^\infty$ and $J$ carries the target letter indicators to the actual ones. On the range of $E_{R_0}$ the norm of $P^n$ is at most $e^{-R_0/2}$, separated from the fixed lower bound on the eigenvalues of $B(2nh)$ for large $R_0$. Hence $E_{R_0}J=O_2(\eta)$ by (F4) on each eigenvector. This proves (J8) also for $R<R_0 e^{2\sqrt m}$ after increasing the exponential constant. Moreover $E_R X=O_2(\eta/R)$ by the equation for $SX$.
+Both $J,X$ are uniformly bounded into $L^\infty$ and $J$ carries the target letter indicators to the actual ones. On the range of $E_{R_0}$ the norm of $P^n$ is at most $e^{-R_0/2}$, separated from the fixed lower bound on the eigenvalues of $B(2nh)$ for large $R_0$. Hence $E_{R_0}J=O_2(\eta)$ by (F4) on each eigenvector. This proves (J8) also for $R< R_0 e^{2\sqrt m}$ after increasing the exponential constant. Moreover $E_R X=O_2(\eta/R)$ by the equation for $SX$.
 
 ### J.3. Recovering the type coordinates at better precision
 
@@ -296,7 +296,7 @@ Suppose a candidate has $m\le c_0(\log(1/h))^2$ with sufficiently small $c_0>0$.
 In **sparse_angle** we use the first index of J.6. The second denominator is $q_2=262144$. Since $q_3>q_2^4$ and later denominators at least double, we have
 
 $$
- 1/q_2<u_1<1/q_2+2/q_2^4 .
+ 1/q_2< u_1<1/q_2+2/q_2^4 .
 $$
 
 At both endpoints of the resulting interval for $x_1=u_1/4$ the inequalities $k^3 x_1^2\le1<(k+1)^3 x_1^2$ give $k=10321$. For $N_0,N_1$ the tolerances are $2/k^2$ and $(2+\sqrt k)/k^2$. For each integer from three up to the respective first success use the distance to an integer at the lower endpoint of the interval for $n\alpha$, with error at most its length since the distance is 1-Lipschitz. Move the rational term to the left and square only if positive for the comparison with $\sqrt k$. This gives $(N_0,N_1)=(204,4)$. The smaller illustrative tolerance $x_1/q_1^4$ gives $\mathcal A_\alpha(x_1/q_1^4)=1024$. At multiples of four up to that point one has $n u_1<1/2$ and the same $u_1$ cancels from both sides of the inequality. At every nonmultiple the lower distance bound suffices to exclude it. These exact evaluations concern (13). They do not bound $M$ in (J3) numerically.
@@ -648,7 +648,7 @@ $$
  \qquad\text{(K20)}
 $$
 
-Summing over letters gives the upper bound on $h(T)$ and controls the sum of the $I_w$ by $C_T(\sqrt\epsilon+(h_0(T)-h(T))_+)$. In finite dimension $c^0=y(0)$ belongs to the span of $y(t)$ at $0<t<T$ by continuity. Replace a basis of these vectors by averages over small intervals, preserving the span. Thus for a bounded signed weight $a_i$ we have $\int_0^T a_i(t)y(t)dt=c^0$. Set $\psi_i=\int_0^T a_i(t)u(t)dt$. These columns are bounded, supported on their letters and satisfy (K13) with this last error bound for $\rho$. This proves the general assertion.
+Summing over letters gives the upper bound on $h(T)$ and controls the sum of the $I_w$ by $C_T(\sqrt\epsilon+(h_0(T)-h(T))_+)$. In finite dimension $c^0=y(0)$ belongs to the span of $y(t)$ at $0< t< T$ by continuity. Replace a basis of these vectors by averages over small intervals, preserving the span. Thus for a bounded signed weight $a_i$ we have $\int_0^T a_i(t)y(t)dt=c^0$. Set $\psi_i=\int_0^T a_i(t)u(t)dt$. These columns are bounded, supported on their letters and satisfy (K13) with this last error bound for $\rho$. This proves the general assertion.
 
 ### K.7. Removing the square root for a Markov target
 
@@ -722,10 +722,10 @@ Indeed contraction gives $b=O(1/R)$ from the integral and the equation for $a$ g
 **Dissipation alone with exact samples.** Use the integer-time blocks of D.1–D.2, with the terminal speed $S$ above a sufficiently large fixed lower bound. In this construction $S$ denotes that scalar. Set
 
 ```math
- H=(-R)\oplus\bigoplus_{j<J}H_j\oplus(-S),\qquad
- y=\frac{\kappa}{R}\begin{pmatrix}1\\(t_j b_j)_{j<J}\\\sqrt{w_J}\end{pmatrix},
+ H=(-R)\oplus\bigoplus_{j< J}H_j\oplus(-S),\qquad
+ y=\frac{\kappa}{R}\begin{pmatrix}1\\(t_j b_j)_{j< J}\\\sqrt{w_J}\end{pmatrix},
  \qquad
- x=\frac{\kappa}{R}\begin{pmatrix}1\\(t_j b_j)_{j<J}\\-\sqrt{w_J}\end{pmatrix}.
+ x=\frac{\kappa}{R}\begin{pmatrix}1\\(t_j b_j)_{j< J}\\-\sqrt{w_J}\end{pmatrix}.
 ```
 
 Then $x^*e^{kH}y=0$ at every integer $k\ge0$ by (D3), and $d_R=-x^*Hy=\kappa^2/R+O(R^{-2})$ by (D4).
@@ -785,7 +785,7 @@ This is Duhamel expanded twice, uniformly over $t\le U$ and the unit sphere. For
 
 With two black sites $g_u$ is a nonzero multiple of the difference of two real exponentials. The eigenvalues are distinct, $g_u(0)=0$ and $g_u'(0)\ne0$. Hence $I_u(U)>0$ for every $U>0$. This gives a path gap of order $1/R$ by (K1) and (K24) while $v=v_0$.
 
-With three black sites $L=\mathbf1\mathbf1^\top-\mathrm{diag}(4,5,6)$ in ordinary coordinates. No eigenvector is perpendicular to $f$, since it would then be an eigenvector of the diagonal matrix with distinct entries and have zero sum. Thus the three eigenvalues are simple and $f$ is cyclic on black. In particular the target dimension is four by invariance under $L$ on this letter. There is a unit $u_+$ perpendicular to $f$ with $I_{u_+}(T)>0$, by using a difference of just two of the three exponentials. Take a unit $u_-$ perpendicular to both $f$ and $e^{(T/2)L}f$. The nonzero combination $g_{u_-}$ has zeros at $0,T/2$. A nonzero combination of three distinct real exponentials has at most two zeros counting multiplicities, by division by one exponential followed by Rolle's theorem and the corresponding fact for two exponentials. Both zeros are simple, so $g_{u_-}(z)g_{u_-}(T-z)<0$ for $0<z<T$ except at the midpoint. Thus $I_{u_-}(T)<0$.
+With three black sites $L=\mathbf1\mathbf1^\top-\mathrm{diag}(4,5,6)$ in ordinary coordinates. No eigenvector is perpendicular to $f$, since it would then be an eigenvector of the diagonal matrix with distinct entries and have zero sum. Thus the three eigenvalues are simple and $f$ is cyclic on black. In particular the target dimension is four by invariance under $L$ on this letter. There is a unit $u_+$ perpendicular to $f$ with $I_{u_+}(T)>0$, by using a difference of just two of the three exponentials. Take a unit $u_-$ perpendicular to both $f$ and $e^{(T/2)L}f$. The nonzero combination $g_{u_-}$ has zeros at $0,T/2$. A nonzero combination of three distinct real exponentials has at most two zeros counting multiplicities, by division by one exponential followed by Rolle's theorem and the corresponding fact for two exponentials. Both zeros are simple, so $g_{u_-}(z)g_{u_-}(T-z)<0$ for $0< z< T$ except at the midpoint. Thus $I_{u_-}(T)<0$.
 
 At each sufficiently large $R$, vary $u$ continuously on the unit circle perpendicular to $f$ in black. By (K24) and the white estimate, the two signs force an intermediate $u_R$ with $h(T)=h_0(T)$ exactly. For every unit $u$ on this circle, analyticity and cyclicity imply a fixed nonzero sign of $g_u$ just to the right of zero, so $\max_{0\le t\le U}I_u(t)>0$. This maximum is continuous in $u$ and has a strictly positive minimum on the circle. The probability of an entirely black subinterval therefore gives $\mathcal D_U\ge c_U/R$ even for $u_R$.
 

@@ -228,13 +228,13 @@ Let the record come from a chain whose $r$ states have independent predictions, 
 The $\theta_i$ can be negative, because $J$ need not preserve positivity.
 
 - **One-sided test.** If every $1_i$ is a limit of nonnegative combinations of word predictions, then $\theta_i\ge0$. The sum of the $\theta_i$ is one, so $\theta_i^2\le\theta_i$. Equation (13) makes this an equality almost surely. The chain is forced. The [finite-motion study](../finite-motion/PROOF.md#1-a-positive-operation-for-each-waiting-state) constructs such limits.
-- **Two-sided test.** Let $\Theta$ be the closed set of vectors supported on a single letter block, with sum one, for which every word prediction is nonnegative. If symmetric numbers $c_{ij}$ make $\sum_{i<j}c_{ij}\theta_i\theta_j$ positive on $\Theta$ away from its coordinate vertices, summing over pairs with the same letter, then the chain is forced. The expectation of this sum is zero by (13). This uses the same prediction for the past and for the future.
+- **Two-sided test.** Let $\Theta$ be the closed set of vectors supported on a single letter block, with sum one, for which every word prediction is nonnegative. If symmetric numbers $c_{ij}$ make $\sum_{i< j}c_{ij}\theta_i\theta_j$ positive on $\Theta$ away from its coordinate vertices, summing over pairs with the same letter, then the chain is forced. The expectation of this sum is zero by (13). This uses the same prediction for the past and for the future.
 
 The one-sided test makes $\Theta$ a union of simplices, on which every positive $c_{ij}$ works for the second. Section 7 gives a chain passing only the second.
 
 ## 6. Proof of Theorem 5
 
-Let the red masses be $m_1,m_2$, the rates into blue $s_1<s_2$ and the stationary flow between the red states $k\ge0$. Put $D=s_2-s_1$. Irreducibility gives $s_1>0$ if $k=0$.
+Let the red masses be $m_1,m_2$, the rates into blue $s_1< s_2$ and the stationary flow between the red states $k\ge0$. Put $D=s_2-s_1$. Irreducibility gives $s_1>0$ if $k=0$.
 
 *Conditions for more red states.* Take red states with masses $w_j$ and rates $t_j$ into the single blue state, and symmetric flows among them. Map the functions red, blue and rate-into-blue of the original chain to the corresponding functions. On the original red states the generator applied to the rate function is an affine function $\ell(s)$ of the rate. The part due to motion inside red is
 
@@ -260,7 +260,7 @@ $$
 
 all positive for small $\delta$. By continuity $d>0$ at the first rate and $d<0$ at the last, so the flows (14) are positive.
 
-*Case $`k=0`$.* Now $d(s)=(s-s_1)(s-s_2)$. Use rates $s_1-a,s_1+a,s_2$ with $0<a<\min(s_1,D)$ small. The total drift requires $w_1:w_2=(D-a):(D+a)$. The mean then gives $w_1+w_2=m_1D^2/(D^2-a^2)$, which is smaller than $m_1+m_2$ for small $a$. The first flow is positive and the second is zero.
+*Case $`k=0`$.* Now $d(s)=(s-s_1)(s-s_2)$. Use rates $s_1-a,s_1+a,s_2$ with $0< a<\min(s_1,D)$ small. The total drift requires $w_1:w_2=(D-a):(D+a)$. The mean then gives $w_1+w_2=m_1D^2/(D^2-a^2)$, which is smaller than $m_1+m_2$ for small $a$. The first flow is positive and the second is zero.
 
 In both cases there is an equilibrium machine with three different red prediction vectors, distinguished by the derivative at zero of the blue probability. Together with blue, its law of $z$ has four atoms. Here $r=3$, so Theorem 4 excludes a forced three-state chain.
 
@@ -280,7 +280,7 @@ From blue, return at total rate $6$ with density proportional to $(3+x)\rho(x)$.
 
 The same argument gives a description of **every distribution** of the red rate for the entire class in Theorem 5. It also gives endpoints for which neither a grid nor a limiting construction is needed.
 
-**Proposition (rate distributions).** Write $p=m_1+m_2$. At a stationary time conditional on red, let $m$ and $m_2'$ be the mean and second moment of the reference rate, and write $v=m_2'-m^2>0$. Factor $d(t)=(t-a)(t-b)$ with $a<b$. The possible conditional distributions $\nu$ of the rate $R$ into blue, among all equilibrium machines with this record, are precisely
+**Proposition (rate distributions).** Write $p=m_1+m_2$. At a stationary time conditional on red, let $m$ and $m_2'$ be the mean and second moment of the reference rate, and write $v=m_2'-m^2>0$. Factor $d(t)=(t-a)(t-b)$ with $a< b$. The possible conditional distributions $\nu$ of the rate $R$ into blue, among all equilibrium machines with this record, are precisely
 
 ```math
  \mathrm{supp}\nu\subset[0,b],\qquad
@@ -296,7 +296,7 @@ $$
 
 Every value in this interval already occurs among irreducible **three-state** equilibrium chains with their stationary masses free to vary.
 
-*Necessity.* If $k>0$, the signs in Section 6 give $s_1<a<s_2<b$ and $a>0$. If $k=0$ we have $a=s_1>0$, $b=s_2$. In either case $m_2'=(a+b)m-ab$ by zero total drift. Thus $v=(m-a)(b-m)$ and $a<m<b$.
+*Necessity.* If $k>0$, the signs in Section 6 give $s_1< a< s_2< b$ and $a>0$. If $k=0$ we have $a=s_1>0$, $b=s_2$. In either case $m_2'=(a+b)m-ab$ by zero total drift. Thus $v=(m-a)(b-m)$ and $a< m< b$.
 
 Write $A,B$ for the red and blue events in the hidden space. Define $R=0$ on blue. In a general machine take $R$ to be the image under the prediction isometry of the reference function $(s_1,s_2,0)$. This is bounded since the reference prediction space is spanned by three bounded words. On red, $P_h1_B/h\to R$ as $h\downarrow0$ in $L^2$ by intertwining with the reference generator. Hence $R\ge0$, and it agrees with the usual total rate for a jump chain. Its first and second conditional moments are fixed by the isometry. The red part of the generator applied to $R$ is $\ell(R)$.
 
@@ -310,7 +310,7 @@ For any continuous nondecreasing $\psi$ on the bounded range, let $R_0,R_h$ be t
 
 Conditioning on the full initial state, the left side uses $(P_h R-R+R P_h1_B)/h$ on red, which tends to $\ell(R)+R^2=d(R)$. Consequently $`\int\psi(t)d(t)\,\nu(dt)\le0`$. With $\psi(t)=(t-b)_+$ this excludes any mass above $b$. Only two-time probabilities entered this step, so it applies to diffusions as well.
 
-*Sufficiency.* Let $\nu$ satisfy (16). Write $d_+=\max(d,0)$, $d_-=\max(-d,0)$. Their integrals agree, with common value $D$. If $D>0$, put the following stationary flow from rates $x<a$ to rates $a<y<b$ and reflect it in the reverse direction:
+*Sufficiency.* Let $\nu$ satisfy (16). Write $d_+=\max(d,0)$, $d_-=\max(-d,0)$. Their integrals agree, with common value $D$. If $D>0$, put the following stationary flow from rates $x< a$ to rates $a< y< b$ and reflect it in the reverse direction:
 
 ```math
  C(dx,dy)=p\,\frac{d_+(x)d_-(y)}{D(y-x)}\,\nu(dx)\nu(dy). \qquad\text{(18)}
@@ -380,7 +380,7 @@ Fix $\mu=\sum_i p_i\delta_{x_i}\in\mathcal M$ with $n$ distinct points of positi
        \sum_{j\ne i}c_{ij}(x_j-x_i)=p_i Qx_i\quad\text{for all }i\right\}. \qquad\text{(19)}
 ```
 
-Call $j$ a possible neighbor of $i$ if some feasible flow has $c_{ij}>0$. Let $N_i$ collect these indices. One can find them by maximizing each edge separately. The set is bounded, since taking the dot product with $x_i$ and summing gives $\sum_{i<j}c_{ij}|x_i-x_j|^2=-\mathrm{tr}Q$.
+Call $j$ a possible neighbor of $i$ if some feasible flow has $c_{ij}>0$. Let $N_i$ collect these indices. One can find them by maximizing each edge separately. The set is bounded, since taking the dot product with $x_i$ and summing gives $\sum_{i< j}c_{ij}|x_i-x_j|^2=-\mathrm{tr}Q$.
 
 **Theorem 6 (finite support).** In every equilibrium realization with prediction distribution $\mu$, the prediction map is a Markov factor with the same transition law if and only if
 
@@ -445,7 +445,7 @@ For $\lambda=1$, one may instead flip both signs together at rate one, preservin
  M=\begin{pmatrix}0&c\\ d&0\end{pmatrix}.
 ```
 
-The full generator has diagonal blocks $T$ and off-diagonal blocks $M$. Use their $S=a+b+c+d$, $s^2=cd$ and write $m=(ad+bc+2cd)/S$ for their $\mu$. They prove that for $m<s$ a four-state equilibrium model exists, with the same $S,s,m$ and hence the same entire observed law. We ask what a switch forces in **all** equilibrium realizations in this regime. The competing machines need not have the sensor's symmetry or graph.
+The full generator has diagonal blocks $T$ and off-diagonal blocks $M$. Use their $S=a+b+c+d$, $s^2=cd$ and write $m=(ad+bc+2cd)/S$ for their $\mu$. They prove that for $m< s$ a four-state equilibrium model exists, with the same $S,s,m$ and hence the same entire observed law. We ask what a switch forces in **all** equilibrium realizations in this regime. The competing machines need not have the sensor's symmetry or graph.
 
 **Proposition (switching rates).** Let $\alpha<\beta$ be the roots of
 
@@ -468,7 +468,7 @@ $$
  T1=-r,\quad Tr=(Sm-s^2)1-Sr,\quad M1=r,\quad Mr=s^2 1 \qquad\text{(22)}
 $$
 
-where $T,M$ now use the equilibrium rates. Indeed $`M^2=cd\,I`$ and the determinant of $-T$ is $ad+bc+cd=Sm-s^2$. The colors have mass $1/2$ each. The conditional first two moments are $m,s^2$ by the stationary alignment probabilities and detailed balance. Since $m<s$, the two functions $1,r$ in each block are independent and lie in the prediction span by one-step differentiation. Its dimension is four. The isometry carries (22) into any equilibrium machine, and the rate $R$ there is the $L^2$ limit of the conditional opposite-color probability divided by time. It is bounded and nonnegative. As in Section 6.1, the drift inside either color is $d_0(R)$. Since $d_0(m)=m^2-s^2<0$ and $\alpha\beta=Sm-s^2=ad+bc+cd>s^2$, we have $0<s^2/\beta<\alpha<m<\beta$. The same increasing-function argument excludes rates above $\beta$ in either color.
+where $T,M$ now use the equilibrium rates. Indeed $`M^2=cd\,I`$ and the determinant of $-T$ is $ad+bc+cd=Sm-s^2$. The colors have mass $1/2$ each. The conditional first two moments are $m,s^2$ by the stationary alignment probabilities and detailed balance. Since $m< s$, the two functions $1,r$ in each block are independent and lie in the prediction span by one-step differentiation. Its dimension is four. The isometry carries (22) into any equilibrium machine, and the rate $R$ there is the $L^2$ limit of the conditional opposite-color probability divided by time. It is bounded and nonnegative. As in Section 6.1, the drift inside either color is $d_0(R)$. Since $d_0(m)=m^2-s^2<0$ and $\alpha\beta=Sm-s^2=ad+bc+cd>s^2$, we have $0< s^2/\beta<\alpha< m<\beta$. The same increasing-function argument excludes rates above $\beta$ in either color.
 
 *The switch constraint.* Let $\mu_R$ be the stationary rate law with both colors pooled. With $C_t$ the displayed color, form the finite measures
 
@@ -523,7 +523,7 @@ $$
 
 The value is zero for $\delta=0$. For $\delta>0$ a ratio of one gives infinite cost. Four states suffice, with a binary display. This also solves the problem of matching an entire stationary binary triple invariant under interchange of the two colors. In that case each of the four probabilities above splits equally between the two choices of the middle color.
 
-For a stationary finite continuous-time jump chain with the same statistics, the hidden entropy production rate $\sigma$ satisfies $\tau\sigma\ge L(u,v)\ge8\delta^2$. The first inequality is strict whenever $\delta>0$. For fixed $u,v$ with $0<L(u,v)<\infty$, the gap is bounded below uniformly even over arbitrarily many states and unbounded rates, as shown in (25) below.
+For a stationary finite continuous-time jump chain with the same statistics, the hidden entropy production rate $\sigma$ satisfies $\tau\sigma\ge L(u,v)\ge8\delta^2$. The first inequality is strict whenever $\delta>0$. For fixed $u,v$ with $0< L(u,v)<\infty$, the gap is bounded below uniformly even over arbitrarily many states and unbounded rates, as shown in (25) below.
 
 *Lower bound.* Let $K$ denote the one-step kernel with stationary weights $\pi_i>0$, and $F_{ij}=\pi_i K_{ij}$. Per-step entropy production is $`D(F\|F^\top)`$, with natural logarithms. Partition all ordered pairs, including self-pairs, by whether their letters differ. In one class of pairs write $w$ for its probability and $z$ for the probability that both consecutive pairs belong to the class. Let $p_i,q_i$ be the conditional probabilities of the class going forward and backward given middle state $i$. The Markov property gives $z=\sum_i\pi_i p_iq_i$. With sums restricted to this class, Cauchy–Schwarz in each row and then over rows gives
 
@@ -531,7 +531,7 @@ $$
  \Omega=\sum_{ij}\sqrt{F_{ij}F_{ji}}\le\sum_i\pi_i\sqrt{p_iq_i}\le\sqrt z .
 $$
 
-Use $\Phi(t)=2\sqrt{1-t^2}\mathrm{artanh}\sqrt{1-t^2}$ on $0<t\le1$, with $\Phi(0)=+\infty$. It is strictly decreasing and strictly convex. For $r=\sqrt{1-t^2}$ its second derivative in the interior is $2(r/(1-r^2)-\mathrm{artanh}r)/r^3>0$, by integrating $1/(1-r^2)$. Give each ordered pair weight $(F_{ij}+F_{ji})/2$ and argument $2\sqrt{F_{ij}F_{ji}}/(F_{ij}+F_{ji})$, omitting zero weights. The weighted sum of $\Phi$ is the class contribution to $`D(F\|F^\top)`$ by symmetry of the class. The weights sum to $w$ and the weighted arguments sum to $\Omega$. Jensen gives at least $w\Phi(\Omega/w)$ when $w>0$. For $z<w^2$ this is at least $w\Phi(\sqrt z/w)$.
+Use $\Phi(t)=2\sqrt{1-t^2}\mathrm{artanh}\sqrt{1-t^2}$ on $0< t\le1$, with $\Phi(0)=+\infty$. It is strictly decreasing and strictly convex. For $r=\sqrt{1-t^2}$ its second derivative in the interior is $2(r/(1-r^2)-\mathrm{artanh}r)/r^3>0$, by integrating $1/(1-r^2)$. Give each ordered pair weight $(F_{ij}+F_{ji})/2$ and argument $2\sqrt{F_{ij}F_{ji}}/(F_{ij}+F_{ji})$, omitting zero weights. The weighted sum of $\Phi$ is the class contribution to $`D(F\|F^\top)`$ by symmetry of the class. The weights sum to $w$ and the weighted arguments sum to $\Omega$. Jensen gives at least $w\Phi(\Omega/w)$ when $w>0$. For $z< w^2$ this is at least $w\Phi(\sqrt z/w)$.
 
 The two classes have $(w,z)=(u,v)$ and $(1-u,1-2u+v)$, both with $w^2-z=u^2-v$. Adding gives (24). For the numerical lower bound use $\mathrm{artanh}x\ge x$ and $1/u+1/(1-u)\ge4$.
 
@@ -563,7 +563,7 @@ $$
 
 entrywise on positive mass. The two laws have the same support. The entropy of $D$ relative to $D^-$ is $\mathbb E_\rho\Phi(Z)$ and is at most $\tau\sigma$ by projection of paths. For either endpoint class, summing $\sqrt{D D^-}$ over the middle index gives at most $\sqrt{F_{ik}F_{ki}}$ by Cauchy–Schwarz. Thus the earlier class bounds hold with $Z$ in place of the one-step overlap argument. In particular $\mathbb E_\rho[Z\mid E]\le b$, where $E$ denotes equal endpoint letters.
 
-One more constraint holds under this conditioning. Define $g(t)=t\cos(\lambda\mathrm{arcosh}(1/t))$ for $0<t\le1$, $g(0)=0$. Since $\mathrm{arcosh}(1/Z)=|\log(D/D^-)|/2$,
+One more constraint holds under this conditioning. Define $g(t)=t\cos(\lambda\mathrm{arcosh}(1/t))$ for $0< t\le1$, $g(0)=0$. Since $\mathrm{arcosh}(1/Z)=|\log(D/D^-)|/2$,
 
 ```math
  w\mathbb E_\rho[g(Z)\mid E]
@@ -615,7 +615,7 @@ $$
  \mathbb EW=1-6C(\tau)+9C(2\tau)<-3/4 .
 $$
 
-For the strict inequality use $C(\tau)>1/3$ and $0<C(2\tau)<1/36$. Both follow by bounding the exponential and cosine series between their partial sums with ten and eleven terms, where the tails alternate with decreasing magnitudes. Each of the two pair laws taken separately can be matched by a symmetric reversible two-state chain at that lag, by choosing flip rate $-\log C(t)/(2t)$. The score uses both lags. The identity in (27) needs only stationarity. For any binary record, the two pair correlations suffice to calculate the mean score.
+For the strict inequality use $C(\tau)>1/3$ and $0< C(2\tau)<1/36$. Both follow by bounding the exponential and cosine series between their partial sums with ten and eleven terms, where the tails alternate with decreasing magnitudes. Each of the two pair laws taken separately can be matched by a symmetric reversible two-state chain at that lag, by choosing flip rate $-\log C(t)/(2t)$. The score uses both lags. The identity in (27) needs only stationarity. For any binary record, the two pair correlations suffice to calculate the mean score.
 
 Any equilibrium triple law at this spacing differs from the sensor triple by more than $1/32$ in total variation, since $\mathbb EW\ge0$ in equilibrium and the score range has length $24$. Every finite jump machine producing that triple has $\sigma>25/6$ by (27). Take $N=8192$ and reject equilibrium when $\bar W<-3/8$. Under **any** equilibrium machine the probability of rejection is at most $e^{-4}$. Under this sensor the probability of failing to reject is at most $e^{-4}$, by the other tail with the same $b=3/8$. The sum is less than $1/20$. Formula (28) at $\alpha=e^{-4}$ is positive exactly on rejection. This is a sufficient sample size for this comparison. The same rule can have low power at other rates or spacings.
 
@@ -647,7 +647,7 @@ Dirichlet forms on images of a space under finitely many functions are classical
 
 The [three-state parametrization of Siekmann, equations (52)–(61)](https://arxiv.org/pdf/2510.26728v1#page=21) includes a detailed-balance form with one red exit rate zero. In the reference lamp his $S=20$ and open exit rate $6$ give the other rate $20/6$. The [uncoupled representation of Bruno, Yang and Pearson](https://doi.org/10.1073/pnas.0409110102) gives the other endpoint as in the [foundations calculation](../foundations/PROOF.md#durations-start-at-a-switch). When two inequivalent three-state equilibrium representations exist, non-forcing at three states is already immediate by bijectivity. Section 6 gives a four-state alternative throughout this class. Section 6.1 characterizes all conditional rate distributions even for nonfinite machines.
 
-In [Dobrynin and Stroujkova, equations (5) and (9)](https://arxiv.org/pdf/2611.24898v1#page=4), the sign of $s^2-m^2$ separates the regimes and a four-rate parametrization supplies one equilibrium model for $m<s$. The product $cd$ is explicit in that parametrization. Section 7.3 derives the product edge by edge for arbitrary equilibrium graphs, and obtains all rate laws and their cross-color flow. The case $m>s$ has no equilibrium realization here either, since the reflected moment identity would imply a negative variance. At $m=s$ their telegraph law has a two-state factor by Theorem 4.
+In [Dobrynin and Stroujkova, equations (5) and (9)](https://arxiv.org/pdf/2611.24898v1#page=4), the sign of $s^2-m^2$ separates the regimes and a four-rate parametrization supplies one equilibrium model for $m< s$. The product $cd$ is explicit in that parametrization. Section 7.3 derives the product edge by edge for arbitrary equilibrium graphs, and obtains all rate laws and their cross-color flow. The case $m>s$ has no equilibrium realization here either, since the reflected moment identity would imply a negative variance. At $m=s$ their telegraph law has a two-state factor by Theorem 4.
 
 ### Dissipation at finite spacing
 

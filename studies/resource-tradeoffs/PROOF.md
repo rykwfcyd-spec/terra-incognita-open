@@ -159,9 +159,9 @@ Finally telescope any word product from the right using $J_+$. Each letter proje
 
 **The length of the universal consecutive grid.** For every $r\ge d\ge2$ and $\tau>0$, put $a=r-d+1$. There exists a target of dimension $r$ for which $2a$ consecutive readings at spacing $\tau$ are insufficient even with zero error and exact equilibrium. The competitor can have dimension $r+1$. This is a worst-case statement for a single equally spaced grid. A chosen target or a different schedule may require fewer observations.
 
-Choose $0<x_0<\cdots<x_{2a}<1$ and
+Choose $0< x_0<\cdots< x_{2a}<1$ and
 $c_j=1/\prod_{i\ne j}(x_j-x_i)$. Taking leading coefficients in Lagrange interpolation gives
-$\sum_j c_j x_j^k=0$ for $0\le k<2a$, and $1$ for $k=2a$. The signs are positive at even $j$ and negative at odd $j$. Normalize the negative and positive parts separately to probability measures, then multiply both by $1-p$ and add $p$ at $1$, where $0<p<1$. Call the resulting measures $\mu$ and $\nu$ in that order. They have $a+1$ and $a+2$ points. Their moments agree through order $2a-1$ and differ at order $2a$.
+$\sum_j c_j x_j^k=0$ for $0\le k<2a$, and $1$ for $k=2a$. The signs are positive at even $j$ and negative at odd $j$. Normalize the negative and positive parts separately to probability measures, then multiply both by $1-p$ and add $p$ at $1$, where $0< p<1$. Call the resulting measures $\mu$ and $\nu$ in that order. They have $a+1$ and $a+2$ points. Their moments agree through order $2a-1$ and differ at order $2a$.
 
 For each measure, map $x$ to $\lambda=\log(x)/\tau$ and form orthonormal polynomials in $\lambda$ of consecutive degrees with positive leading coefficients. Multiplication by $\lambda$ in that basis is a symmetric tridiagonal matrix $H$. Entries at distance at least two vanish by orthogonality, and consecutive off-diagonal entries are positive ratios of leading coefficients. Its largest eigenvalue is zero. Adding a large scalar to the diagonal and applying Perron–Frobenius gives a strictly positive unit vector $h$ for the zero eigenvalue of $H$. Thus $\mathrm{diag}(h)^{-1}H\mathrm{diag}(h)$ is an irreducible reversible generator with masses $h_i^2$.
 
@@ -205,7 +205,7 @@ For $`\|v\|\le1`$ define $v_0=v,\ v_j=B_jv_{j-1},\ y_0=\Pi Jv,\ y_j=\Pi T_jy_{j-
 By the adjoint relation, $J^*d_j=B_jJ^*d_{j-1}-B_jJ^*w_{j-1}-J^*l_j$.
 Here $`\|J^*w_j\|\le\delta^2`$ and $`\sum_j\|J^*l_j\|\le\delta\sum_j\|l_j\|\le n\delta^2`$. Use $d_0=0$ and include the last $J^*w_n$ to obtain (6).
 
-**Summing over words.** For $0<h\le1$ take the reversible step $S=P_h$ and its compression $S'=\Pi S\Pi$ on the cells, with stationary masses given by cell probabilities. For $i\ne j$ the nonnegative block $\mathcal E_i S\mathcal E_j$ has row sums $J E_i B(h) E_j e=O_\infty(h)$ by bounded prediction vectors. The adjoint satisfies the same bound. By Cauchy–Schwarz on the kernel, the $L^2$ operator norm is at most $Ch$. Same-letter blocks are contractions. Divide the change blocks by $Ch$. The intertwining and adjoint identities of (6) hold for every resulting factor. Sandwich between constant vectors and restore the scale. A fixed $n$-step word with $k$ changes has probability error at most $(2n+1)\delta^2(Ch)^k$. The number of such words is $d\binom nk(d-1)^k$. Summing gives an absolute error bound $C(n+1)\delta^2(1+C'h)^n$.
+**Summing over words.** For $0< h\le1$ take the reversible step $S=P_h$ and its compression $S'=\Pi S\Pi$ on the cells, with stationary masses given by cell probabilities. For $i\ne j$ the nonnegative block $\mathcal E_i S\mathcal E_j$ has row sums $J E_i B(h) E_j e=O_\infty(h)$ by bounded prediction vectors. The adjoint satisfies the same bound. By Cauchy–Schwarz on the kernel, the $L^2$ operator norm is at most $Ch$. Same-letter blocks are contractions. Divide the change blocks by $Ch$. The intertwining and adjoint identities of (6) hold for every resulting factor. Sandwich between constant vectors and restore the scale. A fixed $n$-step word with $k$ changes has probability error at most $(2n+1)\delta^2(Ch)^k$. The number of such words is $d\binom nk(d-1)^k$. Summing gives an absolute error bound $C(n+1)\delta^2(1+C'h)^n$.
 
 **Restoring continuous time.** Run both steps on clocks of rate $1/h$. Conditional on $N$ clock rings the ring times have the same law for the two machines and are independent of the steps. Dropping rings with no change only decreases TV. For $N$ Poisson with mean $U/h$,
 
@@ -283,7 +283,7 @@ Define $Jv(x)=\langle x,v\rangle$. Equation (7) identifies its jump drift as $JQ
 
 The integrable jump count justifies the sum and boundedness gives uniqueness of the integral equation. The first constraint of (7) and (2) give the isometry, unit and label identities. Thus we have an exact realization with activity at most the flow mass. Section 3 gives finite reversible approximations of its path law at no higher activity. This proves equality of the first three infima in both versions. A bounded-mass minimizing sequence of pairs in (7) has a convergent subsequence by compactness. The constraints pass to its weak limit, giving the two attainment statements.
 
-*Polynomial certificates.* Averaging (8) against a feasible $\mu$ and symmetrizing (7) gives $B(H,f)\le L(f)w(K^2)$. Conversely fix $`0\le M<A_*`$. Probabilities $`\mu`$ and symmetric measures $`w`$ of mass at most $`M`$ form a compact convex set. No point satisfies all constraints. By compactness finitely many continuous tests already suffice to exclude simultaneous satisfaction. Strictly separate their joint residuals and the moment residual from zero in finite dimension. Combining coefficients gives a symmetric $`H`$ and continuous $`f`$ with $`B(H,f)>M L(f)`$. In fact minimizing over $`\mu`$ uses a point mass, and maximizing the flow term uses equal masses on a maximizing edge and its reverse. The diagonal ensures $`L(f)\ge0`$. Uniform polynomial approximation on $`K`$ preserves strict separation. Divide both $`H`$ and $`f`$ by the new $`L(f)`$ if positive, or scale up if zero, obtaining a feasible certificate above $`M`$. This also proves the infinite case. For $`A_*=0`$ use the zero pair.
+*Polynomial certificates.* Averaging (8) against a feasible $\mu$ and symmetrizing (7) gives $B(H,f)\le L(f)w(K^2)$. Conversely fix $`0\le M< A_*`$. Probabilities $`\mu`$ and symmetric measures $`w`$ of mass at most $`M`$ form a compact convex set. No point satisfies all constraints. By compactness finitely many continuous tests already suffice to exclude simultaneous satisfaction. Strictly separate their joint residuals and the moment residual from zero in finite dimension. Combining coefficients gives a symmetric $`H`$ and continuous $`f`$ with $`B(H,f)>M L(f)`$. In fact minimizing over $`\mu`$ uses a point mass, and maximizing the flow term uses equal masses on a maximizing edge and its reverse. The diagonal ensures $`L(f)\ge0`$. Uniform polynomial approximation on $`K`$ preserves strict separation. Divide both $`H`$ and $`f`$ by the new $`L(f)`$ if positive, or scale up if zero, obtaining a feasible certificate above $`M`$. This also proves the infinite case. For $`A_*=0`$ use the zero pair.
 
 *Finite errors.* Use the companion's two-time law of prediction vectors. The moment error is $O(\epsilon)$ and replacing $B(u)x$ in the conditional mean by the actual conditional expectation costs $O(\sqrt\epsilon)$ in $L^2$, by (4) and conditional contraction. The averaged edge expression in (8) is zero on equal vectors and at most one elsewhere. Its expectation divided by $u$ is at most $A$. Replacing $(B(u)-I)/u$ by $Q$ adds $O(u)$. The total loss is $C_{H,f}(\epsilon+u+\sqrt\epsilon/u)$. Choose $u=\epsilon^{1/4}$ for small positive $\epsilon$ and take $u\downarrow0$ for zero. This proves (9). $\square$
 
@@ -297,7 +297,7 @@ Let $Y$ flip between $-1$ and $+1$ at rate one in equilibrium. For (1) take $e=(
 
 Here $\ell=0$, so three readings suffice for Theorem 3. The set $K$ consists of $\sqrt2$ times the coordinate vectors. Use $H=0$ and $f(x)=-x/2$ in (8). The edge expression is $`\|x-y\|^2/4\le1`$, and $`-x^*Qx/2=1`$ on both points. The two-state chain attains this lower bound. Thus $`A_*=1`$. Its stationary entropy $\log 2$ is also minimal, since the output is a deterministic function of the state and is uniform.
 
-Independently let $Z$ jump from zero to one at rate one and back at rate $(1-p)/p$, with $0<p<1/2$. Start both chains in stationarity. Read $Y(-1)^Z$. All four states have positive mass and the product chain is irreducible and reversible. It has
+Independently let $Z$ jump from zero to one at rate one and back at rate $(1-p)/p$, with $0< p<1/2$. Start both chains in stationarity. Read $Y(-1)^Z$. All four states have positive mass and the product chain is irreducible and reversible. It has
 
 $$
  A=1+2(1-p)<3,\qquad H=\log 2-p\log p-(1-p)\log(1-p).
@@ -411,7 +411,7 @@ $$
  |e^{u(x-1)/(2h)}-e^{u\lambda}|\le C(|x^n-e^{\tau\lambda}|+h).
 $$
 
-If $y=x^n<e^{\tau\lambda}/2$ this is immediate from boundedness. Otherwise the derivative of $\exp(un(y^{1/n}-1)/\tau)$ with respect to $y$ is bounded and its value at $e^{\tau\lambda}$ differs from $e^{u\lambda}$ by $O(h)$. Spectral calculus in (15) gives $e^{uS}J=JB(u)+O_2(\eta)$ on this interval. Here and below $O_p(\eta)$ for a map means an operator bound from $V$ to $L^p(\pi)$. Put
+If $y=x^n< e^{\tau\lambda}/2$ this is immediate from boundedness. Otherwise the derivative of $\exp(un(y^{1/n}-1)/\tau)$ with respect to $y$ is bounded and its value at $e^{\tau\lambda}$ differs from $e^{u\lambda}$ by $O(h)$. Spectral calculus in (15) gives $e^{uS}J=JB(u)+O_2(\eta)$ on this interval. Here and below $O_p(\eta)$ for a map means an operator bound from $V$ to $L^p(\pi)$. Put
 
 ```math
  X=\int_1^2 e^{uS}J e^{-uQ}\,du .
@@ -593,7 +593,7 @@ We give the matching upper bounds by a finite machine with the **exact** output 
 
 Take $n\ge21$, $c=1/3$, $`d=\|n\alpha\|_{\mathbb Z}`$ and $\delta=8d/n^2<1/100$. At every centre use these conditional masses.
 
-- Type one has a plus and a minus group of mass $1/6$ each. Half the plus group has $n$ equally weighted phases $z=2\exp(2\pi\mathrm i k/n)$, $0\le k<n$. The rest of the plus group has a single zero coordinate, as does the minus group.
+- Type one has a plus and a minus group of mass $1/6$ each. Half the plus group has $n$ equally weighted phases $z=2\exp(2\pi\mathrm i k/n)$, $0\le k< n$. The rest of the plus group has a single zero coordinate, as does the minus group.
 - Type two has plus and minus states of mass $1/6$ each. Type three is a single state of mass $1/3$. All have $z=0$.
 
 Let $\nu$ be this distribution. Write $p_j$ for the type indicators, $D_j$ for the signed indicator of type $j=1,2$ and $A_0=D_1+2D_2$. First and second moments of $p$ and both parts of $z$ agree with the original $\mu$, since the circle carries a quarter of type one and has squared radius four. $A_0$ is orthogonal to the constant and all these coordinates. Use the old leaf rates with return density relative to $\nu$. All are nonnegative even at radius two, and all edge flows to leaves balance. The mean of $A_0$ on a return from any leaf is zero.

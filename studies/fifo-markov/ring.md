@@ -38,7 +38,7 @@ $$
 H=\frac1{A(1)}-n\sum_{\ell\ge 0}[z^{1+\ell n}]A(z)^{-1}. \qquad\text{(1)}
 $$
 
-For steps 1 and 2 with probability $p$ of 2, $A=1+pz$. Hence for $0<p<1$
+For steps 1 and 2 with probability $p$ of 2, $A=1+pz$. Hence for $0< p<1$
 
 $$
 H=\frac1{1+p}+\frac{np}{1-(-p)^n}.
@@ -57,7 +57,7 @@ expression $H=1/EJ+n\Pr(J>1)+O(n\rho^n)$ for some $\rho<1$.
 ## A long step
 
 Fix finitely many short-step weights $w_s$ for $s\ge2$. Put
-$b_i=\sum_s w_s(s-1)^i$, $p=b_0$ with $0<p<1$, and $\mu=1+b_1$.
+$b_i=\sum_s w_s(s-1)^i$, $p=b_0$ with $0< p<1$, and $\mu=1+b_1$.
 Give step $S=\lfloor n/3\rfloor$ probability $\beta/S$ with
 $0<\beta<\mu$, and put the remaining probability on 1. Take $n$ large
 enough that the long step exceeds the short ones and all probabilities

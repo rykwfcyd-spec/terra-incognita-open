@@ -50,7 +50,7 @@ This follows by conditioning successively on hidden states. Stationarity supplie
 All states are even under time reversal. **Equilibrium** means detailed balance $F_{ij}=F_{ji}$ for $F_{ij}=\pi_i Q_{ij}$, equivalently self-adjointness of the semigroup in the real stationary inner product $\langle f,g\rangle_\pi=\sum_i\pi_i f_i g_i$. Use the entropy production rate
 
 $$
- \sigma=\sum_{i<j}(F_{ij}-F_{ji})\log(F_{ij}/F_{ji}). \qquad\text{(2)}
+ \sigma=\sum_{i< j}(F_{ij}-F_{ji})\log(F_{ij}/F_{ji}). \qquad\text{(2)}
 $$
 
 A pair with both flows zero contributes zero and a single zero gives infinity. Each term is nonnegative and vanishes precisely at equal flows. This is the relative entropy per unit time between the stationary hidden path and its reversal. The reversed rates are $`Q^*_{ij}=F_{ji}/\pi_i`$, with the same holding rates by stationarity. In the log likelihood ratio, holding times and the initial law cancel. For reciprocal support each jump $i\to j$ adds $\log(F_{ij}/F_{ji})$ and its expected count in duration $T$ is $TF_{ij}$. Summing gives (2). For a one-way edge the event of traversing it in a positive time interval has positive forward probability and zero reversed probability, hence infinite relative entropy. Interpreting this statistical rate as physical entropy production requires a physical model such as local detailed balance, with Boltzmann's constant set to one.
@@ -69,7 +69,7 @@ $$
 \end{aligned} \qquad\text{(3)}
 $$
 
-Only $x=1$ satisfies detailed balance. For $1/3<x<3$ all six rates are positive and the set of values of $\sigma$ is $[0,\infty)$.
+Only $x=1$ satisfies detailed balance. For $1/3< x<3$ all six rates are positive and the set of values of $\sigma$ is $[0,\infty)$.
 
 **Existence and equivalence.** The bounds on $x,y$ give nonnegative rates and $|x-y|\le 8/3$. Column sums are zero, so the uniform law is stationary. Define
 
@@ -274,7 +274,7 @@ Put $\widetilde S f=(S_2f,S_{1/2}f)$. Both maps leave the blue coordinate unchan
  \widetilde Q\,\widetilde S=\widetilde S\,Q_1 .
 ```
 
-The map $\widetilde S$ also preserves constants and stationary means and commutes with the color projections. As in Section 2, every word has its probability under $P$. The rates from the four red states into blue are $1,5,5/2,7/2$. Their mean is 3 and their conditional variance is $17/8$. The same construction with $Q_x$ and $Q_{1/x}$ for $1<x<3$ has variance $(x^2+x^{-2})/2>1$.
+The map $\widetilde S$ also preserves constants and stationary means and commutes with the color projections. As in Section 2, every word has its probability under $P$. The rates from the four red states into blue are $1,5,5/2,7/2$. Their mean is 3 and their conditional variance is $17/8$. The same construction with $Q_x$ and $Q_{1/x}$ for $1< x<3$ has variance $(x^2+x^{-2})/2>1$.
 
 The [diffusion study](../forced-diffusion/PROOF.md#if-reversal-may-change-the-hidden-state) gives the corresponding example for forced motion.
 
@@ -362,7 +362,7 @@ $$
  \qquad(t>0).
 $$
 
-**What if the state count is known?** The complete pair data in this example allow exactly these two color laws at three states, even without assuming equilibrium. One of the two colors, say $D$, has only one state. Write $p_D=\Pr(Y_0=D)$ and $C_D(t)=\Pr(Y_0=Y_t=D)$. For $t_1<\cdots<t_k$ the Markov property at that state gives
+**What if the state count is known?** The complete pair data in this example allow exactly these two color laws at three states, even without assuming equilibrium. One of the two colors, say $D$, has only one state. Write $p_D=\Pr(Y_0=D)$ and $C_D(t)=\Pr(Y_0=Y_t=D)$. For $t_1<\cdots< t_k$ the Markov property at that state gives
 
 $$
  \Pr(Y_{t_1}=\cdots=Y_{t_k}=D)
