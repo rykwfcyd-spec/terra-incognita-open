@@ -14,7 +14,7 @@ $$
  m=O((\log(1/s))^2),\qquad
  A\to A_0+\Delta,\qquad v\to v_0+\Delta,\qquad
  D_{\rm path}\to 1-e^{-U\Delta/2}.
- \tag{E1}
+ \qquad\text{(E1)}
 $$
 
 The same sequence works for every fixed $U>0$. It even matches the sampled law of the original physical states under a refinement of the colour map, with vanishing conditional entropy of the new state given the original state. Thus (B9) is attained on two colours with exact grid agreement. For any number of colours, keeping any fixed path TV gap in $(0,1)$ requires and suffices to use order $(\log(1/s))^2$ states under exact sampling and $\sigma\le s$, with no prescribed activity cap. Indeed choose $\Delta$ with strict slack for sufficiency and apply Theorem E for necessity. The finite equilibrium target satisfies (1) with the usual stationary inner product.
@@ -26,7 +26,7 @@ $$
  a_l>0,\quad w_l\ge0,\quad \mathbf1^{\mathsf T}w_l=1,\quad
  (w_l)_{h_l}=0\text{ for some }h_l,\qquad
  C_{ij}\le f_{ij}\quad(i\ne j).
- \tag{E2}
+ \qquad\text{(E2)}
 $$
 
 The sum is finite, possibly empty. Define $a_*=\mathbf1^{\mathsf T}C\mathbf1$, $\Delta(C)=a_*+\mathrm{tr}C$, $G=B-P^{-1}C$. The matrix $G$ is a generator with killing. Its off-diagonals are nonnegative, its row sums nonpositive.
@@ -36,7 +36,7 @@ The sum is finite, possibly empty. Define $a_*=\mathbf1^{\mathsf T}C\mathbf1$, $
 $$
  v-v_0\to\Delta(C),\qquad
  D_{\rm path}\to 1-\pi e^{UG}\mathbf1 .
- \tag{E3}
+ \qquad\text{(E3)}
 $$
 
 In particular for the chain jumping uniformly to the other $d-1$ colours at total rate $v_0$, every $\Delta\ge0$ attains (B9). For a general $B$ equation (E3) is an attainable family. Section E.6 below establishes optimality after an independent exponential stopping time.
@@ -56,7 +56,7 @@ Take $\ell>2\max_i(-B_{ii})$ to avoid poles. On each real two-plane let $H$ mult
 
 $$
  XY=0,\qquad X H Y=\phi\phi^*,\qquad X e^{kH}Y=0\quad(k=0,1,\ldots).
- \tag{E4}
+ \qquad\text{(E4)}
 $$
 
 Indeed pair conjugate terms and apply Lagrange interpolation to
@@ -75,7 +75,7 @@ $$
  B-X\mathcal H Y,\quad X\mathcal H-BX,\quad
  YB-\mathcal H Y-YX\mathcal H Y,\quad
  \mathcal H+Y(X\mathcal H-BX).
- \tag{E5}
+ \qquad\text{(E5)}
 $$
 
 The first block subtracts $\eta^2\sum\phi\phi^*$ from $B$, adding exactly $\eta^2$ of flow in each direction on each chosen pair. By the support properties, the two cross blocks touch only old neighbours of $h$ outside its class. Thus no other old missing edge receives a perturbation.
@@ -106,7 +106,7 @@ $$
  q_{ku}&=(1-x(u))b_{kh}+x(u)\sum_j w_j b_{kj}
        +\frac{w_k}{\pi_k}\big(a_R/p+L(u)\big).
  \end{aligned}
- \tag{E6}
+ \qquad\text{(E6)}
 $$
 
 For two inside sites,
@@ -118,7 +118,7 @@ $$
  +x(v)\big(\sum_j w_j b_{hj}-b_{hh}\big)+g y(u)x(v)\\
  &-Z(u)/p-L(v)/p+y(u)\big(a_R N/p+N L(v)\big).
  \end{aligned}
- \tag{E7}
+ \qquad\text{(E7)}
 $$
 
 The direction of the two sums in each formula matters when $B$ is not reversible.
@@ -131,7 +131,7 @@ $$
  Z(l)&=-a/p+A_l+O(R^{-1/3}),&
  L(l)&=-a/p+D_l+O(R^{-1/3}).
  \end{aligned}
- \tag{E8}
+ \qquad\text{(E8)}
 $$
 
 Indeed the coordinate at zero contributes $-a/(\tau_*\sqrt{p(p-\mu_0)})$ to the second line. All auxiliary common terms are bounded by a constant times $\sum_{\rm aux}\mu_l(1+R_l)=O(1/R)$. At zero $x(0)=y(0)=t=\tau_*\sqrt{(p-\mu_0)/p}$ and $Z(0)=L(0)=Rt$.
@@ -176,7 +176,7 @@ For $d\ge3$ take $\pi_i=1/d$ and $B_{ij}=v_0/(d-1)$ for $j\ne i$. At each $h$ us
 $$
  a_1=\min\{(d-1)\Delta/d,\ v_0(d-1)/(d-2)\},\qquad
  a_2=\frac{\Delta-a_1 d/(d-1)}{2}.
- \tag{E9}
+ \qquad\text{(E9)}
 $$
 
 The first collection contributes $a_1 d/(d-1)$ extra switches and uses $a_1(d-2)/(d-1)$ of total direct flow, equally on all distinct ordered pairs. The second adds $2a_2$ switches, using no direct flow. Thus (E2) holds, $\Delta(C)=\Delta$, and
@@ -197,7 +197,7 @@ For a general chain on its colours in Theorem H, let the observer also record an
 $$
  1-\min_{C\in\mathcal C_\Delta}
         \lambda\,\pi(\lambda I-B+P^{-1}C)^{-1}\mathbf1 .
- \tag{E10}
+ \qquad\text{(E10)}
 $$
 
 It is the same under exact agreement of sampled words of every length. This is a finite-dimensional convex minimization. Indeed any conic combination in (E2) reduces to at most $d(d+1)/2$ terms by linear dependence and elimination of coefficients up to the first zero. The total coefficient is at most $\Delta$, and the possible $w$ form a compact set. Thus the feasible set is compact. The inverse quadratic form is convex by the variational identity used below. We retain the actual cone in (E2), including the zero-coordinate condition.
@@ -224,7 +224,7 @@ Restrict $g$ to functions of the colour and use the identity for $K_h(I-(1-\alph
 $$
  S_{n,h}\ \ge\ \frac{\alpha}{1-\alpha}
  \big(\langle1,(I-(1-\alpha)K_h^c)^{-1}1\rangle_{P_n}-1\big).
- \tag{E11}
+ \qquad\text{(E11)}
 $$
 
 For fixed $h$, $T_h^c\to(I-hB)^{-1}$ by the off-grid result and integration. Write
@@ -274,7 +274,7 @@ $$
  \eta=\sqrt s,\qquad
  N_0=\mathcal A_\alpha(h^2+\eta),\qquad
  N_1=\mathcal A_\alpha(h^2+\sqrt{ht\eta}+\eta).
- \tag{F1}
+ \qquad\text{(F1)}
 $$
 
 **Proposition J (general lower bounds).** Every finite or countable candidate satisfies
@@ -282,7 +282,7 @@ $$
 $$
  \pi(S^c)\ge B_c/12-C(N_1^{-1/2}+|S|/N_1),\qquad
  H(\pi)\ge (B_c/12)\log N_1-C .
- \tag{F2}
+ \qquad\text{(F2)}
 $$
 
 Thus a finite candidate has at least $cN_1$ states. By using the one-step constructions of Section 10 at spacing $h$ and discarding intermediate readings, there is a candidate with $O(N_0)$ states and entropy at most $(B_c/12)\log N_0+C$. In particular these orders match for $\eta=O(h^3/t)$ or $ht=O(\eta)$. If $k$ stays bounded they match throughout. We first give two cases in which spectral information removes the middle term without any restriction on $k$.
@@ -312,7 +312,7 @@ Then uniformly in $j,k$,
 $$
  \|g_j(W)\|_{4\to4}\le C,\qquad
  \|[g_j(W),E]\|_{4\to2}\le C K_0 .
- \tag{F3}
+ \qquad\text{(F3)}
 $$
 
 We give details since a bound only in $L^2$ would lose the short-time factor. Put $D=W^k$, $X=W^j$, $q=j/k$ and let $p_q$ be the degree-six Taylor polynomial of $x^q$ at one. The remainder $X-p_q(D)$ has an absolutely summable expansion in products of at least seven and at most a fixed number of factors $I-W^b$, $0\le b\le k$, with the total absolute coefficient sum uniformly bounded.
@@ -352,7 +352,7 @@ Use the full given alphabet. Put $G_{xy}=\sqrt{K_{xy}K^\dagger_{xy}}$, $W=G^2$, 
 
 $$
  \|W^j J-JB^j\|_2\le C\eta\qquad(0\le j\le n)
- \tag{F4}
+ \qquad\text{(F4)}
 $$
 
 by applying (15) in each eigenvector of $Q$. For $\beta=e^{2h\lambda}$, $|x^j-\beta^j|\le C|x^n-\beta^n|$ on $[0,1]$. Use the bounded derivative of $y^{j/n}$ above $\beta^n/2$ and boundedness of the values below it. For $l=n,k$ put
@@ -360,7 +360,7 @@ by applying (15) in each eigenvector of $Q$. For $\beta=e^{2h\lambda}$, $|x^j-\b
 $$
  X_l=\frac1l\sum_{j=0}^{l-1}W^j J B^{-j},\qquad
  S X_l-X_l Q_h=(W^l J-JB^l)B^{1-l}/(2hl).
- \tag{F5}
+ \qquad\text{(F5)}
 $$
 
 The identity telescopes. Both $X_l$ are bounded into $L^\infty$, both differ from $J$ by $O_2(\eta)$, and $SX_n$ is bounded into $L^\infty$ with $SX_n-JQ_h=O_2(\eta)$. For $X_k$ the corresponding estimates at this stage have the extra factor $1/t$.
@@ -370,7 +370,7 @@ For maps between the two spaces write $\mathrm{diag}$ for the part respecting le
 $$
  R=O_2(\eta),\qquad \mathrm{off} R=O_2(t\eta),\qquad
  R c_i=O_2(t\eta)+O_1(t\eta^2).
- \tag{F6}
+ \qquad\text{(F6)}
 $$
 
 The second assertion follows by (30) at gap $2t$. Its proof uses only self-adjointness of the geometric kernel, the eventwise domination by target masses, and the total mass deficit on any number of gaps. All hold for $G^{2k}$ by taking geometric means on full internal paths. The basis at spacing $b$ uses integer multiples of this gap. The target different-letter operator divided by $2t$ stays bounded for $t\le T_0$. For the third assertion use $\sum_i Rc_i=W^k1-1$ to recover the same-letter component. The deficit has mean absolute size at most $t\eta^2$ and magnitude at most one.
@@ -384,7 +384,7 @@ We claim the two improvements
 $$
  \mathrm{off}(X_k-J)=O_1(t\eta),\qquad
  (X_k-J)c_i=O_1(t\eta).
- \tag{F7}
+ \qquad\text{(F7)}
 $$
 
 On a target eigenvector with eigenvalue $\beta$ of $B$, the map $W^jJ-J B^j$ equals $R$ followed by the multiplier $(x^j-\beta^j)/(x^k-\beta^k)$ on $W$, extended continuously. It differs from $g_j(x)$ by $O(t)$ uniformly. Indeed it is the divided difference of $y^{j/k}$ between $x^k$ and $\beta^k$ in place of $x^k$ and one. For small $t$, use uniform second derivative bounds on $[1/2,1]$ if $x^k\ge1/2$, and denominators separated from zero otherwise. For $t$ bounded below the original comparison (F4) and the same divided difference bound with cutoff $\beta^k/2$ suffice. Since $B^{-j}=I+O(t)$,
@@ -427,7 +427,7 @@ With $a\ge1$, let $R_a=a(aI-L)^{-1}$, $R_a^0=a(aI-L_h)^{-1}$, now normalized to 
 
 $$
  R_a F R_a J=J R_a^0 F_h R_a^0+O_1(\eta+a t\eta).
- \tag{F8}
+ \qquad\text{(F8)}
 $$
 
 On the target $L_h=-D_0+O(h)$ and $R_a^0=a(aI+D_0)^{-1}+O(h/a)$. The adjacent blocks of $F_h$ have the prefactor $1-h(d_i+d_j)$ from (31). Divide the corresponding candidate blocks in (F8) by this factor and by $a/(a+d_i)$ and $a/(a+d_j)$, all bounded away from zero. This preserves nonnegativity, symmetry and boundedness. It supplies the adjacent rates on the image of $J$ to error
@@ -446,7 +446,7 @@ The middle term in (F1) can change the exponent. This appendix gives the constru
 
 $$
  c N_1\le m_{\min}\le C_\beta(N_1+h^{-\beta}).
- \tag{G1}
+ \qquad\text{(G1)}
 $$
 
 If $\|n\alpha\|_{\mathbb Z}\ge c n^{-w}$ for some finite $w$ and every integer $n\ge1$, the order is $N_1$. In particular for $\alpha=\sqrt2-1,\ t=1,\ h=1/k,\ s=h^4$,
@@ -454,7 +454,7 @@ If $\|n\alpha\|_{\mathbb Z}\ge c n^{-w}$ for some finite $w$ and every integer $
 $$
  m_{\min}\asymp h^{-1/2},\qquad
  \inf H(\pi)=\tfrac1{48}\log(1/h)+O(1).
- \tag{G2}
+ \qquad\text{(G2)}
 $$
 
 Requiring exact agreement at **every** internal step in this last experiment gives order $h^{-2/3}$ and entropy $\tfrac1{36}\log(1/h)+O(1)$ by Theorem 6. Both experiments charge the same per-step budget $hs$. The change of exponent is unavailable to finite normal transitions by F.1.
@@ -473,7 +473,7 @@ Take the space $V$ of Section 5.1 with target step $B=e^{hQ}$, embedded isometri
 
 $$
  X w Y=0\quad\text{for every product of }H^k\text{ and letter projections, including the empty product},
- \tag{G3}
+ \qquad\text{(G3)}
 $$
 
 the quotient proof in D.3 gives all sampled words. Now $K1=K^*1=1$ and the one-step blocks are (E5), with $H$ for $\mathcal H$. We need only check entrywise signs, entropy production and the size and weights.
@@ -486,7 +486,7 @@ $$
  z^{jk}=\sum_p b_p A_p^* Z_p^{jk} D_p\quad(j=0,1,\ldots),\qquad
  \|Z_p-(1-hL_p)I\|\le\rho hL_p,\qquad
  |b_p|\le C(1+L_p)^{-12}.
- \tag{G4}
+ \qquad\text{(G4)}
 $$
 
 There are $O(1+r^\beta)$ terms and boundedly many per unit rate interval. The dimension bound can be fixed before $\rho$ is chosen.
@@ -523,7 +523,7 @@ In the target coordinates each normalized $d_i$ has its own unit leaf contrast $
 
 $$
  Qd_i=-3d_i+q f_i,\qquad Q f_i=q d_i-f_i,\qquad q=\sqrt7/4.
- \tag{G5}
+ \qquad\text{(G5)}
 $$
 
 Indeed the leaf value of $Qd_i$ is $\sqrt8\,g\cdot d/4$ on local leaves. Averaging $(g\cdot d)^2$ over the six permutations gives seven. Summing over signs removes the phase term and the permutation covariance is scalar on the plane of type contrasts. Thus the planes in (G5) are invariant, mutually orthogonal and orthogonal to the invariant space of functions constant on each centre and each set of its twelve leaves. In the two-dimensional matrix of $B$ on any such plane write $B_{df}=qh+O(h^2)$ and $B_{ff}=1-h+O(h^2)$.
@@ -544,7 +544,7 @@ Here $T_0$ in a matrix expression denotes this square matrix. The projection $P_
 $$
  H_{ww}=T_0,\qquad H_{Uw}=H_{wU}=-\chi h TM,\qquad
  H_{UU}=(1-rh\cos^2\psi)T .
- \tag{G6}
+ \qquad\text{(G6)}
 $$
 
 With $b$ the common diagonal of $H_{UU}$, put $bI$ on $u^-$ and put the restriction of the ordinary interpolated polygon exponential from Section 10.2 on the harmonics orthogonal to constants and first harmonics. That final space can be empty. These exhaust the ordinary complement. We have $B_{ff}-b\asymp rh$ since $r$ is large and $rh$ small. Define the ordinary parts of the shears by
@@ -552,7 +552,7 @@ With $b$ the common diagonal of $H_{UU}$, put $bI$ on $u^-$ and put the restrict
 $$
  Y_0=v\sum_i U_i f_i^*,\qquad X_0=-Y_0^*,\qquad
  v=-\frac{B_{df}\tan a}{B_{ff}-b},\qquad |v|\asymp a/r=\epsilon\eta .
- \tag{G7}
+ \qquad\text{(G7)}
 $$
 
 In particular $B_{df}\sin a+(B_{ff}-b)v\cos a=0$ exactly.
@@ -577,7 +577,7 @@ By (G4) and the invariant-line operation, their contributions to (G3) cancel $X_
 
 $$
  D_{ij}=D_{ji},\qquad |D_{ij}|\le C v^2 rh\,h^{d(i,j)},
- \tag{G8}
+ \qquad\text{(G8)}
 $$
 
 where $d(i,j)$ is square distance. Indeed each $UU$ block uses $T_{ij}$ times identical coefficients for all centre pairs and $T_{ij}=O(h^{d(i,j)})$. In those coefficients the identity portions cancel by (G4) at $j=0$. The remaining factors are $O(rh)$ in the ordinary block and $O(hL_p+h)$ in the copies, summable with weights $|b_p|$.
@@ -587,7 +587,7 @@ Add one further group per $p$ at each centre, also of mass $\mu_p$, with a bound
 $$
  \sigma=\sum_a\mu_a,\qquad
  \sum_a\mu_a(1+L_p)^j\le C v^2\quad(0\le j\le6).
- \tag{G9}
+ \qquad\text{(G9)}
 $$
 
 Here $p$ in a summand is the level of that group. This uses the decay in (G4) and bounded count per unit rate interval.
@@ -629,7 +629,7 @@ $$
  \mathbf1_{\text{same level}}W_{bc}/\mu_b
  -\frac{w_b+w_c}{1+\sqrt{\mu_0}}
  +\frac{\sum_a\mu_a w_a}{(1+\sqrt{\mu_0})^2}.
- \tag{G10}
+ \qquad\text{(G10)}
 $$
 
 The last sum includes all levels. This is the direct expansion of $g_a$ on both sides using equal mass within a level. For an ordinary and an auxiliary endpoint it is $-w_b/\sqrt{\mu_0}+O(v^2)$, and for two ordinary endpoints $O(v^2)$ by (G9). Thus there is a positive contribution of order at least $h\lambda_b$ between group $b$ and an ordinary point, at least $h(\lambda_b+\lambda_c)$ between different auxiliary groups, and in addition a positive multiple of $h\min(\lambda_b,\lambda_c)/\mu_b$ for distinct groups at one level. In the last case the sign entries consume only a small fraction of that last bound. For opposite sites of one pair the sign diagonal deficit contributes $h d_a/\mu_a$ against the cost $h c_2\lambda_a/\mu_a$. True self-transitions remain positive, with loss $O(hL)$ from one. The letter-constant block differs on the same centre from $e^{-3h}$ by $O(h^2)$, absorbed by the displayed bounds for pairs involving auxiliary sites.
@@ -648,14 +648,14 @@ $$
  V_i=c_5\sum_{j\ne i} h^{d(i,j)}
                 \sum_{a\text{ sign pair at }j\text{ in level }p}g_a,\quad
  F=\sum_i e_i V_i^*,\quad E=\sum_i V_i A_i^* .
- \tag{G11}
+ \qquad\text{(G11)}
 $$
 
 Here $C$ is the preceding group-mean matrix, $A_i$ acts on $D_i$, and $c_5$ is small. In (G11) all coordinates are orthonormal in the global space. We choose a block diagonal $Z$ and vectors $A_i,B_i$ of bounded norm in $D_i$ with
 
 $$
  A_i^* B_i=1,\qquad H_m^k B_i=\zeta B_i,\qquad 0<\zeta<1.
- \tag{G12}
+ \qquad\text{(G12)}
 $$
 
 Indeed put $C'=\left(\begin{smallmatrix}C_L&F\\0&C\end{smallmatrix}\right)$ of dimension $p_0$. For even $n_0\ge p_0+1$ let $Z$ on each $D_i$ consist of real planes representing multiplication by conjugate pairs
@@ -684,7 +684,7 @@ $$
  X_m=\tau_p\sqrt{\mu_p}\sum_i\phi_i e_i^*,\qquad
  Y_m=-\tau_p\sqrt{\mu_p}\sum_i B_i\phi_i^*,\qquad
  \tau_p=c_6/L
- \tag{G13}
+ \qquad\text{(G13)}
 $$
 
 with small $c_6>0$. Each $B_i$ is supported on a single letter and its line is invariant at a sampled step. It is annihilated by $X_m$. Thus (G3) still holds and $X_m H_m Y_m=0$ by the zero upper-right block. The space of parent and leaf-set constants is invariant under $B$ and orthogonal to (G5). Hence there are no mixed quadratic contributions between these shears and the sign shears.
@@ -713,14 +713,14 @@ For adjacent endpoints $x,y$ both of type one the $UU$ term is $O(a^2 h)$ and th
 
 $$
  \sqrt2\,\chi h\sin a\,(TM)_{ij'}(w(x)+w(y)).
- \tag{G14}
+ \qquad\text{(G14)}
 $$
 
 On an edge paired by $M$ we have $(TM)_{ij'}=1+O(h)$. If either endpoint is on the polygon the sum of $w$ values is bounded below by a positive constant because $\gamma$ stays strictly below $1/2$. If both are the zero point there is already a positive direct term of order $h$. On other adjacent edges $(TM)_{ij'}=O(h^2)$. In particular (G14) pays for the possibly signed interpolation term on the twisted edge when
 
 $$
  \Delta_n\le c_1\chi a
- \tag{G15}
+ \qquad\text{(G15)}
 $$
 
 for sufficiently small $c_1$. For the other adjacent edges a route using the twist takes at least three steps. For identical or opposite centres it takes at least two. The original positive lower bounds suffice there. We retain positive fixed fractions of all the lower bounds.

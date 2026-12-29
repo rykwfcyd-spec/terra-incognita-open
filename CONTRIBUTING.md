@@ -20,6 +20,8 @@ A study is a folder in `studies/` with at least three required files:
 
 ### Math on GitHub
 
+Put equation numbers at the end of the formula with `\qquad\text{(1)}`. GitHub can stack the symbols vertically when an equation uses `\tag{1}`.
+
 Use `\mathrm{dist}` for upright function names. GitHub rejects `\operatorname{dist}` in rendered math.
 
 GitHub stopped displaying even simple formulas after roughly 1,500 expressions on one page of the diffusion proof. The existing check flags pages at that count. Split a long proof at section boundaries, keep `PROOF.md` as the entry point, and link the parts in reading order. Update section links and the evidence paths in `study.json`.

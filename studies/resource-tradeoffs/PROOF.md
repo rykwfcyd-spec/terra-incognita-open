@@ -62,7 +62,7 @@ Let $V$ be a real Euclidean space, $e$ a unit vector, $Q=Q^*\le 0$ with $Qe=0$, 
 $$
  p(i_0,\ldots,i_k)=
  \langle e,E_{i_0} B(u_1) E_{i_1}\cdots B(u_k)E_{i_k}e\rangle .
- \tag{1}
+ \qquad\text{(1)}
 $$
 
 They are consistent by the semigroup law and the projection identities and are time symmetric by transposition. The matrices in this representation need have no entrywise positivity. Restrict $V$ to the span of the word vectors on the right, including the empty word $e$. This space is invariant under all factors. Write $r=\dim V$ and omit null symbols. Fix $\tau>0$. The words with gaps $\tau$ still span $V$, since $Q$ is a polynomial in $B(\tau)$ by interpolation on its positive spectrum. If $V_j$ is the span using at most $j$ steps, $V_0$ has dimension $d$ and $V_{j+1}=\sum_i E_iB(\tau)V_j$ contains $V_j$ by summing the last symbol. Equality once implies equality from then on. Thus the least spanning depth $\ell$ is at most $r-d$.
@@ -72,7 +72,7 @@ Use a grid of $n=2\ell+3$ successive readings, or any longer grid, always with f
 $$
  K=\{x\in V:\ \langle x,e\rangle=1,\ E_i x=x\text{ for some }i,\
                0\le\langle x,v_j\rangle\le1\text{ for all }j\}.
- \tag{2}
+ \qquad\text{(2)}
 $$
 
 On the block $E_i V$, the coordinates given by its basis words form an invertible linear map. The coordinate of $E_i e$ must be one, the remaining coordinates in that block vary in $[0,1]$, and all coordinates from other blocks vanish. Thus $K$ is a disjoint union of nonempty compact sets, one for each letter, affinely equivalent to cubes of dimensions $\dim E_i V-1$. The letter of $x$ is unique.
@@ -84,7 +84,7 @@ Set $L=\sum_i E_iQE_i$ and $F_{ij}^0=E_iQE_j$ for distinct letters. For consecut
 $$
  \langle e,E_{i_0} e^{u_0 L} F_{i_0 i_1}^0 e^{u_1 L}
           \cdots F_{i_{k-1}i_k}^0 e^{u_k L} E_{i_k} e\rangle .
- \tag{3}
+ \qquad\text{(3)}
 $$
 
 For $k=0$ this is the no-switch probability for that letter. Nonnegativity follows by taking a fine mesh, specifying exactly the indicated letters on the mesh with one mesh step at each switch, and dividing by the mesh width to the power $k$. On each letter block the one-step matrix is $I+hL+O(h^2)$ on its range. A change contributes $hF_{ij}^0+O(h^2)$. For interior switch times these products converge to (3), and boundary values follow by continuity. The exponential series with insertions of $\sum_{i\ne j}F_{ij}^0$ between the $L$ evolutions sums the integrated densities to $\langle e,e^{UQ}e\rangle=1$. Absolute convergence follows from bounded matrices and simplex volume $U^k/k!$. Splitting at designated observation times gives (1). This constructs a right-continuous output version with finitely many switches on bounded intervals. In particular a perturbation $O(h)$ of $Q$ in fixed dimension, preserving (1) as probabilities, changes this path law by $O_U(h)$ in TV. Telescope in (3), bound each change by $(k+1)C_U^{k+1}h$, then sum with the same simplex volumes and at most $d^{k+1}$ words.
@@ -99,7 +99,7 @@ $$
  Je=1,\quad JE_i=\mathcal E_iJ,\quad
  J^*J=I+O(\epsilon),\qquad
  \|P_uJ-J B(u)\|_{2}\le C_U\sqrt{\epsilon}\quad(0\le u\le U).
- \tag{4}
+ \qquad\text{(4)}
 $$
 
 Here $\mathcal E_i$ is multiplication by the observed letter indicator and the norm is from $V$ to $L^2(\pi)$. The functions $Jv(x)=\langle z(x),v\rangle$ have $z(x)\in K$.
@@ -111,7 +111,7 @@ Thus
 $$
  \mathrm{TV}\big((\mathsf P+\mathsf P^-)/2,\mathsf R\big)
  \le 1-e^{-us/2}\le us/2 .
- \tag{5}
+ \qquad\text{(5)}
 $$
 
 The observation grid is invariant under reversal and its target law is symmetric. Its error for $R$ is at most $\xi+(n-1)\tau s/2$. Equation (5) compares the **mixture** of the two path laws with a single equilibrium process. It does not give a linear bound for the distance from a general oriented path law.
@@ -142,14 +142,14 @@ by integrating the log density ratio. The same holds in reverse. Conditioning on
 $$
  C_uJ_+-J_+B(u)=O_2(\sqrt\epsilon),\qquad
  C_u^*J_--J_-B(u)=O_2(\sqrt\epsilon)
- \tag{5a}
+ \qquad\text{(5a)}
 $$
 
 uniformly for $u\le U+2\tau$. Here $O_2$ refers to the norm in (4). For instance replace $J_+$ with $J$, compare $C_u J$ to $P_u J$ by the conditional bound and use (4). Define $D_u=J_-^* C_u J_+-B(u)$. Gluing a past word to a future word directly on the original grid gives $D_0,D_\tau=O(\xi)$. For bounded $u,v$ in the preceding range with sum also in the range, expand the product of the two remainders in (5a), taking the adjoint of the reverse one. This gives
 
 $$
  D_{u+v}=B(u)D_v+D_u B(v)-B(u)D_0 B(v)+O(\epsilon).
- \tag{5b}
+ \qquad\text{(5b)}
 $$
 
 In an eigenbasis of $Q$, compare $(u,\tau)$ and $(\tau,u)$. Each entry of $D_u$ between distinct eigenvalues $\lambda,\mu$ is $O(\epsilon)$ since $|e^{\tau\lambda}-e^{\tau\mu}|>0$. For the block at one eigenvalue $\lambda$, let $f(u)$ be that block multiplied by $e^{-\lambda u}$. It satisfies $f(u+v)=f(u)+f(v)+O(\epsilon)$ and $f(\tau)=O(\xi)$. Hence $f(2u\bmod\tau)=2f(u)+O(\epsilon)$ for $0\le u<\tau$. The supremum $M$ of its norm on that interval is finite and satisfies $2M\le M+C\epsilon$. Adding $\tau$ a bounded number of times proves $D_u=O(\epsilon)$ up to $U$, also with repeated eigenvalues.
@@ -193,7 +193,7 @@ If the essential prediction set within each letter can be covered by $O(\delta^{
 
 $$
  \left\|J^*\Pi T_n\Pi\cdots\Pi T_1\Pi J-B_n\cdots B_1\right\|
- \le (2n+1)\delta^2 . \tag{6}
+ \le (2n+1)\delta^2 . \qquad\text{(6)}
 $$
 
 For $\|v\|\le1$ define $v_0=v,\ v_j=B_jv_{j-1},\ y_0=\Pi Jv,\ y_j=\Pi T_jy_{j-1}$. Put $w_j=(I-\Pi)Jv_j$ and $d_j=y_j-\Pi Jv_j$. If $u_j=T_j(d_{j-1}-w_{j-1})$, its projections are $d_j$ and $l_j=(I-\Pi)u_j$. Orthogonality gives
@@ -229,7 +229,7 @@ $$
  \int xx^*\,d\mu=I,\qquad
  \int f(x)\cdot Qx\,d\mu
    =\int f(x)\cdot(y-x)\,dw(x,y)
- \quad\text{for every continuous }f:K\to V . \tag{7}
+ \quad\text{for every continuous }f:K\to V . \qquad\text{(7)}
 $$
 
 No absolute continuity of the marginal of $w$ with respect to $\mu$ is imposed here. For a symmetric matrix $H$ and a polynomial vector field $f$ define
@@ -237,7 +237,7 @@ No absolute continuity of the marginal of $w$ with respect to $\mu$ is imposed h
 $$
  B(H,f)=\min_{x\in K}\{x^*Hx-\mathrm{tr}H+f(x)\cdot Qx\},\quad
  L(f)=\max_{x,y\in K}\tfrac12(f(x)-f(y))\cdot(y-x).
- \tag{8}
+ \qquad\text{(8)}
 $$
 
 **Theorem 3 (activity).** The following extended nonnegative numbers coincide. The infimum of the empty set is infinite.
@@ -250,7 +250,7 @@ $$
 In item 2 one can instead require equilibrium throughout and convergence in output path TV on every fixed interval. If the common value $A_*$ is finite, items 1 and 3 attain it. Any fixed feasible pair in (8) gives the finite-error bound
 
 $$
- A\ \ge\ B(H,f)-C_{H,f}(\xi+s)^{1/4} . \tag{9}
+ A\ \ge\ B(H,f)-C_{H,f}(\xi+s)^{1/4} . \qquad\text{(9)}
 $$
 
 The constant also depends on the fixed target and grid.
@@ -261,7 +261,7 @@ The constant also depends on the fixed target and grid.
 
 $$
  \mathbb E_{\gamma_u}[y\mid x]=B(u)x,\qquad
- \gamma_u\{x\ne y\}\le u A_0 . \tag{10}
+ \gamma_u\{x\ne y\}\le u A_0 . \qquad\text{(10)}
 $$
 
 Test (4) against any continuous function of the initial vector to get the conditional mean. For the mass bound use the expected number of jumps and lower semicontinuity of the mass of the open set off the diagonal. The subsequence for the coupling may depend on $u$. Along $u\downarrow0$ take a weak limit of $u^{-1}\mathbf1_{x\ne y}\gamma_u$, of total mass at most $A_0$. The integrand on the right of (7) vanishes on the diagonal. Equation (10) and $(B(u)-I)/u\to Q$ give (7).
@@ -309,7 +309,7 @@ At any $n$ specified times the output law is within $np$ of the original by coup
 $$
  e^{-U}\left[(1-p)e^{-U}+p e^{-(1-p)U/p}\right]
  \ \longrightarrow\ e^{-2U}.
- \tag{11}
+ \qquad\text{(11)}
 $$
 
 The target probability is $e^{-U}$. Thus even uniform bounds on state count and mean activity, zero dissipation and near-minimal stationary entropy allow a nonvanishing path error. The short returns have unbounded individual rates. Theorem 2 constructs a good approximation and Theorem 3 minimizes a cost. Neither assertion says that every grid fit approximates paths. For a fixed finite number of readings the discrepancy tends to zero even when their spacings vary with $p$. [Theorem B](PROOF-3.md#b1-the-two-rate-bounds) gives sharp estimates under two rate caps. [Theorem C](PROOF-3.md#b7-one-probability-without-rate-bounds) shows that convergence of the no-switch probability in (11) to its target value for just one fixed length, together with vanishing grid error and dissipation, would suffice to restore path TV convergence.
@@ -353,7 +353,7 @@ $$
  C_0=\sum_{d\in I_c}(6/d+3)/8,\qquad
  L_0=\sum_{d\in\{2,\ldots,53\}\setminus I_c}(2/d+1)/96,\qquad
  B_c=C_0/(C_0+L_0).
- \tag{12}
+ \qquad\text{(12)}
 $$
 
 All three observations with copies have the same word dimension 136. To see this it suffices to treat the two colours. On the doubled space write $Q=F_0-D_0$, with $D_0$ the exit multiplier and $F_0$ the off-colour blocks. The word span is invariant under $Q$ by differentiation, hence under $F_0$ and $D_0$ by colour projections. The distinct eigenvalues $1,d_v$ give the projection onto all copies and every individual original site by interpolation. Acting on the unit gives the original indicators. Applying the jump operator and restricting to copies gives every copy indicator. The leaf rates recover the centre coordinates as before, and the return edge transfers them to the copies. This exhausts the doubled space. Intermediate observations preserve it and refine the two colours. For any positive reading interval the logarithm argument of Section 1 gives the same span. Gluing past and future gives its Gram matrix, so the rank at a cut is also 136. A gap of one reading step at the cut inserts the positive definite $B(\tau)$ and preserves rank.
@@ -366,7 +366,7 @@ Write $\|x\|_{\mathbb Z}$ for distance to an integer and define
 
 $$
  \mathcal A_\alpha(u)=\min\{n\ge3:\ \|n\alpha\|_{\mathbb Z}\le u n^2\},\qquad u>0.
- \tag{13}
+ \qquad\text{(13)}
 $$
 
 This tends to infinity as $u\downarrow0$. Multiplying $u$ by a fixed positive constant changes $\mathcal A_\alpha$ by at most a constant factor. Indeed $\|kn\alpha\|_{\mathbb Z}\le k\|n\alpha\|_{\mathbb Z}$, so an integer multiple relaxes the left-to-right ratio by at least that multiple. For a badly approximable $\alpha$, meaning $\|n\alpha\|_{\mathbb Z}\ge b_0/n$ for some $b_0>0$, (13) is comparable to $u^{-1/3}$. The lower bound is direct. Pigeonholing supplies $1\le q\le L$ with $\|q\alpha\|_{\mathbb Z}\le1/L$, hence $q\ge b_0 L$. Take $L$ a large constant times $u^{-1/3}$. The example $\alpha=\sqrt2-1$ qualifies by $|2n^2-k^2|\ge1$ for integers $n>0,k$, applied to the nearest $k$ to $n\sqrt2$.
@@ -377,7 +377,7 @@ $$
  m_{\min}\asymp N,\qquad
  \inf H(\pi)=\frac{B_c}{12}\log N+O(1),\qquad
  \pi(S^c)\ge\frac{B_c}{12}-C\left(N^{-1/2}+|S|/N\right)
- \tag{14}
+ \qquad\text{(14)}
 $$
 
 for every set $S$ of states in a qualifying model. Here $\asymp$ means uniform upper and lower positive constant factors. A construction with $O(N)$ states attains the entropy upper bound and leaves mass $B_c/12$ outside a bounded number of states. The lower bounds extend to countable nonexplosive candidates with stationary hidden path relative entropy at most $us$ on every interval of length $u$. At $\xi=s=0$ even a countable candidate is impossible. At $\xi=0$, $s>0$ the upper construction agrees at **all** observation times. In particular a positive fixed gap between readings does not reduce the order when the candidate runs continuously and pays for the whole interval.
@@ -403,7 +403,7 @@ Map the chosen word basis to the corresponding words with step $W^n$ in place of
 
 $$
  J^*J=I+O(\xi+s),\qquad \|W^nJ-JB(\tau)\|_2=O(\sqrt{\xi+s}).
- \tag{15}
+ \qquad\text{(15)}
 $$
 
 The operator $W$ has spectrum in $[0,1]$. For $1\le u\le 2$, $x\in[0,1]$ and any fixed eigenvalue $\lambda$ of $Q$,
@@ -457,7 +457,7 @@ These candidate operators are self-adjoint and entrywise nonnegative. $R_a$ is t
 $$
  R_aJ=J R_a^0+O_1(\eta),\qquad
  T_aJ=J R_a^0 F_0 R_a^0+O_1(\eta).
- \tag{16}
+ \qquad\text{(16)}
 $$
 
 To see this, $X'=(I-DS)X$ satisfies $X'-J=O_1(\eta)$ and $A'X'=SX=JQ+O_1(\eta)$. For a target vector supported on one letter, restrict the last relation to that same letter. Contributions from other letters through $F$ are $O_1(\eta)$ by its uniform norm. Thus $L\mathcal E_i X' E_i= -J D_0 E_i+O_1(\eta)$. Subtract from $a\mathcal E_i X'E_i$ and apply $R_a$ to obtain the first formula. Next
@@ -518,7 +518,7 @@ $$
 Here $\int_{C_i}r_0\,d\pi=O(\eta)$, the denominator is at least one, $\sum P'_j=1$, $|P'-P|\le Cr_0$, and $g\cdot P'\ge0$ for all six permutations by averaging opposite signs. Every vector satisfying these restrictions obeys
 
 $$
- 1-\|P'\|^2\ge\tfrac16\min_j\|P'-e_j\|_1. \tag{17}
+ 1-\|P'\|^2\ge\tfrac16\min_j\|P'-e_j\|_1. \qquad\text{(17)}
 $$
 
 For nonnegative coordinates use $\sum(P'_j)^2\le\max P'_j$. Two strictly negative components are impossible by choosing the zero of $g$ at the third. If one is $-l<0$, write the others as $v\le w$. Then $v\ge3l$, $w\ge(1+l)/2$ and $w=1+l-v\le1$. The left side is $2(vw-l(1+l))\ge v/3$, and the distance to the vertex of the largest component is $2v$.
@@ -528,7 +528,7 @@ By (15), the support bound and boundedness, the integral of the left side of (17
 $$
  Jp_1=1_{D_i}+O_1(\eta),\quad Jz=1_{D_i}Z_i+O_1(\eta),\quad
  \mathbb E_{\nu_i}|Z_i|^2=1+O(\eta),\quad
- \mathbb E_{\nu_i}(|\mathrm{Re}Z_i|-2)_+=O(\eta). \tag{18}
+ \mathbb E_{\nu_i}(|\mathrm{Re}Z_i|-2)_+=O(\eta). \qquad\text{(18)}
 $$
 
 Here and in (18) the $L^1$ bounds extend over all states. The masses $\pi(D_i)$ equal one third of the corresponding target site masses up to $O(\eta)$, by averaging the recovered $Jp_1$. Each stays bounded away from zero. Their sum over centres and their copies is $B_c/3+O(\eta)$.
@@ -548,7 +548,7 @@ Going once around the square from any $D_i$ yields a Markov kernel $P$ preservin
 
 $$
  \|Pf-e^{\mathrm i\theta}f\|_1+
- \|P^\dagger f-e^{-\mathrm i\theta}f\|_1\le C\eta. \tag{19}
+ \|P^\dagger f-e^{-\mathrm i\theta}f\|_1\le C\eta. \qquad\text{(19)}
 $$
 
 ### 7.4. A bound on the stationary mass of one state
@@ -563,7 +563,7 @@ $$
 Also $\eta\le C/(N')^2$ by using $N'-1$. Even an extremely small $\phi$ is allowed. For convex 1-Lipschitz $\psi$ on the plane put $g(\beta)=\mathbb E_\nu\psi(e^{-\mathrm i\beta}f)$. Telescope (19) for $q$ steps in each direction. Conditional Jensen and stationarity then give
 
 $$
- g(\beta\pm\phi)\le g(\beta)+C\phi/N'. \tag{20}
+ g(\beta\pm\phi)\le g(\beta)+C\phi/N'. \qquad\text{(20)}
 $$
 
 Take $\psi(z)=|\mathrm{Im} z|$ and $\beta=\arg f(x)$ at a point with $f(x)\ne0$. The sum of the two rotated absolute projections is at least $2\cos\phi$ times the old one, with an excess of $2\sin\phi\,|f(x)|$ at $x$. Thus
@@ -629,7 +629,7 @@ Call this neighbour kernel $T$. Averaging the formulas for $t_j,s_j$ against $\n
 $$
  Tp_1=c+\delta A_0,\quad Tp_2=c-\delta A_0,\quad
  Tp_3=c,\quad Tz=c e^{\mathrm i\theta_{ij}}z,\quad TA_0=0.
- \tag{21}
+ \qquad\text{(21)}
 $$
 
 The phase identity uses $(c+\delta)/(1+3\delta)=c$. The last identity uses $s_1+2s_2=0$. Local copies of $A_0$ span an invariant subspace for the full generator and all site projections, since they transfer as zero to neighbours and leaves and the centre diagonal is scalar. With waits include their waiting copies as well. On the span of the original coordinates and these extra functions, quotienting by that subspace gives precisely the target generator and projections. The initial constant lies in this span and stationary expectation annihilates the extra subspace. Matrix exponentiation and multiplication thus give (1) for every word at every choice of times. This is exact despite the nonzero $\delta$.

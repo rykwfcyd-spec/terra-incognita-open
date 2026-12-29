@@ -42,7 +42,7 @@ A different property can concern motion **conditional on residence**. In that ca
 **The finite class in this paper.** Here $\mathcal C$ consists of time-homogeneous stationary continuous-time Markov chains on finite sets with deterministic colors. Remove states of zero stationary mass, which receive no flow from the retained states. A generator $Q$ acts on column functions, has nonnegative off-diagonal entries and row sums zero. Its stationary row vector $\pi$ has positive entries and satisfies $\pi Q=0$. Write $P_t=\exp(tQ)$, let $\mathbf 1$ be the constant column, and let $E_a$ be the diagonal indicator of color $a$. A word with letters $a_0,\ldots,a_k$ separated by gaps $t_j>0$ has probability
 
 $$
- \pi E_{a_0}P_{t_1} E_{a_1}\cdots P_{t_k}E_{a_k}\mathbf 1 . \tag{1}
+ \pi E_{a_0}P_{t_1} E_{a_1}\cdots P_{t_k}E_{a_k}\mathbf 1 . \qquad\text{(1)}
 $$
 
 This follows by conditioning successively on hidden states. Stationarity supplies the left factor even if the readings start after time zero.
@@ -50,7 +50,7 @@ This follows by conditioning successively on hidden states. Stationarity supplie
 All states are even under time reversal. **Equilibrium** means detailed balance $F_{ij}=F_{ji}$ for $F_{ij}=\pi_i Q_{ij}$, equivalently self-adjointness of the semigroup in the real stationary inner product $\langle f,g\rangle_\pi=\sum_i\pi_i f_i g_i$. Use the entropy production rate
 
 $$
- \sigma=\sum_{i<j}(F_{ij}-F_{ji})\log(F_{ij}/F_{ji}).                    \tag{2}
+ \sigma=\sum_{i<j}(F_{ij}-F_{ji})\log(F_{ij}/F_{ji}). \qquad\text{(2)}
 $$
 
 A pair with both flows zero contributes zero and a single zero gives infinity. Each term is nonnegative and vanishes precisely at equal flows. This is the relative entropy per unit time between the stationary hidden path and its reversal. The reversed rates are $Q^*_{ij}=F_{ji}/\pi_i$, with the same holding rates by stationarity. In the log likelihood ratio, holding times and the initial law cancel. For reciprocal support each jump $i\to j$ adds $\log(F_{ij}/F_{ji})$ and its expected count in duration $T$ is $TF_{ij}$. Summing gives (2). For a one-way edge the event of traversing it in a positive time interval has positive forward probability and zero reversed probability, hence infinite relative entropy. Interpreting this statistical rate as physical entropy production requires a physical model such as local detailed balance, with Boltzmann's constant set to one.
@@ -66,7 +66,7 @@ $$
  q_{13}&=3-x, &q_{23}&=3+x,\\
  q_{31}&=3-y, &q_{32}&=3+y,\\
  q_{12}&=3+(x-y)/2, &q_{21}&=3-(x-y)/2 .
-\end{aligned}                                                        \tag{3}
+\end{aligned} \qquad\text{(3)}
 $$
 
 Only $x=1$ satisfies detailed balance. For $1/3<x<3$ all six rates are positive and the set of values of $\sigma$ is $[0,\infty)$.
@@ -80,7 +80,7 @@ $$
 Direct multiplication gives
 
 $$
- Q_x\mathbf1=0,\qquad Q_x b=3h-xz,\qquad Q_x z=yh-9z .                 \tag{4}
+ Q_x\mathbf1=0,\qquad Q_x b=3h-xz,\qquad Q_x z=yh-9z . \qquad\text{(4)}
 $$
 
 The linear map $S_x$ fixes $a,b$ and sends $z$ to $xz$. It is invertible, commutes with both color projections, fixes $\mathbf1$, and preserves the uniform mean. From (4) and $xy=1$,
@@ -98,7 +98,7 @@ For $x=2$, the forward rates around $1\to2\to3\to1$ are $15/4,5,5/2$ and the cor
 Let $C(t)=\Pr(Y_0=B,Y_t=B)$, where $B$ means blue. All derivatives at zero are from the right. For the reference model,
 
 $$
- (C(0),C'(0),C''(0),C'''(0))=(1/3,-2,56/3,-180).                      \tag{5}
+ (C(0),C'(0),C''(0),C'''(0))=(1/3,-2,56/3,-180). \qquad\text{(5)}
 $$
 
 Indeed $C^{(k)}(0)=\pi E_B Q_1^k b$, directly from (1). One state cannot give $C(0)=1/3$. With two states, the rate out of blue would be $-C'(0)/C(0)=6$ and stationary flow balance forces the reverse rate to be 3. Then $C''(0)=(1/3)(6^2+6\cdot3)=18$, contradicting (5).
@@ -151,7 +151,7 @@ The current on each edge oriented around $1\to2\to3\to1$ is $J=(x-y)/3$. Hence (
 $$
  \sigma(Q_x)=\frac{x-y}{3}
  \log\frac{\big(3+(x-y)/2\big)(3+x)(3-y)}
-               {\big(3-(x-y)/2\big)(3-x)(3+y)} .                             \tag{6}
+               {\big(3-(x-y)/2\big)(3-x)(3+y)} . \qquad\text{(6)}
 $$
 
 At $x=1$ it is zero. At $x=2$ the current is $1/2$, the ratio in (6) is $125/21$, and $\sigma=\tfrac12\log(125/21)$. As $x\uparrow3$, $J\to8/9$ and $3-x$ decreases to zero while the other five rates have strictly positive limits. The expression is continuous on $[1,3)$ and diverges to infinity. The intermediate value theorem and nonnegativity give the full asserted range. At either endpoint of the closed parameter interval there is a one-way edge, with infinite cost under the stated convention. The minimum over all finite candidates is attained at equilibrium. The absence of an upper bound already occurs within the strictly positive state-minimal family.
@@ -179,7 +179,7 @@ $$
 For the second observation, condition on the hidden state at zero. Past and future are independent given that state. The past uses $P_t^*$, the adjoint transition matrix in the stationary inner product. Thus
 
 $$
- V(t)=\sum_{i:\,c(i)=R}\pi_i(P_t^* b)(i)(P_t b)(i) .                       \tag{7}
+ V(t)=\sum_{i:\,c(i)=R}\pi_i(P_t^* b)(i)(P_t b)(i) . \qquad\text{(7)}
 $$
 
 Under detailed balance the factors agree, and
@@ -308,7 +308,7 @@ Given a pair of words $u,v$, place the time reflection of $u$ to the left of the
 
 $$
  \Pr(\text{reflected }u\text{ and }v)
-      =\langle g_u,g_v\rangle_\pi .                                     \tag{8}
+      =\langle g_u,g_v\rangle_\pi . \qquad\text{(8)}
 $$
 
 It follows that two reversible realizations of the complete law have a canonical isometry between their closed linear spans of these word functions. Send each $g_u$ to its counterpart. The Gram identity (8) gives preservation of the squared norm of every finite linear combination, so this map is well defined even for dependent words. Extend by continuity. Its range is the entire corresponding closed span. Multiplication by a color adds a reading at zero and $P_t$ delays all readings by $t$, so the isometry intertwines these operators and preserves $\mathbf1$.

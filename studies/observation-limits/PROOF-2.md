@@ -9,7 +9,7 @@
 Fix the schedule, a maximum number of readings $k$ and a time span $U<\infty$. In this section candidates are continuous-time equilibrium processes as in the statements. Let $\epsilon$ be the largest absolute error in the 705 all-A probabilities and $\xi$ the corresponding maximum through order seven only. Write $e=\Phi$ for the candidate, using a fixed exact choice of the separating weights. One can also take $e=\Psi$ from the [coefficient certificate](#a-coefficient-file-for-direct-evaluation). Both choices control the squared residuals. Then $0\le e\le C\epsilon$. For the total variation distance of the two distributions at any $k$ specified times in $[0,U]$ we have
 
 $$
-                {\rm TV}\ \le\ C_{k,U}\min(\xi+e,\sqrt e).             \tag{4}
+                {\rm TV}\ \le\ C_{k,U}\min(\xi+e,\sqrt e). \qquad\text{(4)}
 $$
 
 In particular, $\xi+e=O(\epsilon)$. To obtain the linear bound it is enough to retain the 696 lower-order entries and the statistic. There is no need to bound each of the nine higher-order errors separately if the statistic has its own guarantee. Constants may depend on the target, design and weights. The bound is uniform in candidate dimension, exit rates and the smallest time gap. It is a local stability statement with no asserted small numerical condition number.
@@ -296,7 +296,7 @@ $$
 The checker also gives $\|\hat\beta\|_1<2^{15}$. Let $p$ list the true all-A probabilities with $p_\varnothing=1$. If reported values $y$ have maximum error at most $\eta$, then
 
 $$
-             |\hat\beta\cdot y-\Psi(p)|<2^{-185}+2^{15}\eta .             \tag{5}
+             |\hat\beta\cdot y-\Psi(p)|<2^{-185}+2^{15}\eta . \qquad\text{(5)}
 $$
 
 The two terms account for different uncertainties. This assumes exact evaluation of the dyadic dot product, which `score.evaluate` provides for integer, rational or decimal-string inputs. Any input quantization belongs in $\eta$. A positive lower endpoint excludes the target. A negative upper endpoint contradicts the sampled model assumptions together with the reported error bound, since every such model has nonnegative score. An interval containing zero leaves equality undecided.
@@ -309,7 +309,7 @@ There is an explicit bound for the [pair separated by eleven steps](PROOF.md#two
 
 $$
  \left|\Pr_{\rm candidate}(A_0\cap A_{11\tau})-
-        \Pr_{\rm target}(A_0\cap A_{11\tau})\right|\le 7\,000\,000\,\epsilon . \tag{6}
+        \Pr_{\rm target}(A_0\cap A_{11\tau})\right|\le 7\,000\,000\,\epsilon . \qquad\text{(6)}
 $$
 
 Here $A_t$ means that the signal is red at time $t$. The constant is a certified upper bound. The premise concerns actual probabilities. With data known only to given tolerances one must include these tolerances when bounding $\epsilon$.

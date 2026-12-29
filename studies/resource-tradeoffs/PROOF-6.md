@@ -9,7 +9,7 @@
 $$
  \frac{B_c}{12}\log N_1+O(1),\qquad
  N_1=\mathcal A_\alpha(h^2+\sqrt{ht\eta}+\eta),\qquad \eta=\sqrt s .
- \tag{I1}
+ \qquad\text{(I1)}
 $$
 
 The coefficient in the tail estimate (F2) can be attained up to $o(1)$ outside a bounded set. For each fixed $0<\beta<1$ the finite minimum is between $cN_1$ and $C_\beta(N_1+h^{-\beta})$. Under the power condition of Theorem K its order is $N_1$. In particular the two state-count exponents in (G2) and the following paragraph apply to both readings. The corresponding coefficients of $\log(1/h)$ are $B_c/24$ and $B_c/18$.
@@ -35,7 +35,7 @@ Only the lists for $x=d$ at $i=0,3$ couple to other complement coordinates. At e
 Use the block $T$ for the eight $w$ coordinates given by the exponential at time $h$ of the following symmetric matrix. Its diagonal at $C_i,W_i$ is $-d_i,-1$. Its edges are $\kappa_i$ on $C_i,W_i$ and $\sqrt{d_i d_j}/18$ on neighbouring centres. These are exactly the rates transporting the polygon versus zero-point distinction in (32). Preserve the higher harmonics by the corresponding interpolated block in (32). At each $W_i$ subtract from the same-letter block on $w$ and all higher harmonics
 
 $$
- P_i I,\qquad P_i=\kappa_i^2 h r v^2/J , \tag{I2}
+ P_i I,\qquad P_i=\kappa_i^2 h r v^2/J , \qquad\text{(I2)}
 $$
 
 where $J$ is a large fixed positive integer. This small subtraction will agree to leading order with a change on all four nonconstant target coordinates there.
@@ -45,7 +45,7 @@ On a list of $U$ coordinates write $F=\mathrm{diag}(r_j)$ for positive rates clo
 $$
  H_{UU}=I-hF,\qquad H_{U,U_0}=h\kappa_i b,\qquad
  H_{U_0,U_0}= B_{d_W,d_W}-h q_0,\qquad q_0=\kappa_i^2 b^*G b .
- \tag{I3}
+ \qquad\text{(I3)}
 $$
 
 Duplicate these blocks on the signs reversed on type three. Give unused signs and their reversed copies diagonal $1-hJr$. For each end $i$ of the edge $0,3$ connect its coupled $U$ list to $w$ at the other end, for both choices $C$ and $W$ there. Use column $-\chi h^j p'$ where $j$ is the distance between the letters in the square with the $C,W$ edges attached. Use $-\chi h^j/e_0$ for a link from $U_0$ to the corresponding $w$, again with the distance of its endpoints. Include the transposes. These links have no reversed-sign duplicates. Take $\chi$ sufficiently small after $e_0$ has a positive lower bound. The column $p'$ will obey $(p')^*p=1$.
@@ -69,7 +69,7 @@ $$
  b_1&=-\frac{L'_1 c_L+D'_1 c_D}{g(c_L-G_X R c_D)},\qquad
  L_1=L'_1+b_1 g,\qquad D_1=D'_1-G_X b_1 g R,\\
  D_2&=a p_j f R/6,\qquad L_2=-(D_2 c_D)g .
- \end{aligned} \tag{I4}
+ \end{aligned} \qquad\text{(I4)}
 $$
 
 Use the rows together to form
@@ -77,7 +77,7 @@ Use the rows together to form
 $$
  Y_L=L_0+hL_1+h^2L_2,\quad Y_D=D_0+hD_1+h^2D_2,\quad
  Y_W=-\kappa_i G(a p-a_0 b).
- \tag{I5}
+ \qquad\text{(I5)}
 $$
 
 All inverses exist for large $r$. At each order $L_j c_L+D_j c_D=0$. The leading uncorrected row $l$ is $-a p_j f/X+O(v/r)$, and its correction is $O(v/r)$ by $f c_L=0$. Also $b_1,D_1=O(v)$. Thus $Y_L=-a F^{-1}p f+O(v/r+ha)$, $Y_W=O(v)$, $Y_D=O(v/r)$ since $hr\le b_*$. The exact row identities needed below are
@@ -86,7 +86,7 @@ $$
  \begin{aligned}
  (F-I)D_0+L_0R&=0,\\
  (F-I)D_1+L_1R+(a p f R+L_0R_2+D_0 E_2)/2&=0 .
- \end{aligned} \tag{I6}
+ \end{aligned} \qquad\text{(I6)}
 $$
 
 Moreover $F L_0-L_0M+D_0R+a p f$ has size $O(v)$ and is supported on the single leaf chosen for $g$. Indeed it vanishes for the rows $l,-G_X l R$ before the correction and the matrix multiplying $g$ is diagonal. The vanishing constant and the support condition serve different purposes. The former preserves stationarity and the latter confines a larger error to an allowed leaf.
@@ -108,7 +108,7 @@ $$
  b^*F^l\widetilde D(F)^{-1}p&=0\quad(0\le l\le n_*-2),\qquad b^*p=e_0>0,\\
  (p')^*p&=1,\qquad (p')^*G b=0,\qquad
  (p')^*F^l D(F)^{-1}p=0\quad(0\le l<d_0).
- \end{aligned} \tag{I7}
+ \end{aligned} \qquad\text{(I7)}
 $$
 
 For the first line the Vandermonde cofactors give nonzero components of alternating sign in order of the $r_j$. The remaining scalar $b^*p$ cannot be zero because $\widetilde D$ is monic of degree $n_*-1$. In the second line $p$ and the $d_0$ columns with denominator $D$ are independent by polynomial degree. If $G b$ were in their span, multiplying by $D(r_j)/p_j$ in each row would give a polynomial of degree at most $d_0$ alternating sign at $n_*$ points. This is impossible. After scaling the variable to $X/r$, the polynomials $D(r y)/r^{d_0}$ approach $y^{d_0}$ uniformly on the fixed positive range of $y$. The scaled nodes are close to distinct integers for small $\gamma$ and large $r$. The same independence holds at the limits. Thus with $b$ fixed, $e_0$ stays bounded away from zero and the minimum-norm $p'$ is continuous and bounded. The magnitude of $b$ can be made small with its direction fixed without changing either normalized direction. In an uncoupled list any fixed unit $p$ suffices.
@@ -121,7 +121,7 @@ $$
  \begin{aligned}
  b^*Y_L&=a_0 h f/2+O(a h^2),& b^*Y_D&=a_0 h^2 fR/6,\\
  \kappa_i b^*Y_W&=a_0 q_0,& (p')^*Y_W&=0,\qquad (p')^*Y_D=O(a h^2).
- \end{aligned} \tag{I8}
+ \end{aligned} \qquad\text{(I8)}
 $$
 
 If the extra factors $1/(X-\lambda)$ were included for $t$, the column $t(F)p$ has zero projection on the slow subspace. In fact the fast coordinates of a slow eigenvector are obtained by multiplying its other coordinates by the coupling into the list and then by $-(F-\lambda I)^{-1}$. The coupling uses only the columns $b,p'$.
@@ -133,7 +133,7 @@ We need the following extension of (H7), with the same bounds on dimensions, coe
 $$
  z^{bk} q(z)^i=\sum_p b_p A_p^* Z_p^{bk} q(Z_p)^i D_p,
  \qquad b=0,1,\ldots,\qquad 0\le i\le4 .
- \tag{I9}
+ \qquad\text{(I9)}
 $$
 
 Here $A_p,D_p$ are real unit vectors as in G.2. In particular $\|q(Z_p)\|\le 2/L$ for small $\rho$.
@@ -170,7 +170,7 @@ For each level let $w_*=(I-Z_p)/h$. In expressions with a scalar variable $w_*$ 
 $$
  \psi(y)=\frac{\log(1-\gamma y)}{\log(1-\gamma)},\qquad
  c=\psi(X/r),\qquad T_w=c w_* .
- \tag{I10}
+ \qquad\text{(I10)}
 $$
 
 Thus $c$ is bounded above and away from zero and $c=X/r+O(\gamma)$. Retaining the whole logarithm in this coefficient lets the estimates below apply on both sides of $r=h^{-1/2}$.
@@ -183,7 +183,7 @@ $$
  V(w_*)&=u_1 R/T_w+(u_1 b_0)g'R/T_w^2,\\
  \mathcal L(w_*)&=-(T_w-1)V(w_*)R^{-1},\\
  \mathcal D(w_*)&=V(w_*)+D_*,\qquad D_*=Y_D-V(r).
- \end{aligned} \tag{I11}
+ \end{aligned} \qquad\text{(I11)}
 $$
 
 The inverse in $u_1$ is a scalar. These expressions are polynomials of degree at most two in $1/w_*$. They are applied entry by entry as matrix functions on the interpolation coordinates. The identity $g'b_0=0$ gives $\mathcal L(r)=Y_L$. Also
@@ -198,7 +198,7 @@ Indeed the inverse changes from $(X-1)^{-1}$ by $O(h)$, and $Y_D+G Y_LR=O(hv+h^2
 
 $$
  \|\mathcal L\|\le C v,\qquad \|\mathcal D\|\le C v/L,\qquad
- \|\mathcal L R+(T_w-1)\mathcal D\|\le C h L v . \tag{I12}
+ \|\mathcal L R+(T_w-1)\mathcal D\|\le C h L v . \qquad\text{(I12)}
 $$
 
 Use the blocks $\mathcal L,\mathcal D,Y_W$ for each row, multiplied on the right by $D_p\sqrt{|b_p|}$ to obtain $Y_p$. For $X_p$ interchange the list and target indices and multiply the **same matrix functions** on the left by $\mathrm{sign}(b_p)\sqrt{|b_p|} A_p^*$. The interpolation matrices are not transposed. Before routing, take $H'=H_0 P_s\otimes I+\sum_j P_j\otimes Z_p^j$ with the projections for the present $H_0$. For any sampled word the interior contributes a polynomial in $Z_p^k$. The two endpoint factors contribute powers of $q(Z_p)$ of total degree at most four. They commute on that factor. Thus (I9) gives (G3) after summing the copies and using $X_0=-Y_0^*$. All maps kill the unit in the required direction.
@@ -208,7 +208,7 @@ We next specify some directions to which a smaller link bound applies. In (I11) 
 $$
  J_0 P_E=0,\qquad P_s P_E=0,\qquad A P_E=F P_E,\qquad
  \|(I-P_E)\mathcal D(w_*)\|\le C v\gamma/L .
- \tag{I13}
+ \qquad\text{(I13)}
 $$
 
 For the first three identities, in the replaced formulas $cr=X$ and the factors $1/c,1/c^2$ add just powers of $r/X$. The additional factors in $u_1$ are $X/(X-1)$ and $1/X$. These are precisely the prescribed functions when multiplied by components of $L_0$. The uncoupled lists are already invariant. For the bound use $c-X/r=O(\gamma)$, $Y_L-L_0=O(v\gamma)$ and $D_*=O(hv)$ with $hL\le\gamma$. This estimate uses no inverse bound for a basis of $E$.
@@ -220,7 +220,7 @@ A bound on $H'-I$ alone would give an error of order $h v$ at the extra leaf ste
 $$
  \left\|\left[\frac{(I-H')_{UU}}{h}
         -\mathrm{diag}_j(\psi(r_j/r) w_*)\right]\mathcal D(w_*)\right\|
-       \le C h L v . \tag{I14}
+       \le C h L v . \qquad\text{(I14)}
 $$
 
 The subscript $UU$ denotes orthogonal compression. For every fast eigenvalue $\lambda_j=(1-z^j)/h$ of $A$, $\psi(\lambda_j/r)=j$. Since $Z_p=I-hw_*$ with $\|w_*\|=O(L)$, spectral decomposition gives
@@ -246,7 +246,7 @@ Use graph distance between the $C,W$ letters. Only $0,3$ have coupled fast lists
 
 $$
  |H'_{ij}|\le \xi h L^{1-d}(L/r)^b\gamma^e .
- \tag{I15}
+ \qquad\text{(I15)}
 $$
 
 For $b=0$ the bound applies at distance at least two. We justify the needed tail estimates, including the improvement for $e>0$.
@@ -267,7 +267,7 @@ $$
  H'-I&=-h\big[A\otimes (w_*/r)+A P_s\otimes(I-w_*/r)\big]
        +\sum_j P_j\otimes E_j,\\
  E_j&=Z_p^j-I+(1-z^j)w_*/r,\qquad \|E_j\|\le C h^2 r L .
- \end{aligned} \tag{I16}
+ \end{aligned} \qquad\text{(I16)}
 $$
 
 The first term is zero across letters by (I13). For one fast endpoint the last sum is at most $C\xi h^2 L/r^{d-1}$, which suffices. For two fast endpoints use the product bound $\xi/r^3$. If both endpoints are in $E$, expand once more. With $\theta_j=(1-z^j)/(hr)$,
@@ -288,7 +288,7 @@ $$
  H'_{w_W,w_W}&=(T_{WW}-P_i)I+O(\xi h\tau^3),\\
  H'_{U_0,U_0}&=T_{WW}I-\delta h\tau I+O(\xi h\tau),\\
  H'_{w_C,w_W}&=T_{CW}I+O(\xi h\tau^2).
- \end{aligned} \tag{I17}
+ \end{aligned} \qquad\text{(I17)}
 $$
 
 The same bounds apply to transposed positions. At a wait the link between $w_W$ and $U_0$ is $\le\xi h\tau^3$. From $w_C$ to the local $U_0$ it is $\le\xi h\tau^2$. To check the exponents, changes from replacing fast eigenvalues cost $O(hr)$ times the product of the two eigenvector tails. Two wait $w$ coordinates give at most $C\xi h/r^3$. At the same wait, a $U_0$ tail of order $1/r$ is paired with the **own** $w_W$ tail of order $1/r^3$, and the other fast list has only a $1/r^4$ tail at that $U_0$. Between $w_C,w_W$ the two powers are at least one and two, and between $w_C,U_0$ they total at least three. For $U_0$ itself, $hq_0=O(\xi h/r)$ and $B_{d_W,d_W}-T_{WW}=O(h^4)$ since the first three steps confined to a returning wait retain the coordinate. The slow subtractions on other coordinates use the same products with a smaller coefficient. The slow addition at a centre links to its own $w_W$ by at most $\xi h/r^3$ because the projected off-diagonal uses a $w_C$ or $U_0$ tail paired with the $w_W$ tail. Now $1/r=\tau/u$ gives (I17). Retaining the whole $T$ avoids discarding terms of order $h^2$ when the available bound is only $h\tau^3$.
@@ -303,7 +303,7 @@ Call the new matrix $H_p$. Its $U$ rows and columns have support only at the sam
 
 $$
  \|h\mathcal L R+(I-H_p-hI)\mathcal D\|\le C h^2 L v .
- \tag{I18}
+ \qquad\text{(I18)}
 $$
 
 Here the columns are extended by zero off $U$, before contraction with the endpoint vector. Restricting (I14) to the same-centre blocks suffices since the functions for a given parent are supported there. Together with (I12) it gives the result within $U$. Outside $U$ use
@@ -316,7 +316,7 @@ Split each of the two signs in that $w_C$ group into the same number of equal po
 
 $$
  \mathbf1_{\rm group}/\sqrt m-\sqrt m\,\mathbf1_{L_i}/\pi(L_i)
- \tag{I19}
+ \qquad\text{(I19)}
 $$
 
 to annihilate constants. The corresponding term now has factor $1+\sigma\sigma'$ and is zero for opposite signs. The correction at the leaves has density $O(\xi h)$ since the two group masses have bounded ratio, as specified in I.10.
@@ -335,7 +335,7 @@ $$
  Z_{WL}&=(P_i/\kappa_i)(f+O(\rho_1)),\\
  Z_{WD}&=(hP_i/(2\kappa_i))(fR+O(\rho_1)),\\
  Z_{LL}&=O(P_i),& Z_{LD}&=O(hP_i),& Z_{DD}&=O(h^2v^2).
- \end{aligned} \tag{I20}
+ \end{aligned} \qquad\text{(I20)}
 $$
 
 Use $XY=0$ to write $Z$ as $hY_0^* F Y_0$ on the ordinary lists minus the corresponding sum using $(I-H_p)_{UU}$ between the copied endpoints, with the signs of $b_p$ in that sum. Away from the $D$ columns the copy sum is at most $C h v^2\sum_p |b_p|L\le C h v^2/\tau$. Its ratio to $P_i$ is at most $C J/u$, small when $U_*$ is large after the interpolation constants. In the ordinary term make $F/(Jr)$ close to identity by first choosing $J$ large relative to the number of rows, then $\gamma$ small and $r$ large. In (I5) the column $p$ is a unit vector and $e_0 b$ is small. Thus the $WW$ and $WL$ products give the stated leading coefficients. For example $Y_W$ and $Y_L$ at leading order are $-\kappa_i v p/J$ and $-v p f_x/J$ in each list, with errors arbitrarily small relative to $v/J$. This uses the freedom to decrease $hr$ after fixing $J$.
@@ -388,7 +388,7 @@ Use the three copies of H.2 with masses as in (H10), and put $s_0=\sum_p\nu_p$. 
 
 $$
  \max_x\sigma_x\le C s_0,\qquad \sum_p (1+l)^6\nu_p\le C C_*\epsilon^2\eta^2 .
- \tag{I21}
+ \qquad\text{(I21)}
 $$
 
 The symmetric matrix $C_m$ on the group means is the same in each of the three copies, with the common group connected only to their $q$ direction in (H5). Unless specified otherwise, all couplings are at the same level in the same copy. We specify orthonormal entries in both directions.
@@ -400,7 +400,7 @@ The symmetric matrix $C_m$ on the group means is the same in each of the three c
 
 $$
  h B_C\sqrt\tau\sqrt{\nu_p/s_0}\,q_j,\qquad
- h B_W\tau^{3/2}\sqrt{\nu_p/s_0}\,q_j \tag{I22}
+ h B_W\tau^{3/2}\sqrt{\nu_p/s_0}\,q_j \qquad\text{(I22)}
 $$
 
 for copy index $j$. No other off-diagonals are used.
@@ -416,7 +416,7 @@ Set $\phi_i=\mathbf1_{W_i}/\pi_{W_i}-\mathbf1_{C_i}/\pi_{C_i}$ and add the shear
 $$
  X_m=\omega\tau\sqrt{\tau s_0}\sum_i\phi_i e_i^*,\qquad
  Y_m=-\omega\tau\sqrt{\tau s_0}\sum_i B_i'\phi_i^*
- \tag{I23}
+ \qquad\text{(I23)}
 $$
 
 for small fixed $\omega>0$. By G.5 this preserves (G3) and $X_m H_m Y_m=0$. The sign and mean systems are different summands in $H$. In (E5) we gain the term
@@ -428,7 +428,7 @@ $$
  h\alpha_W\tau^3\quad\text{at }W_i,\qquad
  \alpha_C=\frac{\omega c_C}{\sqrt{\pi_{C_i}}},\qquad
  \alpha_W=\frac{\omega c_W}{(1+\zeta\tau^2)\sqrt{\pi_{W_i}}}.
- \tag{I24}
+ \qquad\text{(I24)}
 $$
 
 These follow by evaluating the first term of $g_a$ in G.4 and using $q_j/\sqrt{\mu_{p,j}}=1/\sqrt{\nu_p}$ for the three unmodified masses $\mu_{p,j}$. The transpose adds equal stationary density in the reverse positions. The factors in (I24) are bounded above and below by positive constants after their choices.
@@ -444,7 +444,7 @@ $$
  \frac{M_{ab}}{\sqrt{\mu_a\mu_b}}
  -\frac{r_a}{1+\sqrt{\mu_0(y)}}-\frac{r_b'}{1+\sqrt{\mu_0(x)}}
  +O\left(\sum_a\mu_a |r_a|\right).
- \tag{I25}
+ \qquad\text{(I25)}
 $$
 
 With one auxiliary endpoint $a$ it is $-r_a/\sqrt{\mu_0(y)}$ plus the same last error. With both endpoints ordinary only that error remains. These are the expansions of the two group basis factors. The error bound also follows using the other letter's transposed row sums. It is $O(s_0/\tau)$ within $C$, $O(s_0\tau)$ within $W$, and $O(s_0)$ on an edge. The fast mixing has zero weighted row sum. The omitted common subtractions from (I24) cost at most $C s_0\tau^2$ for a $C$ row and $C s_0\tau^3$ for a $W$ row. Since $s_0\le C C_*\epsilon^2 h^2\tau^2$, these errors are small even on the scales $\tau^3$ within $W$ and $\tau^2$ between $C,W$.
@@ -490,7 +490,7 @@ Here are the remaining estimates for (E5). Bounds on auxiliary sites include the
 
 $$
  C\sqrt\tau/(\sqrt{C_*}\,l)
- \tag{I26}
+ \qquad\text{(I26)}
 $$
 
 by (H10) and (I12), with an additional $1/L$ at the $D$ columns. At an auxiliary endpoint only the local $U$ pairs carry these maps directly. The linear terms use $B-I$ and $H_p-I$ because the identity terms cancel. To local $D$ the relevant terms are (I18) and a Taylor remainder $O(h^2v)$ before the $\sqrt{|b_p|}$ factor. Indeed the $L,D$ step is $h R+O(h^2)$ and the $D,D$ step $(1-h)I+O(h^2)$. From $x_W$ to $D$ takes three edges. Thus the changes there have density at most $C h^2/(\sqrt{C_*}\sqrt\tau)$ after normalization, including rows outside $U$ in the same letter. This is paid by the first gain above.

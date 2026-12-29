@@ -15,7 +15,7 @@ $$
  A_{j+1}=\sum_i E_i H_j\quad(j\ge1),\\
  m_*=\min\{j:A_j=V\},\qquad
  p_*=2m_*-\mathbf1_{\{H_{m_*-1}=V\}} .
- \end{gathered} \tag{L1}
+ \end{gathered} \qquad\text{(L1)}
 $$
 
 The space $A_j$ uses at most $j$ readings including the current colour. In $H_j$ the first reading may instead be delayed. Thus $A_j\subset H_j\subset A_{j+1}$. Each inclusion is strict if its smaller space is still proper. Indeed $A_j$ is invariant under letters, $H_j$ under the semigroup, and equality would give both invariances on a space containing $e$. Hence $m_*\le1+\lceil(r-d)/2\rceil$. To generate $H_j$ one can use $I,Q,\ldots,Q^{r-1}$ on $A_j$, or take times $0,1,\ldots,n-1$ if $Q$ has $n$ distinct eigenvalues. This follows by spectral interpolation. Any open interval of positive times generates the same span by analyticity.
@@ -39,7 +39,7 @@ $$
  J^*e^{aS}J=B(a)+O(\epsilon),\qquad
  J_\mp^*e^{aK_\pm}J_\pm=B(a)+O(\xi)
  \quad(a=0,1,2),\qquad \epsilon=\xi+s .
- \tag{L2}
+ \qquad\text{(L2)}
 $$
 
 This is the same gluing argument as (4), with the errors of (5) for the companion. The comparison of conditional path functions gives $J_\pm-J=O_2(\sqrt s)$. The time-factor proof of (5a)–(5b) uses only these compressions and conditional comparison. Thus $e^{tK_\pm}J_\pm-J_\pm B(t)$ has norm $O_2(\sqrt\epsilon)$ and its compression by $J_\mp^*$ is $O(\epsilon)$ on fixed bounded time intervals.
@@ -57,7 +57,7 @@ $G(t)=J_-^*e^{tK_+}J_+$, $z=v-v_0$ and $T=\mathrm{tr}(Q-G'(0+))$. The matrices $
 
 $$
  \mathcal D_U\le C_U\big[s+\xi+(T+a_* z)_+\big].
- \tag{L3}
+ \qquad\text{(L3)}
 $$
 
 Thus only an upper bound on the excess in one right derivative is used. Exact agreement for all the $2m_*$-time schedules gives $\xi=T=z=0$ and proves part 2. An error bound on probabilities alone gives no bound on the error of a derivative at zero.
@@ -75,7 +75,7 @@ with $w_\pm$ the remaining word functions. Use $U_s$ analogously for $S$ and the
 
 $$
  \|J_\pm-J\|_{V\to D}\le C\sqrt\delta .
- \tag{L4}
+ \qquad\text{(L4)}
 $$
 
 Every letter block of $K_\pm J_\pm-J_\pm Q$ has pointwise bound $C(1+\gamma_\pm)$. Across letters use the bounded columns. Within a letter use $\mathcal E_i K_\pm\mathcal E_i U_\pm=\mathcal E_i K_\pm U_\pm-\mathcal E_i F_\pm(I-\mathcal E_i)U_\pm$ and the endpoint formula.
@@ -129,7 +129,7 @@ $$
  \begin{pmatrix}
  E & EX-XF\\
  FY-YE & F+(FY-YE)X
- \end{pmatrix}, \tag{L5}
+ \end{pmatrix}, \qquad\text{(L5)}
 $$
 
 because $XY=XFY=0$. The extra space has a single letter. The unit and its adjoint are unchanged. The path through the upper left blocks alone gives the target word. In any term visiting the added space, consider the first entry from the right through $FY-YE$. With no letters to its right the input is the unit and gives zero. With $1\le j<q$ letters to its right the input belongs to $H_{q-1}\subset A_q$, so it and its projection by $E$ are perpendicular to $u$. This contribution is zero too. Thus at least $q$ readings must lie strictly to its right. The final exit needs at least $q$ readings strictly to its left by the transposed argument, since the old generator is self-adjoint. Entry and exit occupy two further readings. Hence **all** schedules through $2q+1=2m_*-1$ times agree exactly.
@@ -207,7 +207,7 @@ $$
  Y_a &=\mathbf1_{\{\text{constant colour throughout }[0,a]\}}\,
        W^-(0)^*G^{-1}W^+(a),\\
  H&=\mathbb E Y_a,\qquad H_0=\mathrm{tr}e^{aL_0}.
- \end{split} \tag{M1}
+ \end{split} \qquad\text{(M1)}
 $$
 
 A stationary record covering the times in (M1) suffices to compute one value. The inverse Gram matrix depends only on the target. Each summand uses at most $2m_*$ readings in addition to the test for no switches, counting the endpoints among the readings. The score is bounded and may have either sign. Its bound depends on the basis.
@@ -217,7 +217,7 @@ A stationary record covering the times in (M1) suffices to compute one value. Th
 $$
  H-H_0\le C(\xi+s),\qquad
  \mathcal D_U\le C_U\big(\xi+s+(H_0-H)_+\big).
- \tag{M2}
+ \qquad\text{(M2)}
 $$
 
 One may instead use for $\xi$ the TV error on the single grid in Section 1. The constants are independent of the candidate's state count, rates and activity. The bound requires the actual mean of (M1) or a lower bound on it. Agreement of the two endpoint colours alone does not test for switches in between.
@@ -228,7 +228,7 @@ Choose an orthonormal eigenbasis $z_j$ of $L_0$ within the letter spaces. Let $A
 
 $$
  H=\sum_j\langle Jz_j,e^{aL_s}Jz_j\rangle+O(s).
- \tag{M3}
+ \qquad\text{(M3)}
 $$
 
 Here and below we use the notation of K.1. Write $\epsilon=\xi+s$. The hypotheses give (L2) for the present word maps, after a fixed change of basis. The argument of L.1 thus gives $O(\epsilon)$ error in any fixed number of reading probabilities on bounded intervals, uniformly in the times. The reverse implication for grid input in the theorem follows from Proposition 1a. On the reversible companion each bounded-length word column, including one with an initial delay, differs from the image under $J$ of its target column by $O_2(\sqrt\epsilon)$, by (4) and telescoping the time factors. Letter projections intertwine exactly.
@@ -238,7 +238,7 @@ Let $Z=e^S J e^{-Q}$ as in (K2). For any unit $z\in V$ put $U_z=D^{-1}J(I-Q)z$. 
 $$
  \|D(U_z-Zz)\|_2\le C\sqrt\epsilon,\qquad
  \|U_z\|_D^2=\langle z,(I-Q)z\rangle+O(\epsilon).
- \tag{M4}
+ \qquad\text{(M4)}
 $$
 
 The first estimate is (K2). The second follows from
@@ -255,7 +255,7 @@ It is bounded uniformly in the candidate, since the killed semigroup contracts t
 $$
  \|U_z-\psi_z\|_D^2
      =(1+r_j)-(1+r_j)^2\langle Jz,(I-L_s)^{-1}Jz\rangle+O(\epsilon).
- \tag{M5}
+ \qquad\text{(M5)}
 $$
 
 For $F(x)=\exp(a-a/x)$ on $(0,1]$, $F(0)=0$, the tangent at $b=1/(1+r_j)$ lies above $F$ everywhere on $[0,1]$. Indeed $F''$ has the sign of $a-2x$ and $b\ge a$. Concavity gives the bound from $a/2$ to one. The tangent's intercept $F(b)(1-a/b)$ is nonnegative. On $[0,a/2]$ the function is convex so checking both endpoints suffices. Apply this scalar inequality in the spectral measure of $(I-L_s)^{-1}$ at $Jz$. Its mass is $1+O(\epsilon)$ and $F'(b)=aF(b)/b^2$. Hence
@@ -263,7 +263,7 @@ For $F(x)=\exp(a-a/x)$ on $(0,1]$, $F(0)=0$, the tangent at $b=1/(1+r_j)$ lies a
 $$
  e^{-a r_j}-\langle Jz,e^{aL_s}Jz\rangle
     \ge a e^{-a r_j}\|U_z-\psi_z\|_D^2-C\epsilon .
- \tag{M6}
+ \qquad\text{(M6)}
 $$
 
 Extend $z\mapsto\psi_z$ linearly from the eigenbasis, writing the map as $\Psi$. It intertwines letter projections. Summing (M6) and using (M3)–(M4) yields
@@ -272,7 +272,7 @@ $$
  H-H_0\le C\epsilon,\qquad
  \|\Psi-Z\|_{V\to D}\le C\sqrt\eta,\qquad
  \eta=\epsilon+(H_0-H)_+ .
- \tag{M7}
+ \qquad\text{(M7)}
 $$
 
 This step uses every eigenvector of the same-letter generator. A single unweighted probability only uses the constant vector at either end.
@@ -287,7 +287,7 @@ For the proof only, replace the basis by the one with an averaged first gap as i
 
 $$
  \|\widetilde J_\pm-Z\|_{V\to D}\le C\sqrt\eta.
- \tag{M8}
+ \qquad\text{(M8)}
 $$
 
 Take a new basis vector $z=E_i v$ with column $v$ just before the initial projection, and let $f$ be the analogous pre-projection column for $S$. For a single letter use $v=e$, $f=1$. The column comparison in M.1 gives $\|f-Jv\|_2\le C\sqrt\eta$. Also $\|Sf-JQv\|_2\le C\sqrt\eta$, since differentiating an averaged semigroup in its starting delay gives the difference of its endpoint values divided by the averaging length. Hence $\|D(f-Zv)\|_2\le C\sqrt\eta$ by (K2), so $\|f-\Psi v\|_D\le C\sqrt\eta$ by (M7). Both columns are bounded in supremum norm. Apply (C10) to their difference and use $\mathcal E_i\Psi v=\Psi z$. This gives $\|\widetilde J z-\Psi z\|_D\le C\sqrt\eta$. Equation (M7) handles $\Psi-Z$ and (L4) handles $\widetilde J_\pm-\widetilde J$ using the switch-rate bound on the trace. This proves (M8).
@@ -300,7 +300,7 @@ Use the family $Q_\theta$ of L.6 with target $\theta=1$ and candidate $\theta=0$
 
 $$
     2\left(1+\frac{(64p-5\sigma)(64q-5\sigma)}{9}\right).
-    \tag{M9}
+ \qquad\text{(M9)}
 $$
 
 Give zero if the interval contains a switch. The bound on the absolute score is $1060$. The conditional expectation of $(64p-5\sigma)/3$ given the left hidden state is $f$ there, by reversibility. The right endpoint has the same identity for $q$. Together with the single letter these functions span the word space of the pair, so this is exactly (M1). The generator restricted to the letter, with its old diagonal, has matrix
@@ -337,7 +337,7 @@ $$
  \inf_{\mathcal J}\mathbb E N_U^p
   =\inf_{\delta_j\to0}\liminf_j\mathbb E (N_U^{(j)})^p
   =\inf_{\mathcal R}\mathbb E\mathcal N_U^p .
- \tag{N1}
+ \qquad\text{(N1)}
 $$
 
 Empty infima are infinite. All three minima exist when the common value is finite. At $p=1$ this recovers $U$ times the minimum in Theorem 3. Fractional powers below one need no first moment.
@@ -361,7 +361,7 @@ Set
 $$
  \mathcal N_U=\sup_{\substack{0<t_0<\cdots<t_k<U\\t_j\in\mathbb Q}}
              \sum_{j=1}^k\mathbf1_{\{Y_{t_j}\ne Y_{t_{j-1}}\}} .
- \tag{N2}
+ \qquad\text{(N2)}
 $$
 
 Refining a partition never reduces its count. One can enumerate the interior rationals and insert one at a time. For any $n$, $\{\mathcal N_U\ge n\}$ is open, since unequal points in $K_0$ form an open condition and a finite list witnesses any finite threshold. Probability of this event and expectation of $\mathcal N_U^p$ are lower semicontinuous on the compact law space.
@@ -396,7 +396,7 @@ Evaluate all the coordinates on the companions, then pass to a weakly convergent
 $$
  \Pr(\mathcal N_U\ge n)\le\liminf_j\Pr(N_U^{(j)}\ge n)
              \qquad(U>0,\ n\ge1).
- \tag{N3}
+ \qquad\text{(N3)}
 $$
 
 The same subsequence works for all thresholds and durations, as every open event in (N2) is tested under a common weak convergence. Tightness for one duration implies condition 3. For (N1) start with a subsequence giving the lower limiting moment, extract the trajectory subsequence and apply Fatou's lemma to the sum of (N3) weighted by $n^p-(n-1)^p$. Compactness gives attainment on $\mathcal R$ for a finite infimum. A finite moment ensures the path reconstruction applies.
@@ -410,7 +410,7 @@ $D_k=\{0<t_1<\cdots<t_k<U\}$ for $k>0$. Condition on the sequence of destination
 
 $$
              \int_{D_k}R_h(t,ds)\,dt\le ds .
-             \tag{N4}
+ \qquad\text{(N4)}
 $$
 
 Indeed each strictly increasing index list occupies input volume at most $h^k$. The sum of the joint densities of arrivals over all increasing index lists is $h^{-k}$. To see this, write the indices by successive positive increments. In each successive time difference $u$ the sum of the gamma densities is
@@ -466,14 +466,14 @@ A mixture of fast and slow chains can have an infinite mean number of jumps with
 
 $$
              r_0=46+36lm,\qquad r_1=82+108lm .
-             \tag{O1}
+ \qquad\text{(O1)}
 $$
 
 Both have exact equilibrium jump realizations, nonexplosive from stationarity and of finite exit rate at almost every state. For either target the exit rate $q$ at the current hidden state of every such realization obeys
 
 $$
  \liminf_{u\to\infty}u^\alpha\Pr(q>u)\ \ge\ c_*>0
- \tag{O2}
+ \qquad\text{(O2)}
 $$
 
 with the respective explicit constants in O.4. A realization attains the limit. In particular the minimum possible mean activity is infinite for $\alpha\le1$.
@@ -486,7 +486,7 @@ $$
         &&\text{in every exact equilibrium jump realization},\\
    \liminf_j\Pr(N_U^{(j)}\ge n)&\ge c_U n^{-\alpha}
         &&\text{along any finite-machine approximation with }\delta_j\to0 .
- \end{split}\tag{O3}
+ \end{split} \qquad\text{(O3)}
 $$
 
 Here the second line concerns sequences of finite machines, without any uniform hidden size bound. Each $n$ is fixed **before** passing to the limit. Use $\delta_j$ of Theorem R, with the grid of $2r_1-1$ consecutive binary observations at any fixed spacing. There is a single exact equilibrium realization attaining the upper bound $C_U n^{-\alpha}$, and a sequence of finite equilibrium approximations satisfying this bound uniformly in the sequence and converging in output path TV on every fixed interval. Thus for any $p>0$, uniform boundedness of $\mathbb E(N_U^{(j)})^p$ along some such sequence is possible exactly for $p<\alpha$. At and above the boundary every sequence with $\delta_j\to0$ has moments tending to infinity.
@@ -522,7 +522,7 @@ $$
  L(w e^{iq\eta} f(t))
      =w e^{iq\eta}\left[-5 f(t)+(-1)^q c(t)
                    \frac{\int cf\,dt}{\bar c}\right]
- \tag{O4}
+ \qquad\text{(O4)}
 $$
 
 for $f$ in the span of the frequencies $\mathcal K$. The first move contributes decay $4-2b(t)$ at frequency two, which together with $c(t)$ gives five. The function $c$ belongs to that span. In particular $Lw=-(4-2b(t))w$ and $w$ need not be an eigenvector. The first move alone acts on each $x$ frequency by an exponential with the indicated bounded decay on our list, so the generator calculations hold in $L^2$ even for unbounded jump rates. The redraw operator is bounded. Equivalently, conditioning on its first attempt at a rate-five clock gives the bounded perturbation series. Thus this finite space is invariant under the actual semigroup. Here $\|-L\|\le5$ for $a=0$ and $\|-L\|\le10$ in either version, since $\int c^2/\bar c\le5$.
@@ -544,7 +544,7 @@ The second expression just names the factors and integer powers in the first, om
 $$
            \left(\sum_b|n_b|\right)\sum_b|n_b|(1-\Re A_b)
                            -(1-\Re Y_{kq}).
-           \tag{O5}
+ \qquad\text{(O5)}
 $$
 
 Indeed $|1-\prod A_b^{n_b}|\le\sum |n_b||1-A_b|$. Square, use weighted Cauchy–Schwarz and $|1-A_b|^2=2(1-\Re A_b)$. The integral of (O5) is $(\sum|n_b|)^2-1>0$ because the powers sum to one and the single-factor cases were excluded. Take a constant $B$ one larger than the sum of the individual upper bounds, using two for a single difference, four for the square and $2(\sum|n_b|)^2$ for (O5). Add one more leaf with the residual needed to make the sum $B$. There are $L_a=2+(1+2lm)(1+2a)$ leaves in total.
@@ -609,7 +609,7 @@ $$
  \mathbb E I=1-4h+O(h^2),\qquad
  \mathbb E IY=\lambda h+O(h^2),\qquad
  \mathbb E IY^2=\lambda b(t)h+O(h^2).
- \tag{O6}
+ \qquad\text{(O6)}
 $$
 
 In an exact jump realization with finite exits almost everywhere, condition now on the starting state. The probability of a second jump by $h$ is $o(h)$ at almost every fixed start by conditioning on the first destination and using bounded convergence of its probability of exiting within $h$. A destination in the exceptional set of infinite rates can be excluded, since visited states persist over a positive interval and stationarity excludes visits to null sets. Push the rate to other states within centre zero forward by $y=1-\cos\theta$ to get a measure $\nu$. Dividing (O6) by $h$ in the last two terms yields $\int y\,d\nu=\lambda$ and $\int y^2\,d\nu=\lambda b(t)$. Thus $q\ge\nu\{y>0\}\ge\lambda/b(t)$ by Cauchy–Schwarz.
@@ -631,7 +631,7 @@ On a rational time grid inside $(0,U)$ take the same indicator and increments as
 
 $$
  \Pr(I=1,\ Y>\lambda h/2)\ge c_1\frac{h}{b(t)+h}
- \tag{O7}
+ \qquad\text{(O7)}
 $$
 
 by Cauchy–Schwarz. Take $c_1\le1/2$. For the increments of the other angles use the weight
@@ -646,7 +646,7 @@ $$
  \mathbb E(1-g)=O(h),\qquad
  \mathbb E g_-=O(hb(t)+h^2),\qquad
  \mathbb E[g(e^{i\Delta t_j}-1)]=O(h^2).
- \tag{O8}
+ \qquad\text{(O8)}
 $$
 
 The first bound uses $Y_{0q}$ for $q=-1,0,1$. A negative cosine of twice the increment requires $Y\ge1-1/\sqrt2$, giving the second bound by (O6). For the third, multiply the indicator by the ratio of $Y_{kq}$ at the two endpoints and take the conditional mean. Subtract the corresponding expression at $k=0$. The constant and the $(-5\lambda-4)h$ terms cancel in (O4). The remaining first-order term is proportional to $(-1)^q$ with coefficient independent of $q$. The weights $1/4,1/2,1/4$ for $q=-1,0,1$ annihilate it and give $(1+\cos\Delta\eta)/2$ in the average. Use $k=e_j$ and the conjugate of the expression at $k=-e_j$ and average them to obtain the real cosine factor in $g$. This proves (O8).
@@ -655,7 +655,7 @@ For an auxiliary probability argument keep each step with probability $g_+=\max(
 
 $$
            \mathbb E[g_+ R(t+\Delta t)]\le (1+Ch)R(t)+Ch^2.
-           \tag{O9}
+ \qquad\text{(O9)}
 $$
 
 Indeed take the negative real part after multiplying the increment in (O8) by $e^{it_j}$ and sum.
@@ -686,7 +686,7 @@ For the explicit torus realization let $r$ locally denote the primary phase rate
 
 $$
                    (1+C'U)\pi(G_v).
-                   \tag{O10}
+ \qquad\text{(O10)}
 $$
 
 Allow the initial mass and bound entries by their expectation. Equilibrium equates their stationary flow to the outward flow, bounded by $C'\pi(G_v)$. For $v=n/(4U)$ and $n$ large the total rate before entry is at most $n/(2U)$. Coupling up to entry to a Poisson clock at that rate bounds the probability of at least $n$ jumps without entry by the tail of a Poisson variable of mean $n/2$, exponentially small by the exponential moment bound. This proves the upper count estimate.
@@ -695,7 +695,7 @@ To keep the same polynomial upper bound **uniformly** on finite approximations, 
 
 $$
                    r_M\le\frac{4\lambda}{\max(b(t),v_1)}
-                   \tag{O11}
+ \qquad\text{(O11)}
 $$
 
 since $v_{j+1}/v_j\le4$ by $v_j=2\sin^2(\pi j/M)$ and monotonic decrease of $\sin x/x$ up to $\pi/2$.

@@ -10,14 +10,14 @@ For general irrational angles the number $N_1$ need not give the order of the mi
 
 $$
  m\ge c\,\mathcal A_\alpha\!\left(h^2+(h\eta^2)^{1/3}\exp(C\sqrt m)\right).
- \tag{J1}
+ \qquad\text{(J1)}
 $$
 
 For an upper bound choose any $0<\tau\le\min(t,1)$, put $x=\sqrt{h\tau\eta}$ and suppose $x\ge C_0(h^2+\eta)$ for a sufficiently large fixed constant. Then
 
 $$
  m_{\min}\le C\big[\mathcal A_\alpha(x)+(1+\log(x/\eta))^2\big].
- \tag{J2}
+ \qquad\text{(J2)}
 $$
 
 One can always also use the $O(N_0)$ upper bound of Appendix F. At $\tau=\min(t,1)$ the upper construction of (J2) has the entropy and mass conclusions of Theorems L and M. These bounds and (F2) do not identify the minimum state order for every irrational number and every choice of the parameters.
@@ -27,7 +27,7 @@ There is a single irrational $\alpha$ and a sequence $h\downarrow0$ with $t=1,\ 
 $$
  M\asymp(\log(1/h))^2,\qquad N_1\asymp M^{1/4},\qquad
  \inf H(\pi)=\frac{B_c}{48}\log M+O(1).
- \tag{J3}
+ \qquad\text{(J3)}
 $$
 
 Along this sequence a machine of order $M$ can place probability tending to one on $O(M^{1/4})$ states. The positive tail in (F2) applies to sets small relative to $N_1$. It cannot in general be extended to every set of size $o(M)$.
@@ -47,7 +47,7 @@ $$
  \|\Pi_T-\Pi_P\|_{\infty\to2}
  +\|\Pi_{T^\dagger}-\Pi_P\|_{\infty\to2}
  \le C m^2 D_T D_P \eta\sqrt{h/b}.
- \tag{J4}
+ \qquad\text{(J4)}
 $$
 
 Write $R_C(z)=(zI-C)^{-1}$ for $z=\rho\exp(\mathrm i\theta)$. The contraction $(zI-T)(I-\bar z T)^{-1}$ has determinant of modulus at least $D_T^{-1}$. Indeed the contraction follows by subtracting its squared action from the identity, leaving the conjugate of $(1-|z|^2)(I-T^\dagger T)$ by the inverse factor. Each eigenvalue gives a ratio $|z-\lambda|/|1-\bar z\lambda|$ minimized at alignment of the arguments. Hence the smallest singular value is at least $D_T^{-1}$, and
@@ -56,7 +56,7 @@ $$
  \|R_T(z)\|_{2\to2}\le D_T/b,\qquad
  \int_{-\pi}^{\pi}\|R_T(z)^* f\|_2^2\,\frac{d\theta}{2\pi}
  \le C D_T^2\|f\|_2^2/b.
- \tag{J5}
+ \qquad\text{(J5)}
 $$
 
 For the second bound put $z'=1/\bar z$. The resolvent identity gives $R_T(z)=[I+(z'-z)R_T(z)]R_T(z')$. The factors commute. The bracket has norm at most $C D_T$. For $R_T(z')^*f$ use Parseval on the powers of the contraction $T^\dagger$, with geometric weights $\rho^{j+1}$.
@@ -64,7 +64,7 @@ For the second bound put $z'=1/\bar z$. The resolvent identity gives $R_T(z)=[I+
 For the self-adjoint stochastic $P$ we also need
 
 $$
- \|R_P(z)\|_{\infty\to\infty}\le C m^2 D_P/|1-z| . \tag{J6}
+ \|R_P(z)\|_{\infty\to\infty}\le C m^2 D_P/|1-z| . \qquad\text{(J6)}
 $$
 
 First note that any product $F$ of $l$ factors $(w-\lambda)/(1-\lambda w)$ with $0\le\lambda<1$ has Taylor coefficients $a_j$ satisfying $\sum_{j\ge0}|a_j|\le1+2l$. The two matrices $(a_{i+j+1})_{i,j\ge0}$ and $(a_{i+j+2})_{i,j\ge0}$ have norm at most one. They are compressions of multiplication by $F$ on the unit circle, from negative powers to nonnegative powers, shifting the input by one further place for the second matrix. Each has rank at most $l$ by the coefficient recurrence after multiplying by the denominator of $F$. In fact every column from index $l$ on is a combination of earlier ones. On any finite principal block multiply the diagonal by phases via left row multiplication and take the trace as in (C4). The sum of absolute diagonal entries is at most $l$. The two diagonals cover all positive orders, proving the bound.
@@ -77,7 +77,7 @@ Write $A=(K-K^\dagger)/2$. The one-step relative entropy bound gives
 
 $$
  \|Af\|_1\le C\eta\sqrt h\,(\|f\|_2^2-\|Uf\|_2^2)^{1/2}.
- \tag{J7}
+ \qquad\text{(J7)}
 $$
 
 Indeed $\sum_{ij}\pi_i A_{ij}^2/U_{ij}\le C h\eta^2$, omitting zero denominators, by $(a-b)\log(a/b)\ge2(a-b)^2/(a+b)$. Subtract $Uf(i)$ from $f(j)$ within row $i$ and use Cauchy–Schwarz. The second factor is the averaged row variance. Also
@@ -97,7 +97,7 @@ Let $E_R$ denote the orthogonal projection of $(I-P)/h$ on $[R,\infty)$ and $c_i
 
 $$
  \|E_R c_i\|_2\le C\eta \exp(C\sqrt m)/\sqrt R .
- \tag{J8}
+ \qquad\text{(J8)}
 $$
 
 First suppose $R\ge R_0 e^{2\sqrt m}$. Choose $b/h$ between $R e^{-2\sqrt m}/2$ and $R e^{-\sqrt m}/2$. For an eigenvalue with $a=1-|\lambda|$, its contribution to $\log D_C$ is at most $\log((a+b)/|a-b|)$. This has bounded integral over $db/b$ on $(0,\infty)$, by substitution $b/a$ when $a>0$, and is zero for $a=0$. The logarithmic singularity at one is integrable. The log length of the interval is $\sqrt m$, so choose $b$ there with $D_T D_P\le\exp(C\sqrt m)$.
@@ -126,7 +126,7 @@ Use $Z_i=(J-X)c_i$ with $c_i$ now the target indicator. Put $H_m=\exp(C_1\sqrt m
 $$
  \|E_a Z_i\|_2\le C\eta H_m/\sqrt a,\qquad
  \|(I-E_a)S Z_i\|_2\le C\eta H_m\sqrt a .
- \tag{J9}
+ \qquad\text{(J9)}
 $$
 
 For the second estimate split the speeds between $R_0$ and $a$ into dyadic intervals. Multiply the upper speed on each by the projection bound at its lower end and sum a geometric series. Below $R_0$ use $X-J=O_2(\eta)$. The same argument up to $1/h$, including the endpoint, gives $\|SZ_i\|_2\le C\eta H_m/\sqrt h$.
@@ -136,7 +136,7 @@ Decompose $S=L+F$ into its same-letter and different-letter blocks and likewise 
 $$
  LY=J L_h+O_1(\eta),\qquad FJ=J F_h-LV+O_1(\eta),
  \qquad Y-J,\ V=O_2(\eta).
- \tag{J10}
+ \qquad\text{(J10)}
 $$
 
 For the normalized resolvents of F.4 this gives $R_aJ=JR_a^0+O_1(\eta)$.
@@ -165,7 +165,7 @@ If $\delta$ is bounded below by a fixed positive constant, (J1) follows by incre
 
 $$
  0\le k_F\le C+e,\qquad \|e\|_2\le C\eta H_m/\sqrt h\le C\sqrt\delta .
- \tag{J11}
+ \qquad\text{(J11)}
 $$
 
 This uses (J9) up to $1/h$ in $S Jc_i=JQ_h c_i+SZ_i+O_2(\eta)$, and $\eta^2/h\le(h\eta^2)^{1/3}$ when $\eta\le h$. Consequently a bounded function of $L^1$ size $O(\delta)$ has integral against $k_F$ of order $O(\delta)$ by Cauchy–Schwarz. This permits rounding even when the different-letter row sums have no uniform pointwise bound.
@@ -235,7 +235,7 @@ The initial angular index of each group of nodes is common in their differences,
 
 $$
  |b_p|\le C(1+l)^{-16},\qquad \sum_p q_p\le C(1+\log u)^2 .
- \tag{J12}
+ \qquad\text{(J12)}
 $$
 
 The norm bounds can use the maximum absolute row or column sum, since $Z_p$ is bidiagonal over the complex numbers. Increasing the initial rate and decreasing the common size of the angular offsets relative to $l$ makes the normalized deviation as small as needed after choosing $\delta_1$ small.
@@ -256,7 +256,7 @@ by power series. This preserves all sums, products and identities since the subs
 
 $$
  |f(Y_p')_{ij}|\le C A\,2^{-|i-j|}.
- \tag{J13}
+ \qquad\text{(J13)}
 $$
 
 Indeed a nonzero contribution at distance $d$ uses degree at least $d/2$. By reducing the norm bound we can additionally make the off-diagonal coefficient arbitrarily small relative to $A$. Absolute row and column sums in (J13) are bounded independently of $q_p$.
@@ -323,7 +323,7 @@ $$
  h(T)&\le h_0(T)+C_T a(\epsilon),\\
  \mathcal D_U&\le C_U\big[a(\epsilon)+(v-v_0)_+\big],&
  \mathcal D_U&\le C_{U,T}\big[a(\epsilon)+(h_0(T)-h(T))_+\big].
- \end{aligned} \tag{K1}
+ \end{aligned} \qquad\text{(K1)}
 $$
 
 If the target colours are Markov, it suffices that $\xi$ bound the TV errors for each of the two-time laws at lags zero, one and two. The constants have no dependence on the candidate's dimension, masses or rates. No common bound on the expected number of hidden jumps is needed. Theorem D gives an asymptotically sharp function of a fixed excess in the switch rate. Here the issue is how small the path error is when the excess is itself small. Matching either additional observation exactly still leaves a square-root error possible for a target with memory, as shown below.
@@ -340,7 +340,7 @@ $$
  \|Z-J\|_2+\|SZ-ZQ\|_2\le C\sqrt\epsilon,\\
  J^*Z=I+O(\epsilon),\quad Z^*Z=I+O(\epsilon),\quad
  J^*SZ=Q+O(\epsilon),\quad Z^*SZ=Q+O(\epsilon).
- \end{gathered}\tag{K2}
+ \end{gathered} \qquad\text{(K2)}
 $$
 
 The first line follows from (4) and $|\lambda-r'|e^{-\lambda}\le C|e^{-\lambda}-e^{-r'}|$ on $\lambda\ge0$ for each target decay rate $r'$. To see the second line, the three compressions $J^*e^{jS}J=e^{jQ}+O(\epsilon)$ are known for $j=0,1,2$. For $x\log x$ and $x^2\log x$ on $[0,1]$, subtract the linear interpolant at the two target step eigenvalues of a matrix entry, using value and derivative if they coincide. The remainder is the product of the two linear factors times a bounded function. On $e^S$ each end factor costs $O_2(\sqrt\epsilon)$ by (4). This argument works for any continuous function on $[0,1]$ twice continuously differentiable near the target step spectrum.
@@ -349,7 +349,7 @@ The mean rate is $v=\sum_i\mathcal E(c_i)$, since each directed change occurs in
 
 $$
        \sum_i\|c_i-Zc_i^0\|_D^2=v-v_0+O(\epsilon).
-       \tag{K3}
+ \qquad\text{(K3)}
 $$
 
 Indeed the squared $L^2$ errors are $O(\epsilon)$ and both cross terms of the energy expansion are controlled by (K2). This proves the lower bound on $v$. With $\delta=\epsilon+(v-v_0)_+$ we also have
@@ -357,7 +357,7 @@ Indeed the squared $L^2$ errors are $O(\epsilon)$ and both cross terms of the en
 $$
  \|S c_i-J Q c_i^0\|_{D^{-1}}\le C\sqrt\delta,\qquad
  \gamma=b+q,\quad \|b\|_\infty\le C,\quad \|q\|_{E^{-1}}\le C\sqrt\delta .
- \tag{K4}
+ \qquad\text{(K4)}
 $$
 
 Use $\|Sf\|_{D^{-1}}\le\|f\|_D$ and then (K2). On letter $i$, $\gamma=-S c_i$. Take the $E^{-1}$ norm and restrict to that letter, using $D\le2E$. In particular (C10) and (C14) hold with $\delta$ in place of $\zeta$, with no state-count factor. It suffices to prove the path estimates for small right sides, since TV is at most one.
@@ -369,7 +369,7 @@ We isolate the estimates that replace (C5) in C.5. Suppose $\eta\ge s$, (K4)'s d
 $$
  \|g_\pm\|_{E^{-1}}^2\le C\eta,\qquad
  |g_\pm(x)|\le C(1+\gamma_\pm(x)).
- \tag{K5}
+ \qquad\text{(K5)}
 $$
 
 For arbitrary choices from the two lists,
@@ -378,7 +378,7 @@ $$
  \left\|\int_0^U |e^{tL_\pm}g_\pm|\,dt\right\|_W^2\le C_U\eta,
  \qquad
  \int_0^U|\langle g_-,e^{tL_+}g_+\rangle|\,dt\le C_U\eta .
- \tag{K6}
+ \qquad\text{(K6)}
 $$
 
 The first absolute value is pointwise. We prove both estimates, since just integrating a pointwise error against stationary probabilities would lose the weight needed after the first switch.
@@ -389,7 +389,7 @@ $$
  \int_0^\infty e^{-t}\|z(t)\|_2^2\,dt
  =\langle a,(I-2L_s)^{-1}a\rangle\le C\eta,\qquad
  \int_T^{2T}\|z(t)\|_E^2\,dt\le C\eta e^T(1+1/T).
- \tag{K7}
+ \qquad\text{(K7)}
 $$
 
 For the second estimate $\|z(T)\|_2^2\le C\eta e^T/T$ by monotonicity. Integrate the derivative of the squared norm and use monotonicity again for the identity part of $E$. Both inequalities hold for $w(t)$ obtained by applying a fixed bounded 1-Lipschitz scalar function vanishing at zero to $z(t)$. Indeed the form of $E$ is a sum of squared same-letter differences and weighted squares. Thus
@@ -421,7 +421,7 @@ Indeed the log ratio sums these log factors at jumps, and before stopping each j
 $$
  d_\pm=(I-L_\pm)^{-1}a_\pm,\qquad
  \int(1+\gamma_\mp)d_\pm\,d\pi=\int a_\pm\,d\pi\le s/2 .
- \tag{K8}
+ \qquad\text{(K8)}
 $$
 
 The identity uses $(I-L_\mp)1=1+\gamma_\mp$ and adjointness. The last bound is the full-time relative entropy comparison of Section 2.1 applied over one unit of time. The edge inequality in B.3, summed by Cauchy–Schwarz over the changes out of each state, gives
@@ -429,7 +429,7 @@ The identity uses $(I-L_\mp)1=1+\gamma_\mp$ and adjointness. The last bound is t
 $$
  \int\frac{(\gamma_+-\gamma_-)^2}{\gamma_++\gamma_-}\,d\pi\le Cs,\qquad
  \int(\gamma_\pm-2\gamma_\mp)_+\,d\pi\le Cs
- \tag{K9}
+ \qquad\text{(K9)}
 $$
 
 with zero quotients at zero denominators. On the set where one rate exceeds twice the other the fraction dominates a constant times the larger rate.
@@ -447,7 +447,7 @@ $1+\gamma\le C(1+\gamma_\mp)+(\gamma_\pm-2\gamma_\mp)_+$. The reversible estimat
 **A product with opposite orientations.** Write $m_\pm(t)=e^{tL_\pm}\gamma_\pm$, $m_s(t)=e^{tL_s}\gamma$. Use $d\mu=e^{-t}dt\,d\pi$ and $\Phi(x)=\min(x^2,|x|)$. We claim
 
 $$
-        \int\Phi(u_\pm)\,d\mu\le C\eta . \tag{K10}
+        \int\Phi(u_\pm)\,d\mu\le C\eta . \qquad\text{(K10)}
 $$
 
 For the two stopped-path measures let $p,q'$ be their densities on the paths at a given stopping time, with the common $e^{-t}$ factored out. The inequality
@@ -481,7 +481,7 @@ When both absolute values exceed a sufficiently large constant use the last prod
 $$
  J_-^*J_+=I+O(\eta),\qquad
  J_\mp^*T_\pm=O(\eta)
- \tag{K11}
+ \qquad\text{(K11)}
 $$
 
 and that (K5) holds for all letter blocks of $T_\pm$ on a fixed basis. Then $\mathcal D_U\le C_U\eta$. Indeed (K6) gives (C13) and the forcing integral in the equation for $Z(t)$ of C.5 with right sides $C_U\eta$. The weighted Cauchy–Schwarz bound for the term with $F_\pm$ is unchanged. Equation (C14) uses only the assumed decomposition of $\gamma$ and holds with $\eta$. Thus (C15) has right side $C_U\eta$ for the squared norm. In the stationary argument (K11) gives the initial projected error and now also a Gram error of size $O(\eta)$ multiplying the target path matrices of bounded integrated norm. The remaining estimate pairs two $O_U(\sqrt\eta)$ norms exactly as at the end of C.5. This proves the consequence without any factor depending on the hidden state count.
@@ -523,7 +523,7 @@ Indeed the commutator with a letter projection has only across-letter edges. Wit
 $$
  \|w\|_{\widehat D}^2\le C(\eta+I_w),\qquad
  I_w\le C\eta+C\sqrt\eta\big(\|w\|_{\widehat D}+\sqrt{I_w}\big).
- \tag{K12}
+ \qquad\text{(K12)}
 $$
 
 For the second estimate pair the decomposition of $\widehat\gamma$ with $|w|$. Taking absolute values contracts the $\widehat E$ form. Its same-letter energy is bounded by the full energy and its killing term by $C I_w$ since $w$ is bounded. Absorption gives $\|w\|_{\widehat D}^2+I_w\le C\eta$. Thus $T=\widehat S J_0-J_0 Q$ has $\widehat D^{-1}$ norm $O(\sqrt\eta)$, using also that bounded columns of $L^1$ size $O(\eta)$ have $L^2$ size $O(\sqrt\eta)$. The projected residual $J_0^*T$ is $O(\eta)$ directly. In the term with $\widehat S w$ move $\widehat S$ to $J_0$ and use (K12). Every other term is $O_1(\eta)$ against bounded columns. Likewise $J_0^*J_0=I+O(\eta)$. The letter blocks satisfy (K5), so K.2 applies with both orientations equal to $\widehat S$ and both maps equal to $J_0$.
@@ -536,7 +536,7 @@ We give a sufficient condition on columns supported in individual letters. Suppo
 
 $$
  \sum_i\|\psi_i-Zc_i^0\|_D^2\le C\rho,\qquad \epsilon\le\rho .
- \tag{K13}
+ \qquad\text{(K13)}
 $$
 
 Then $\mathcal D_U\le C_U(\rho+a(\epsilon))$. We can assume $\rho$ small. Although (K13) looks like (K3), it allows arbitrarily many switches at sites that the trajectory almost never visits.
@@ -549,7 +549,7 @@ We need a product estimate. For a column $w=Zz$ on the unit ball and a uniformly
 $$
  \sum_{x,y}\pi_x S_{xy} f(x)^2(w(x)-w(y))^2
  \le C(\|f\|_D^2+\epsilon).
- \tag{K14}
+ \qquad\text{(K14)}
 $$
 
 The left side equals $\langle f^2,S(w^2)-2wSw\rangle$. The term with $Sw$ costs $C(\|f\|_2^2+\sqrt\epsilon\|f\|_2)$ by (K2). After summation by parts the other term is bounded by the square root of the left side times $C\sqrt{\mathcal E(f)}$, using bounded $w$, symmetry of the edges and Cauchy–Schwarz. Absorb the product.
@@ -559,7 +559,7 @@ Set $\widetilde c_i=\psi_i/\max(\psi,1/2)$. It agrees with $c_i$ on $G$. The mul
 $$
  \|\widetilde c_i-Zc_i^0\|_D^2\le C\rho,\qquad
  \mathcal E(\widetilde c_i)\le-\langle c_i^0,Q c_i^0\rangle+C\rho .
- \tag{K15}
+ \qquad\text{(K15)}
 $$
 
 For the energy, the cross term of $Zc_i^0$ with $c_i-Zc_i^0$ is $O(\epsilon)$ by (K2). The extra term with $\widetilde c_i-c_i$ is supported on $C_0$ on its second side and costs $O(\pi(C_0)+\sqrt{\epsilon\pi(C_0)})$ by (K2).
@@ -571,7 +571,7 @@ This operation satisfies
 $$
  \sigma(P^G)\le \sigma(P)/\pi(G),\qquad
  v(P^G)\le v_0+C\rho .
- \tag{K16}
+ \qquad\text{(K16)}
 $$
 
 For the first inequality assign a weight to every jump string from $G$ up to the next point of $G$, including direct steps and returns to the same state. Use stationary flow on the first edge and embedded jump probabilities thereafter. Its log ratio to the reversed string is the sum of edge log flow ratios, since the internal exit factors cancel. Every edge on a component meeting $G$ is used with total weight equal to its stationary flow. Indeed on $C_0$ the incoming weight vector is the sum of the entrance vector propagated by powers of the internal jump matrix. On the relevant components this matrix is transient, and flow conservation gives the same unique solution. Components missing $G$ contribute nonnegative dissipation separately. Grouping strings by their endpoints now gives the claim by the log-sum inequality. A return to the same state contributes zero after grouping. This also gives reversibility of $S^G$.
@@ -610,7 +610,7 @@ $$
  \langle c^0,y(T)\rangle-\langle c,u(T)\rangle
       &=\int_0^T A_t(y(T-t))\,dt+O_T(\sqrt\epsilon),\\
  \tfrac12(\|w(t)\|_2^2)'&=-\mathcal E(w(t))+A_t(y(t))+O_T(\sqrt\epsilon).
- \end{aligned}\tag{K17}
+ \end{aligned} \qquad\text{(K17)}
 $$
 
 For the first identity differentiate $\langle Zy(T-t),u(t)\rangle$. On letter $i$, $(SZ-ZL_0)y$ is $O_2(\sqrt\epsilon)$ because $(Q-L_0)y$ belongs to the other letters and $J$ preserves letters. Use (K2) at the two endpoints. For the second use $w'=Sw-F_su+(SZ-ZL_0)y$, $\langle u,F_su\rangle=0$ and that $w$ is $O_2(\sqrt\epsilon)$ off the letter. There is no uniform bound on $F_s$ and $Zz$ can be signed.
@@ -620,7 +620,7 @@ For the first identity differentiate $\langle Zy(T-t),u(t)\rangle$. On letter $i
 By compactness there is a fixed $b_0>0$ such that $y(t)-b_0c^0$ lies in the interior of the closed cone for every $t\in[0,T]$. Consequently there are finitely many actual words $z_j$ and nonnegative bounded functions $a_j$ of bounded variation with
 
 $$
- y(t)=b_0 c^0+\sum_j a_j(t) z_j . \tag{K18}
+ y(t)=b_0 c^0+\sum_j a_j(t) z_j . \qquad\text{(K18)}
 $$
 
 To see this choose a small simplex around each interior point and approximate its vertices by elements of the cone so that the point stays inside. Use barycentric coordinates in a neighbourhood and pass to a finite partition of the interval. The coefficients are smooth on each piece. The same reasoning applies to any compact subset of the interior.
@@ -636,7 +636,7 @@ Apply the normalized resolvent to $v_j-Zz_j$ using the $L^2$ contraction and its
 $$
  \left|\int_I a(t)\langle R_j,F_s u(t)\rangle\,dt\right|
         \le C_a\big(\sqrt\epsilon+\epsilon^{1/4}\sqrt{I_w}\big).
- \tag{K19}
+ \qquad\text{(K19)}
 $$
 
 Indeed use $F_su=Su-u'$. Integrate the derivative term by parts, using bounded variation, $\|u(t)\|_2\le1$ and the $L^2$ bound for $R_j$. In the other term write $u=Zy+w$, use the uniform $L^2$ bound for $SZy$ and then the energy pairing with $w$.
@@ -647,7 +647,7 @@ $$
  I_w\le C(\Lambda+\sqrt\epsilon),\qquad
  \langle c^0,y(T)\rangle-\langle c,u(T)\rangle
        \ge (b_0/2)\Lambda-C\sqrt\epsilon .
- \tag{K20}
+ \qquad\text{(K20)}
 $$
 
 Summing over letters gives the upper bound on $h(T)$ and controls the sum of the $I_w$ by $C_T(\sqrt\epsilon+(h_0(T)-h(T))_+)$. In finite dimension $c^0=y(0)$ belongs to the span of $y(t)$ at $0<t<T$ by continuity. Replace a basis of these vectors by averages over small intervals, preserving the span. Thus for a bounded signed weight $a_i$ we have $\int_0^T a_i(t)y(t)dt=c^0$. Set $\psi_i=\int_0^T a_i(t)u(t)dt$. These columns are bounded, supported on their letters and satisfy (K13) with this last error bound for $\rho$. This proves the general assertion.
@@ -659,7 +659,7 @@ Let $r_i$ be the target exit rate at letter $i$, $z_0=Zc_i^0$, $c=c_i$ and $r'=r
 $$
  \mathcal E(z)-r'\|z\|_2^2\ge
        -\theta\|z-c\|_2^2-C_\theta\epsilon .
- \tag{K21}
+ \qquad\text{(K21)}
 $$
 
 First set $f=z-z_0$. Expanding the form on the left gives
@@ -708,7 +708,7 @@ $$
  \begin{pmatrix}
  Q-\kappa^2 uu^*/R & \kappa u\\
  \kappa u^* &-R
- \end{pmatrix}. \tag{K22}
+ \end{pmatrix}. \qquad\text{(K22)}
 $$
 
 It kills the constant. For large $R$ the white pair has positive density from the contrast, of order $R$. The other off-diagonals are uniformly small perturbations of positive densities for small $\kappa$. Both letter indicators are orthogonal to $u$, so $v=v_0$ exactly. The all-white probability is unchanged at every duration.
@@ -757,7 +757,7 @@ $$
  K_{12}&=u(-\mathcal H^*x)^*+(Qu)x^*,\\
  K_{21}&=(-\mathcal H y)u^*+y u^*(Q-d_R u u^*),&
  K_{22}&=\mathcal H+Y K_{12}.
- \end{aligned}\tag{K23}
+ \end{aligned} \qquad\text{(K23)}
 $$
 
 We verify the signs and cost. Before the transformation the old target block has bounded density, strictly positive between distinct old sites. On white its constant part is a fixed negative diagonal density. Between different white pairs $i,l$, expanding the mean basis of D.4 gives a term $d_l R_i/2$ for an auxiliary endpoint $i$ and $d_i R_l/2$ for an auxiliary endpoint $l$. This uses equal masses in each block and its row and column sums $-R_i/2$. The double subtraction costs $O(\sum_l\mu_l R_l)=O(R^{-2})$ with the sum over auxiliary pairs. When both indices are in the same block there is also $(M_{il}\pm(H_j)_{il})/\mu_l$ in the density according to the signs. This term is nonnegative and comparable in both directions whenever nonzero. Within one auxiliary pair the opposite-site coefficient $(M_{ll}-H_{ll})/\mu_l$ is at least $R_l/(5\mu_l)$, and within the ordinary pair one gains $R/\mu_b$. As the $d_l$ in D.4 are bounded above and away from zero, choosing the terminal speed sufficiently large leaves a uniform positive lower bound on all off-diagonals and bounded directional ratios.
@@ -783,7 +783,7 @@ $$
      &=-d_R I_u(t)+O_U(R^{-2}),\\
  I_u(t)&=\int_0^t g_u(z)g_u(t-z)\,dz,\qquad
  g_u(z)=\langle u,e^{zL} f\rangle .
- \end{aligned}\tag{K24}
+ \end{aligned} \qquad\text{(K24)}
 $$
 
 This is Duhamel expanded twice, uniformly over $t\le U$ and the unit sphere. For (K23) the probability of an entirely white interval differs by only $O_U(R^{-2})$. Indeed in the white compression the old diagonal is unchanged and the cross blocks with the old white coordinate are $O(1/R)$ in operator norm because only multiples of $x,y$ remain there. The full white compression and each diagonal compression generate contractions by dissipativity. Two Duhamel insertions are necessary to return to the old white coordinate. For (K22) the white probability agrees exactly.

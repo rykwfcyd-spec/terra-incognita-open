@@ -11,14 +11,14 @@ Here the target of Section 5 is specified to the statistician. The competing cla
 $$
  c\min\{1,sm^6+e^{-CT/m^{12}}\}
  \le R(m,T,s)\le C\min\{1,sm^6+e^{-cT/m^{12}}\}.
- \tag{22}
+ \qquad\text{(22)}
 $$
 
 The positive constants may change between inequalities. In particular, when $s=0$ the time needed to make both errors at most $1/4$ is of order $m^{12}$. For any irrational $\alpha$, as $T\to\infty$ and $s\downarrow0$, the largest state cap one can exclude with both errors at most $1/4$ has order
 
 $$
  \mathcal A_\alpha\left(\sqrt{s+T^{-1/2}}\right).
- \tag{23}
+ \qquad\text{(23)}
 $$
 
 These are minimax testing statements. They do not estimate the number of states of the machine that actually emitted the record.
@@ -28,7 +28,7 @@ These are minimax testing statements. They do not estimate the number of states 
 Take $N+1$ readings at spacing $\tau$ and fix a window of $k+1$ letters with $k\ge1$ and $N\ge 2k$. Average the word frequencies over all $N-k+1$ consecutive windows, and average this distribution with its reversal. Call the resulting random law $\widehat p$. For a competitor, let $E$ be an event of probability $p>0$. Then there is a stationary equilibrium continuous-time machine on at most the same states with the same labels and window law within
 
 $$
- C_{k,\tau} a,\qquad a=\sqrt{(1+\log(1/p))/N}+s/p \tag{24}
+ C_{k,\tau} a,\qquad a=\sqrt{(1+\log(1/p))/N}+s/p \qquad\text{(24)}
 $$
 
 of $\mathbb E[\widehat p\mid E]$ in TV. The stationary weights may change. We prove the estimate for small $a$, since for larger $a$ the unit TV bound suffices.
@@ -43,7 +43,7 @@ $$
 The squared Euclidean distance between square roots of probabilities is bounded by relative entropy, by Jensen and $-\log x\ge1-x$. Using the triangle inequality, $\|\rho'-\rho\|_1\le2/N$ and $\pi_y K^\dagger_{yx}=\pi_x K_{xy}$ gives
 
 $$
- \sum_{x,y}\pi_x K_{xy}(g(x)-g(y))^2\le C(1+\log(1/p))/N. \tag{25}
+ \sum_{x,y}\pi_x K_{xy}(g(x)-g(y))^2\le C(1+\log(1/p))/N. \qquad\text{(25)}
 $$
 
 The conditional windows before reversal averaging differ in TV by $O_k(a)$ from a window begun at $\rho$ and evolved by $K$. Indeed the entropy of each conditional window against the original transitions started at its own marginal is bounded by the sum of the full-history conditional entropy increments on those steps, by convexity. Each increment occurs in at most $k$ windows. Apply Pinsker and average by Cauchy–Schwarz, paying $O(k/N)$ for endpoint weights.
@@ -53,7 +53,7 @@ $(g(X_0)^2\mathsf P+g(X_{k\tau})^2\mathsf P^-)/2$ in the notation of (5). Replac
 
 $$
  \mathbb E^{\mathsf R}|g(X_0)^2-g(X_u)^2|\le C a \quad(0\le u\le k\tau).
- \tag{26}
+ \qquad\text{(26)}
 $$
 
 For the endpoint $k\tau$ compare the two path laws using (5) and the bound $1/p$ on the integrand. For shorter times write the absolute difference as the integral over levels of squared differences of threshold indicators. For every such indicator $b$ the expected squared difference is $2\langle b,(I-e^{uR})b\rangle_\pi$, nondecreasing in $u$ by the spectral theorem, where $R$ is the companion generator.
@@ -92,7 +92,7 @@ Use the fixed window from Section 1 and denote its target distribution by $p_*$.
 
 $$
  \Pr\{\mathrm{TV}(\widehat p,p_*)>b\}\le C\exp(-cN b^2).
- \tag{27}
+ \qquad\text{(27)}
 $$
 
 For completeness, fix one of the finite irreducible exact generators in Section 8. Its transition after time $\tau$ has strictly positive entries because every finite connecting path can be followed within that time. Every row dominates the same positive measure of mass $\beta>0$, obtained from column minima. Given two initial states, couple succeeding steps using the common part with probability $\beta$, keeping equal states together thereafter. The expected number of unequal positions is bounded by $1/\beta$ including the initial position. In the Doob martingale exposing the states one by one, two choices at the exposed position change the conditional expected count of a fixed word by at most $(k+1)/\beta$, by this coupling. The bounded-difference martingale inequality gives an exponential tail on the scale $\sqrt N$ for counts. Stationarity gives their means. Union over the fixed finite alphabet of windows, normalize and use that reversal averaging contracts TV to obtain (27). This mixing estimate applies only to the known target.
@@ -104,7 +104,7 @@ For badly approximable angles, Section 5 gives a gap $D_m=c_0m^{-6}$ in equilibr
 We bound the output relative entropy from the target to a finite reversible competitor by
 
 $$
- C(1+T)\delta^4 . \tag{28}
+ C(1+T)\delta^4 . \qquad\text{(28)}
 $$
 
 The fourth power is essential. Relative entropy of the **hidden** oriented dynamics against the companion alone would give the second power.
@@ -145,7 +145,7 @@ $$
  L_a=I_a(-1,-)-\sum_b C_{ba}I_b(0,-),\qquad
  R_a=I_a(1,+)-\sum_b C_{ba}I_b(0,+),\qquad
  f=\sum_a L_a R_a .
- \tag{28a}
+ \qquad\text{(28a)}
 $$
 
 The score is invariant under reversal. Computing it uses at most $4r$ word indicators and $O(r^2)$ arithmetic operations after fixing the coefficients. The binary example uses at most 544 indicators per window. This count concerns pattern matches, without a guarantee on the precision required to determine the basis coefficients.
@@ -154,7 +154,7 @@ For an equilibrium candidate let $P$ be its step and $J$ its basis-word map. Con
 
 $$
  D=\mathbb E f=\sum_a\|PJv_a-JB(\tau)v_a\|_2^2\ge0 .
- \tag{28b}
+ \qquad\text{(28b)}
 $$
 
 Individual scores may be negative. The mean vanishes on the target. Conversely $D$ small gives $\|PJ-JB(\tau)\|\le C_1\sqrt D$. Since $P1=1$, self-adjointness implies $\|(I-B(\tau))J^*1\|\le C_1\sqrt D$. Also $\langle J^*1,e\rangle=1$, so simplicity of the unit eigenvalue gives $J^*1=e+O(\sqrt D)$. Write $v_a=W_a e$ and $Jv_a=W'_a1$ for the respective word operators. Then
@@ -168,7 +168,7 @@ On the target the conditional expectation of each $R_a$ given the entire observe
 $$
  \Pr_{*}\{\overline f>u\}\le
  \exp[-nu^2/(2b_0 M_f^2)]\quad(u>0).
- \tag{28c}
+ \qquad\text{(28c)}
 $$
 
 An acceptance threshold $M_f\sqrt{2b_0\log 4/n}$ thus controls target rejection at $1/4$. If a competitor passes with probability at least $1/4$, (24) and the reversal symmetry of $f$ give an equilibrium machine of at most the same size with $D\le C(N^{-1/2}+s)$. Hence the single-score test achieves (23). Using instead half the equilibrium mean gap in the argument of Section 9.2 gives the upper side of (22). For a direct arithmetic illustration, on the unit-rate flip take $\tau=(\log2)/2$. A symmetric flip of rate $q$ then has correlation $2^{-q}$ at one step, and (28b) gives $D=(2^{-q}-1/2)^2/2$. For $q=1,2$ this is zero and $1/32$ respectively.
@@ -181,7 +181,7 @@ In this section the candidate is a discrete stationary chain required to match t
 
 $$
  N=\mathcal A_\alpha(t^p+\sqrt{s})\qquad (t^p+\sqrt{s}\longrightarrow0)
- \tag{29}
+ \qquad\text{(29)}
 $$
 
 and the following values of $p$.
@@ -202,7 +202,7 @@ For $p=2$ we need to retain the first-order correction to the rate of a rare ste
 We claim
 
 $$
- \|FJ-JF_t^0\|_2\le C\sqrt s . \tag{30}
+ \|FJ-JF_t^0\|_2\le C\sqrt s . \qquad\text{(30)}
 $$
 
 For every event on $k$ steps the geometric-mean mass is at most the exact target mass, since both orientations have the same target output. Their total deficit is at most $kts/2$. Take two basis words of lengths $j,l$ on either side of a designated change step. In the bilinear form $\langle Ju,FJv\rangle_\pi$ the deficit from $\langle u,F_t^0 v\rangle$ is nonnegative for these words. Dropping their letter conditions can only enlarge it, by additivity over complementary events. With $x=\|F1-JF_t^0 e\|_2$, this bounds the deficit by
@@ -222,7 +222,7 @@ Adjacent sites in the full graph have no two-jump path between them by bipartite
 $$
  E_i B(t)E_j/t=
  \left(1-(d_i+d_j)t/2\right) E_i F_0 E_j+O(t^2).
- \tag{31}
+ \qquad\text{(31)}
 $$
 
 This follows by expanding $(F_0-D_0)^2$ in the exponential. Divide the corresponding candidate blocks by the positive prefactor, the same in either direction. This gives the needed rates to error $O_1(t^2+\sqrt s)$. For the 72-letter case with no fixed centre, the two leaves in each pair have different parents opposite on the square. From one parent the other leaf is at distance at least three. Acting on the pair indicator in (31) therefore recovers the desired local $b_{g,a}$ to the same order using the exit of the accessible leaf. All centres and their copies are individually named. For the copy coordinates apply the corrected direct centre-copy blocks to the local $b$ functions. Thus the support, rounding, coupling and atom arguments of Sections 7.2–7.4 apply with $\eta=t^2+\sqrt s$, proving the sharper lower bound.
@@ -249,7 +249,7 @@ by the linear interpolation remainder on an interval of length $2\pi/n$. Both op
 
 $$
  B_n=e^{tH_n}+J\left(e^{tH}|_{V'}-J^*e^{tH_n}J\right)J^* .
- \tag{32}
+ \qquad\text{(32)}
 $$
 
 This symmetric operator satisfies $B_nJ=Je^{tH}|_{V'}$ and fixes $Jv$. The issue is nonnegativity on individual states.
@@ -279,7 +279,7 @@ The density vector stays uniformly positive for sufficiently small $t$ because i
 $$
  -j+L k(w_{v_1}/w_u-1)\quad\text{on type two of }u,\qquad
  L k(1-w_u/w_{v_1})\quad\text{on type three of }v_1 .
- \tag{33}
+ \qquad\text{(33)}
 $$
 
 For instance the type-two centre row gives $-j-Lk$ for $u$ and the leaf rotation adds $Lk w_{v_1}/w_u$. Both parentheses in (33) are at least $1/53$ by the exit gap of two and $d_{v_1}\le53$, for the square root and the linear weights. Since $j\le3,k\ge1$, both coefficients are strictly positive. This is why the leaves must be transformed too. Untransformed centres with their own leaves undergo no such change and need no correction between these endpoints.
@@ -427,7 +427,7 @@ Use value zero at $w=0$ and infinity at $|z|=1$ when $w>0$. The partial sum $\Ps
 
 $$
  \rho^{2H+2}\le(2H+1)(1-\rho^2)^2.
- \tag{34}
+ \qquad\text{(34)}
 $$
 
 Keep $w$ fixed and replace $z$ by $\rho z$. The new true divergence is at most the old truncated sum. The first term decreases by $2w(1-\rho^2)z^2$, whereas the new tail is at most $2wz^2\rho^{2H+2}/((2H+1)(1-\rho^2))$. This works even if a rounded edge has zero flow in one direction.
@@ -442,7 +442,7 @@ Telescoping with the new chain on the prefix side thus bounds the complete error
 
 $$
  \frac{n d^n}{2B}+(n+1)\lambda+\frac{N_0}{2M}
- +n\left(\frac{N_0^3}{M}+(1-\rho)a+\frac{N_0 a}{\lambda M}\right). \tag{35}
+ +n\left(\frac{N_0^3}{M}+(1-\rho)a+\frac{N_0 a}{\lambda M}\right). \qquad\text{(35)}
 $$
 
 Choose $B$ large, $\lambda$ small, $\rho$ close to one, then $H$ and finally $M$ large enough to meet (34) and the requested error. These are finite arithmetic choices, even at zero budget.
@@ -476,7 +476,7 @@ $$
  \frac{2kAU}{L}+\frac{2AU}{\sqrt n}+\frac{AU d^k}{B}
  +(1+(k-1)n)\lambda+\frac{N_0}{2M}
  +U\left(\frac{N_0^3}{M}+(1-\rho)A+\frac{N_0 A}{\lambda M}\right).
- \tag{36}
+ \qquad\text{(36)}
 $$
 
 Choose $L,n,B$ large in that order, taking $n$ square, and then the remaining parameters as in Section 11.2. Formula (36) uses a finite list of actual continuous-time chains satisfying both budgets. For real bounds, the same finite approximation conclusion without an algorithm follows by choosing the mesh and the slack with those bounds. The pointwise argument is independent of the magnitude of individual exits.
@@ -503,7 +503,7 @@ $$
  d_n&\le D_U\le d_n+\gamma_0+\gamma_1,\\
  r_n-\max(\gamma_0,\gamma_1)&\le R_U\le r_n,\\
  b_n-\gamma_0-\gamma_1&\le B_U\le b_n,\qquad B_U=1-D_U.
- \end{aligned} \tag{37}
+ \end{aligned} \qquad\text{(37)}
 $$
 
 The three optimal values are unchanged if competitors are restricted to finite chains. For $A>0$ even finite irreducible chains suffice for the same infima and risks. With rational budgets and horizon, computable target probabilities and known computable finite bounds $a_0,M_0$, all three values can be enclosed in rational intervals of any positive prescribed width. Finite tests on a grid can achieve the stated upper enclosures.
@@ -527,7 +527,7 @@ Theorem 8 concerns optimization over a class. Poissonization replaces a candidat
 Suppose the target output law $P$ is stationary and ergodic under shift by one time unit, and has the path regularity of Section 11. Define $w$ as the supremum of zero and all $0<\beta\le1$ for which there exists a stationary standard Borel pure-jump realization of the full target law with finite activity $a$ and finite dissipation rate $\sigma$ satisfying
 
 $$
- \beta a\le A,\qquad \beta\sigma\le S. \tag{38}
+ \beta a\le A,\qquad \beta\sigma\le S. \qquad\text{(38)}
 $$
 
 Whenever $w>0$ the supremum is attained by Proposition 7 with bounds $A/\beta,S/\beta$ along a sequence approaching $w$. This use of exact realizability allows arbitrary standard Borel jump spaces.
@@ -536,7 +536,7 @@ Whenever $w>0$ the supremum is attained by Proposition 7 with bounds $A/\beta,S/
 
 $$
  \lim_{U\to\infty} B_U=w,\qquad
- \lim_{U\to\infty} R_U=\frac{w}{1+w}. \tag{39}
+ \lim_{U\to\infty} R_U=\frac{w}{1+w}. \qquad\text{(39)}
 $$
 
 If only readings at spacing $\tau>0$ are available, assume ergodicity under that shift and use $w_\tau$ defined by requiring agreement on all sampled words in (38). The same two formulas hold for the risks of these readings with $w_\tau$ in place of $w$. In general $w_\tau\ge w$. When the hypotheses of Theorem 8 also hold, the limits for all switch times are the same even for finite competitors, or for finite irreducible competitors when $A>0$. In the fixed-spacing experiment the corresponding assertion follows from Section 11.3. These limits optimize separately at each duration.

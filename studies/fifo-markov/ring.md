@@ -35,7 +35,7 @@ absolutely convergent Taylor series there. Restoring the missing root in
 the sum picks out exactly the coefficients with index 1 modulo $n$.
 
 $$
-H=\frac1{A(1)}-n\sum_{\ell\ge 0}[z^{1+\ell n}]A(z)^{-1}. \tag{1}
+H=\frac1{A(1)}-n\sum_{\ell\ge 0}[z^{1+\ell n}]A(z)^{-1}. \qquad\text{(1)}
 $$
 
 For steps 1 and 2 with probability $p$ of 2, $A=1+pz$. Hence for $0<p<1$
@@ -68,7 +68,7 @@ For $n=3S+r$ the three limits $L_r=\lim_{S\to\infty} n^4\Delta M$ exist and sati
 
 $$
 L_1-L_0=\frac{27\beta^3}{p^2}4d,\qquad
-L_2-L_0=\frac{27\beta^3}{p^2}\big((16-20p)d+4e\big). \tag{2}
+L_2-L_0=\frac{27\beta^3}{p^2}\big((16-20p)d+4e\big). \qquad\text{(2)}
 $$
 
 The common term $L_0$ is proportional to $\Delta b_3$ at fixed $p,\mu,\beta$.
@@ -125,7 +125,7 @@ the limit by $g_j$. The resulting formula is
 $$
 L_0=\frac{27}{p^2}\left(-\beta^3 g_3+
 \sum_{j\ge4}(-\beta)^j g_j
-\sum_{\ell\ge 1}\sum_{k=0}^2(-1)^k {2\choose k} f_{j-2}(3\ell-k)\right). \tag{3}
+\sum_{\ell\ge 1}\sum_{k=0}^2(-1)^k {2\choose k} f_{j-2}(3\ell-k)\right). \qquad\text{(3)}
 $$
 
 To justify the infinite sum, use the sum of absolute Taylor coefficients

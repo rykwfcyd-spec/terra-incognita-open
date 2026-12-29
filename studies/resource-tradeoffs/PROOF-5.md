@@ -12,7 +12,7 @@ Use the time unit $\tau=\min(t,1)$. All sampled powers below use the actual inte
 
 $$
  r=\sqrt{h/(\tau\eta)},\qquad u=\tau r\ge U_*,\qquad rh\le b_*
- \tag{H1}
+ \qquad\text{(H1)}
 $$
 
 with fixed large $U_*$ and small $b_*>0$, the conclusion already follows from Appendix F. Indeed $u<U_*$ gives $h\tau\le U_*^2\eta$, and $rh>b_*$ gives $\eta<h^3/(\tau b_*^2)$. Include $\eta=0$ in the latter case. In (H1) put
@@ -44,7 +44,7 @@ has bounded residues by the same separation. Realize $D$ by multiplication by th
 $$
  U=l u b^*,\qquad V=(\theta/l)a v^*,\qquad
  L=\begin{pmatrix}A-T&U\\V&D\end{pmatrix}.
- \tag{H2}
+ \qquad\text{(H2)}
 $$
 
 The new step is $I+xL$. The links can thus be balanced or made unequal while keeping the product of their size bounds of order $x^2|\theta|$.
@@ -62,7 +62,7 @@ for left and right multiplication by $A$. This is the negative divided differenc
 For $G=\left(\begin{smallmatrix}I\\Y\end{smallmatrix}\right)$ and $F=(I,X)$ we have $LG=GA$, $FL=AF$ and $FG=I$. The restriction of $L$ to $\ker F$ has the distinct eigenvalues $\zeta_j$. Hence
 
 $$
- f(L)=c I+G(f(A)-cI)F . \tag{H3}
+ f(L)=c I+G(f(A)-cI)F . \qquad\text{(H3)}
 $$
 
 With $E'$ an extended letter projection and $E$ its original part, $F E'G=E$ since $XY=0$. Also $R E'G=F E'R^*=E$ for the coordinate restriction $R$. Expand (H3) throughout the word, multiplying consecutive projections first. The compressed word identity follows. This proof also works if (H2) is applied to a reducing subspace of the old transition and extended by the identity on the other coordinates in $G,F$. The intervening letter projections need not preserve the subspace.
@@ -71,7 +71,7 @@ Here and below use $x=hR/\tau$, with dimensionless $R\ge1$, and take
 
 $$
  \zeta_j=\frac{(1-\Lambda x)\exp(\pm2\pi i b\lceil R\rceil\lceil t/\tau\rceil/k)-1}{x}
- \tag{H4}
+ \qquad\text{(H4)}
 $$
 
 for distinct positive integers $b$. For a bounded number of applications choose disjoint frequency indices $b$ at each use with the same $R$. The real parts equal $-\Lambda+O(x)$, and the imaginary parts are bounded and separated, since $\lceil R\rceil/R$ and $\tau\lceil t/\tau\rceil/t$ are between one and two. These estimates are for sufficiently small $x$ after the frequencies and $\Lambda$ are fixed. Earlier added eigenvalues are exactly the prescribed $\zeta_j$ by the determinant identity. It suffices to separate the real parts from the original spectrum at each scale. The new diagonal loss is $x(\Lambda+O(x+|\theta|))$. Its plane rotation costs at most $C_b x+O(|\theta|x)$ with $C_b$ fixed by the frequencies. As a result the latter can be made a small fraction of the diagonal loss.
@@ -86,7 +86,7 @@ $$
  q=(\sqrt\tau,1,1),\qquad
  \lambda=(1,-\sqrt\tau/2+c,-\sqrt\tau/2-c),\qquad
  \beta'=(1,-\sqrt\tau/2-c,-\sqrt\tau/2+c),\qquad c=\sqrt{1/2+\tau/4}.
- \tag{H5}
+ \qquad\text{(H5)}
 $$
 
 Arbitrary other coordinates may already couple to the $q$ direction. Suppose the global constant lies in those other coordinates and the projections respect the decomposition into those coordinates and the three copies. For a map $G$ from the other coordinates to one copy with $G1=0$, add directly to the step the two blocks $\lambda\otimes G$ and $(\beta')^*\otimes G^*$ in opposite directions. In the order $\lambda$, then the other coordinates together with $q$, then $\beta'$, the result is block upper triangular. Consequently every word between constants, even at individual internal steps, and both unit identities are unchanged. This addition is made **after** any shears.
@@ -104,7 +104,7 @@ $$
  \end{pmatrix},\qquad
  Y_0=\sum_i v_i U_i f_i^*,\quad X_0=-Y_0^*,\quad
  v_i=-\frac{B_{df}\tan a}{B_{ff}-1+hr_i}.
- \tag{H6}
+ \qquad\text{(H6)}
 $$
 
 Put $1-hr_i$ also on $u_i^-$. We use a fixed large integer $J$. Assign $j=J+1,\ldots,J+4$ bijectively to the four centres and tune $r_i\asymp r$ so that the four fast eigenvalues are $z^j$. Indeed in $(I-H_0)/h$ the prescribed values $l_j=(1-z^j)/h$ have pairwise separations at least $cr$ and are at distance at least $cr$ from the bounded slow block. Vary each $r_i$ in the interval $[l_j-1,l_j+1]$ assigned to it. The eigenvalue near it is $r_i+O(1/r)$ uniformly, by first using the bounded perturbation of the block diagonal matrix and then the Schur complement of all but that row and column. The update $r_i\mapsto l_j-(\text{eigenvalue}-r_i)$ gives a continuous self-map of the product of the four intervals for large $r$. Brouwer's fixed point theorem gives the tuning. We have $|v_i|\le C v$ and the exact cancellation in (G7) at each centre.
@@ -114,7 +114,7 @@ Use (G4) at dimensionless step $h/\tau$, terminal rate $u$, and frequency indice
 $$
  l_0\le l\le u,\qquad
  \|Z_p-(1-hL)I\|\le\rho hL,\qquad |b_p|\le C(1+l)^{-12}.
- \tag{H7}
+ \qquad\text{(H7)}
 $$
 
 If $P_j$ is the fast eigenprojection and $P_s=I-\sum P_j$, form at each level $p$
@@ -134,7 +134,7 @@ In a unit fast eigenvector with leading coordinate $U_i$, the other coordinates 
 Consequently the $U_i$ diagonal block of $H'$ equals $Z_p^j+O(\xi h/r)$ and the $w,w$ block equals $T_0\otimes I+O(\xi h/r)$. In positions between distinct coordinates of the same letter outside the $U_i$ diagonal block the change from $H_0\otimes I$ is $O(\xi h/r)$. These assertions follow by multiplying the two eigenvector coordinates by $Z_p^j-z^j I=O(rh)$. At distance $d=1,2$ with $b\ge1$ endpoints of type $U$ the bound is
 
 $$
- \xi h L^{1-d}(L/r)^b. \tag{H8}
+ \xi h L^{1-d}(L/r)^b. \qquad\text{(H8)}
 $$
 
 For one $U$ and distance one use
@@ -164,7 +164,7 @@ For the uniform choice of dimensions, fix $\beta$ and hence the initial dimensio
 Finally put together $X,Y$ from (H6) and all the levels. Because the $U$ rows and columns in the copies stay at the same centre and (H6) has diagonal $UU$ block, we have
 
 $$
- XHY=\sum_i D_i f_i f_i^*,\qquad |D_i|\le C v^2rh . \tag{H9}
+ XHY=\sum_i D_i f_i f_i^*,\qquad |D_i|\le C v^2rh . \qquad\text{(H9)}
 $$
 
 This uses $XY=0$, the bounds on $H_p-I$ and summability of $|b_p|$. The expression is a real diagonal on these four coordinates, even though each copy can be asymmetric.
@@ -175,7 +175,7 @@ At each centre give each real coordinate of $H_p$ a group with two equiprobable 
 
 $$
  \nu_p=C_* \epsilon^2\eta^2 |b_p|l^2,\qquad \mu_p=\tau\nu_p .
- \tag{H10}
+ \qquad\text{(H10)}
 $$
 
 The number of groups per level per centre has a fixed bound $q_0$. We need not balance that number across centres. Let $\sigma_i$ be their total conditional mass at $i$, and use the group-mean basis of G.4 there with $\mu_0=1-\sigma_i$. Then
@@ -195,7 +195,7 @@ As in G.4 compare densities per conditional destination probability. For pairs o
 
 $$
  C h\sum_p \nu_p L\le C C_* \epsilon^2\eta^2 h/\tau=o(h\tau).
- \tag{H11}
+ \qquad\text{(H11)}
 $$
 
 The last bound is uniform since $\eta\le h\tau$. The exact letter-constant part has remainder $O(h^2)$, small relative to $h\tau$ by (H1). Hence between a group $a$ and an ordinary site the density is at least $c h\lambda_a$. Between different groups $a,b$ it is at least $c h(\lambda_a+\lambda_b)$. In addition, in the same block one keeps a fixed fraction of $h W_{ab}$ divided by their mass. The sign entries can subtract at most the fraction just allowed. For opposite signs within a pair the sign diagonal loss exceeds the group-mean loss, giving positive density comparable to the sign loss divided by the group mass. On the actual diagonal all losses are $O(h L)$ in probability, so the self-transition stays positive.
@@ -210,7 +210,7 @@ We verify that the terms from (E5) fit these probabilities. The sitewise magnitu
 
 $$
  \frac{C v\sqrt{|b_p|}}{\sqrt{\mu_p}}
- \le \frac{C\sqrt\tau}{\sqrt{C_*}\,l}. \tag{H12}
+ \le \frac{C\sqrt\tau}{\sqrt{C_*}\,l}. \qquad\text{(H12)}
 $$
 
 They vanish on all other auxiliary groups. The linear changes use $B-I$ and $H_p-I$. By (G5), $B-I$ here uses only the local centre and its leaves, with magnitude $O(h)$. Its centre component is supported on ordinary sites. The $U$ rows and columns of $H_p-I$ stay in the local letter. On the fast class their size is $O(hL)$, so the change to leaves is at most $C h/\sqrt{C_*\tau}$. For $w$ and slow additions the relevant entries are $O(\xi h/r)$ and carry the same factor (H12), since these sites at the level have the same pair mass. This gives a small multiple of $h$ at their own leaves. Thus with $C_*$ large after $c_6$ the gain and the backgrounds suffice. The cubic term $-YXHY$ has an extra factor $O(v^2rh)$ on (H12) by (H9) and is covered at the same leaves.

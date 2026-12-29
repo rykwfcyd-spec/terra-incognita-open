@@ -204,7 +204,7 @@ $$
 The coefficient of $[h_5]$ in $v$ is zero. Changes of $L$ or the extra $T$ terms in $H,H_\tau$ change the displayed map only by terms through $A$. The central finite assertion, verified below, is
 
 $$
-             A(u)=0,\quad B(u)\succeq0\quad\Longrightarrow\quad u=0.       \tag{1}
+             A(u)=0,\quad B(u)\succeq0\quad\Longrightarrow\quad u=0. \qquad\text{(1)}
 $$
 
 If all measured probabilities agree, take $u$ to be the actual unmeasured differences from the target. Then $T=0$ since the $G$ Gram matrix agrees, and $A(u)=0$. Also $B(u)=\mathcal B$ since every target residual vanishes. Equation (1) forces every difference in the displayed products to vanish. In particular $Z|_{W_0}=0$ and $H_\tau=0$, so $Z=0$.
@@ -419,7 +419,7 @@ Require
 
 $$
      Y|_{W_0}\succ0,\qquad
-     Y(w,d-\delta v)=0\quad(w\in W_0),\qquad 0<\delta<\rho.          \tag{2}
+     Y(w,d-\delta v)=0\quad(w\in W_0),\qquad 0<\delta<\rho. \qquad\text{(2)}
 $$
 
 For small $\lambda$, realize $Y_\lambda|_{W_0}$ by a basis and prescribe $n_{h_5}$ by its inner products with that basis. The 15 vectors $n_{Eu}$ and the 15 vectors $n_u-n_{Eu}$, for nonempty $u\subset D_*$, span orthogonal subspaces. Use the projection onto the former, assigning any leftover directions to B. Equation (2) gives $n_d-\delta n_v=O(\lambda^2)$ by testing against the whole basis. Indeed all tested inner products are $O(\lambda^2)$ and the least eigenvalue of the Gram matrix stays bounded away from zero. Take $D_H=\delta I$.
@@ -443,7 +443,7 @@ The $R_A,R_B$ cross block is zero. Split the symmetric $F,F$ block of $Y$ into t
 
 $$
  \begin{pmatrix}Y_c& z_c\\ z_c^*&r v_c z_c\end{pmatrix}\succ0
- \quad (c=A,B),\qquad r=4095/4096<\rho.                           \tag{3}
+ \quad (c=A,B),\qquad r=4095/4096<\rho. \qquad\text{(3)}
 $$
 
 Make the $Y_\lambda$ correction in both $Y$ and $z$, assigning the changes to the shared entries to one color. Cross-color orthogonality survives, and both inequalities remain strict for small $\lambda$. For each color realize its corrected $Y_c$ by an independent basis, then its corrected $z_c$ by a vector $d_c$ with those inner products. Realize an $F$ symbol by the direct sum of its two vectors. Set $n_{h_5}$ so $n_d=d_A\oplus d_B$ using the coefficient $-1$ of $[h_5]$ in $d$. This reproduces all required inner products, and the principal block on $W_0$ is positive definite. The Schur complement gives $\|d_c\|^2<r\langle H_c,d_c\rangle$ for $H_c$ the component of $n_v$ in color $c$.

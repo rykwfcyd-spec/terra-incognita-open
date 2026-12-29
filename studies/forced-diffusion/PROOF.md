@@ -148,7 +148,7 @@ Now suppose the candidate is in equilibrium. Put $K=P_h$, and denote its color p
 $$
         \langle f_u,B^j f_w\rangle_\pi
            =\langle\widehat f_u,K^j\widehat f_w\rangle_\mu
-                      \qquad (|u|,|w|\le44\text{ steps})           \tag{1}
+                      \qquad (|u|,|w|\le44\text{ steps}) \qquad\text{(1)}
 $$
 
 follow from the given distribution. The two initial times of the words are separated by $j$ grid steps. The total number of grid times is at most $44+44+j+1$, gaps being marginalized. For $j=0$ the initial time is shared. The same Gram interpretation on the candidate side uses its equilibrium assumption.
@@ -186,7 +186,7 @@ $$
 An eigenbasis gives
 
 $$
-                  P_t J=J e^{tQ}\qquad(t\ge0).                    \tag{2}
+                  P_t J=J e^{tQ}\qquad(t\ge0). \qquad\text{(2)}
 $$
 
 This proves agreement at all times. The argument derives continuity in time on the range of $J$ and does not use the assumed strong continuity. No finiteness of the candidate state space or boundedness of its generator was used.
@@ -288,7 +288,7 @@ $$
 Here the kernel is obtained by conditioning on the initial hidden state under stationarity. The standard Borel hypothesis gives a conditional law for the countable list of states used by the event and the endpoint. The operators are well defined modulo null sets since $|R_t f|\le P_t|f|$ and $\mu P_t=\mu$. The Markov property, first for finitely many constraints and then for decreasing intersections, gives $R_{s+t}=R_s R_t$. With nested dyadic grids, the finite product in Section 5.1 represents the corresponding event at the grid times. Bounded convergence and (2) therefore give
 
 $$
-                           R_t Jf=J e^{tL} f .                     \tag{3}
+                           R_t Jf=J e^{tL} f . \qquad\text{(3)}
 $$
 
 In particular $R_t1_{O_i}=e^{-d_i t}1_{O_i}$ and $R_t1=e^{-d_i t}$ on $O_i$. Hence survival from $O_i$ ends in $O_i$ almost surely. The same holds at each prescribed intermediate time by the semigroup property. The identical indicator calculation for all other locations shows that no different location can be entered at a specified time during survival.
@@ -310,7 +310,7 @@ $$
    \mathbb E_x|U-1|^2 &=2(1-e^{-at})=2at+O(t^2),\\
    \mathbb E_x|U-1|^4 &=6-8e^{-at}+2e^{-4at}=O(t^2),\\
    \mathbb E_x(U-1)^2 &= e^{-4at}-2e^{-at}+1=-2at+O(t^2).
- \end{split}                                                       \tag{4}
+ \end{split} \qquad\text{(4)}
 $$
 
 These estimates are uniform in the essential supremum norm. In fact, with $y=e^{-at}$,
@@ -328,7 +328,7 @@ $$
 For fixed $t$ replace each of $m$ steps of length $t/m$ in turn by the scalar eigenvalue on $Z^n$. The error is at most $C_n m(t/m)^{3/2}\to0$ by contraction. Therefore
 
 $$
-                         S_t Z^n=e^{-an^2t}Z^n                     \tag{5}
+                         S_t Z^n=e^{-an^2t}Z^n \qquad\text{(5)}
 $$
 
 for all integers $n$, using conjugation for negative $n$.
@@ -532,7 +532,7 @@ Define $J_0:V\to\mathbb R^{262150}$ by evaluating the constant at each appropria
 
 $$
           GJ_0 f-J_0Q f\in\mathcal N,\qquad G\mathcal N\subseteq\mathcal N .
-                                                                    \tag{6}
+ \qquad\text{(6)}
 $$
 
 The rows of $G$ need not sum to zero yet.
@@ -560,14 +560,14 @@ Use $(\gamma-d_i)P_i-\gamma I$, where $P_i$ chooses $u'$ with mean zero. At $H$,
 
 $$
            \mathbb E z'=B_i z,\qquad
-           \mathbb E[x'z']=T_S^{-1} S B_i z.                       \tag{7}
+           \mathbb E[x'z']=T_S^{-1} S B_i z. \qquad\text{(7)}
 $$
 
 For clarity, whenever $x'\in\{x_{\min},2\}$ has mean $b$, and the required means of $z'$ and $x'z'$ are $v,w$, the conditional means at $2,x_{\min}$ respectively are
 
 $$
                 \frac{w-x_{\min} v}{b-x_{\min}},\qquad
-                \frac{2v-w}{2-b}.                                \tag{8}
+                \frac{2v-w}{2-b}. \qquad\text{(8)}
 $$
 
 Use $b=1$ in (7). The matrix $P_i$ annihilates $N,M$. For $M$ at $L$ this follows from $T_S\mathbb E[x'z']-S\mathbb E z'=0$. On $J_0V$ the same-center block gives the desired killing $-d_i$ and decay $a_i D$. At the leaves and waiting copies the same-color block is just the original negative exit rate on the diagonal.
@@ -583,7 +583,7 @@ From $(i,x,z)$ give total weight $a_i x$ to $L_+$ and $a_i$ to $H_+$. Preserve $
         \mathbb E z'=T_S z,\qquad
         \mathbb E[x'z']=U_S z,\qquad
         U_S=T_{S^{-1}}^{-1}\big[mI+\tau(S^{-1}-I)\big].
-                                                                    \tag{9}
+ \qquad\text{(9)}
   $$
 
   The conditional means use (8) with $b=m$.
@@ -625,7 +625,7 @@ Use the original waiting weights $\lambda_i$ and 1 in the two directions. Keep $
 
 $$
                     G U=-\gamma U+U',\qquad
-                    G U'=\lambda_L U-U'.                         \tag{10}
+                    G U'=\lambda_L U-U'. \qquad\text{(10)}
 $$
 
 Keep the original moves between a leaf and its copy. This finishes (6). The restriction to $\mathcal N$ is invertible because $\gamma-\lambda_L>0$ in both pairs.
@@ -652,7 +652,7 @@ Formula (8) with $b=1$ therefore gives the upper bound
 
 $$
            \max(50/51,185/186)
-                \left(1+\frac43\frac{2\tau}{1-2\tau}\right)<c_n     \tag{11}
+                \left(1+\frac43\frac{2\tau}{1-2\tau}\right)<c_n \qquad\text{(11)}
 $$
 
 for both normalized conditional means in (7) and for both means on return from a leaf. It also bounds the means inside $H$.
@@ -680,7 +680,7 @@ For $(A,C)=(2+2\tau,-4)$ and $(2-8\tau/3,2/3)$ the bracket is at least $2A-2\tau
 
 $$
         |C_2|^2,\ |C_{\min}|^2\le 1-(2-32\tau)\tau q
-                  \le 1-(1-16\tau)\tau < c_n^2 .                 \tag{12}
+                  \le 1-(1-16\tau)\tau < c_n^2 . \qquad\text{(12)}
 $$
 
 All inequalities needed for strict feasibility thus follow from rational comparisons. Every conditional distribution specified by a mean can be taken positive on the whole corresponding polygon product. In particular the opposite $L$ centers have positive weights in both directions between all vertex pairs. All other square edges preserve the vertex pair in both directions and choose both variable values with positive probability. Inside each main center every point communicates with every other point, and every leaf communicates with every point in center 0. The copy edges have reciprocal supports. This verifies irreducibility and positivity of each reverse edge whenever the forward edge is used.
