@@ -6,7 +6,7 @@
 `self-checked` · `proof` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
-[Hidden mechanisms · Part 1 of 6](../../series\hidden-mechanisms/README.md) · [全6編の案内](../../series\hidden-mechanisms/README.ja.md)
+[Hidden mechanisms · Part 1 of 6](../../series/hidden-mechanisms/README.md) · [全6編の案内](../../series/hidden-mechanisms/README.ja.md)
 
 ![Two machines with three states, two red and one blue. Both give the same colour probabilities. The first has equal rates in both directions on every link. The second carries a net current of one half.](figure.svg)
 

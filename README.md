@@ -8,7 +8,7 @@ This open research notebook explores unknown phenomena, unnamed concepts, laws t
 
 ## Research series
 
-**[How much can observations tell us about hidden mechanisms?](series\hidden-mechanisms/README.md)** · [日本語](series\hidden-mechanisms/README.ja.md)
+**[How much can observations tell us about hidden mechanisms?](series/hidden-mechanisms/README.md)**
 
 Six studies ask what all machines that produce the same probabilities of red and blue flashes must share.
 

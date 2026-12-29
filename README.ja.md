@@ -8,7 +8,7 @@
 
 ## 研究シリーズ
 
-**[見えるものから、見えない仕組みをどこまで決められるか](series\hidden-mechanisms/README.ja.md)** · [English](series\hidden-mechanisms/README.md)
+**[見えるものから、見えない仕組みをどこまで決められるか](series/hidden-mechanisms/README.ja.md)**
 
 赤と青に光るランプを手がかりに、同じ点滅の確率を生む装置に何が共通するかを全6編で調べます。
 

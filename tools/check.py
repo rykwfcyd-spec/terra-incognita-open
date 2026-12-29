@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 from evidence import DISCLAIMER, number_problems, text_problems
 
@@ -67,8 +68,20 @@ def check_math_rendering(page):
                  "Split at a section boundary and update links before publishing.")
 
 
+def broken_links():
+    """Relative links to missing files. A backslash works on Windows but gives a 404 on GitHub."""
+    out = []
+    for page in ROOT.rglob("*.md"):
+        text = re.sub(r"```.*?```|`[^`\n]*`|^ {4}[^\n]*", "", page.read_text(encoding="utf-8"), flags=re.S | re.M)
+        for link in re.findall(r"\]\(([^)\s]+)\)", text):
+            path = unquote(link.partition("#")[0])
+            if not re.match(r"[a-z]+:", link) and ("\\" in path or not (page.parent / path).exists()):
+                out.append(f"{page.relative_to(ROOT).as_posix()}: broken link {link}")
+    return out
+
+
 def load():
-    out, problems = {}, []
+    out, problems = {}, broken_links()
     for d in sorted(p for p in (ROOT / "studies").iterdir() if p.is_dir()):
         m = json.loads((d / "study.json").read_text(encoding="utf-8"))
         bad = [k for k in TEXT if not isinstance(m.get(k), str) or not m[k].strip()]
@@ -118,7 +131,7 @@ def outline(text):
     """What a front page contains outside the generated list: its headings, items, code blocks and links."""
     text = re.sub(r"<!-- studies:start -->.*<!-- studies:end -->", "", text, flags=re.S)
     links = [x for x in re.findall(r"\]\(([^)]+)\)", text) if not x.startswith("README")]
-    return [re.match(r"#+|- |\d+\. |    |```", x)[0] for x in text.split("\n") if re.match(r"#+ |- |\d+\. |    |```", x)], sorted(x.removesuffix("deed.ja") for x in links)
+    return [re.match(r"#+|- |\d+\. |    |```", x)[0] for x in text.split("\n") if re.match(r"#+ |- |\d+\. |    |```", x)], sorted(x.removesuffix("deed.ja").replace(".ja.md", ".md") for x in links)
 
 
 def same_outline():

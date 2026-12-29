@@ -371,4 +371,4 @@ $$
 
 ## 関連する研究
 
-[予測の次元と状態数の違い](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/six-state-equilibrium)と[一時点での分解の限界](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/fourteen-causes)は、内部の大きさを表す量が一つではないことを示す。[標本間隔と状態数](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/rotation-states)、[有限機械での散逸](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/hidden-dissipation)、[滞在時間の規則性](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/dwell-variance)では、時間の測り方と必要な資源の関係を具体例で調べられる。
+[予測の次元と状態数の違い](../../studies/six-state-equilibrium/)と[一時点での分解の限界](../../studies/fourteen-causes/)は、内部の大きさを表す量が一つではないことを示す。[標本間隔と状態数](../../studies/rotation-states/)、[有限機械での散逸](../../studies/hidden-dissipation/)、[滞在時間の規則性](../../studies/dwell-variance/)では、時間の測り方と必要な資源の関係を具体例で調べられる。

@@ -6,7 +6,7 @@
 `self-checked` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
-[Hidden mechanisms · Part 2 of 6](../../series\hidden-mechanisms/README.md) · [全6編の案内](../../series\hidden-mechanisms/README.ja.md)
+[Hidden mechanisms · Part 2 of 6](../../series/hidden-mechanisms/README.md) · [全6編の案内](../../series/hidden-mechanisms/README.ja.md)
 
 ![Five red vertices in a ring, each with a private blue room. All walking and entry rates are one. The return rates from the rooms are 1 to 5, which makes the vertices distinguishable.](figure.svg)
 

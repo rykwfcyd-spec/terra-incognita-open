@@ -8,7 +8,7 @@
 
 Even a machine with the fewest possible states can hide a steady current. If we know independently that the machine is in equilibrium, some two-color signals tell us much more. One requires a particular random walk. Another requires a hidden angle to diffuse. The difference lies in **which probabilities we know and which machines we allow**.
 
-The [foundations paper](../../studies/foundations/PROOF.md#7-relation-to-prior-work-and-terminology) places them alongside hidden Markov realization, identification and stochastic thermodynamics.
+The [foundations paper](../../studies/foundations/PROOF.md#7-relation-to-prior-work-and-terminology) places these questions alongside hidden Markov realization, identification and stochastic thermodynamics.
 
 **Start with the general question.** The [prediction-law study](../../studies/all-equilibria/README.md) separates the frequencies of hidden predictions from the motion between them. In the [lamp example](../../studies/all-equilibria/PROOF.md#61-the-exact-range-of-a-third-moment), the third moment of the switching rate at an ordinary red time can take every value from $100/3$ to $42$ in equilibrium. Even after fixing the entire distribution of this rate, two machines make respectively $6$ and $21/4$ jumps per unit time on average. [Theorem 6](../../studies/all-equilibria/PROOF.md#71-when-predictions-must-move-as-a-markov-chain) tells when a finite set of prediction points instead forces a whole chain.
 
@@ -371,4 +371,4 @@ The [repository license terms](../../README.md#license) cover the code under MIT
 
 ## Related studies
 
-[Predictive dimension and state count](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/six-state-equilibrium) and [decompositions at a single cut](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/fourteen-causes) illustrate distinct ways to measure hidden complexity. [Sampling interval](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/rotation-states), [dissipation in finite machines](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/hidden-dissipation) and [regular dwell times](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/dwell-variance) give examples of the interaction between timing and resource requirements.
+[Predictive dimension and state count](../../studies/six-state-equilibrium/) and [decompositions at a single cut](../../studies/fourteen-causes/) illustrate distinct ways to measure hidden complexity. [Sampling interval](../../studies/rotation-states/), [dissipation in finite machines](../../studies/hidden-dissipation/) and [regular dwell times](../../studies/dwell-variance/) give examples of the interaction between timing and resource requirements.
