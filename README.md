@@ -28,12 +28,12 @@ Fields run from general laws to particular systems. Within a field, studies come
 5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
 
 <!-- studies:start -->
-37 studies: 31 self-checked, 1 known, 5 refuted.
+53 studies: 46 self-checked, 2 known, 5 refuted.
 
-- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (14)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (22)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (4)
-- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (6)
-- [Algorithms and computation](#algorithms-and-computation) (7)
+- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (7)
+- [Algorithms and computation](#algorithms-and-computation) (14)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
 ### Laws, hidden states and energy
@@ -90,6 +90,38 @@ Some records look the same forwards and backwards but still cannot come from a m
 In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the n-th record from everything that 13 states can produce takes an observation time of order n^4.<br>
 `self-checked` · `proof` · `partly known`
 
+**[What do all equilibrium machines behind one record share?](studies/all-equilibria/)**<br>
+Two hidden machines can make exactly the same predictions, with the same frequencies, yet jump at different rates. We characterize the possible prediction distributions for a given record in equilibrium. When the record fixes a distribution on finitely many points, the directions of motion between those points decide whether every machine must contain the same chain.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Predicting future population counts when individual identities are hidden](studies/collective-law/)**<br>
+When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13, and for general groups the worst-case total variation over every horizon scales as min(1, sqrt(I(k))). Even when two histories match both today's count and tomorrow's conditional mean, a total variation gap of 0.000623124/sqrt(n) remains.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[How a two-color record can force a prescribed finite motion](studies/finite-motion/)**<br>
+The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Can two colors force a hidden Brownian motion?](studies/forced-diffusion/)**<br>
+A lamp shows only red or blue. For one pattern of probabilities, every machine in equilibrium must have a hidden angle that moves like Brownian motion on a circle during certain stretches of constant color. Outside equilibrium, a machine that only jumps among finitely many states gives exactly the same probabilities at all times.<br>
+`self-checked` · `proof` · `partly known`
+
+**[What can a two-color lamp tell us about hidden motion?](studies/foundations/)**<br>
+A lamp can give precisely the same color probabilities whether or not a current circulates inside the box. Even the smallest machines that produce the signal can have any finite nonnegative entropy production rate. Knowing independently that the machine is in equilibrium fixes the variance of a hidden rate.<br>
+`self-checked` · `proof` · `partly known`
+
+**[How many times must we read a two-color signal?](studies/observation-limits/)**<br>
+A finite equilibrium machine matches the colors of a diffusing particle at every three times. On one schedule of eleven times, probabilities through order seven and nine eight-time patterns determine the whole sampled law. Nine is the minimum when reversible sampling steps with nonnegative spectrum are allowed.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[What a stationary record costs to generate](studies/resource-tradeoffs/)**<br>
+How often must a hidden machine jump to reproduce a color signal? For a class of signals, the lowest possible mean jump rate at equilibrium equals the best limiting rate of finite machines that match a fixed set of readings ever more closely as their dissipation vanishes. A brief flash between readings explains why fitting the samples alone gives no such guarantee for a particular machine.<br>
+`self-checked` · `proof` · `partly known`
+
+**[A Toeplitz matrix test for hidden diffusion and minimum jump rate](studies/toeplitz-diffusion-test/)**<br>
+In a family of two-color equilibrium signals governed by the first m harmonic decay rates of a hidden circle phase, a single m-by-m Toeplitz matrix built from second differences of those rates decides what every equilibrium machine must do. An equilibrium realization exists if and only if the matrix is positive semidefinite. When it is singular, hidden diffusion is forced if and only if the all-ones vector lies in its range, fixing the diffusion coefficient at 1/(e* T^+ e); otherwise pure jumps suffice, and a second Toeplitz matrix gives the exact minimum pure-jump rate.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[Known: five statistical dimensions, but six hidden states](studies/six-state-equilibrium/)**<br>
 A record made by a process with six hidden states can be described with five statistical dimensions, yet no process with five states produces it. This answer to a question by Petkov had already been published by another author. Here are a concrete example and a proof that also covers processes out of equilibrium.<br>
 `known` · `proof`
@@ -126,6 +158,10 @@ In two widely used climate collections, eleven Romanian series of daily low temp
 In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show no such surplus, which points to rows copied or shifted by a day at the turn of the month.<br>
 `self-checked` · `data` · `no match found`
 
+**[Which clock made an observed period?](studies/period-origin/)**<br>
+A wave in a recorded series does not by itself decide whether the period belongs to the source or the instrument. Under unknown detector efficiencies in [a_i, b_i], a source intensity can be separated uniformly from every shorter period if and only if its peak-to-trough ratio exceeds R^2; for two detectors in [1/2, 1], any sine wave of relative amplitude 9/41 or below is indistinguishable from constant rate. Dropping event matching across k >= 3 detectors flips the error exponent from growing like L to decaying like L^(2-k). Exact rational separation on four days of four-station HiSPARC cosmic-ray counts shows that adding the fourth station reverses the feasibility threshold ordering between 3-day and 4-day periods.<br>
+`self-checked` · `proof` · `computation` · `data` · `partly known`
+
 **[Refuted: cosmic rays announce earthquakes two weeks ahead](studies/cosmic-earthquakes/)**<br>
 A published study linked changes in cosmic rays to earthquakes 15 days later at more than six sigma. In about 48 years of data not used to choose its settings, the two move together 50.5% of the time, no better than chance. The reported eleven-year cycle appears even when a straight line replaces the earthquakes.<br>
 `refuted` · `data`
@@ -135,7 +171,7 @@ Did people reading thermometers by eye turn a tied record into a new one, or 99 
 `refuted` · `data`
 
 **[Refuted: pair labels keep their advantage when the pair is new](studies/relation-label/)**<br>
-Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage could no longer be shown. Remembering the same pairs explains the first result.<br>
+Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage vanished in Beijing air-quality data, refuting the general claim. On the road network, a tightened spectral-support bound shows that projection through the other half still beats every binary per-sensor split on both halves, whereas additive sensor scores do not.<br>
 `refuted` · `data`
 
 ### Algorithms and computation
@@ -163,6 +199,34 @@ For each size of a selection, keep only the best score. In a counting problem on
 **[When two identical halves cost a point](studies/folded-progressions/)**<br>
 Choose positions on a circle so that no three distinct points form an arithmetic progression. Folding the circle in half turns the choice into a set of same-half and different-half constraints. Among half-lengths 3 through 32 only three allow a gain over copying, and every winning pattern has a triangle or a wheel of forced choices.<br>
 `self-checked` · `proof` · `computation` · `partly known`
+
+**[How many grid points can avoid a parallelogram?](studies/grid-shapes/)**<br>
+On a square grid, counting distances in parallel rows gives the exact answer. In a cube the same count overestimates the maximum. A cube with four points along each edge holds at most 14 selected points, five below the bound.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[How many mixed-level orthogonal array types exist?](studies/orthogonal-lattice/)**<br>
+For strength-two mixed-level orthogonal arrays on 2^n runs, the binary logarithm of the number of realizable column-level types grows as (3/8)n^2, and the count of dual atoms grows faster than any polynomial. Across all run counts N, the doubly logarithmic growth rate has exact upper limit (ln 2)/2, exceeding the constant 1/(2e) in an earlier proof sketch. For 2^n runs, the fraction of degrees of freedom below which every divisible type exists lies between 2/3 and sqrt(2) - 1/2.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Disproving Suen's projective-line partition conjecture and counting sliced orthogonal arrays](studies/projective-partition/)**<br>
+Suen conjectured that the projective line over GF(s^n) can always be partitioned into s^2 - s scattered linear sets of rank n - 1 and one subline. Explicit partitions work for ternary extensions of degree 4 (82 points) and 5 (244 points). At ternary degree 6 (730 points), a complete search over 16,956 orbit representatives finds no three pairwise disjoint blocks where six are needed, so the conjecture is false. The partition of degree 5 also gives orthogonal arrays with 59,049 rows, and slicing Andre spreads one degree higher gives arrays with the same parameters. Together they include at least 5,594,259 non-isomorphic arrays.<br>
+`self-checked` · `proof` · `computation` · `no match found`
+
+**[Independent random bits remove the log factor in two-label communication](studies/signal-packing/)**<br>
+Two of n people each send a label using only their identity and b independent fair coin flips, and a deterministic receiver names two candidate answers. Even when knowing either person fixes the answer set to at most two values, allowing per-pair error at least 1/s^2 (where s = 2^b) reduces the worst-case label count to order sqrt(n), removing the sqrt(log n) gap across arbitrary group-size partitions. The construction packs variable-size blocks into O(N) points with pairwise intersection at most one via characteristic-two quadratic cosets.<br>
+`self-checked` · `proof` · `computation` · `prior work unclear`
+
+**[A counterexample to Dover's Andre-spread threshold and weight-free representation recovery](studies/spread-overlap/)**<br>
+In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread. This refutes Lemma 2 of Dover (2024), whose threshold is 9. Replacing the threshold by Q^(r-1) repairs both conclusions of Proposition 6. A second result asks when the points of a rank-(n-1) linear set on the projective line over GF(q^n), without their weights, determine the subspace behind it. For q > 2 this holds up to scaling unless the subspace contains a large subspace over an intermediate field, so it always holds when n is prime.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[How much room does a surplus of sums need?](studies/sum-gaps/)**<br>
+Count the different sums and differences that two sets of integers produce. To get five more sums than differences, a single set needs a span of 32. Allowing the two sets to differ cuts the span to 9.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Meeting every line without taking a whole line](studies/blocking-planes/)**<br>
+How few points can touch every line while leaving at least one point of every line untouched? In the affine plane of order four the usual lower bound gives seven. The extra condition raises the minimum to eight.<br>
+`known` · `proof` · `computation`
 
 **[Refuted: repairing with the fewest changes costs more in the long run](studies/smallest-repair/)**<br>
 Does always making the smallest repair cost more in the long run? In a model with random rules the opposite held: the smallest repairs needed fewer changes in total. In larger systems, paying extra helped only when it freed a lot of room, and then by less than 1%.<br>

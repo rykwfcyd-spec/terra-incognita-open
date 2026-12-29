@@ -72,21 +72,64 @@ def best_sensor_labels(m):
     return best / len(y) / y.var()
 
 
-def bound_sensor_labels(m):
-    """Upper bound on the same quantity for many sensors; it need not be reached."""
+def decompose_matrix(m):
     n = len(m)
     c = m - upper(m).mean()
     np.fill_diagonal(c, 0)
     a = c.sum(1) / (n - 2)
     r = c - a[:, None] - a[None, :]
     np.fill_diagonal(r, 0)
+    return a, r
+
+
+def bound_sensor_labels(m):
+    """Joint spectral-and-support upper bound on one binary label per sensor (h = 0.08)."""
+    n = len(m)
+    a, r_mat = decompose_matrix(m)
+    values, basis = np.linalg.eigh(r_mat)
+    u = basis[:, -1]
+    u = u - u.mean()
+    u /= np.linalg.norm(u)
+    margin = 1e-6
+    r = max(values[-2], -values[0]) + margin
+    gap = max(0.0, values[-1] - (r - margin))
+    for mat in (r * np.eye(n) - r_mat + gap * np.outer(u, u), r * np.eye(n) + r_mat):
+        root = np.linalg.cholesky(mat - 0.5 * margin * np.eye(n))
+        assert np.linalg.norm(mat - root @ root.T - 0.5 * margin * np.eye(n)) < 1e-9
+
     s = np.arange(1, n // 2 + 1)
-    t, a = n - s, np.sort(a)
-    top = np.maximum(np.cumsum(a[::-1])[s - 1], -np.cumsum(a)[s - 1])
-    f = np.zeros(len(s))
-    f[1:] = 2 * (n - 1) * (n - 2) / (s[1:] * (s[1:] - 1) * t[1:] * (t[1:] - 1))
-    w = abs(np.linalg.eigvalsh(r)).max() * s * t / (2 * n)
-    return ((n - 2) * n * top**2 / (s * t) + w**2 * f).max() / (n * (n - 1) / 2) / upper(m).var()
+    t = n - s
+
+    def support(v):
+        v = np.sort(v)
+        return np.maximum(np.cumsum(v[::-1])[s - 1], -np.cumsum(v)[s - 1])
+
+    h = 0.08
+    A, U = support(a), support(u)
+    C = np.maximum(support(a + h * u), support(a - h * u))
+    C = np.minimum(C + 1e-9, A + h * U)
+    assert np.all(C >= np.maximum(A, h * U) - 1e-12)
+
+    def score(x, z):
+        base = n * (n - 2) * x**2 / (s * t)
+        q = r * s * t / n + gap * z * z
+        base[1:] += ((n - 1) * (n - 2) * q**2 / (2 * s * t * np.maximum(s - 1, 1) * (t - 1)))[1:]
+        return base
+
+    best = np.maximum(score(A, (C - A) / h), score(C - h * U, U))
+    return best.max() / (n * (n - 1) / 2) / upper(m).var()
+
+
+def top_effect_witness(m, k):
+    """Explicit binary sensor split taking the k sensors with largest main effect."""
+    a, _ = decompose_matrix(m)
+    ij = np.triu_indices(len(m), 1)
+    target = m[ij]
+    group = np.zeros(len(m), dtype=int)
+    group[np.argsort(a)[::-1][:k]] = 1
+    kind = group[ij[0]] + group[ij[1]]
+    means = np.bincount(kind, target) / np.bincount(kind)
+    return gain(means[kind], target)
 
 
 def gain(pred, truth):
@@ -105,7 +148,7 @@ def analyse(name, train, test, sensors):
                   "projection": cross @ np.linalg.pinv(ref, hermitian=True) @ cross.T}
         g = [gain(np.where(upper(s) > (low + high) / 2, high, low), upper(test[a, a])) for s in scores.values()]
         out[start] = (*g, sensors(test[a, a]))
-        print(f"{name}, half {start} hidden: sum {g[0]:.3f}, projection {g[1]:.3f}, sensor labels {out[start][2]:.3f}", flush=True)
+        print(f"{name}, half {start} hidden: sum {g[0]:.5f} ({g[0]:.3f}), projection {g[1]:.5f} ({g[1]:.3f}), sensor labels {out[start][2]:.5f} ({out[start][2]:.3f})", flush=True)
     return out
 
 
@@ -132,6 +175,10 @@ if __name__ == "__main__":
     assert all(0 < r[h][0] < r[h][2] and r[h][1] < 0 for h in (0, 1))
     r = analyse("Roads", *roads, bound_sensor_labels)
     assert r["same pairs"][0] > r["same pairs"][1]
-    assert all(max(r[h][:2]) < r[h][2] for h in (0, 1))
-    print("With the pair's own history hidden, no pair label beats the figure for sensor labels in either data set.")
+    assert all(r[h][1] > r[h][2] for h in (0, 1))
+    for h, k in ((0, 61), (1, 59)):
+        w = top_effect_witness(roads[1][h::2, h::2], k)
+        assert r[h][0] < w
+        print(f"Roads, half {h} top-{k} sensor witness: {w:.5f} ({w:.3f}) > sum {r[h][0]:.5f}")
+    print("Beijing remains refuted; on Roads, projection beats the tightened sensor-label bound on both halves while additive sum loses to explicit splits.")
     print("OK")

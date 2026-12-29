@@ -1,0 +1,146 @@
+{
+  "title": "How many times must we read a two-color signal?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A finite equilibrium machine matches the colors of a diffusing particle at every three times. On one schedule of eleven times, probabilities through order seven and nine eight-time patterns determine the whole sampled law. Nine is the minimum when reversible sampling steps with nonnegative spectrum are allowed.",
+  "claim": "For this binary signal a 110-state chain matches every triple and four readings suffice with free timing in equilibrium, while on eleven fixed sites the grid law requires exactly nine eight-site patterns beyond the lower orders against reversible steps with nonnegative spectrum.",
+  "novelty": "Low-order identification, finite-rank reconstruction and positive semidefinite completion have established general theories. The specific tests are an exact finite triple substitute, a four-reading result for a longer schedule in continuous time and a sharp pattern count for one fixed design against reversible steps of unrestricted dimension.",
+  "refuted_if": "A triple violates the finite construction, a continuous-time equilibrium competitor agrees on all quadruples on some 67-site regular grid but differs at other times, a stationary reversible step of nonnegative spectrum agrees on the specified nine patterns and lower orders but differs elsewhere on the grid, some choice of eight suffices in that class, the 4,102-state sampled construction fails to reproduce a grid word, a constructed counterexample fails its stated size or probability bounds, a continuous-time equilibrium model realizes one of the four specific omission laws on the entire grid, or the claimed uniform prediction orders or the numerical bound at gap 11 fail.",
+  "evidence": {
+    "The signal": [
+      "PROOF.md",
+      "model.py",
+      "check:generator"
+    ],
+    "What triples miss": [
+      "PROOF.md",
+      "examples.py",
+      "check:certify_triples",
+      "check:precision_of_triple_model",
+      "check:rational_chain",
+      "check:direct_four",
+      "check:triple_chain"
+    ],
+    "Nine patterns on eleven sites": [
+      "PROOF.md",
+      "check:patterns",
+      "check:split_at_nine",
+      "check:precision_of_triple_model",
+      "check:certify_four",
+      "check:certify_upper",
+      "check:certify_faces",
+      "check:certify_hulls",
+      "check:certify_split",
+      "check:certify_example",
+      "systems.py",
+      "verify.py",
+      "upper.json.xz",
+      "faces.json.xz",
+      "section.json.xz",
+      "hulls.json.xz",
+      "split.json.xz",
+      "check:example_scales",
+      "check:certify_score",
+      "score.json",
+      "check:certify_waiting",
+      "check:eight_from_nine",
+      "check:certify_pair_substitutes",
+      "check:certify_grid",
+      "check:grid_factors",
+      "check:grid_half_row",
+      "examples.py"
+    ],
+    "Finite precision": [
+      "PROOF.md",
+      "check:precision_bound",
+      "check:certify_upper",
+      "check:precision_of_triple_model",
+      "check:certify_gap",
+      "verify.py",
+      "score.json",
+      "gap11.json",
+      "check:record_count",
+      "check:direct_four"
+    ],
+    "What the script checks": [
+      "check:main",
+      "PROOF.md",
+      "check:identification",
+      "check:certify_score",
+      "score.json",
+      "gap11.json",
+      "check:certify_grid"
+    ],
+    "Prior work": [
+      "PROOF.md"
+    ],
+    "Limits": [
+      "PROOF.md"
+    ],
+    "Four readings on a longer schedule": [
+      "PROOF.md",
+      "check:certify_four",
+      "model.py",
+      "systems.py"
+    ],
+    "Using the score": [
+      "PROOF.md",
+      "score.json",
+      "score.py",
+      "check:certify_score",
+      "check:precision_of_triple_model",
+      "verify.py",
+      "check:all_red_probabilities",
+      "check:evaluate",
+      "check:certify_gap",
+      "gap11.json",
+      "check:interval",
+      "check:gap11_interval",
+      "check:consistent_reports"
+    ]
+  },
+  "closest_prior": [
+    "https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-arveson/1980s/1986_Markov_operators_and_OS-positive_processes.pdf#page=60",
+    "https://arxiv.org/pdf/1306.4657#page=3",
+    "https://proceedings.mlr.press/v37/weiss15.html",
+    "https://nvlpubs.nist.gov/nistpubs/jres/090/jresv90n6p517_A1b.pdf#page=3",
+    "https://arxiv.org/pdf/1101.3712#page=17",
+    "https://arxiv.org/pdf/1301.6616#page=9",
+    "https://arxiv.org/pdf/1406.4975#page=4",
+    "https://petersen.web.unc.edu/wp-content/uploads/sites/17054/2018/04/06Jan2010.pdf#page=38",
+    "https://arxiv.org/pdf/1605.03502#page=7",
+    "https://arxiv.org/pdf/0811.4413#page=4",
+    "https://pubmed.ncbi.nlm.nih.gov/27992233/",
+    "https://www.academia.edu/86183460/Using_Multiorder_Time_Correlation_Functions_TCFs_To_Elucidate_Biomolecular_Reaction_Pathways_from_Microsecond_Single_Molecule_Fluorescence_Experiments",
+    "https://arxiv.org/pdf/1605.02109#page=3",
+    "https://arxiv.org/pdf/1605.02109#page=4",
+    "https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch3.S5.html",
+    "https://citeseerx.ist.psu.edu/document?doi=2e011a08a7b6070dbcdbb7f36a2c0014cabf6597&repid=rep1&type=pdf#page=12",
+    "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/on-identifiability-and-order-of-continuoustime-aggregated-markov-chains-markovmodulated-poisson-processes-and-phasetype-distributions/FE3D6254299BA201DF0943B2817B4A74",
+    "https://www.columbia.edu/~ww2040/3106F12/CTMCchapter121906.pdf#page=15",
+    "https://mitter.lids.mit.edu/publications/61_markov_random_AIM.pdf#page=4",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=4"
+  ],
+  "weaknesses": [
+    "Order four uses all quadruples on a longer schedule of 67 sites. Pattern minimality fixes a single eleven-site design. Four specific omission laws cannot extend to continuous-time equilibrium. The other counterexamples are used only for sampled candidates.",
+    "The prediction bounds have design-dependent constants. The exact score is approximated by dyadic weights with a certified error. Input errors must be bounded separately. No finite-data confidence level follows from this test. Telling the target from the 110-state chain with error sum 1/10 takes more than 1.39e47 independent records of the eleven readings. The exact score-overlap threshold permits independent bounded entry errors. A consistent-process counterexample applies at the stated tolerance without giving the sharp threshold under that additional constraint.",
+    "The arithmetic certificates check finite claims. The realization, interpolation, and heat-law arguments require the written proof.",
+    "The comparison to Rydén uses the definition in the abstract. The comparison to Petkov refers to version 1 of a manuscript."
+  ],
+  "ai": [
+    "GPT-6 via Codex (self-contained proof, exact rational triple check, rank and coefficient bounds, angular quadrature and finite realization, finite-precision intervals, certificate replay, prior-work comparison and bilingual text)",
+    "Codex source studies of the circle signal, sparse design, counterexamples and interpolation (model versions unspecified)"
+  ],
+  "needs": [
+    "An independent implementation of the word maps, perturbation construction and certificate inequalities.",
+    "A determination of how few of these patterns suffice if all competing laws must extend to continuous-time equilibrium."
+  ],
+  "title_ja": "二色の信号を何時刻で読めばよいか",
+  "summary_ja": "拡散する粒子の色をどの三時刻で読んでも、一つの有限な平衡装置が同じ確率を再現します。特定の十一時点では、七時刻以下の全確率と八時刻の九配置から格子上の法則が全て分かります。一歩のスペクトルが非負の可逆な離散過程を許すと、九配置が最小です。",
+  "claim_ja": "この二色信号を110状態の可逆連鎖が全ての三時刻で再現でき、連続時間の平衡なら時刻を自由に選ぶと四時刻で識別できる一方、スペクトルが非負な可逆連鎖の中で格子の法則を決めるには、指定十一点で七時刻までの全配置に八時刻の九配置を加えることが必要十分である。"
+}

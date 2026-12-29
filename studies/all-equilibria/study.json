@@ -1,0 +1,100 @@
+{
+  "title": "What do all equilibrium machines behind one record share?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Two hidden machines can make exactly the same predictions, with the same frequencies, yet jump at different rates. We characterize the possible prediction distributions for a given record in equilibrium. When the record fixes a distribution on finitely many points, the directions of motion between those points decide whether every machine must contain the same chain.",
+  "claim": "For a stationary finite-alphabet record continuous in probability, the attainable one-time laws of hidden prediction vectors over stationary Markov realizations with deterministic letters and a strongly continuous self-adjoint semigroup on a standard Borel probability space are exactly those with the reflected second moments and exchangeable pairs with the prescribed conditional predictions at arbitrarily short rational times. In finite prediction dimension these laws satisfy an equivalent moment and continuous monotone-field test. Provided a realization exists, a common finite letter-preserving Markov factor exists precisely when there is only one prediction law, it has finite support, and at each point the displacements to all possible neighbors under symmetric flows (19) are linearly independent. Failure of the last condition for a prescribed n-point law admits a non-Markov prediction process on an (n+1)-state refinement. The exact conditional rate laws in the three-state lamp class and the switching sensor with m < s are (16) and (21). For stationary binary triples invariant under global color exchange, (24) gives the exact minimum entropy production per step over finite discrete-time machines. For fixed statistics giving a positive finite minimum, (25) separates that value from the cost per interval of every stationary finite continuous-time chain by a positive gap independent of state count and rates. Equation (28) is a lower confidence bound for such continuous-time machines from independent stationary triples.",
+  "novelty": "Partial identification and data informativity already quantify over compatible models. The Terra Incognita equilibrium test gives the moment and monotone-field existence criterion, and retaining the two-time limits in its approximation gives the fixed-law version together with Theorem 1. Petkov gives a finite reduction. The present results include the prescribed-law construction on the prediction space in arbitrary dimension, the local displacement test for when every realization must project onto a finite chain, the converse by splitting, and the full admissible switching-rate distributions in two classes. The overlap argument in (24) is that of Dobrynin and Stroujkova applied to both classes of endpoint pairs. An alternating auxiliary sign attains the two lower bounds together in discrete time. The midpoint sum of squares (26) gives a state-count-independent gap for continuous time. The confidence bound specializes Hoeffding's inequality.",
+  "refuted_if": "A prescribed law meeting Theorem 1 has no equilibrium realization, a realization violates its conditions, an admissible finite support satisfying (20) fails to give the stated factor, a dependent row in (20) permits no non-Markov refinement, or a rate law violates either direction of (16) or (21) under the stated assumptions. A switch with endpoint rate product different from s squared in an equilibrium machine for the sensor with m < s would refute Section 7.3. A finite discrete-time realization of the specified triple below (24), a finite continuous-time chain violating the uniform gap (25), or coverage below the stated level under independent stationary starts would also refute the results.",
+  "evidence": {
+    "Which prediction laws occur?": [
+      "PROOF.md"
+    ],
+    "Proving that a fact is shared": [
+      "PROOF.md"
+    ],
+    "How far the hidden rate can vary": [
+      "PROOF.md",
+      "check:lamp_bounds",
+      "check:diffusing_lamp",
+      "check:same_law"
+    ],
+    "When a whole chain is forced": [
+      "PROOF.md",
+      "check:corner_machine",
+      "check:eight_points",
+      "check:same_law"
+    ],
+    "A sensor whose switching rates come in pairs": [
+      "PROOF.md",
+      "check:switching_sensor",
+      "check:same_law"
+    ],
+    "A test from independent triples": [
+      "PROOF.md",
+      "check:three_readings"
+    ],
+    "What two colors and two time directions can distinguish": [
+      "PROOF.md",
+      "check:path_room",
+      "check:three_states"
+    ],
+    "Why the monotone inequality is needed": [
+      "PROOF.md",
+      "check:turned_room"
+    ],
+    "Prior work": [
+      "PROOF.md"
+    ],
+    "What the script checks": [
+      "check",
+      "PROOF.md"
+    ]
+  },
+  "closest_prior": [
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/a29d04cfe005baa087645faa6c6bc1917dba3268/studies/equilibrium-test/proofs/tension.md",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/a29d04cfe005baa087645faa6c6bc1917dba3268/studies/equilibrium-test/proofs/trees.md",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=18",
+    "https://www.dais.unive.it/~srossi/Papers/acta16.pdf#page=8",
+    "https://arxiv.org/pdf/2611.24898v1#page=5",
+    "https://arxiv.org/pdf/2611.24898v1#page=16",
+    "https://arxiv.org/abs/2608.03619",
+    "https://doi.org/10.5281/zenodo.25311349",
+    "https://doi.org/10.5281/zenodo.25332687",
+    "https://doi.org/10.1080/01621459.1963.10500830",
+    "https://arxiv.org/pdf/2510.26728v1#page=21",
+    "https://doi.org/10.1073/pnas.0409110102",
+    "https://tamer.scholars.harvard.edu/sites/g/files/omnuum7756/files/tamer/files/klinetamer-are-aug2022.pdf#page=5",
+    "https://arxiv.org/pdf/1908.00468#page=3",
+    "https://petersen.web.unc.edu/wp-content/uploads/sites/17054/2018/04/06Jan2010.pdf#page=38",
+    "https://doi.org/10.1214/aoms/1177700000",
+    "https://arxiv.org/abs/1305.2692",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=3",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md",
+    "https://github.com/fykuang02/PC-90064/blob/e83ee16f0572f6a0c8faa8e602e8c9d3884b89c5/README.md",
+    "https://arxiv.org/abs/2609.14623",
+    "https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-arveson/1980s/1986_Markov_operators_and_OS-positive_processes.pdf#page=60",
+    "https://doi.org/10.1512/iumj.1993.42.42045"
+  ],
+  "weaknesses": [
+    "Reversal must leave each hidden state in place.",
+    "A one-time prediction law does not fix the complete hidden dynamics. The finite decision uses a known finite list containing all admissible prediction points.",
+    "The semidefinite programs for blockwise polynomial objectives have no stated convergence rate. The fourth-root bound uses a fixed certificate and the reversible companion of a finite jump model.",
+    "Heller is compared through Boyle and Petersen, Theorem 4.38. Bouleau and Hirsch, Dal Maso, and Fukushima, Oshima and Takeda supply background on forms and convergence.",
+    "The sharp cost in Section 7.4 is per step in discrete time. The continuous-time infimum for fixed three-reading data is not determined. The finite-sample guarantee uses independent starts, a fixed score and a specified alternative for the power bound."
+  ],
+  "ai": [
+    "Claude Opus 5.6 via Claude Code (theorems, proofs, exact arithmetic, literature comparison and bilingual text)",
+    "GPT-6 via Codex (finite-support factor criterion and examples, conditional rate laws and sharp bounds, switching sensor, fixed-spacing dissipation and independent triples, proofs, exact arithmetic, source comparisons and bilingual text)"
+  ],
+  "needs": [
+    "A finite decision for uniqueness without a supplied finite list of admissible prediction points.",
+    "An extension to reversal that exchanges hidden states."
+  ],
+  "title_ja": "一つの記録を出す全ての平衡装置は、何を共有するか",
+  "summary_ja": "予測の内容も出現頻度も同じなのに、内部の跳躍回数が違う装置があります。ある記録を出す平衡装置で、どのような予測分布が現れるかを明らかにします。記録から予測分布が有限個の点に一意に決まるとき、点の間を移れる方向を調べると、全ての装置に同じ連鎖が含まれるかが分かります。"
+}

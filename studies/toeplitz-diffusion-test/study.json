@@ -1,0 +1,45 @@
+{
+  "title": "A Toeplitz matrix test for hidden diffusion and minimum jump rate",
+  "summary": "In a family of two-color equilibrium signals governed by the first m harmonic decay rates of a hidden circle phase, a single m-by-m Toeplitz matrix built from second differences of those rates decides what every equilibrium machine must do. An equilibrium realization exists if and only if the matrix is positive semidefinite. When it is singular, hidden diffusion is forced if and only if the all-ones vector lies in its range, fixing the diffusion coefficient at 1/(e* T^+ e); otherwise pure jumps suffice, and a second Toeplitz matrix gives the exact minimum pure-jump rate.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "claim": "For the r = 18m + 10 two-color family parameterized by harmonic decay rates lambda_0 = 0, lambda_1 = 1, lambda_2, ..., lambda_m (m >= 2), let h_j = (lambda_{j+1} - 2 lambda_j + lambda_{|j-1|})/2, T = (h_{|j-k|})_{0 <= j, k < m}, and Lambda = (lambda_{|j-k|})_{0 <= j, k <= m}. Then: (1) an equilibrium realization exists iff T >= 0; (2) when T is singular, the conditional phase law inside every center is uniquely determined in all equilibrium realizations without minimizing cost, and hidden diffusion is forced iff e_m in im(T), with unique diffusion coefficient D = 1/(e_m* T^+ e_m) (whereas singular T with e_m not in im(T), e.g. m = 2, lambda = (0, 1, 0), gives D = 0); (3) when T > 0, both pure-jump (D = 0) and diffusive (D > 0 up to 1/(e_m* T^-1 e_m)) realizations exist, and mixing them breaks phase-only Markovianity; (4) the minimum pure-jump phase rate is c* = min{c : c e_{m+1} e_{m+1}* - Lambda >= 0}, yielding global minimum mean jump rate A* = [6 + (4/5) c*] / Z_0.",
+  "refuted_if": "An equilibrium realization violates T >= 0, a singular T with e_m not in im(T) forces positive diffusion, a positive-definite T forbids either pure jumps or non-Markov phase mixtures, or a pure-jump equilibrium realization achieves center phase rate below c*.",
+  "novelty": "Caratheodory-Toeplitz Vandermonde decomposition (Yang and Xie 2016) and Levy-process generators (Hunt's theorem) are classical. Here we derive the Toeplitz criterion directly from 36m + 19 observed two-color readings without assuming independent increments, characterize forced diffusion by e_m in im(T) (exhibiting the singular non-diffusive counterexample lambda = (0, 1, 0)), and determine the exact minimum pure-jump rate via a second Toeplitz matrix.",
+  "closest_prior": [
+    "Z. Yang and L. Xie (2016), Frequency-selective Vandermonde decomposition of Toeplitz matrices with applications (arXiv:1605.02431)",
+    "D. Applebaum (2009), Levy Processes and Stochastic Calculus (Hunt's theorem)",
+    "Forced-diffusion and resource-tradeoffs studies in this repository"
+  ],
+  "weaknesses": [
+    "Reading lambda_1, ..., lambda_m from 36m + 19 consecutive color probabilities assumes exact joint distributions; finite-sample error propagation is not treated here.",
+    "The global rate formula A* = [6 + (4/5) c*] / Z_0 applies to the specified four-center, (m+1)-leaf clock architecture."
+  ],
+  "ai": [
+    "6.3 Astra via Codex (r = 18m + 10 family, non-circular word extraction, and Toeplitz proofs)",
+    "Gemini via Antigravity (English packaging and full generator/Toeplitz numerical verification)",
+    "Claude Opus 5.6 via Claude Code (check of the proofs and references)"
+  ],
+  "needs": [
+    "Characterizing minimum pure-jump rates when the hidden phase space is a higher-dimensional torus or non-abelian compact group"
+  ],
+  "evidence": {
+    "The r = 18m + 10 two-color family": [
+      "PROOF.md",
+      "check:verify_reference_family"
+    ],
+    "Two Toeplitz matrices decide diffusion and minimum jump rate": [
+      "PROOF.md",
+      "check:verify_toeplitz_criterion"
+    ],
+    "Coexistence and non-Markov mixtures when T > 0": [
+      "PROOF.md",
+      "check:verify_non_markov_mixture"
+    ]
+  }
+}

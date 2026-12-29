@@ -1,0 +1,181 @@
+{
+  "title": "What a stationary record costs to generate",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "summary": "How often must a hidden machine jump to reproduce a color signal? For a class of signals, the lowest possible mean jump rate at equilibrium equals the best limiting rate of finite machines that match a fixed set of readings ever more closely as their dissipation vanishes. A brief flash between readings explains why fitting the samples alone gives no such guarantee for a particular machine.",
+  "claim": "For a finite-dimensional symmetric target, the least equilibrium jump activity equals the best limiting activity of finite machines fitting one fixed spanning grid with vanishing error and dissipation.",
+  "title_ja": "同じ色の記録を作るのに必要な資源",
+  "summary_ja": "色の記録を再現するのに、見えない装置はどれだけ頻繁に跳ぶ必要があるでしょうか。ある種の信号では、平衡での平均跳躍率の下限が、固定した格子での誤差と内部の散逸をともに小さくしていく有限装置の列から得る下限と一致します。標本の間に短い点滅を挟む例から、標本に合うというだけでは個々の装置にその値を保証できないことも分かります。",
+  "novelty_label": "partly-known",
+  "novelty": "Arithmetic reversibilization, finite-valued reversible reduction, angular moment constraints, minimum generative entropy, tests without a null mixing bound and the exact-law rotation cost have precedents. We compare the reversible activity optimum with a one-grid limit, quantify how much stationary mass has to spread, and give testing and clock-dependent state-count bounds for specified experiments. No priority claim is made.",
+  "claim_ja": "有限次元の対称表現を持つ目標では、平衡での平均跳躍率の下限が、十分な長さの一つの固定格子で誤差と散逸を消す有限機械の列から得る下限と一致する。",
+  "refuted_if": "A gap between any two values in Theorem 3 for a target satisfying (1), or an unattained finite minimum on standard Borel spaces, refutes the activity claim. In particular a sequence with vanishing grid error and dissipation and with limiting activity below one for the rate-one flip would suffice. The interpolation and path statements would fail if a qualifying sequence violated the stated orders in Proposition 1a, (B1), (C1), (K1), (L3) or (M2), or if matching the no-switch probability at one duration failed to give path convergence under Theorem C. In the specified rotation experiment, a smaller stationary tail than (14), errors below order m^(-6) at equilibrium for the specified quadratic irrational, or a different testing order under (22) or (A2) would refute the respective bounds. For the discrete experiments, a violation of Theorem 6 or (F1) at the charged step length, or a failure of sampled cancellation, stochasticity or the cost bounds in Appendices G–J, would contradict those results. A gap in (N1) at any positive exponent, including below one, or failure of the tightness criterion in Theorem R would contradict the jump-count statement. For Theorem S a faster tail in one exact equilibrium jump realization than (O2) or (O3), or a qualifying approximation with bounded moments at the stated critical exponent, would suffice. For the two-budget class, a failure of closure, of (37) or of the limiting risks in (39) would refute the respective statement. A sufficient smaller number of freely spaced times than the one proved minimal under the positivity hypothesis of Theorem P would also refute that comparison. The finite witnesses require the exact word, sign and flow identities or numerical enclosures specified in their proofs.",
+  "evidence": {
+    "The experiment": [
+      "PROOF.md"
+    ],
+    "Short flashes between readings": [
+      "PROOF.md",
+      "check:fast_returns",
+      "check:activity_certificate",
+      "check:exponential_interval"
+    ],
+    "What the grid determines": [
+      "PROOF.md",
+      "check:activity_certificate",
+      "check:grid_sharpness"
+    ],
+    "When snapshots control all switch times": [
+      "PROOF.md",
+      "check:fast_hidden_motion",
+      "check:fast_returns",
+      "check:exact_returns",
+      "check:fill_edges",
+      "check:intermediate_colours",
+      "check:silent_interval",
+      "check:exponential_action"
+    ],
+    "Choosing the gaps": [
+      "PROOF.md",
+      "check:free_times",
+      "check:row_rank",
+      "check:weighted_interval",
+      "check:exponential_action"
+    ],
+    "Constructing a small machine": [
+      "PROOF.md"
+    ],
+    "Counting every hidden jump": [
+      "PROOF.md",
+      "check:heavy_tails",
+      "check:row_rank"
+    ],
+    "A rotation that needs more states": [
+      "PROOF.md",
+      "check:site_weights",
+      "check:rotation",
+      "check:short_grid_rank"
+    ],
+    "From accuracy to observation time": [
+      "PROOF.md",
+      "check:score",
+      "check:independent_starts"
+    ],
+    "When the machine only has to run at readings": [
+      "PROOF.md",
+      "check:sampled_labels",
+      "check:site_weights",
+      "check:short_grid_rank",
+      "check:sampled_kernel",
+      "check:signed_operator",
+      "check:Interval",
+      "check:enclosed_pi",
+      "check:phase",
+      "check:exact_phase_shifts",
+      "check:skew_generator",
+      "check:exponential_action",
+      "check:check_kernel",
+      "check:transformed_labels",
+      "check:finer_clock",
+      "check:letter_route",
+      "check:inverse_moments",
+      "check:sparse_angle"
+    ],
+    "Two budgets with no state cap": [
+      "PROOF.md",
+      "check:two_budgets"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/pdf/1502.05944#page=1",
+    "https://arxiv.org/pdf/1512.02212#page=1",
+    "https://arxiv.org/pdf/1809.06410#page=4",
+    "https://arxiv.org/pdf/1802.06554#page=1",
+    "https://arxiv.org/pdf/1708.00113#page=1",
+    "https://arxiv.org/html/2609.14623v2#S7",
+    "https://doi.org/10.3150/bj/1130077599",
+    "https://doi.org/10.1007/s11424-012-9173-x",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/hidden-dissipation",
+    "https://proceedings.mlr.press/v75/daskalakis18a.html",
+    "https://arxiv.org/abs/1605.03502",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/tree/main/studies/rotation-states",
+    "https://math.mit.edu/~dunkel/Papers/2021SkDu_PNAS.pdf#page=3",
+    "https://arxiv.org/pdf/2105.08803#page=13",
+    "https://arxiv.org/pdf/cond-mat/9811220#page=6",
+    "https://alea.impa.br/articles/v6/06-09.pdf#page=4",
+    "https://arxiv.org/pdf/2106.05669#page=23",
+    "https://arxiv.org/pdf/1811.00626#page=15",
+    "https://arxiv.org/pdf/1107.4165#page=5",
+    "https://arxiv.org/pdf/1209.1380#page=2",
+    "https://arxiv.org/pdf/1101.3712#page=17",
+    "https://link.springer.com/article/10.1007/s10959-015-0659-z",
+    "https://www.onemol.org.uk/Colquhoun-Hawkes-Srodzinski%201996-ocr.pdf#page=3",
+    "https://arxiv.org/pdf/2412.15642#page=3",
+    "https://stanford.edu/~boyd/papers/pdf/peak_RMS_gain.pdf#page=1",
+    "https://arxiv.org/pdf/1709.00765#page=8",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=18",
+    "https://arxiv.org/pdf/2609.37205#page=1",
+    "https://hexagonmath.org/pdf/2612.03983v1#page=2",
+    "https://arxiv.org/pdf/1405.5157#page=19",
+    "https://arxiv.org/pdf/1212.6908#page=5",
+    "https://lmcs.episciences.org/908/pdf#page=5",
+    "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/on-identifiability-and-order-of-continuoustime-aggregated-markov-chains-markovmodulated-poisson-processes-and-phasetype-distributions/FE3D6254299BA201DF0943B2817B4A74",
+    "https://pubmed.ncbi.nlm.nih.gov/2471201/",
+    "https://jeti.uni-freiburg.de/papers/detailed_balance_printed.pdf#page=2",
+    "https://arxiv.org/pdf/0910.4088#page=37",
+    "https://arxiv.org/pdf/1605.03499#page=9",
+    "https://arxiv.org/pdf/2201.10256#page=9",
+    "https://arxiv.org/pdf/1306.4657#page=3",
+    "https://doi.org/10.1016/0025-5564(87)90072-1",
+    "https://portal.mardi4nfdi.de/wiki/Correlation_functions_of_a_function_of_a_finite-state_Markov_process_with_application_to_channel_kinetics",
+    "https://arxiv.org/pdf/1407.8083#page=4",
+    "https://www.stat.berkeley.edu/~aldous/Papers/me22.pdf#page=113",
+    "https://www.stat.berkeley.edu/~aldous/Papers/me22.pdf#page=118",
+    "https://arxiv.org/pdf/2204.02954#page=9",
+    "https://arxiv.org/pdf/0908.3095#page=2"
+  ],
+  "weaknesses": [
+    "The script checks finite witnesses. The infinite-dimensional limit and the activity duality are mathematical arguments only.",
+    "The sufficient state counts from quantization need not be minimal. The finite-error certificate does not give an optimal exponent.",
+    "The comparisons with Pagès and Pham, Rydén and Kienker use their abstracts. For the block similarity formula we use Wagner and Timmer, equation (1). The separate manuscript cited as reference 10 in Aznagulov v2 was unavailable for direct comparison.",
+    "The sharp state, entropy and testing comparisons concern a specified rotation family. The asymptotic constants in the testing theorem are not numerical calibrations. A single-record stationary mixture is allowed among the competitors.",
+    "The finite sign enclosures in Section 10.5 concern four matrices at a single spacing. They give no numerical spacing threshold for the asymptotic construction. Balance and transfer of the projected vectors follow from the algebra, with floating-point comparisons in the script.",
+    "The finite rational lists in Sections 11.2 and 11.3 can be very large. A finite tolerance leaves an exact boundary value undecided.",
+    "Related Zenodo manuscripts 23721621 and 25439141 were inaccessible for direct comparison.",
+    "The single-score result assumes exact basis selection. The word-indicator count does not bound numerical conditioning or provide a calibrated finite-state rejection threshold.",
+    "Each independent start is free and draws from stationarity. The divergence between preset and sequential allocations in (A5) requires increasing confidence. The calculation checks the allocation formula, not finite-sample performance.",
+    "For a nonuniform multicolour Markov target, (E10) optimizes the stopped record including the independent duration. We give no general equality with the attainable family (E3) at a fixed duration.",
+    "The fine-step examples check interpolation, the arithmetic in (13), a signed matrix identity with two letters, the orthogonality of three copies and five inverse moments at powers of one eighth-root example. They do not evaluate the asymptotic stochastic construction at a specified finite spacing or supply a numerical threshold for its signs.",
+    "Even with (J1) and (J2), the order of the minimum state count for every irrational rotation and every fine-clock regime is not determined. The example (J3) fixes one angle and a sequence of clocks.",
+    "The finite-error path bounds from a switch rate or a no-switch probability assume a finite candidate and fixed durations. In the five-state example the exact zero follows by continuity between certified opposite signs.",
+    "For linear path error in Theorem P the arbitrary gaps include gaps tending to zero. The comparison with Fredkin and Rice (1987) uses the indexed abstract only. We could not compare the hypotheses in the text.",
+    "The score in (M1) needs an observation of the whole central interval for switches. Its bound depends on the conditioning of a fixed target basis.",
+    "The simultaneous count constraints concern a single sequence for all thresholds. The compactness argument for polynomial obstructions in N.1 does not decide arbitrary infinite families in finite time.",
+    "The fixed-threshold lower limits in (O3) give no simultaneous lower bound at large thresholds for an individual finite machine. The state and activity upper bounds in O.6 are not proved optimal in terms of accuracy."
+  ],
+  "ai": [
+    "GPT-6 via Codex (proof reconstruction, literature comparison, bilingual text and offline examples)",
+    "Codex (original notes on activity, quantization, rotation, entropy, testing, finite precision and the two-budget compactness argument, exact model versions unrecorded)",
+    "GPT-6.3 Astra via Codex (underlying hidden-dissipation construction, per the public study metadata)"
+  ],
+  "needs": [
+    "Independent assessment of the passage from bounded flows to an attained reversible jump realization and of the path-level projection estimate.",
+    "A direct comparison with the separate manuscript on hidden memory and dissipation cited in Aznagulov v2.",
+    "Independent examination of the type reconstruction in Section 7 and of the conditioning argument with no competitor mixing assumption.",
+    "Independent scrutiny of the countable-coordinate limit and the retention of activity and entropy production after disintegration.",
+    "Check the projection estimate on a vertical line and the two uses of time reversal in the path bound of Appendix C.",
+    "Check the sampled cancellation and the positivity estimates (D7)–(D9) in the binary construction.",
+    "Review the assignments of letter projections in the signed auxiliary system, the rates to other parents' leaves, and the order of constant choices in Appendix G.",
+    "Check uniformity as the observation gap shrinks, especially the same-letter margins and the adjacent-centre quadratic term in H.6.",
+    "Examine the compression by the full logarithm in I.6, the sign of the quadratic subtraction in I.9, and the weighted row sums at the paired groups in I.11.",
+    "Check the spectral projection estimate under nonnormal sampling and the uniform positivity after the power-series substitution in J.5.",
+    "Check the dimension-independent stopped-path estimates in K.2, the treatment of excursions in K.5 and the signs of the cancellations in K.8.",
+    "Examine the derivative criterion (L3) and the lower bound with positive off-diagonal rates, including the number of projections needed in (L5).",
+    "Check the reapplication of (M7) on the trace and the passage to the averaged word basis in M.2.",
+    "Check the rational-time reconstruction without an integrated rate and the simultaneous weighted variation approximation in N.4 and N.5.",
+    "Check that the two-colour restrictions in O.3 suffice to recover each angular law, and that (O8)–(O9) prevent rapid escape in every admissible representation."
+  ]
+}

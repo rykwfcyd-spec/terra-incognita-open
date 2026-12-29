@@ -1,0 +1,119 @@
+{
+  "title": "What can a two-color lamp tell us about hidden motion?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A lamp can give precisely the same color probabilities whether or not a current circulates inside the box. Even the smallest machines that produce the signal can have any finite nonnegative entropy production rate. Knowing independently that the machine is in equilibrium fixes the variance of a hidden rate.",
+  "claim": "Among stationary finite continuous-time Markov chains with deterministic colors, one binary law needs at least three hidden states, admits every finite nonnegative entropy production rate at that size with uniform stationary mass, and forces a conditional red-to-blue rate variance of one in every reversible realization.",
+  "novelty": "Petkov's low-rank theorem already gives a minimal equilibrium realization here. Amann, Schmiedl and Seifert locate the region allowing equilibrium and nonequilibrium. Siekmann's three-state reparametrization gives the rate family directly under uniform stationary weights. Ehrich observed numerical growth consistent with an unbounded upper cost in a discrete four-state fit. For this continuous-time example the calculation identifies the full entropy production range at minimum size and a conditional variance required in every finite equilibrium realization.",
+  "refuted_if": "A stationary chain with fewer than three states gives the prescribed law, a stated positive generator fails to reproduce a word probability, a uniform three-state realization escapes the parametrization up to color-preserving permutations, the range of the entropy production formula misses a finite nonnegative value, a finite equilibrium candidate matching the listed pair probabilities and the one triple in Section 6 gives a different color law, the one-red-state comparison disagrees on a pair, a third color law with those complete pair data occurs at three states, a finite equilibrium realization with deterministic colors has a different conditional variance, or a color-preserving Markov factor onto the reference exists in the specified fifteen-state example.",
+  "evidence": {
+    "What is being compared?": [
+      "PROOF.md"
+    ],
+    "Two machines that pass every color test": [
+      "PROOF.md",
+      "check:equivalence",
+      "check:uniform_family",
+      "check:examples"
+    ],
+    "Why a smaller machine cannot work": [
+      "PROOF.md",
+      "check:minimum",
+      "check:uniform_family"
+    ],
+    "What equilibrium adds": [
+      "PROOF.md",
+      "check:minimum",
+      "check:uniform_family",
+      "check:flow_and_moments",
+      "check:uniform_copies",
+      "check:pairs_only",
+      "check:exchanged_copies",
+      "check:red_survival",
+      "check:examples"
+    ],
+    "Prior work": [
+      "PROOF.md",
+      "check:minimum",
+      "check:reparametrization",
+      "check:visit_density",
+      "check:three_state_test",
+      "check:canonical_form",
+      "check:red_survival"
+    ],
+    "What the script checks": [
+      "PROOF.md",
+      "check"
+    ]
+  },
+  "closest_prior": [
+    "https://tamer.scholars.harvard.edu/sites/g/files/omnuum7756/files/tamer/files/klinetamer-are-aug2022.pdf#page=5",
+    "https://arxiv.org/pdf/1908.00468#page=3",
+    "https://doi.org/10.1214/aoms/1177706199",
+    "https://doi.org/10.1109/18.119690",
+    "https://ir.cwi.nl/pub/2049/2049D.pdf#page=2",
+    "https://ir.cwi.nl/pub/2049/2049D.pdf#page=3",
+    "https://doi.org/10.1007/PL00009846",
+    "https://skoge.folk.ntnu.no/prost/proceedings/cdc-ecc05/pdffiles/papers/0862.pdf#page=2",
+    "https://doi.org/10.1214/aop/1176995616",
+    "https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-arveson/1980s/1986_Markov_operators_and_OS-positive_processes.pdf#page=41",
+    "https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-arveson/1980s/1986_Markov_operators_and_OS-positive_processes.pdf#page=60",
+    "https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-arveson/1980s/1986_Markov_operators_and_OS-positive_processes.pdf#page=61",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=4",
+    "https://arxiv.org/pdf/2510.26728v1#page=21",
+    "https://arxiv.org/pdf/1001.0528v1#page=2",
+    "https://arxiv.org/pdf/2406.19586v2#page=3",
+    "https://doi.org/10.2307/3215346",
+    "https://doi.org/10.1088/1751-8113/48/20/205001",
+    "https://arxiv.org/pdf/2105.08803v2#page=14",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#results",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#arbitrarily-many-rank-two-labels-with-zero-cost",
+    "https://github.com/fykuang02/PC-90064/blob/e83ee16f0572f6a0c8faa8e602e8c9d3884b89c5/README.md#a-direct-block-test",
+    "https://nvlpubs.nist.gov/nistpubs/jres/090/jresv90n6p517_A1b.pdf#page=2",
+    "https://arxiv.org/pdf/q-bio/0501029#page=7",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1088360/",
+    "https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=7",
+    "https://www.researchgate.net/profile/Bret-Larget-2/publication/2673841_A_canonical_representation_for_aggregated_Markov_processes/links/02e7e53be7fc6cb6d2000000/A-canonical-representation-for-aggregated-Markov-processes.pdf#page=8",
+    "https://people.nmsu.edu/jtian/publications/2006-3.pdf#page=5",
+    "https://www.researchgate.net/profile/James-Ledoux/publication/222531625_Markov_Property_for_a_Function_of_a_Markov_chain_a_linear_algebra_approach/links/5f8b63d3299bf1b53e2f15b8/Markov-Property-for-a-Function-of-a-Markov-chain-a-linear-algebra-approach.pdf#page=19",
+    "https://pubmed.ncbi.nlm.nih.gov/2471201/",
+    "https://jeti.uni-freiburg.de/papers/detailed_balance_printed.pdf#page=2",
+    "https://jeti.uni-freiburg.de/papers/detailed_balance_printed.pdf#page=3",
+    "https://pubmed.ncbi.nlm.nih.gov/17147480/",
+    "https://proceedings.mlr.press/v37/weiss15.pdf#page=4",
+    "https://skoge.folk.ntnu.no/prost/proceedings/cdc-ecc05/pdffiles/papers/0862.pdf#page=3",
+    "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/c5799916-b434-4186-94ab-717cb74db946/content#page=20",
+    "https://www.ai.rug.nl/minds/uploads/addendumProbClock.pdf#page=1",
+    "https://www.jmlr.org/papers/volume16/thon15a/thon15a.pdf#page=14",
+    "https://arxiv.org/abs/math/0405425",
+    "https://arxiv.org/pdf/1306.4657#page=3",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=3",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=17",
+    "https://arxiv.org/pdf/2406.19586v2#page=6",
+    "https://arxiv.org/abs/1004.2831",
+    "https://arxiv.org/pdf/2003.08674v2#page=4",
+    "https://arxiv.org/abs/2105.08681",
+    "https://arxiv.org/abs/2609.14623",
+    "https://arxiv.org/pdf/2611.24898v1#page=16",
+    "https://chbrown.github.io/kdd-2013-usb/kdd/p374.pdf#page=3"
+  ],
+  "weaknesses": [
+    "The law and derivatives are assumed exact. No statistical error bound is inferred from a finite sample.",
+    "The parametrization covers uniform stationary mass at the minimum state count. The variance conclusion assumes detailed balance, deterministic colors and a finite state space.",
+    "Time reversal leaves state labels unchanged. If it may exchange states, an irreducible six-state chain has the same law with variance 17/8. A physical interpretation of the statistical entropy rate requires physical assumptions.",
+    "Klein (1978) is compared through its abstract and Arveson's account, and Anderson (1999) through Vidyasagar's account. The references to Gilbert (1959), Ito, Amari and Kobayashi (1992), Kienker (1989), Rydén (1996), Bruno and Pearson (2006) and Jia and Chen (2015) use their abstracts. The full paper by Bruno, Yang and Pearson (2005) provides a separate comparison. The comparison covers selected examples in the literature."
+  ],
+  "ai": [
+    "GPT-6 via Codex (worked example, proofs, exact arithmetic, literature comparisons and bilingual text)",
+    "Codex source notes on conditional word probabilities and reversible prediction spaces (model version unspecified)"
+  ],
+  "needs": [
+    "Independent comparison with the full aggregated-chain literature, including similarity transformations preserving detailed balance."
+  ],
+  "title_ja": "二色のランプから、見えない動きの何が分かるか",
+  "summary_ja": "箱の中で確率の流れが循環していても、平衡にあっても、ランプの色が同じ確率で現れる例があります。必要最小限の状態でその記録を作る装置でも、エントロピー生成率を任意の非負の有限値にできます。一方、平衡だと別の情報から分かれば、見えない遷移率の分散が決まります。"
+}
