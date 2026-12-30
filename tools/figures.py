@@ -593,89 +593,6 @@ def window_shape_rule():
     return f
 
 
-def blocking_planes():
-    c = module("blocking-planes")
-    points, lines = c.plane(4, "A")
-    chosen = {tuple(map(int, "1" + s)) for s in c.examples["A", 4].split()}
-    sets = [{p for i, p in enumerate(points) if q >> i & 1} for q in sorted(lines)]
-    classes = []
-    for q in sets:
-        for k in classes:
-            if not any(q & other for other in k):
-                k.append(q)
-                break
-        else:
-            classes.append([q])
-    assert len(classes) == 5 and all(len(k) == 4 for k in classes)
-    f = Figure(300, "Eight points that touch every line but fill none",
-               "The affine plane of order four has 16 points and 20 lines. Five panels show the five families of four parallel lines. Every line holds at least one and at most three of the eight chosen points.")
-    f.text(24, 56, "The plane has 16 points and 20 lines of four points. Each panel colours one family of four parallel lines.", 13, SOFT)
-    tint = ("#bcd8f8", "#fbcdb6", "#cfe8cf", "#ece0a6")
-    for j, family in enumerate(classes):
-        left = 24 + 138 * j
-        for color, q in zip(tint, family):
-            assert 0 < len(q & chosen) < 4
-            for _, a, b in q:
-                f.bar(left + 30 * a, 76 + 30 * (3 - b), 28, 28, color)
-        for _, a, b in chosen:
-            f.dot(left + 30 * a + 14, 76 + 30 * (3 - b) + 14, INK, 7)
-        f.text(left + 59, 216, " · ".join(str(len(q & chosen)) for q in family), 13, anchor="middle", weight=600)
-    f.text(24, 242, "Below each panel: chosen points on each of its four lines. Never 0, never 4.", 13)
-    f.text(24, 264, "The same eight points appear in all panels. No set of seven has this property.", 13)
-    f.text(24, 286, "Lines look scattered because the coordinates come from the field with four elements.", 12, SOFT)
-    return f
-
-
-def grid_shapes():
-    c = module("grid-shapes")
-    chosen = {tuple(k if i == j else 0 for i in range(3)) for j in range(3) for k in range(4)} | {(1, 1, 2), (1, 2, 3), (2, 3, 1), (3, 3, 2)}
-    assert len(chosen) == 14 and c.valid(sorted(chosen), 3)
-    f = Figure(300, "Fourteen points in a cube without a parallelogram",
-               "Four layers of a cube with four points along each edge. Fourteen chosen points contain no parallelogram. Counting along parallel lines would allow nineteen.")
-    f.text(24, 56, "A cube with four points along each edge, cut into its four layers", 13, SOFT)
-    for z in range(4):
-        left = 40 + 172 * z
-        f.text(left + 48, 84, f"layer {z}", 13, anchor="middle", weight=600)
-        for k in range(4):
-            f.line([(left + 32 * k, 102), (left + 32 * k, 198)])
-            f.line([(left, 102 + 32 * k), (left + 96, 102 + 32 * k)])
-        for a in range(4):
-            for b in range(4):
-                here = (a, b, z) in chosen
-                axis = here and (a, b, z).count(0) >= 2
-                f.dot(left + 32 * a, 198 - 32 * b, (BLUE if axis else ORANGE) if here else "#c9c9c9", 8 if here else 3)
-    f.dot(32, 230, BLUE, 7)
-    f.text(46, 235, "ten points on the three axes", 13)
-    f.dot(252, 230, ORANGE, 7)
-    f.text(266, 235, "four more", 13)
-    f.text(24, 262, "No four chosen points form a parallelogram, and any 15 points contain one.", 13)
-    f.text(24, 283, "Counting distances along parallel lines gives the weaker limit 19.", 13, SOFT)
-    return f
-
-
-def sum_gaps():
-    a, b = (0, 1, 2, 6, 9), (0, 3, 7, 8, 9)
-    sums, differences = {i + j for i in a for j in b}, {i - j for i in a for j in b}
-    f = Figure(310, "Five more sums than differences, within a span of 9",
-               "The sets 0, 1, 2, 6, 9 and 0, 3, 7, 8, 9. Their sums cover all nineteen values from 0 to 18. Their differences cover only fourteen of the nineteen values from minus 9 to 9.")
-    for row, (name, s) in enumerate((("A", a), ("B", b))):
-        y = 72 + 38 * row
-        f.text(24, y + 5, name, 15, weight=600)
-        for k in range(10):
-            here = k in s
-            f.bar(120 + 30 * k, y - 13, 27, 27, BLUE if here else "#f1f1f1")
-            f.text(133.5 + 30 * k, y + 5, str(k), 13, "#fff" if here else "#b5b5b5", "middle", 600 if here else 400)
-    for y, name, s, lo in ((170, "a + b", sums, 0), (226, "a − b", differences, -9)):
-        f.text(24, y + 5, name, 15, weight=600)
-        for k in range(19):
-            here = lo + k in s
-            f.bar(120 + 30 * k, y - 13, 27, 27, "#dcebfd" if here else "#fde3d6")
-            f.text(133.5 + 30 * k, y + 5, str(lo + k).replace("-", "−"), 13, INK if here else ORANGE, "middle")
-        f.text(120, y + 32, f"{len(s)} of 19 values occur" + ("" if len(s) == 19 else "; the orange ones never do"), 13, SOFT)
-    f.text(24, 294, "With A = B, the same surplus of five needs a span of 32.", 13)
-    return f
-
-
 def folded_progressions():
     d = 16
     free = lambda s, n: all((3 * i - x - y - z) % n for x, y, z in combinations(s, 3) for i in (x, y, z))
@@ -977,8 +894,8 @@ FIGURES = {n: globals()[n.replace("-", "_")] for n in (
     "exact-macro-laws", "hidden-dissipation", "hidden-celsius", "extra-terms", "order-free-ratings",
     "window-memory", "team-withdrawal", "anonymous-sampling", "fifo-markov", "collective-law",
     "pagerank-distance", "scan-order", "month-first", "shifted-table", "cosmic-earthquakes",
-    "record-temptation", "timetable-outage", "window-shape-rule", "blocking-planes", "grid-shapes",
-    "sum-gaps", "folded-progressions", "two-labels", "dwell-variance", "when-finite-is-enough",
+    "record-temptation", "timetable-outage", "window-shape-rule",
+    "folded-progressions", "two-labels", "dwell-variance", "when-finite-is-enough",
     "rotation-states", "loop-twist", "foundations", "finite-motion", "resource-tradeoffs",
     "nearly-balanced-links", "period-origin",
 )}
