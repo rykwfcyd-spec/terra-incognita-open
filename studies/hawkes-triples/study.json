@@ -1,0 +1,43 @@
+{
+  "title": "Shorter gaps come first more often in self-exciting triples",
+  "summary": "An event raises the rate of later events by a mixture of decaying exponentials. Among triples with the same two unequal gaps, the shorter gap comes first more often.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For a stationary scalar linear Hawkes process with positive constant background and a positive finite exponential mixture of mass strictly between zero and one, the third product density at (0,a,a+b) minus that at (0,b,a+b) is at least Λ r(a+b)(r(a)−r(b)) for 0<a<b.",
+  "refuted_if": "An admissible exponential mixture and two gaps violating the product-density bound.",
+  "novelty_label": "partly-known",
+  "novelty": "The cumulant formulas for Hawkes processes and time asymmetry in third-order spectra are known. This study fixes the sign of the asymmetry for every pair of gaps in the time domain and gives a lower bound from the mean and pair statistics.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1409.5353",
+    "https://doi.org/10.2307/3212693",
+    "https://arxiv.org/abs/1709.08516"
+  ],
+  "weaknesses": [
+    "Other events may lie between the three times. Consecutive waiting times are a different statistic."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, full rerun of the certificate, independent numerical checks, corrections to the text)"
+  ],
+  "needs": [
+    "Decide for which kernels that are not mixtures of decaying exponentials the sign persists.",
+    "Find the corresponding statement for mutually exciting processes."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "CALCULATION.md",
+      "CERTIFICATE.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md",
+      "CALCULATION.md",
+      "CERTIFICATE.md"
+    ]
+  }
+}

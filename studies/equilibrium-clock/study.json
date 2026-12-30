@@ -1,0 +1,49 @@
+{
+  "title": "How well can two equilibrium readings tell time?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Only two readings of a stationary reversible process are available. The sharp worst-case mean squared error for a lag in a fixed positive interval is asymptotically twice the squared upper endpoint divided by the information budget in nats. A finite uniform chain reaches it. Every optimal sequence must lose information at an asymptotically constant rate.",
+  "claim": "For lags in [a,B] with 0<a<B fixed, K times the equilibrium minimax squared risk tends to 2B^2 both with only K nats of initial mutual information and with at most exp(K) equiprobable states. The normalized information loss of every attaining sequence converges in total variation to the uniform law on [0,B].",
+  "novelty": "The temporal Fisher information bound, independent log-height increments and random triangle gluings have precedents. The argument joins an integrated lower bound to a matching finite construction, which fixes the leading constant and the loss of information in every optimal clock.",
+  "refuted_if": "An asymptotic risk differs from the stated constant, an optimal equilibrium sequence fails the normalized loss constraint, or the graph selection or finite compression fails.",
+  "evidence": {
+    "The best possible error": [
+      "PROOF.md"
+    ],
+    "What every optimal clock forgets": [
+      "PROOF.md"
+    ],
+    "How to reach the bound": [
+      "PROOF.md"
+    ],
+    "Reproduction and scope": [
+      "PROOF.md",
+      "check.py"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/pdf/2504.04790#page=5",
+    "https://arxiv.org/abs/2406.19450",
+    "https://arxiv.org/pdf/1712.10149#page=9",
+    "https://arxiv.org/abs/1910.11809"
+  ],
+  "weaknesses": [
+    "The graph is selected by an existence argument. The decoder may be expensive.",
+    "The rates may grow with the budget.",
+    "The constant is asymptotic on a fixed interval of positive length."
+  ],
+  "ai": [
+    "GPT-6 via Codex (construction, lower bound, loss profile, geometric estimates and literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Find an explicit graph and an efficient decoder that reach the constant.",
+    "Determine the next term in the error at a finite budget."
+  ],
+  "title_ja": "平衡にある時計を二度だけ読んで時間を測る限界",
+  "summary_ja": "最初の読み取りが持つ情報量だけを制限した場合と、全内部状態をそのビット数に収める場合で、経過時間を推定する最小の平均二乗誤差が先頭の係数まで一致します。限界に届く全ての時計で、最初の読み取りについて内部に残る情報がほぼ直線的に減ります。"
+}

@@ -1,0 +1,40 @@
+{
+  "title": "An unknown filter can conceal a three-state current",
+  "summary": "Even all third moments at all lags can agree for a circulating chain and an independent sequence. The ambiguity survives known output levels and nonnegative filters with no frequency zeros.",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For three known distinct outputs and strictly positive stationary transition matrices, a chain with current 1/26 and an iid chain have identical centered third moments after possibly different unit-gain nonnegative finite filters with no unit-circle zeros.",
+  "refuted_if": "A nonmatching centered third moment or invalid filter in the explicit pair.",
+  "novelty_label": "partly-known",
+  "novelty": "Third-order correlations are a standard test of time reversal. This study shows that unknown instrument responses can hide a circulating three-state chain at every lag, and gives a finite algebraic test for when that can happen.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1101.5482",
+    "https://arxiv.org/abs/1307.4625",
+    "https://www.math.emory.edu/~vicki/pub/polya2.pdf"
+  ],
+  "weaknesses": [
+    "Means and second moments are outside the equality. The algebraic criterion assumes exact moments."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Decide how many instruments with different unknown responses are needed to rule out the confusion."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "CRITERION.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md",
+      "CRITERION.md"
+    ]
+  }
+}

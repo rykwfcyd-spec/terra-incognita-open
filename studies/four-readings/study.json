@@ -1,0 +1,54 @@
+{
+  "title": "How much memory can four readings force?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A machine in equilibrium shows one symbol at a time. The probabilities of four readings in a row can force every such machine to store a continuous angle, even with three colors and rational probabilities. Three readings never can. Allowing a small error makes a finite machine possible, and we find how its memory and mixing time must grow.",
+  "claim": "A strictly positive rational distribution of four readings on three colors forces a uniform angle in every stationary reversible explanation. For positive integers r and d there is a fixed strictly positive four-word law for which, at total budget epsilon split between total variation error and one-step reversal relative entropy, minimum state count has order epsilon^(-rd/(2(r+d))), fastest mixing has order epsilon^(-r/(r+d)), and minimum information at lag n is max(0, rd/(2(r+d)) log(1/epsilon) - (d/2) log(1+n)) + O(1). One finite chain reaches all three. Every three-reading equilibrium law on a finite alphabet has a finite equilibrium realization, with bounded or inverse-error mixing.",
+  "novelty": "Moment reduction, geometric reversiblization, rotations on tori and lattice separation are existing tools. This study shows that four readings can force a continuous factor in every equilibrium explanation while three never can, and finds matching orders for the memory and mixing time needed at a given tolerance.",
+  "refuted_if": "A stationary reversible chain matches one of the four-reading laws without the angle, a chain beats one of the stated orders, or a three-reading equilibrium law has no finite equilibrium realization.",
+  "evidence": {
+    "Three colors are enough for a continuous angle": [
+      "THREE-COLORS.md",
+      "check:three_colors"
+    ],
+    "A twelve-symbol example": [
+      "PROOF.md"
+    ],
+    "How much memory does a tolerance buy?": [
+      "PROOF.md",
+      "MEMORY.md"
+    ],
+    "Why the fourth reading matters": [
+      "TRIPLES.md"
+    ]
+  },
+  "closest_prior": [
+    "https://www.math.umd.edu/~dolgop/RateOfMixingQPEn.pdf#page=1",
+    "https://doi.org/10.1214/aoms/1177706199",
+    "https://arxiv.org/pdf/1306.4657#page=3",
+    "https://arxiv.org/abs/math/0502473",
+    "https://arxiv.org/abs/math/0102206",
+    "https://arxiv.org/pdf/math/0309011#page=3",
+    "https://arxiv.org/pdf/math/9808057#page=4"
+  ],
+  "weaknesses": [
+    "The upper and lower estimates do not determine optimal constants.",
+    "The torus construction uses a growing alphabet as the dimensions increase.",
+    "The data are exact word probabilities or total variation constraints, without sampling guarantees."
+  ],
+  "ai": [
+    "GPT-6 via Codex (proofs, constructions and literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Determine the constants in the orders for state count and mixing time.",
+    "Find the smallest alphabet for which four readings exclude every finite equilibrium chain."
+  ],
+  "title_ja": "四回の読み取りで、装置に必要な記憶をどこまで決められるか",
+  "summary_ja": "平衡にある装置が、記号を一つずつ見せます。続けて四回読む確率だけで、どの平衡装置にも連続な角度の記憶が必要になる例があります。三色で、確率が全て有理数でも起こります。三回の読み取りでは決して起こりません。小さな誤差を許せば有限の装置で足り、そのとき必要な記憶と混合時間の増え方も求めました。"
+}

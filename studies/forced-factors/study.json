@@ -1,0 +1,57 @@
+{
+  "title": "A fixed number of predictions can force an arbitrarily large chain",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "summary": "A lamp switches between two colors. At any cut in its record, 158 possible hidden causes suffice to explain the link between past and future. Yet every equilibrium machine making the record must contain the same chain of states, and the chain can be as large as desired.",
+  "claim": "For every positive integer m a stationary binary law of prediction rank and cut mixture size 158 forces an irreducible 158m-state Markov factor in every strongly continuous equilibrium realization on a standard Borel space, already from 315 consecutive readings at any fixed known spacing. In general a finite common factor exists exactly when the prediction law is unique with finite support and the differences to all feasible neighbors are linearly independent at each atom. Adding a full reset gives rank 160 and a unique equilibrium minimum of 158m+2 states but no common factor for m >= 2.",
+  "novelty": "The short-window argument, arbitrary positive realization sizes at fixed linear order, the finite prediction reduction and the polygon second-moment method have precedents. The main distinction is forcing a fully specified chain shared by all equilibrium machines with no bound in terms of the cut size. Short angular fibers simultaneously close the prediction space and resolve reverse transitions. The row criterion extends the rank-equals-size case, including an obstruction with a unique minimum and unique prediction law.",
+  "novelty_label": "partly-known",
+  "refuted_if": "A matching equilibrium realization lacks the stated factor, the rank or cut count differs, an admissible prediction law and drift array contradict the necessary and sufficient condition, or the split reset alters the visible law. A failed modular rank witness would invalidate the corresponding computation.",
+  "evidence": {
+    "One cut and a moving mechanism": [
+      "PROOF.md",
+      "check:polygons"
+    ],
+    "What an exit remembers": [
+      "PROOF.md"
+    ],
+    "The unique smallest machine may still be absent": [
+      "PROOF.md",
+      "check:split_reset"
+    ],
+    "Evidence and scope": [
+      "PROOF.md",
+      "check:seven_sites",
+      "check:polygons"
+    ]
+  },
+  "closest_prior": [
+    "https://hexagonmath.org/pdf/2611.00658v1#page=18",
+    "https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/a29d04cfe005baa087645faa6c6bc1917dba3268/studies/rotation-states/proofs/rotation-memory.md",
+    "https://sites.math.rutgers.edu/~sussmann/papers/res-farina-tutorial-positive-realization.pdf#page=10",
+    "https://users.cecs.anu.edu.au/~u4033888/Mahony_Robert/2000_WhiMahBru-J13.pdf#page=4",
+    "https://arxiv.org/pdf/1701.04547#page=10",
+    "https://doi.org/10.1016/j.sysconle.2007.10.004"
+  ],
+  "weaknesses": [
+    "The factor assertion requires equilibrium with no change of state under reversal and exact distributions at known times.",
+    "The criterion uses the set of all attainable stationary prediction laws. It does not decide uniqueness of that set from arbitrary finite input.",
+    "The comparison with Vanluyten, Willems and De Moor uses the journal abstract.",
+    "The computations concern the first three multiples of fifteen and one reset control. The infinite family rests on the proof."
+  ],
+  "ai": [
+    "GPT-6 via Codex (research question, mathematical proofs, literature comparison, independent seven-site reconstruction, modular calculations and bilingual exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Compare the possible-edge condition with further criteria for probabilistic bisimulation and reversible state reduction.",
+    "Determine the least attainable prediction rank for unbounded forced factor size."
+  ],
+  "title_ja": "予測の次元を固定しても、全ての平衡装置に共通する連鎖はいくらでも大きくできる",
+  "summary_ja": "二色のランプの記録をどこで切っても、過去と未来の関係は158通りの原因で説明できます。それでも同じ記録を作る全ての平衡装置に、ある特定の連鎖が含まれます。その大きさは158の任意の正整数倍にできます。"
+}

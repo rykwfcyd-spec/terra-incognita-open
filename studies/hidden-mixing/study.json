@@ -1,0 +1,56 @@
+{
+  "title": "A lamp that forgets quickly can require perfect hidden dependence",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "The colors of this lamp lose their dependence on the past exponentially fast. Yet in every equilibrium machine that makes the record, two hidden states taken any time apart can be distinguished perfectly from two independent draws. Dropping equilibrium permits a countable machine that converges uniformly to stationarity.",
+  "claim": "There is a stationary deterministic binary record of prediction rank 158 with psi(t) at most (187753/168) exp(-t/212), but every continuous-time equilibrium realization has endpoint alpha(t)=1/4, beta(t)=1 and zero spectral gap. A bounded-rate equilibrium realization exists. A countable bounded-rate uniformly ergodic realization exists without detailed balance, and no finite continuous-time chain realizes the full record even without detailed balance.",
+  "novelty": "Random rotations with singular endpoint laws, mixing processes with restrictions on their Markov representations, unbounded realization sizes at fixed rank, and the difference between countable driven and equilibrium machines have precedents. The combination here is a forced full circle factor in all continuous-time equilibrium realizations, maximal hidden dependence despite exponential two-sided observable ratio mixing, and an explicit uniformly ergodic countable alternative on the same clock.",
+  "refuted_if": "One continuous-time equilibrium machine with the specified grid law has nonmaximal hidden alpha or beta at a positive lag, a pair of visible events violates the bound, the planned-route replacement changes a word probability, the uniform minorization fails, or a finite continuous-time chain realizes every word.",
+  "evidence": {
+    "What no equilibrium machine can forget": [
+      "PROOF.md"
+    ],
+    "What the colors forget": [
+      "PROOF.md",
+      "check:exits"
+    ],
+    "Letting the machine run out of equilibrium": [
+      "PROOF.md",
+      "check:planned_loops"
+    ],
+    "Reading at intervals": [
+      "PROOF.md"
+    ],
+    "Reproduction": [
+      "PROOF.md",
+      "check:exits",
+      "check:planned_loops"
+    ]
+  },
+  "closest_prior": [
+    "https://ir.cwi.nl/pub/1854/1854D.pdf#page=4",
+    "https://arxiv.org/pdf/math/0511078#page=2",
+    "https://arxiv.org/abs/1403.4895",
+    "https://arxiv.org/abs/2204.00274",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/tree/a29d04cfe005baa087645faa6c6bc1917dba3268/studies/rotation-states"
+  ],
+  "weaknesses": [
+    "The maximal hidden coefficients concern suprema at each lag. Fixed events in the canonical realization decorrelate.",
+    "The countable construction uses one-way transitions and has infinite stationary entropy production. Its explicit uniform convergence constant is small.",
+    "The exact finite-window implication is for deterministic labels and ordinary stationary continuous-time equilibrium with no hidden state exchange."
+  ],
+  "ai": [
+    "GPT-6 via Codex (circle factor, uniform visible estimate, countable regeneration construction, exact arithmetic, literature comparison and bilingual exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Determine the optimal cost of a specified mixing time. The reciprocal-mixing follow-up proves strict positivity for a fixed time and a vanishing infimum for unrestricted times."
+  ],
+  "title_ja": "色は急速に過去を忘れるのに、全ての平衡装置の内部には最大の依存が残る",
+  "summary_ja": "あるランプの二色の記録では、過去と未来の関係が指数関数的に小さくなります。それでも、どの平衡装置で作っても、内部の二時点の状態は独立な二標本から完全に区別できます。平衡を外せば、一様に定常分布へ近づく可算状態の装置で同じ法則を作れます。"
+}

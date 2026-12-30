@@ -1,0 +1,38 @@
+{
+  "title": "A river signal follows the change in daylight saving dates",
+  "summary": "The dates of the US clock changes moved. At a downstream gauge, dry-day flow patterns shifted farther in the expected direction at the dates actually used than at the alternative dates in nearly every comparison.",
+  "claim": "At Three Kids the applied calendar wins 49 of 50 paired season comparisons. The exception is spring 1998.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "computation",
+    "data"
+  ],
+  "refuted_if": "A season other than spring 1998 fails to favor the applied calendar or the selection does not yield 50 pairs.",
+  "novelty_label": "partly-known",
+  "novelty": "The daily wave in Las Vegas Wash from treated wastewater releases is documented and used to measure travel times. This study tests whether the wave follows the legal clock when the dates of daylight saving time change.",
+  "closest_prior": [
+    "https://waterdata.usgs.gov/monitoring-location/USGS-09419753/",
+    "https://pubs.usgs.gov/sir/2021/5034/sir20215034.pdf"
+  ],
+  "weaknesses": [
+    "A single downstream comparison cannot estimate travel times along the reach. A single rain gauge may miss local rain and the contrast does not measure the fraction of water attributable to human use."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, calculations and writing)",
+    "Claude Opus 5.6 (rerun of the calculation, literature check, corrections to the text)"
+  ],
+  "needs": [
+    "Repeat the comparison at the other gauges along the wash to measure how the shift travels downstream."
+  ],
+  "evidence": {
+    "Result": [
+      "calendar-history.csv",
+      "check.py"
+    ],
+    "Method and scope": [
+      "calendar-history.csv",
+      "check.py"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "A constant-brightness star can mimic a circular orbit",
+  "summary": "A rotating star with fixed dark patches can reproduce the photocenter ellipse and radial velocity of a circular orbit while keeping the total light constant. Finite optimization problems bound the largest amplitude for small light losses.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "With rigid rotation, inclination strictly between pole-on and edge-on, linear limb darkening and identical local line profiles, the limiting maximum amplitude scaled by remaining flux divided by radius and lost flux is positive and lies between M_N cos(π/(N+2)) and M_N.",
+  "refuted_if": "An admissible mask exceeding M_N or a failure of the lower construction to retain the two specified observables.",
+  "novelty_label": "partly-known",
+  "novelty": "Spots that imitate radial velocity signals are well known. This study requires constant total light and agreement of both the light centroid and the velocity with a circular orbit, and finds converging bounds on the largest imitation.",
+  "closest_prior": [
+    "https://arxiv.org/abs/0706.1646",
+    "https://arxiv.org/abs/2102.00007",
+    "https://arxiv.org/abs/2601.11737"
+  ],
+  "weaknesses": [
+    "Velocities are line centroids. The limit concerns vanishing light loss."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Find the largest amplitude when the light loss is not small."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "EXAMPLE.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md",
+      "EXAMPLE.md"
+    ]
+  }
+}

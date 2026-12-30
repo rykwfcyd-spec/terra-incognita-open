@@ -1,0 +1,37 @@
+{
+  "title": "Reflection positivity can miss dissipation",
+  "summary": "Compare the past and future with the same classifier on both sides of time zero. Even a binary signal passing every reflection positivity test can give a matrix impossible at equilibrium.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For finite continuous-time chains with bidirectional support and states fixed by reversal, the closure of these joint classification matrices for reflection-positive reversal-symmetric binary records is the normalized doubly nonnegative cone. Under detailed balance it is the normalized completely positive cone.",
+  "refuted_if": "A normalized doubly nonnegative matrix excluded from the first closure, or a detailed-balance classification outside the second.",
+  "novelty_label": "partly-known",
+  "novelty": "The gap between doubly nonnegative and completely positive matrices is classical in matrix theory. This study shows that it is exactly the gap between reflection positivity and detailed balance for one classification of past and future, and that binary records already show it.",
+  "closest_prior": [
+    "https://hexagonmath.org/pdf/2611.00658v1#page=6",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=4",
+    "https://hexagonmath.org/pdf/2611.00658v1#page=29"
+  ],
+  "weaknesses": [
+    "The closure concerns one classifier at a time. It does not prescribe several classification matrices jointly."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Describe the matrices attainable by several classifications at once."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md"
+    ]
+  }
+}

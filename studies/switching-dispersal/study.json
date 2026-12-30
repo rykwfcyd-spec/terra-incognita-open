@@ -1,0 +1,45 @@
+{
+  "title": "Faster switching strictly increases optimal dispersal",
+  "summary": "One of two sites is more favorable and may switch independently each generation. Up to a switching probability of one half, faster switching strictly increases the unique dispersal fraction maximizing long-run logarithmic growth.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For fixed multipliers a>b>0 and symmetric post-growth dispersal in [0,1], the almost sure growth maximizer increases strictly for 0<p≤1/2 and reaches one half at the endpoint.",
+  "refuted_if": "Two switching probabilities whose optimizers are reversed, or more than one optimum at a single probability.",
+  "novelty_label": "partly-known",
+  "novelty": "Numerical studies and invasion tests already suggest that faster environmental switching favors more dispersal. This study proves a unique optimum and its strict increase for every pair of growth rates.",
+  "closest_prior": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2865911/",
+    "https://www.weizmann.ac.il/complex/compphys/group_papers1/zuk_etal_jsp_2005.pdf",
+    "https://schreiber.faculty.ucdavis.edu/wp-content/uploads/sites/568/2019/10/prsb-10.pdf#page=6"
+  ],
+  "weaknesses": [
+    "There is no migration cost or advance knowledge of the next switch. The optimum need not equal the switching probability."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, full rerun of the interval programs, corrections to the text)"
+  ],
+  "needs": [
+    "Decide whether the order persists when moving has a cost.",
+    "Extend the result to more than two sites."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "DOMAIN.md",
+      "RENEWAL.md",
+      "RARE.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md",
+      "DOMAIN.md",
+      "RENEWAL.md",
+      "RARE.md"
+    ]
+  }
+}

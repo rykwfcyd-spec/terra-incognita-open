@@ -1,0 +1,37 @@
+{
+  "title": "Rare moves can reveal entropy below order one",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A walker moves switches among an infinite set of sites. If some symmetric walk can escape with finite mean travel cost, then every finite generating walk on this lamp group has positive Rényi entropy rate at every positive order below one. This can happen even when its Shannon entropy rate vanishes.",
+  "claim": "For a transitive left action on an infinite countable set admitting a symmetric transient law of finite first word moment, every finitely supported semigroup-generating law on the restricted permutational wreath product with a nontrivial finitely generated lamp group has h_a > 0 for 0 < a < 1. The base group is finitely generated.",
+  "novelty": "Bartholdi and Erschler supply the transient action in their example and the inverted-orbit argument. Golubeva, Pan and Tamuz study lamps over the line. Here a block entropy inequality and a divergent escape-to-replacement ratio allow arbitrary correlated switches under the transient-action hypothesis.",
+  "refuted_if": "One such generating law has zero rate at a positive order below one, or a doubly stochastic irreducible kernel mixed with a symmetric transient kernel has escape probability bounded by a constant times the mixing weight along a sequence tending to zero.",
+  "evidence": {
+    "Why rare moves matter": [
+      "PROOF.md"
+    ],
+    "A zero Shannon rate": [
+      "PROOF.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/1107.5499",
+    "https://arxiv.org/abs/2307.15827"
+  ],
+  "weaknesses": [
+    "The hypothesis requires a transient action with finite spelling cost. Exponential growth alone does not supply this argument."
+  ],
+  "ai": [
+    "GPT-6 via Codex (proof, exposition and finite calculation)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Decide whether the rate stays positive when the escaping walk needs infinite mean spelling cost."
+  ],
+  "title_ja": "まれな移動が次数1未満のレニーエントロピーを生む",
+  "summary_ja": "無限個の場所にランプを置き、歩きながら灯りを変えます。平均移動コストが有限で元の場所に戻らない確率が正の対称歩行があれば、群を半群として生成する有限台のどの歩行でも、次数が0と1の間のレニーエントロピー率は正です。シャノンエントロピー率がゼロでもこの差が現れます。"
+}

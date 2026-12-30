@@ -1,0 +1,36 @@
+{
+  "title": "The upper half of the Rényi curve misses a dimension",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Give each edge of a line its own walk on a product of D trees or lines. At each crossing advance the walk on that edge. Every asymptotic Rényi entropy of order at least one agrees with the walk run at a single site. Every positive order below one gives a strict excess.",
+  "claim": "At order 1−ε, with L = log(1/ε), the excess is (D²/8) ε (L−log L+O(1))². The coefficient counts lines and trees equally, independently of their branching.",
+  "novelty": "The tree formulas and biasing the pointer for a finite lamp have precedents. The matching coefficient for the edge updates here uses an estimate of the entropy of neighboring differences.",
+  "refuted_if": "An order on the upper half-line distinguishes the two walks, a positive order below one fails to distinguish them, or the proposed excess fails for some fixed list of factors.",
+  "evidence": {
+    "What sets the coefficient?": [
+      "PROOF.md"
+    ],
+    "Scope and prior work": [
+      "PROOF.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/2307.15827"
+  ],
+  "weaknesses": [
+    "The edge update and conditional independence are essential to this proof. The expansion does not identify the bounded remainder inside the square."
+  ],
+  "ai": [
+    "GPT-6 via Codex (question, derivation and literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Determine the bounded remainder inside the square."
+  ],
+  "title_ja": "何本の道で同時に動いたか、まれな行き先から読み取る",
+  "summary_ja": "直線の各辺に木を一本置き、渡った辺の木だけ一歩進みます。独立な整数の歩行をいくつ加えても、次数1以上のレニーエントロピー率は変わりません。1の直前に現れる差の先頭係数から、同時に動く木と整数の歩行の合計本数が分かります。"
+}

@@ -1,0 +1,54 @@
+{
+  "title": "How much entropy survives in a convolution norm?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "On products of hyperbolic groups and for generating walks on acylindrically hyperbolic groups, the norm of averaging over a typical set of positions recovers the Shannon entropy rate. No length moment is required.",
+  "claim": "For any finite-entropy walk on a countable group with a finite-index subgroup embedded in a finite direct product of word-hyperbolic groups, or a semigroup-generating such walk on a countable acylindrically hyperbolic group, finite restrictions of the n-step laws with mass approaching one have optimal achievable convolution norm exp(-nh/2+o(n)) on ell^2. This implies equality with convolution entropy, right continuity of asymptotic Renyi entropy at one and rigidity for nonsingular stationary actions whose Koopman representations are weakly contained in the regular representation.",
+  "novelty": "Previous entropy equalities under rapid decay impose length conditions, and boundary identification without moments is a separate statement. Here the entropy of distance and a partition of rows and columns by time cuts control the norm of a finite restriction, with a two-point argument for acylindrical actions.",
+  "refuted_if": "A walk in the stated class has a strictly larger best exponential norm on sets of mass tending to one, or the geometric lists, simultaneous block estimates or passage to two-point constraints fail.",
+  "evidence": {
+    "The result": [
+      "PROOF.md",
+      "ACYLINDRICAL.md"
+    ],
+    "Why discarding small mass matters": [
+      "DISTANCE.md",
+      "PROOF.md",
+      "ACYLINDRICAL.md"
+    ],
+    "Consequences": [
+      "ENTROPY.md",
+      "STABILITY.md"
+    ],
+    "Prior work": [
+      "ENTROPY.md",
+      "ACYLINDRICAL.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/2410.19689",
+    "https://arxiv.org/abs/2610.12268",
+    "https://arxiv.org/abs/2604.15803",
+    "https://arxiv.org/abs/2209.02114",
+    "https://arxiv.org/abs/2307.15827",
+    "https://arxiv.org/abs/1410.4173"
+  ],
+  "weaknesses": [
+    "The statement for acylindrically hyperbolic groups can fail for measures confined to a subgroup.",
+    "The proof gives no general quantitative bound for the exceptional mass as a function of n."
+  ],
+  "ai": [
+    "GPT-6 via Codex (proof and comparison to prior literature)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Decide whether the formula holds for every group of rapid decay.",
+    "Bound the exceptional mass as a function of the number of steps."
+  ],
+  "title_ja": "一歩がどれほど遠くても、位置の情報量を測れるか",
+  "summary_ja": "歩幅の対数の平均すら無限でよい場合に、ほぼ全ての確率を残して位置の分布で平均する作用素のノルムから、情報量の増加率を求められることを示します。双曲群の有限直積や、離れた二点を使って群要素を絞れる作用で成り立ちます。"
+}

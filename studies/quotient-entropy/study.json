@@ -1,0 +1,67 @@
+{
+  "title": "Every entropy between zero and the free entropy",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "For a fixed random walk of finite first word moment on a finitely generated virtually free group, a single normal subgroup can realize any entropy rate from zero to the original value. One can even keep a specified quotient observable and increase the rate to any value short of the maximum while preserving its spectral radius for symmetric laws.",
+  "claim": "The normal spectrum is full under finite first moment without symmetry or a generation assumption. For any quotient Gamma and any target from its entropy inclusive to the ambient entropy exclusive there is a marked extension of Gamma with elementary amenable kernel realizing that target. This answers the closedness question after Tamuz and Zheng's Theorem 1.1 and Ron-George and Yadin's Conjecture 1.3. At every degree at least three, any prescribed finite lower bound on girth still permits the full entropy interval.",
+  "novelty": "The end boundary, finite covers, joint observations and the norm comparison for amenable kernels have classical precursors. Earlier full realization results for ergodic invariant random subgroups concern a broader class. Here normal subgroups realize the whole interval, using remote observations of stabilized bits and limits that keep the bounded pointer relations.",
+  "refuted_if": "A finite-first-moment walk on a finitely generated virtually free group omits an intermediate normal entropy, a prescribed quotient obstructs the claimed amenable extension, or a step in the transience, decoding, cost or limiting relation argument fails.",
+  "evidence": {
+    "How much of a walk can one group quotient remember?": [
+      "RANGE.md",
+      "VIRTUAL.md",
+      "DEGREE.md"
+    ],
+    "A fixed observation can be retained": [
+      "RELATIVE.md"
+    ],
+    "How to read the proof": [
+      "PROOF.md",
+      "LOCAL.md",
+      "BOUNDARY.md",
+      "OBSERVE.md",
+      "RANGE.md",
+      "RELATIVE.md",
+      "POINTER.md",
+      "FAMILY.md",
+      "VIRTUAL.md"
+    ],
+    "Previous results and scope": [
+      "PROOF.md",
+      "VIRTUAL.md"
+    ]
+  },
+  "closest_prior": [
+    "https://doi.org/10.4171/GGD/798",
+    "https://arxiv.org/abs/2106.10172",
+    "https://arxiv.org/abs/2211.04554",
+    "https://arxiv.org/abs/1008.4933",
+    "https://arxiv.org/abs/math/9802132",
+    "https://arxiv.org/abs/2310.10160",
+    "https://arxiv.org/abs/1204.5414",
+    "https://arxiv.org/abs/math/0202285",
+    "https://www.math.ucla.edu/~pak/papers/Nonamenable24.pdf"
+  ],
+  "weaknesses": [
+    "Existence for each target does not supply an effective presentation from a real number.",
+    "The method uses a finite first moment in the original word metric."
+  ],
+  "ai": [
+    "GPT-6 via Codex (questions, constructions, proof and literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Decide whether the full interval survives for walks with infinite first moment.",
+    "Find explicit presentations for given target values."
+  ],
+  "title_ja": "群の商でランダムウォークの情報量をどこまで調整できるか",
+  "summary_ja": "有限指数の自由部分群を持つ群で、一歩の長さの平均が有限なら、一つの正規部分群を選んで位置の情報量をゼロから元の値まで自由に指定できます。今観測している商を残し、対称な歩行のスペクトル半径も固定したまま、元の値の直前まで情報量を増やせます。",
+  "given": {
+    "1.1": "Tamuz and Zheng, Theorem 1.1 and Ron-George and Yadin, Definition 1.1",
+    "1.3": "Ron-George and Yadin, Conjecture 1.3"
+  }
+}

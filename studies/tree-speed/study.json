@@ -1,0 +1,54 @@
+{
+  "title": "Exact escape speeds in every fixed degree",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "On infinite Cayley graphs of any fixed degree d at least three, a uniform walk can have every speed from zero to the speed (d−2)/d of the tree. Any finite lower bound on girth can be imposed at the same time.",
+  "claim": "Only the tree attains the upper endpoint. All smaller values are attained with d involutory generators on residually finite groups at the prime two with a locally finite 2-group as kernel over the infinite dihedral group.",
+  "novelty": "The separated lamps of Brieussel and Zheng and the finite observations in diagonal products have precedents. Blanchi reports exact speeds with variable degree and intervals in sufficiently large degree. Here reduced free products and chronological replay on overlapping windows give the full interval at each prescribed degree.",
+  "refuted_if": "A speed below the tree value is missing at any fixed degree, the stated kernel and finite observations cannot coexist, or an estimate fails for the order of distant visits, cancellations, or the cost of replay.",
+  "evidence": {
+    "Why counting retained information alone is insufficient": [
+      "START.md",
+      "WINDOWS.md",
+      "VISITS.md",
+      "UPPER.md",
+      "LOWER.md"
+    ],
+    "Precedents and scope": [
+      "PROOF.md",
+      "FINITE.md"
+    ],
+    "Limits": [
+      "UPPER.md",
+      "LOWER.md"
+    ]
+  },
+  "closest_prior": [
+    "https://ems.press/content/serial-article-files/54862#page=20",
+    "https://arxiv.org/abs/1510.08040",
+    "https://hexagonmath.org/2612.03720v1"
+  ],
+  "weaknesses": [
+    "The existence argument does not give a finite presentation from an arbitrary real target.",
+    "The speeds are prescribed without a positive Cheeger constant."
+  ],
+  "ai": [
+    "GPT-6 via Codex (question, construction, proof and literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Prescribe the speed together with a positive Cheeger constant at a fixed degree."
+  ],
+  "title_ja": "各点から出る道の本数を固定して、歩行の速さを指定できるか",
+  "summary_ja": "ケイリーグラフで三本の道を同じ確率で選ぶとき、出発点から遠ざかる速さはゼロから3分の1まで全ての実数を取れます。道がもっと多い場合も、その本数での木の速さまで全ての値を実現できます。",
+  "given": {
+    "6.2": "Kassabov and Pak, Section 6.2",
+    "1.1": "Brieussel and Zheng, Theorem 1.1",
+    "3.3": "Blanchi, Section 3.3",
+    "3.4": "Blanchi, Section 3.4"
+  }
+}

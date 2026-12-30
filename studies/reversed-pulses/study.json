@@ -1,0 +1,35 @@
+{
+  "title": "How many pulses reveal an irreversible chain?",
+  "summary": "A pulse retains a fraction of the population in each state. Comparing final totals for a sequence and its reverse can reveal circulation even when the intermediate states are hidden.",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For a stationary continuous-time chain on n states of positive stationary mass, n at least three, with diagonal pulse responses separating every pair, the sharp worst-case number of pulses needed to detect failure of detailed balance is 2n−3.",
+  "refuted_if": "An irreversible chain with separating pulses that no sequence of at most 2n−3 pulses distinguishes, or a smaller universal bound.",
+  "novelty_label": "partly-known",
+  "novelty": "Three-state formulas and linear tests for equivalence of hidden chains are known. This study finds the exact worst-case number of pulses for any number of states.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1101.5482"
+  ],
+  "weaknesses": [
+    "Coincident responses can conceal circulation. The proof also supplies a finite decision procedure in that case."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, independent numerical checks, corrections to the text)"
+  ],
+  "needs": [
+    "Find the number of pulses needed when the available responses belong to a prescribed family, such as exponentials of dose."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md"
+    ]
+  }
+}

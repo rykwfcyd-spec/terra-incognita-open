@@ -1,0 +1,57 @@
+{
+  "title": "How many balls cover a set that grows almost as little as possible?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A set in the binary cube whose large neighborhood is only a bounded factor above minimum can be covered up to a fixed small exception by a bounded number of balls, adding a constant to the radius. At positive entropy rate no enlargement is needed.",
+  "claim": "Under the macroscopic radius and exponential size conditions in MathOverflow 391380, put d = 1 + log(neighborhood ratio / allowed exception). At radius R + O(d), exp(O(d)) balls suffice. At the original size radius R the count is exp(O(d log(e n/d))) for d <= n, or exp(O(d)) at positive entropy rate. Sparse examples need the extra logarithm.",
+  "novelty": "The question and Harper's exact minimization are existing. The sequential mistake estimate, the low-information approximation to a common prediction and the dimension-free covering bound are proved here.",
+  "refuted_if": "A set satisfying the hypotheses requires too many balls, or a step in the error-pattern entropy comparison, contraction argument or covering construction fails.",
+  "evidence": {
+    "A question about large neighborhoods": [
+      "PROOF.md",
+      "UNIFORM.md"
+    ],
+    "When does the count stop depending on dimension?": [
+      "UNIFORM.md",
+      "LIMITS.md"
+    ],
+    "Turning prediction errors into centers": [
+      "MISTAKES.md",
+      "COMMON.md",
+      "MOVE.md",
+      "ERASURE.md",
+      "CENTER.md"
+    ],
+    "Prior results and limits": [
+      "PROOF.md",
+      "LIMITS.md"
+    ]
+  },
+  "closest_prior": [
+    "https://mathoverflow.net/questions/391380/a-robust-version-of-harpers-theorem",
+    "https://arxiv.org/abs/1806.11061",
+    "https://arxiv.org/abs/1807.09618",
+    "https://arxiv.org/abs/1808.02572",
+    "https://arxiv.org/abs/1508.06025"
+  ],
+  "weaknesses": [
+    "The hypotheses include a linear neighborhood radius and an upper bound on the exponential size rate strictly below one bit per coordinate.",
+    "The argument is existential and does not optimize constants."
+  ],
+  "ai": [
+    "GPT-6 via Codex (proofs, counterexamples, literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Find an algorithm that produces the centers in time polynomial in the dimension and the size of the set."
+  ],
+  "title_ja": "広げてもあまり増えない集合を、何個の球で覆えるか",
+  "summary_ja": "二進立方体で大きく広げた近傍の点数が最小値の一定倍以内なら、元の半径を少し増やすだけで、ほぼ全ての点を次元によらない個数の球で覆えます。",
+  "given": {
+    "0.99": "Neighborhood exponent in MathOverflow question 391380, linked in the opening paragraph."
+  }
+}

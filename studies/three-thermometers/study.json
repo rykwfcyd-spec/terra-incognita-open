@@ -1,0 +1,39 @@
+{
+  "title": "Three thermometers can contradict every pairwise explanation",
+  "summary": "Every pair of instruments can agree with an equilibrium model even when all three together cannot. Positive real cross spectra at every frequency do not prevent this contradiction.",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "There is a rational three-channel spectrum with positive real cross spectra, admitting a representation of each pair but no joint representation by finite overdamped Gaussian equilibrium modes and the positive relaxation filters specified in the proof.",
+  "refuted_if": "A joint equilibrium factorization of the displayed spectrum, or a pair that lacks one.",
+  "novelty_label": "partly-known",
+  "novelty": "Pairwise tests of equilibrium from correlated fluctuations are known. This study gives three records that pass every pairwise test and fail together, and a finite decision procedure for exact rational spectra.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1807.00694",
+    "https://arxiv.org/abs/1506.01600",
+    "https://arxiv.org/abs/2108.10746"
+  ],
+  "weaknesses": [
+    "The result depends on the allowed filter family and distinguishes model compatibility from inference with noise."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Find a version of the test that tolerates measurement noise."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "DECISION.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md",
+      "DECISION.md"
+    ]
+  }
+}
