@@ -96,6 +96,9 @@ def broken_links():
 
 def load():
     out, problems = {}, broken_links()
+    workflow = (ROOT / ".github/workflows/lean.yml").read_text(encoding="utf-8")
+    matrix = re.search(r"^ +matrix:\s*\n +study: *(\[.*\]) *$", workflow, re.M)
+    lean_studies = json.loads(matrix[1]) if matrix else []
     for d in sorted(p for p in (ROOT / "studies").iterdir() if p.is_dir()):
         m = json.loads((d / "study.json").read_text(encoding="utf-8"))
         bad = [k for k in TEXT if not isinstance(m.get(k), str) or not m[k].strip()]
@@ -117,9 +120,7 @@ def load():
                     bad.append(f"lean/{name}")
             if not any(p.name != "Challenge.lean" for p in project.rglob("*.lean")):
                 bad.append("basis (no Lean solution)")
-            workflow = (ROOT / ".github/workflows/lean.yml").read_text(encoding="utf-8")
-            studies = re.search(r"^        study: \[([^\]\n]+)\]$", workflow, re.M)
-            if not studies or d.name not in (item.strip() for item in studies[1].split(",")):
+            if d.name not in lean_studies:
                 bad.append("lean.yml study matrix")
         if bad:
             sys.exit(f"{d.name}: missing or invalid: {', '.join(bad)}")

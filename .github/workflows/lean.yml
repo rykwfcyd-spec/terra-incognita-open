@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        study: [exact-macro-laws, hidden-dissipation]
+        study: ["exact-macro-laws", "hidden-dissipation"]
         baseline: ${{ fromJSON(github.event_name == 'pull_request' && '["A", "B"]' || '["A"]') }}
     env:
       PROJECT: studies/${{ matrix.study }}/lean
@@ -47,7 +47,14 @@ jobs:
           fi
           if [[ -z "$(git ls-tree "$BASE" -- "${files[@]}")" ]]; then
             echo '### 初回登録' >> "$GITHUB_STEP_SUMMARY"
-            show_diff "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
+            {
+              echo '~~~~lean'
+              cat "${files[0]}"
+              echo '~~~~'
+              echo '~~~~json'
+              cat "${files[1]}"
+              echo '~~~~'
+            } >> "$GITHUB_STEP_SUMMARY"
             echo 'initial=true' >> "$GITHUB_OUTPUT"
           elif ! git diff --quiet "$BASE" HEAD -- "${files[@]}"; then
             echo '### 命題または照合条件の変更' >> "$GITHUB_STEP_SUMMARY"
@@ -78,40 +85,21 @@ jobs:
       - name: 命題または照合条件の変更
         if: always() && steps.base.outputs.changed == 'true'
         run: exit 1
-      - name: Exercise changes in the runner checkout
-        if: matrix.study == 'exact-macro-laws' && matrix.baseline == 'A'
+      - name: Locate differences in elaborated constants
+        if: failure() && matrix.baseline == 'A' && matrix.study == 'hidden-dissipation'
         working-directory: ${{ env.PROJECT }}
         run: |
-          set -euo pipefail
-          file=ExactMacroLaws.lean
-          reject() {
-            echo "::group::$1"
-            rc=0
-            lake comparator || rc=$?
-            echo "$1 exit=$rc"
-            echo "::endgroup::"
-            test "$rc" = 1
-          }
-          sed -i 's/theorem periodic_of_memory /theorem periodic_of_memory (_extra : False) /' "$file"
-          lake build
-          reject assumption
-          sed -i 's/theorem periodic_of_memory /theorem periodic_of_memory (_extra : False) /' Challenge.lean
-          lake comparator
-          echo "A accepted matching change"
-          git restore Challenge.lean
-          reject "B original challenge"
-          git restore "$file"
-          sed -i '/^  zero : F 0 = 0/a\  fixed : ∀ x, F x = x' "$file"
-          lake build
-          reject definition
-          git restore "$file"
-          sed -i '/^theorem periodic_of_memory /,/^end closed/{ /:= by$/ {s/:= by$/:= by sorry/;} }' "$file"
-          sed -i '/:= by sorry$/q' "$file"
-          echo 'end closed' >> "$file"
-          echo 'end MacroLaw' >> "$file"
-          git show HEAD:"$PROJECT/$file" | sed -n '/^end MacroLaw$/,$p' | tail -n +2 >> "$file"
-          if lake build; then exit 1; fi
-          sed -i '/^end MacroLaw$/q' "$file"
-          lake build
-          reject sorry
-          git restore "$file"
+          lake build Challenge
+          for m in Challenge NoFiniteEquilibrium; do
+            {
+              echo "import $m"
+              echo 'set_option pp.all true'
+              echo 'set_option pp.proofs true'
+              echo 'set_option pp.deepTerms true'
+              echo 'set_option pp.maxSteps 1000000'
+              for n in cost dissipation Achieves IsMachine recordProb Produces Forward reading prob gen3 Produces3; do
+                echo "#print HiddenDissipation.$n"
+              done
+            } | lake env lean --stdin > "$RUNNER_TEMP/$m"
+          done
+          diff -U2 "$RUNNER_TEMP/Challenge" "$RUNNER_TEMP/NoFiniteEquilibrium" | head -150

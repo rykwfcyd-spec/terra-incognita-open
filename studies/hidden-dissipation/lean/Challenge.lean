@@ -1,12 +1,30 @@
 import Mathlib
 
-open Matrix NormedSpace
+open Matrix
 
 set_option linter.unusedSectionVars false
 
 namespace HiddenDissipation
 
 section
+
+coped ENNReal
+
+/-- Contribution of a pair of states with flows `a` and `b`: zero without flow, infinite when only
+one direction is possible, and `(a - b) log (a / b)` otherwise. -/
+noncomputable def cost (a b : ℝ) : ℝ≥0∞ :=
+  if a = 0 ∧ b = 0 then 0 else if a = 0 ∨ b = 0 then ⊤ else ENNReal.ofReal ((a - b) * Real.log (a / b))
+
+/-- Dissipation (entropy production rate) of a machine. Each unordered pair of states appears twice
+in the sum, hence the factor 1/2; the diagonal contributes zero. -/
+noncomputable def dissipation {S : Type*} [Fintype S] (Q : Matrix S S ℝ) (p : S → ℝ) : ℝ≥0∞ :=
+  (∑ s, ∑ t, cost (p s * Q s t) (p t * Q t s)) / 2
+
+def sgend
+
+section
+
+open NormedSpace
 
 variable {S : Type*} [Fintype S] [DecidableEq S] {A : Type*} [DecidableEq A]
 
@@ -182,16 +200,6 @@ theorem record_needs_dissipation {α : ℝ} (hα : Irrational α) :
       IsMachine Q p → Produces Q p c α → ¬ IsEquilibrium Q p := sorry
 
 open scoped ENNReal
-
-/-- Contribution of a pair of states with flows `a` and `b`: zero without flow, infinite when only
-one direction is possible, and `(a - b) log (a / b)` otherwise. -/
-noncomputable def cost (a b : ℝ) : ℝ≥0∞ :=
-  if a = 0 ∧ b = 0 then 0 else if a = 0 ∨ b = 0 then ⊤ else ENNReal.ofReal ((a - b) * Real.log (a / b))
-
-/-- Dissipation (entropy production rate) of a machine. Each unordered pair of states appears twice
-in the sum, hence the factor 1/2; the diagonal contributes zero. -/
-noncomputable def dissipation {S : Type*} [Fintype S] (Q : Matrix S S ℝ) (p : S → ℝ) : ℝ≥0∞ :=
-  (∑ s, ∑ t, cost (p s * Q s t) (p t * Q t s)) / 2
 
 def sg (b : Bool) : ℝ := if b then 1 else -1
 
