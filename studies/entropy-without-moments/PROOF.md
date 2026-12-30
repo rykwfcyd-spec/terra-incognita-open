@@ -87,7 +87,7 @@ where $`a_i`$ is (3) for that coordinate. Such an index exists since $`|g^{(i)}|
 Fix one of these matrices and put
 
 ```math
-               I_j=\{i:j<k_i\},\qquad J_j=\{i:j>k_i\}.
+               I_j=\{i:j\lt k_i\},\qquad J_j=\{i:j>k_i\}.
 ```
 
 For a fixed row $`y`$, the possible values of $`Z_{j-1},Z_j`$ in coordinates $`I_j`$ belong to lists of size $`\exp(o(n))`$ depending only on that row, the cuts and the fixed deterministic conditions. This follows from Section 2 and the length lists. Balls of radius $`O(R_n+1)`$ have at most $`\exp(o(n))`$ vertices. Hence the projection of $`U_j`$ to $`I_j`$ has at most that many possibilities. Conditions involving other coordinates can be dropped for this upper bound. In one row each path has only one possible column $`x=g^{-1}y`$. By condition 3 and independence of the different blocks the row sum is therefore at most

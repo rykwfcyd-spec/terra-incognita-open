@@ -43,7 +43,7 @@ For any fixed consecutive pair at stage $`i`$, the event that they differ has pr
 The product of the factors $`1+C''2^{-i/4}`$ is bounded. In particular, for the final pairs
 
 ```math
-                           \Pr(F<G)\le C\eta s^2.                      \qquad\text{(2)}
+                           \Pr(F\lt G)\le C\eta s^2.                      \qquad\text{(2)}
 ```
 
 For any final height $`F`$, the chance it changes upon flipping a given bit of group $`i`$ is at most $`C 2^{-(i-1)}`$. Indeed if the height already existed before that group, it does not change. Otherwise it lies between a fixed consecutive pair of stage $`i-1`$ independent of the bit, and when that pair coincides it cannot change. Thus

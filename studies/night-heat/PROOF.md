@@ -168,7 +168,7 @@ $`Q_\theta`$ を $`A_\theta`$ の分位点関数とする。$`r=H(z)`$ は投影
 ```math
 g_c(r)=
 \begin{cases}
-c-r,&0\le r<c,
+c-r,&0\le r\lt c,
  \\ r,&c\le r\le1
 \end{cases},
 \qquad

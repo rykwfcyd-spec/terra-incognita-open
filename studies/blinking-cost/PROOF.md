@@ -86,7 +86,7 @@ $`a_N,b_N`$ は[有限の有理線形計画と補正の式](PROGRAM.md)で $`b`$
 
 ```math
  s_{ij}=(F_{ij}+F_{ji})/2,\quad j_{ij}=(F_{ij}-F_{ji})/2,\qquad
- R=\mathbb E_t z^2,\quad J=\sum_{i<j:s_{ij}>0} j_{ij}^2/s_{ij}.
+ R=\mathbb E_t z^2,\quad J=\sum_{i\lt j:s_{ij}>0} j_{ij}^2/s_{ij}.
 ```
 
 流量保存から $`\sum_j j_{ij}=t_i z_i`$。$`\varphi(x)=x\mathrm{atanh}x`$ と書くと、境界の費用は $`4\mathbb E_t\varphi(z)`$、内部の費用は $`4\sum_{i<j}s_{ij}\varphi(j_{ij}/s_{ij})\ge4J`$。内部流が一つでもあればこの不等式は厳密になる。
@@ -105,7 +105,7 @@ $`w\mapsto\varphi(\sqrt{1-w^2})`$ は減少凸。$`x=\sqrt{1-w^2}`$ とおくと
 ```math
 \frac3{3+k}=\mu u
 =\sum_i\mu_i u_i(-Qu)_i
-=\mathbb E_t u^2+\sum_{i<j}s_{ij}(u_i-u_j)^2.
+=\mathbb E_t u^2+\sum_{i\lt j}s_{ij}(u_i-u_j)^2.
 ```
 
 最初は待ち時間の二次モーメントで、最後は $`u_*=0`$ として全辺の二乗差を流量保存により整理した。二つの項をそれぞれ Cauchy の不等式で評価すると

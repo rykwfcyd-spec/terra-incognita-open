@@ -93,7 +93,7 @@ Take an arbitrary list of at most $`e^s`$ vertices, $`1\le s\le N`$. We bound it
 **Within the initial blocks.** Fix $`j`$ and one included $`i`$, and consider
 
 ```math
-             t_i\le L-(j+1)<t_{i+1}.
+             t_i\le L-(j+1)\lt t_{i+1}.
 ```
 
 This requires $`R<j+1+2l_i`$ or some $`G_r\le4l_i`$ with $`r\le i`$. By (2), independence of the index from all competitions, and the gap bound, the mass of this event at this index is at most

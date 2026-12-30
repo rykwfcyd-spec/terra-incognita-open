@@ -19,8 +19,8 @@ For any finite $`V`$ generated from $`X`$ with randomness independent of the obs
 Indeed
 
 ```math
- I(V;Y_i\mid Y_{<i})\le I(X_{<i},V;Y_i\mid Y_{<i})
-                       =J_i+ I(V;Y_i\mid X_{<i}).
+ I(V;Y_i\mid Y_{\lt i})\le I(X_{\lt i},V;Y_i\mid Y_{\lt i})
+                       =J_i+ I(V;Y_i\mid X_{\lt i}).
 ```
 
 Given the input past, $`Y_i`$ is obtained by keeping $`X_i`$ or replacing it with the fixed less probable bit, with replacement probability $`(v(U_i)-U_i)/(1-U_i)`$ independent of $`X_i`$. Revealing also the replacement coin can only increase information. On good pasts in [estimate (7)](MISTAKES.md#4-which-predictions-are-uncertain) the coefficient for retaining information is at most $`1-a/2`$. Bound each bad contribution by $`\log 2`$ times the probability of a bad past. Sum over $`i`$ using estimates (6) and (7). This is a direct conditional erasure comparison.

@@ -99,7 +99,7 @@ Writing $`M_i`$ for the layer projections, the off-layer operators $`M_i P_h M_j
 Consider starting in red main layer 0, moving just once, to its private blue copy 9 at time $`u`$, and staying there to time $`t`$. This component has strictly positive density
 
 ```math
- w(u)=\pi_0\lambda_0\exp(-d_0 u-(t-u)),\qquad 0<u<t,            \qquad\text{(4)}
+ w(u)=\pi_0\lambda_0\exp(-d_0 u-(t-u)),\qquad 0\lt u\lt t,            \qquad\text{(4)}
 ```
 
 where $`\pi_0`$ is the stationary layer weight. Conditional on $`u`$ in this component, the endpoint kernel is

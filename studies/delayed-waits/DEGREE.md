@@ -58,7 +58,7 @@ Use $`u^{-2}`$ for the kernel up to one and $`(t/R)^2u^{-4}`$ beyond. This prove
 Combine (3) and (4) to find
 
 ```math
-                  c_0 N t\le D/2+C d+C d^3 t^2 \quad(0<t\le1).
+                  c_0 N t\le D/2+C d+C d^3 t^2 \quad(0\lt t\le1).
 ```
 
 We already have $`d^3\ge c n`$ by [the majority bound](WINDOW.md#1-a-statement-just-about-polynomials). Choose $`t=c_1 n/d^3`$ with $`c_1>0`$ small enough for $`t\le1`$ and for absorption of the quadratic term into the left side. This gives $`n^2\le C(D+d)d^3`$. If $`d\ge\sqrt n`$ the assertion is immediate. Otherwise replace $`d`$ in the parentheses by $`\sqrt n`$. This proves (1). $`\square`$

@@ -59,7 +59,7 @@ Conditional on $`J=j`$, the output belongs to $`N_j(S)`$. Since $`H(J)\le\log(n+
 Define
 
 ```math
-        e_i=\mathbb E\psi(U_i)+I(Y_i;X_{<i}\mid Y_{<i}).
+        e_i=\mathbb E\psi(U_i)+I(Y_i;X_{\lt i}\mid Y_{\lt i}).
 ```
 
 All terms are nonnegative. The conditional law of $`Y_i`$ given $`X_{<i}`$ is unchanged by further conditioning on $`Y_{<i}`$. Since $`\sum_i\mathbb E h(U_i)=n h(p)`$ by the chain rule and $`\mathbb E J=\sum_i\mathbb E(v(U_i)-U_i)`$, we get the exact identity and budget
@@ -85,7 +85,7 @@ In particular, conditional on $`Y_{<i}`$ name the bit $`\widehat M_i`$ as one. W
 
 ```math
       \mathbb E D_B(P_i\Vert p)\le C L e_i,\qquad
-      H(X_i\mid Y_{<i})-H(X_i\mid X_{<i})\le C L e_i.                 \qquad\text{(5)}
+      H(X_i\mid Y_{\lt i})-H(X_i\mid X_{\lt i})\le C L e_i.                 \qquad\text{(5)}
 ```
 
 Indeed given both pasts the parameter is $`U_i`$ or $`1-U_i`$. Use (4) when the orientations agree and the bound $`C L`$ otherwise. The expected divergence of this conditional parameter from $`p`$ equals $`\mathbb E D_B(P_i\Vert p)`$ plus $`I(X_i;X_{<i}\mid Y_{<i})`$, which is exactly the displayed entropy difference. $`\square`$

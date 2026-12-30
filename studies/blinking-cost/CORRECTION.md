@@ -8,7 +8,7 @@
 
 ```math
 w_n=D u^n(1+\ell L^n z),\qquad
-D>0,\quad 0<u<1,\quad
+D>0,\quad 0\lt u<1,\quad
 \|L\|_\infty\le\rho<1,\quad
 \|\ell\|_1\le1,\quad \|z\|_\infty\le B,\quad B\ge1
 ```

@@ -57,7 +57,7 @@ The angular semigroup acts on character $`k`$ in layer $`w`$ by $`\exp(-t c_{w,k
 It is symmetric and strongly continuous by the Fourier basis. Adding the bounded reversible generator of layer changes gives the required equilibrium semigroup, also seen by expanding over the ordered Poisson opportunities. All nonconstant modes have strictly positive decay rate in each layer. For $`0<|k|L_w\le7`$,
 
 ```math
- 0<c_{w,k}\le\frac{49\pi^2}{450}\sum_{j\ge1}2^{-2j^2}<1.            \qquad\text{(1)}
+ 0\lt c_{w,k}\le\frac{49\pi^2}{450}\sum_{j\ge1}2^{-2j^2}<1.            \qquad\text{(1)}
 ```
 
 ## 3. Identifying the prediction space and the layer masks

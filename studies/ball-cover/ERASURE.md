@@ -9,8 +9,8 @@ We use the notation of the entropy budget. The comparison of contraction with a 
 Let $`V`$ be any function of the whole input $`X`$ and separate independent randomness, conditionally independent of the observation coins given $`X`$. There is a constant $`\theta\in(0,1)`$ such that, with $`\eta\le\min(\theta,C/L)`$, one has
 
 ```math
-             I(V;Y_i\mid Y_{<i})
-                     \le\eta I(V;X_i\mid Y_{<i})+C e_i .             \qquad\text{(1)}
+             I(V;Y_i\mid Y_{\lt i})
+                     \le\eta I(V;X_i\mid Y_{\lt i})+C e_i .             \qquad\text{(1)}
 ```
 
 This holds for every coordinate and order with the same constants.
@@ -50,9 +50,9 @@ Now
 
 ```math
  \begin{aligned}
- I(V;Y_i\mid Y_{<i}) &\le \mathbb E D_B(T\Vert q)
+ I(V;Y_i\mid Y_{\lt i}) &\le \mathbb E D_B(T\Vert q)
                   \le \eta\,\mathbb E D_B(W\Vert p)+C e_i,
- \\ \mathbb E D_B(W\Vert p)&= I(V;X_i\mid Y_{<i})+\mathbb E D_B(P_i\Vert p).
+ \\ \mathbb E D_B(W\Vert p)&= I(V;X_i\mid Y_{\lt i})+\mathbb E D_B(P_i\Vert p).
  \end{aligned}
 ```
 
@@ -65,9 +65,9 @@ Let $`E_i`$ report $`X_i`$ with probability $`\theta`$, otherwise an erasure sym
 ```math
  \begin{aligned}
  H(E_1,\ldots,E_n)
- &=\sum_i\big[H(E_{\ge i}\mid Y_{<i})-H(E_{>i}\mid Y_{\le i})\big]
- \\ &=\sum_i\big[H(E_i\mid Y_{<i})+
-       I(Y_i;E_{>i}\mid Y_{<i})-I(E_i;E_{>i}\mid Y_{<i})\big].
+ &=\sum_i\big[H(E_{\ge i}\mid Y_{\lt i})-H(E_{>i}\mid Y_{\le i})\big]
+ \\ &=\sum_i\big[H(E_i\mid Y_{\lt i})+
+       I(Y_i;E_{>i}\mid Y_{\lt i})-I(E_i;E_{>i}\mid Y_{\lt i})\big].
  \end{aligned}
 ```
 
@@ -94,7 +94,7 @@ For a fixed prefix $`A`$ and remaining indices $`B`$, apply (1) with $`V=X_B`$ t
 ```math
  \begin{aligned}
  I(X_B;Y_A)
- &\le \eta\sum_{i\in A} I(X_B;X_i\mid Y_{<i})+C d
+ &\le \eta\sum_{i\in A} I(X_B;X_i\mid Y_{\lt i})+C d
  \\ &\le \eta\big[H(X_A)+C L d-H(X_A\mid X_B)\big]+C d
  \\ &\le (C/L) I(X_B;X_A)+C d .
  \end{aligned}

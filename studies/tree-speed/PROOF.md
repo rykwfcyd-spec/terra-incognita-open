@@ -25,7 +25,7 @@ If there is a cycle, fix a nonempty reduced relation $`w`$ of length $`\ell`$. C
 We work with the [switch systems](WINDOWS.md) on $`\Lambda=*_{i=1}^d C_2`$. Fix an old system $`A`$ with width bound $`B`$, and a target $`0<t<v(A)`$. Given any tolerance $`\epsilon>0`$ and diameter cutoff $`b`$, there exists a system $`A'`$ of the same general form with
 
 ```math
-                            t<v(A')<t+\epsilon.                    \qquad\text{(1)}
+                            t\lt v(A')\lt t+\epsilon.                    \qquad\text{(1)}
 ```
 
 It preserves every old relation whose spelled pointer diameter is at most $`b`$. Its switches on any interval of diameter at most $`b`$ generate a finite 2-group.

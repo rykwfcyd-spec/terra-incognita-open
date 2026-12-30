@@ -54,7 +54,7 @@ By the entropy variational bound applied to the weights in (3),
 Indeed, condition on $`d_H(X,Y)\le r`$, use $`d_H(Y,S)\le d_H(X,Y)`$, and bound entropy on the exceptional event by $`n\log 2`$ and that of the event indicator by $`\log 2`$. Write
 
 ```math
-          J_i=I(Y_i;X_{<i}\mid Y_{<i}),\qquad
+          J_i=I(Y_i;X_{\lt i}\mid Y_{\lt i}),\qquad
           B_*=\sum_i \mathbb E D_B(v(U_i)\Vert q).
 ```
 

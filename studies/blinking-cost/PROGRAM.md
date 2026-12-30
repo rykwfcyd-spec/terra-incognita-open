@@ -75,8 +75,8 @@ q_i=F_{i*}/h_i,\quad P_{ij}=F_{ij}/h_i\quad(i,j\ne *).
 \begin{aligned}
 Pl&\le v_0 l,&\alpha l&\le4H,
  \\ |q_i-s_{i0}|&\le\tau,&
-|(P s_{n-1})_i-s_{in}|&\le2\tau\quad(1\le n<n_0),
- \\ |\alpha s_n-d_n|&\le4\tau\quad(0\le n<n_0).
+|(P s_{n-1})_i-s_{in}|&\le2\tau\quad(1\le n\lt n_0),
+ \\ |\alpha s_n-d_n|&\le4\tau\quad(0\le n\lt n_0).
 \end{aligned}
 ```
 

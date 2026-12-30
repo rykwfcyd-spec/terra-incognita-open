@@ -45,7 +45,7 @@ If the member at time $`t_0>0`$ is a probability, the Laplace transform bound im
           \frac{g'(x)}{g(x)}\ \le\ \frac{h}{\sinh(hx)} ,
  \qquad
           \frac{g(y)}{g(x)}\ \le\;
-                   \frac{\tanh(hy/2)}{\tanh(hx/2)}\quad(0<x<y).       \qquad\text{(3)}
+                   \frac{\tanh(hy/2)}{\tanh(hx/2)}\quad(0\lt x\lt y).       \qquad\text{(3)}
 ```
 
 The function $`w=(c_0-g)/(c_0+g)`$ has modulus at most one. Moreover $`R(z)=e^{hz} w(z)`$ is bounded there by $`\|\nu\|_{\rm TV}/c_0`$ because $`c_0-g`$ is the transform of a measure supported at or beyond $`h`$. On the boundary $`|R|\le1`$. The same holds inside by the bounded maximum principle, or by applying it to $`R(z)/(1+\epsilon z)`$ on large half-disks and then letting $`\epsilon\downarrow0`$.

@@ -9,7 +9,7 @@ Let a finitely generated group $`G`$ act transitively on a countably infinite se
 **Theorem.** Suppose some symmetric probability $`\theta`$ on $`G`$ of finite first word moment gives a transient walk $`x\mapsto gx`$ at $`o`$. For every finitely supported probability $`\mu`$ generating $`W`$ as a semigroup,
 
 ```math
-                    h_a(\mu)>0\qquad(0<a<1).
+                    h_a(\mu)>0\qquad(0\lt a<1).
 ```
 
 No symmetry of $`\mu`$ or assumption on how it changes lamps is needed. The same conclusion holds if the group of the walk merely maps onto $`W`$ with the indicated hypotheses, since distinguishing fewer endpoints can only decrease Rényi entropy.
