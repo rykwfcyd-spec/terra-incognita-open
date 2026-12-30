@@ -1,0 +1,35 @@
+{
+  "title": "A reversible-looking binary signal can hide dissipation to any order",
+  "summary": "A binary signal agrees with one equilibrium chain at every choice of fewer than a prescribed number of times. One more reading can force positive dissipation even though the signal still looks identical backwards.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For every m at least three there is an irreducible finite bidirectional continuous-time chain with reversal-symmetric binary output, matching one equilibrium two-state law through order m−1. An equally spaced m-point law forces a positive entropy production rate in every finite stationary realization with states fixed by reversal.",
+  "refuted_if": "A discrepancy below order m in the block construction or a sequence of exact m-point realizations with dissipation tending to zero.",
+  "novelty_label": "partly-known",
+  "novelty": "Earlier work gives reflection-positive records that are bounded away from equilibrium. This study gives binary records that agree exactly with one equilibrium chain at every order below a prescribed one, with an explicit bound on dissipation at the first difference.",
+  "closest_prior": [
+    "https://hexagonmath.org/pdf/2611.00658v1"
+  ],
+  "weaknesses": [
+    "The comparison uses deterministic instantaneous observations and time reversal fixing each hidden state."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, independent numerical checks, corrections to the text)"
+  ],
+  "needs": [
+    "Determine the least dissipation of the best machine for these records."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md"
+    ]
+  }
+}

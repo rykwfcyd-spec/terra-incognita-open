@@ -1,0 +1,45 @@
+{
+  "title": "Sharp dissipation bounds for a blinking ring",
+  "summary": "Only one site of a biased three-state ring is bright. Its entire signal looks the same backwards. Converging bounds determine the least dissipation compatible with that signal even when the hidden state count is unrestricted.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For clockwise and counterclockwise rates 1+b and 1−b with 0<b<1, the infimum stationary entropy production rate over exact finite irreducible continuous-time realizations is two thirds of the limiting per-dark-visit cost in the proof. The bracket width is O_b(log N/√N).",
+  "refuted_if": "A finite exact model below the certified lower bound or an upper construction changing the waiting law.",
+  "novelty_label": "partly-known",
+  "novelty": "An earlier manuscript solves the three-state case, shows that four states always do better and bounds the cost from partial statistics. This study brackets the infimum for the complete signal with no limit on the number of states, with an explicit bound on the width of the bracket.",
+  "closest_prior": [
+    "https://evidencepress.org/releases/hidden-architecture-exact-signal/",
+    "https://arxiv.org/abs/2609.14623",
+    "https://arxiv.org/abs/2105.08681"
+  ],
+  "weaknesses": [
+    "The programs can be very large. The bounds concern the infimum without requiring attainment."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Find a closed formula for the infimum, or decide whether any finite machine attains it."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "PROGRAM.md",
+      "GAP.md",
+      "INSERTION.md",
+      "CORRECTION.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md",
+      "PROGRAM.md",
+      "GAP.md",
+      "INSERTION.md",
+      "CORRECTION.md"
+    ]
+  }
+}

@@ -52,6 +52,20 @@ def check_math_rendering(page):
     math_blocks = [m[0] for m in fences.finditer(text) if m[2].strip() == "math"]
     if r"\operatorname" in prose or any(r"\operatorname" in b for b in math_blocks):
         sys.exit(f"{page.relative_to(ROOT)}: GitHub rejects \\operatorname. Use \\mathrm for upright names.")
+    # GitHub adds a backslash after one that ends a line, which breaks the formula.
+    if any(re.search(r"\\[ \t]*$", b, re.M) for b in math_blocks):
+        sys.exit(f"{page.relative_to(ROOT)}: start the next line of a fenced formula with the line break.")
+    # In a fenced formula "<i" is read as an HTML tag.
+    if any(re.search(r"<[A-Za-z/!?]", b) for b in math_blocks):
+        sys.exit(f"{page.relative_to(ROOT)}: write \\lt before a letter in a fenced formula.")
+    # Without blank lines around it a display pair stays raw text on GitHub.
+    lines, inside = prose.split("\n"), False
+    for i, line in enumerate(lines):
+        if line.strip() == "$$":
+            inside = not inside
+            beside = lines[i-1:i] if inside else lines[i+1:i+2]
+            if beside and beside[0].strip():
+                sys.exit(f"{page.relative_to(ROOT)}: leave a blank line before and after a display formula.")
     if re.search(r"^ +\$\$ *$", prose, re.M):
         sys.exit(f"{page.relative_to(ROOT)}: use inline math in lists or move the formula outside.")
     # Tagged equations can collapse to a single column in GitHub's preview.

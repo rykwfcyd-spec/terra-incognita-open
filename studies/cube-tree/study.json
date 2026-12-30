@@ -1,0 +1,60 @@
+{
+  "title": "How much information fits in a tree?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "One bit flip moves an answer by at most one tree edge. Minimizing the probability of the most likely answer changes the best collision probability from order 1/n to order n^(-2/3). A sharp separator bound and a stability theorem explain the cost.",
+  "claim": "The minimum largest fiber is a middle binomial layer. At relative slack gamma in [0,1] the minimum collision probability has order 1/[n(gamma+n^(-1/3))]. A near-minimum balanced deletion has two sides close to majority with root-order error. Without the cap one map attains the proved Rényi estimates for all orders and the list bound for all budgets through exponential scale.",
+  "novelty": "Harper's inequalities, Bonami's inequality and the generalized Hamming balls are existing inputs. The separator argument for many components, the stability estimate at relative error, the collision tradeoff and the simultaneous list construction are derived here.",
+  "refuted_if": "A balanced deletion violates the middle-band inequality, the near-minimum components evade the orientation estimate, the path bound or the interpolated heights fail, or a list or power sum violates the claimed uniform bounds.",
+  "evidence": {
+    "Two ways to spread the output disagree": [
+      "SLACK.md",
+      "TRUNK.md",
+      "SWEEP.md",
+      "RAMPS.md"
+    ],
+    "What can a cut of a cube look like?": [
+      "WAIST.md",
+      "SHAPE.md",
+      "FLUX.md",
+      "STABILITY.md"
+    ],
+    "One map for all information measures": [
+      "PROOF.md",
+      "BOUNDARY.md",
+      "SCORES.md",
+      "PREFIXES.md",
+      "UNIVERSAL.md"
+    ],
+    "Proofs and earlier work": [
+      "PROOF.md",
+      "STABILITY.md",
+      "SHAPE.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/1806.11061",
+    "https://arxiv.org/abs/1807.09618",
+    "https://arxiv.org/abs/0801.1371",
+    "https://arxiv.org/abs/1409.2106",
+    "https://www.sciencedirect.com/science/article/abs/pii/S0166218X24005195"
+  ],
+  "weaknesses": [
+    "The general list construction is existential and can involve exponentially many score candidates.",
+    "No exact leading coefficient is determined for the Shannon maximum."
+  ],
+  "ai": [
+    "GPT-6 via Codex (questions, analytic proofs, literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Determine the leading coefficient of the largest Shannon entropy.",
+    "Give an efficient construction for the full list profile."
+  ],
+  "title_ja": "一ビットで一辺しか動けないとき、木に残る情報量",
+  "summary_ja": "木に出力を分散させるとき、最大確率を最小にする条件だけで、二つの出力が一致する確率の限界が変わります。立方体をいくつに切り分けても、最小に近い切断の両側は多数決に近づきます。"
+}

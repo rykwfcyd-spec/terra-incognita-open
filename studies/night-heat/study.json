@@ -1,0 +1,37 @@
+{
+  "title": "What a complete thermal spectrum misses about nightside heat",
+  "summary": "Even complete thermal spectra at every phase can leave the nightside share of the energy budget uncertain. At half the maximum total emission, identical spectra can give shares ranging from about 29% to 71%.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For the static bounded blackbody maps on a synchronously rotating sphere observed from the equatorial plane, at normalized total power one half the largest possible difference in nightside shares for a common full spectrum is √2−1.",
+  "refuted_if": "A pair exceeding the proposed gap at half power, or a failure of the extremizers to match spectra.",
+  "novelty_label": "partly-known",
+  "novelty": "Ambiguity in maps recovered from phase curves is well known. This study finds the exact largest ambiguity in the heat carried to the night side and says when a given observation fixes it.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/0803.3622#page=2"
+  ],
+  "weaknesses": [
+    "The observations exclude eclipse mapping. The energy balance is global."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Find the remaining range when eclipse mapping is added to the phase curves."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "BOUNDS.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md",
+      "BOUNDS.md"
+    ]
+  }
+}

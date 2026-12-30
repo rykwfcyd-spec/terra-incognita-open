@@ -1,0 +1,37 @@
+{
+  "title": "Frequency alone can reverse mean heat flow infinitely often",
+  "summary": "Drive opposite faces of a symmetric slab a quarter cycle apart. With a fixed amplitude, increasing frequency reverses the mean heat flow infinitely many times.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For a slab of thickness 2L with constant heat capacity, constant outer conductivity and a linear temperature dependence confined to the central layer of thickness 2b, assume the normalized slope times amplitude lies in (0,1). With quadrature boundary forcing at high frequency there is one sign change near each successive multiple of π in 2b times the inverse penetration depth.",
+  "refuted_if": "An admissible slab with only finitely many reversals or a sequence of additional high-frequency zeros.",
+  "novelty_label": "partly-known",
+  "novelty": "Heat pumping by modulated temperatures with nonlinear conductivity is known. This study shows that frequency alone reverses the mean flow infinitely often in a symmetric slab, and locates every reversal at high frequency.",
+  "closest_prior": [
+    "https://opus.bibliothek.uni-augsburg.de/opus4/files/54868/54868.pdf#page=4",
+    "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.21.054037",
+    "https://arxiv.org/pdf/2406.15738#page=6"
+  ],
+  "weaknesses": [
+    "The predicted signal becomes exponentially small. The model uses the Fourier heat equation."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, independent numerical checks, corrections to the text)"
+  ],
+  "needs": [
+    "Find the lowest frequency at which the first reversal occurs for a given contrast."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md"
+    ]
+  }
+}

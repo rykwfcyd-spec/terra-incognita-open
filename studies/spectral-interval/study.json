@@ -1,0 +1,57 @@
+{
+  "title": "A whole interval of return rates at every degree",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "At any fixed degree at least three, every spectral radius from that of the tree to one occurs on an infinite Cayley graph. A single ordered family of group quotients varies the return rates of all symmetric walks and the edge Cheeger constants continuously.",
+  "claim": "For a finitely generated group with a finite-index subgroup embedded in a finite direct product of free groups, and any given quotient, every radius between their values for a fixed symmetric law occurs in between. The common chain gives continuous variation for all symmetric laws and all normalized p-energy bottoms with finite p at least one. Infinite Cayley graphs at each degree d at least three realize all spectral radii from 2 sqrt(d-1)/d to 1 and all normalized edge Cheeger constants from 0 to (d-2)/d, even with arbitrary finite girth requirements and residual finiteness at two.",
+  "novelty": "Kassabov and Pak and Tamuz and Zheng study cardinality and isolation. A December 2026 preprint by Blanchi states the full interval at sufficiently large degrees. The two-scale free subsequence construction here is independent of that result and applies at every degree and to prescribed laws.",
+  "refuted_if": "An intermediate radius is omitted in the stated setting, the free records fail to remain in the refinable class, the retained transitions admit a closed path that does not lift, or the finite-separation and common-chain argument loses a prescribed value.",
+  "evidence": {
+    "The range": [
+      "PROOF.md",
+      "DEGREE.md"
+    ],
+    "What else moves continuously?": [
+      "CHAIN.md",
+      "JOINT.md"
+    ],
+    "What happens on the upper edge of the Cheeger bound": [
+      "SHARPNESS.md",
+      "DIRECTIONS.md"
+    ],
+    "How to move in small steps": [
+      "RECORDS.md",
+      "LOCALIZE.md",
+      "PROOF.md"
+    ],
+    "Prior work": [
+      "DEGREE.md",
+      "CHAIN.md"
+    ]
+  },
+  "closest_prior": [
+    "https://doi.org/10.4171/GGD/798",
+    "https://ems.press/journals/ggd/articles/14300174",
+    "https://hexagonmath.org/2612.10263v1",
+    "https://hexagonmath.org/2612.03720v1",
+    "https://www.mat.univie.ac.at/~arjantseva/Abs/CE-not-A.pdf#page=9",
+    "https://arxiv.org/abs/1509.06062"
+  ],
+  "weaknesses": [
+    "Individual numerical ranges do not give independent joint prescription.",
+    "The target need not be computable."
+  ],
+  "ai": [
+    "GPT-6 via Codex (questions, proofs and literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Determine which pairs of spectral radius and speed occur together at a fixed degree."
+  ],
+  "title_ja": "原点に戻る確率を、道の本数を変えずに調整する",
+  "summary_ja": "点ごとに出る道の本数を三以上のどの値に固定しても、無限群のケイリーグラフで、原点に戻る確率の指数的な減り方を木の場合から従順群の場合まで指定できます。同じ順序付きの商の族で、全ての対称分布のスペクトル半径と辺の等周定数が連続に変わります。"
+}

@@ -1,0 +1,37 @@
+{
+  "title": "How many forecasts prove a reservoir cannot cope?",
+  "summary": "A reservoir operator sees the current inflow before choosing the release. Proving that no policy handles every forecast can require a Fibonacci number of forecasts, even with fixed equipment.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "With only storage, release and ramp bounds and common actions on identical observed histories, the worst minimum size of an infeasible witness over T periods is the Fibonacci number F(T+1), with F(1)=F(2)=1.",
+  "refuted_if": "An infeasible family with no witness of size at most F(T+1), or a smaller infeasible subfamily in the extremal construction.",
+  "novelty_label": "partly-known",
+  "novelty": "Backward feasibility, elimination of variables and scenario reduction are established methods. This study finds the exact worst-case size of a smallest infeasible forecast set for storage and release limits, and attains it with one facility at every horizon.",
+  "closest_prior": [
+    "https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2014WR016828",
+    "https://link.springer.com/article/10.1007/s10479-025-06545-4",
+    "https://www2.isye.gatech.edu/~xsun84/publications/MRobUC.pdf"
+  ],
+  "weaknesses": [
+    "This is a discrete-time model with a finite forecast set. It is not an evaluation of a particular facility."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, independent numerical checks, corrections to the text)"
+  ],
+  "needs": [
+    "Find the worst-case size when the forecasts must contain every combination of inflows within given bounds."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md"
+    ]
+  }
+}

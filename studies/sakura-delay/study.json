@@ -1,0 +1,42 @@
+{
+  "title": "How much could inspection delays shift the cherry blossom trend?",
+  "summary": "Suppose an observer confirmed that the flowering threshold had not been reached on the preceding working day. Even adverse delays then keep the adjusted trend within the original confidence interval. Missing one more working day removes that guarantee.",
+  "claim": "For 4103 dates at 58 stations from 1953 through 2025, the conditional range of advances is 0.8715 to 1.5101 days per decade.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "computation",
+    "data"
+  ],
+  "refuted_if": "An allowed single-interval adjustment leaves the original interval, either endpoint is unattainable, or the longer delay still guarantees containment.",
+  "novelty_label": "partly-known",
+  "novelty": "Earlier flowering in Japan is well documented. This study computes how far the national trend can move if dates were recorded late because of days without inspection.",
+  "closest_prior": [
+    "https://www.data.jma.go.jp/sakura/data/ruinenchi/004.csv",
+    "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv",
+    "https://www.rie.kanagawa-u.ac.jp/publication/pdf/syohou033.pdf#page=83",
+    "https://www.data.jma.go.jp/sakura/data/faq.html"
+  ],
+  "weaknesses": [
+    "These are bounds on the adjusted point estimate. Historical inspection logs are missing, so the actual delay and its trend remain unknown."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, calculations and writing)",
+    "Claude Opus 5.6 (rerun of the calculation, literature check, corrections to the text)"
+  ],
+  "needs": [
+    "Compare the assumed inspection limits with dated station logs."
+  ],
+  "evidence": {
+    "Result": [
+      "sakura004.csv",
+      "sakura-holidays.csv",
+      "check.py"
+    ],
+    "Method and scope": [
+      "sakura004.csv",
+      "sakura-holidays.csv",
+      "check.py"
+    ]
+  }
+}

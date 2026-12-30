@@ -1,0 +1,35 @@
+{
+  "title": "Opposite growth modulations measure a stationary current",
+  "summary": "Modulate growth at two sites with opposite signs, then reverse the waveform. The cubic response of the total growth rate gives both the direction and size of the stationary current between those sites.",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For finite irreducible continuous-time migration, take the waveform cos θ + sin 2θ. Multiply the cubic coefficient of the forward minus reversed Floquet growth rate by the cube of frequency. Its limit is three quarters of the stationary current from the positive site to the negative one.",
+  "refuted_if": "A generator and pair of sites for which the scaled cubic response differs from three quarters of the current.",
+  "novelty_label": "partly-known",
+  "novelty": "High-frequency expansions of growth rates in periodic environments are known. This study reads the stationary current on each pair of sites from the difference between a smooth waveform and its reversal.",
+  "closest_prior": [
+    "https://arxiv.org/abs/2408.11179"
+  ],
+  "weaknesses": [
+    "The signal decays with frequency. Measurement noise is outside this calculation."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, independent numerical checks, corrections to the text)"
+  ],
+  "needs": [
+    "Recover the current when growth can be modulated at only one site at a time."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "title": "How narrowly can a zero-free distribution tell time?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A probability generating function without zeros inside the unit disk needs an interval of width at least of order the cube root of its center to hold a fixed majority. We find matching bounds with a degree budget and for signed jump clocks that become probabilities after a delay.",
+  "claim": "For mean n at least one and an integer degree budget N at least 2n, the cube of the smallest standard deviation has order max(n,n^2/(N-2n+sqrt(n))) among probability polynomials with no zeros in the open unit disk. A fixed majority interval about n obeys the same tradeoff without specifying the mean. For a finite signed jump exponent supported at lengths at least h, the least variance at delay a with mean a has order a^(2/3) h^(4/3) as h/a tends to zero. A common power series method fitting several decay rates has a sharp holding threshold of order h^(1/3).",
+  "novelty": "The lower limit on the degree at twice the mean and the variance endpoint for unit roots are known. The phase transfer, the matching construction for each degree, the estimates uniform in the time of positivity and their use in finite interpolation are derived here.",
+  "refuted_if": "A family of zero-free probability polynomials violates a lower bound, the proposed products fail to have nonnegative coefficients for the claimed common power, or a signed convolution family violates the concentration or interpolation threshold.",
+  "evidence": {
+    "How wide must a majority be?": [
+      "WINDOW.md",
+      "PROOF.md"
+    ],
+    "How much degree is needed?": [
+      "DEGREE.md",
+      "BLOCKS.md"
+    ],
+    "Why signed waiting times lead here": [
+      "PROOF.md",
+      "CONSTRUCTION.md"
+    ],
+    "Fitting several decay rates": [
+      "INTERPOLATION.md"
+    ],
+    "Scope and reproduction": [
+      "WINDOW.md",
+      "DEGREE.md",
+      "PROOF.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/pdf/2102.07699#page=3",
+    "https://arxiv.org/pdf/1301.2021#page=6",
+    "https://comptes-rendus.academie-sciences.fr/mathematique/item/10.5802/crmath.141.pdf#page=2",
+    "https://arxiv.org/pdf/2612.23483",
+    "https://arxiv.org/pdf/1701.03892",
+    "https://www.numdam.org/item/ASENS_1937_3_54__231_0/",
+    "https://vdeangel.xula.edu/Publications/asy.pdf",
+    "https://discreteanalysisjournal.com/article/18560-a-characterization-of-polynomials-whose-high-powers-have-non-negative-coefficients",
+    "https://arxiv.org/pdf/1812.08319#page=8"
+  ],
+  "weaknesses": [
+    "Constants in the intermediate range are not sharp.",
+    "The constructions may use very large degrees and powers.",
+    "The holding obstruction applies to one interpolation method."
+  ],
+  "ai": [
+    "GPT-6 via Codex (proofs, constructions and literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Find the sharp constants between the two known endpoints.",
+    "Decide whether a different method can fit several decay rates with a smaller holding probability."
+  ],
+  "title_ja": "ゼロにならない確率母関数と、時計の精度",
+  "summary_ja": "確率母関数が単位円の内側に零点を持たないとき、確率の過半を固定割合だけ集めるには中心の立方根の桁の幅が要ります。次数を制限したときの最適な幅と、一定時間後から確率になる符号付きの時計の精度を求めました。"
+}

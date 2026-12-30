@@ -1,0 +1,58 @@
+{
+  "title": "Two predictions can tell time in one machine and fail in another",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "One binary record fixes the distribution of predictions in every equilibrium machine. In one such machine two predictions reveal exactly how long the lamp was red between them. In another, even two candidate elapsed times cannot be told apart with certainty. Both use the very same conditional predictions at every state.",
+  "claim": "For a binary rank-158 law, a 315-reading joint distribution forces the same nonatomic prediction law in all continuous-time equilibrium realizations. One realization has an exact decoder from two predictions for all 18 layer occupations simultaneously on every interval. Others have heat or bounded jump rates. With layer and b leading binary places at each end, elapsed-time and red occupation mean squared risks have orders 1/sqrt(b), 1/b or one under different dynamics with identical statewise predictions. The 1/b order cannot be improved in the equilibrium class even using arbitrary b-bit first readings and exact final states.",
+  "novelty": "Singular Poisson sums, harmonic tests, finite quadrature and the lamp geometry have earlier sources. The distinction is exact occupation decoding versus its impossibility for identical injective conditional predictions with a forced one-time law. No additional hidden register is used.",
+  "refuted_if": "An equilibrium realization matching the designated window has another prediction law, the deterministic readout is wrong with positive probability, the replacement changes one conditional prediction, the heat model allows exact recovery, or a central proof step fails.",
+  "evidence": {
+    "What the record fixes": [
+      "PROOF.md",
+      "check:layers"
+    ],
+    "A clock from the angular difference": [
+      "PROOF.md",
+      "check:clock"
+    ],
+    "Losing the clock": [
+      "PROOF.md",
+      "check:moments"
+    ],
+    "Finite precision and information": [
+      "PRECISION.md"
+    ],
+    "Reproduction": [
+      "PROOF.md",
+      "check:clock",
+      "check:layers",
+      "check:moments"
+    ]
+  },
+  "closest_prior": [
+    "https://doi.org/10.1007/s004400000059",
+    "https://people.math.ethz.ch/~jteichma/tchakaloff120405.pdf#page=3",
+    "https://link.springer.com/article/10.1007/s00025-026-02676-7",
+    "https://arxiv.org/abs/2611.14587",
+    "https://arxiv.org/pdf/2504.04790#page=5"
+  ],
+  "weaknesses": [
+    "The exact clock uses infinitely many digits of the two predictions.",
+    "The occupation vector alone does not specify the order of visits.",
+    "The examples require stationarity and ordinary reversal for the universal one-time identification."
+  ],
+  "ai": [
+    "GPT-6 via Codex (construction, proof, exact checks, literature comparison and exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Determine when the order of visits can also be recovered from the endpoint predictions."
+  ],
+  "title_ja": "内部の予測を二度読むと、赤だった時間が分かる装置と分からない装置",
+  "summary_ja": "ある二色の記録では、一時点の予測の分布が全ての平衡装置で一致します。その予測を二度読むと、ある装置では間に赤だった合計時間を厳密に復元できます。別の装置では経過時間の二つの候補さえ確実に選び分けられません。どの状態での予測も同じです。"
+}

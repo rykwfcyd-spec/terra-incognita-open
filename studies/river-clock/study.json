@@ -1,0 +1,46 @@
+{
+  "title": "How much of a nighttime flow rise can an upstream release explain?",
+  "summary": "A winter release upstream may explain most of the nighttime rise in Boulder Creek. A routing model still attributes about 83% of the contrast to the release after capping predictions and treating missing inputs adversely.",
+  "claim": "In the clear-winter calculation for 75th Street the estimated release contribution is 15.76 cubic feet per second against a night–day difference of 18.93. The upstream predictor reduces squared error by about 41% in the routing comparison.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "computation",
+    "data"
+  ],
+  "refuted_if": "The capped adverse calculation fails to reproduce the reported night contrast, attributed share or held-out error reduction.",
+  "novelty_label": "partly-known",
+  "novelty": "Regulation of winter flow at Orodell by the upstream power plant is documented. This study estimates how much of the night rise at 75th Street that release accounts for, using held-out winters and adverse treatment of missing inputs.",
+  "closest_prior": [
+    "https://waterdata.usgs.gov/monitoring-location/USGS-06730200/",
+    "https://journals.ametsoc.org/view/journals/hydr/3/5/1525-7541_2002_003_0591_saspid_2_0_co_2.xml"
+  ],
+  "weaknesses": [
+    "The attributed share depends on the routing model. This winter comparison does not measure daylight saving effects or isolate all human water use."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, calculations and writing)",
+    "Claude Opus 5.6 (rerun of the calculation, literature check, corrections to the text)"
+  ],
+  "needs": [
+    "Compare with dated release schedules from the power plant."
+  ],
+  "evidence": {
+    "Result": [
+      "boulder-route.csv",
+      "boulder-sensitivity.csv",
+      "boulder-forecast.csv",
+      "boulder-jackknife.csv",
+      "check.py",
+      "winters.npz"
+    ],
+    "Method and scope": [
+      "boulder-route.csv",
+      "boulder-sensitivity.csv",
+      "boulder-forecast.csv",
+      "boulder-jackknife.csv",
+      "check.py",
+      "winters.npz"
+    ]
+  }
+}

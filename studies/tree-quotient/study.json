@@ -1,0 +1,57 @@
+{
+  "title": "Sharp entropy without a single tree quotient",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Both sharp entropy bounds for symmetric group walks can be equalities without the conjectured quotient onto a tree. A second equality example retains only square-root order entropy in every bounded-degree tree under Lipschitz observation. Its full entropy requires a growing number of trees.",
+  "claim": "The standard walk on F2 x F2 contradicts the necessity conjectured after Example 2.2 of Gouëzel, Mathéus and Maucourant (2015). For equal-degree tree products, matching one or two late observations by a fixed nonexpanding map is equivalent to refinement of the coordinate weights. Three require a permutation. For the edge-lamp equality walk, a nonexpanding image in k trees of the original degree has maximum entropy of order min(n,k sqrt(n)). Preserving the full leading rate is equivalent to k/sqrt(n) tending to infinity. The two-value Poisson boundary condition also suffices for spectral equality, but approximation in every finite mean power does not.",
+  "novelty": "Walk parameters for trees and direct products, entropy tensorization and the elementary box inequality are existing tools. The counterexample to the necessity conjecture, the distributional comparison of products and the information thresholds are derived here.",
+  "refuted_if": "A quotient satisfying the cited condition exists for the eight-generator example, its spectral or entropy calculations fail, a nonrefinement evades the box argument, a strict refinement matches three observations, the fixed address map does not match pairs, or an admissible image beats a stated information bound.",
+  "evidence": {
+    "A published conjecture and an eight-move example": [
+      "PROOF.md"
+    ],
+    "How many readings can distinguish different products?": [
+      "BOX.md",
+      "SPLIT.md",
+      "RADII.md"
+    ],
+    "Why no fixed number of trees suffices in general": [
+      "LAMPS.md",
+      "SHADOWS.md",
+      "IMAGE.md",
+      "TENSOR.md",
+      "BRIDGES.md",
+      "NUMBER.md"
+    ],
+    "Does the two-value boundary condition suffice?": [
+      "CONVERSE.md",
+      "APPROXIMATION.md"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/1209.3378",
+    "https://arxiv.org/abs/1712.01091",
+    "https://arxiv.org/abs/2310.10160"
+  ],
+  "weaknesses": [
+    "The projection comparison is for fixed common tree degree. The conditional independence in the lamp example uses the edge update rule.",
+    "The proof does not classify all equality cases of the entropy inequalities."
+  ],
+  "ai": [
+    "GPT-6 via Codex (questions, analytic proofs, literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Classify every walk for which the two entropy bounds are equalities.",
+    "Decide whether equality can hold with a fractional branching ratio."
+  ],
+  "title_ja": "ランダムウォークの等号から一本の木は復元できるか",
+  "summary_ja": "対称な歩行のエントロピーの二つの不等式で等号が成り立っても、一本の木への商が必要とは限りません。別の等号例では、情報を全て残すために必要な木の本数が歩数の平方根を超える速さで増えます。",
+  "given": {
+    "2.2": "Gouëzel, Mathéus and Maucourant, Example 2.2"
+  }
+}

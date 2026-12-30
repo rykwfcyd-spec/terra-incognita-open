@@ -1,0 +1,59 @@
+{
+  "title": "When a fixed time to forget has a positive cost",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "For one rapidly mixing lamp, a countable machine can forget its own past with arbitrarily low positive entropy production, while keeping all transitions reciprocal and matching every reading. If the time to forget is fixed in advance, the cost is bounded away from zero even when the prescribed distribution of a finite window has small errors.",
+  "claim": "The binary circle lamp has countable uniformly ergodic realizations with reciprocal support, rates at most 20, entropy production at most 40d^2, mixing time O(d^-2) and stationary entropy at most log(1/d)+O(1). In every sequence of stationary Markov realizations whose two-point reversal errors and errors in one fixed 315-reading grid law vanish, hidden alpha(t) tends to 1/4, beta(t) tends to 1 and endpoint mutual information diverges at every fixed positive lag.",
+  "novelty": "Nonattainment with a zero dissipation infimum and stochastic encodings of signed calculations have precedents. Here the equilibrium model has no global phase redraw. Paired bidirectional paths preserve even interrupted words. The fixed-window limit theorem forces diverging mixing time on changing state spaces without a common rate bound.",
+  "refuted_if": "A signed-coordinate cancellation fails for one observation word, an actual off-diagonal rate is negative or lacks a reverse, a stated stationary bound fails, or a sequence satisfying the two convergence hypotheses retains nonmaximal hidden endpoint dependence at a fixed lag.",
+  "evidence": {
+    "A machine that can run in either direction": [
+      "PROOF.md",
+      "check:routes",
+      "check:line",
+      "check:margins"
+    ],
+    "A fixed time has a cost": [
+      "PROOF.md",
+      "QUANTITATIVE.md"
+    ],
+    "Quantitative limits": [
+      "PROOF.md",
+      "QUANTITATIVE.md",
+      "check:margins"
+    ],
+    "Reproduction": [
+      "PROOF.md",
+      "check:routes",
+      "check:line",
+      "check:margins"
+    ]
+  },
+  "closest_prior": [
+    "https://arxiv.org/abs/2609.14623",
+    "https://arxiv.org/abs/2611.24898",
+    "https://github.com/rykwfcyd-spec/terra-incognita-open/blob/a29d04cfe005baa087645faa6c6bc1917dba3268/studies/rotation-states/proofs/rotation-dissipation.md",
+    "https://www.jstor.org/stable/2036989",
+    "https://arxiv.org/abs/1811.00626",
+    "https://webspace.science.uu.nl/~beuke106/diophantine/LinearForms.pdf#page=2"
+  ],
+  "weaknesses": [
+    "The least stationary entropy and persistent endpoint information have logarithmic order. The upper and lower power exponents on mixing time need not coincide.",
+    "Explicit constants in the upper bound are very large.",
+    "The noisy-window hypothesis concerns the joint distribution and does not give an estimator from a single finite sequence."
+  ],
+  "ai": [
+    "GPT-6 via Codex (reciprocal path implementation, proof of limit theorem and cost bounds, exact arithmetic and literature comparison)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Determine the asymptotic order of the fastest attainable mixing at fixed entropy production."
+  ],
+  "title_ja": "忘れるまでの時間に上限を付けると、散逸に正の下限が生まれる",
+  "summary_ja": "急速に過去を忘れるある二色のランプでは、記録を全時刻で保ったまま、全ての遷移に逆向きがあり、どの初期状態からも過去を忘れる可算状態の装置を、どんな小さな正の散逸予算でも作れます。忘れるまでの時間に上限を付けると、有限区間の観測分布に小さな誤差を許しても、散逸には正の下限が生まれます。"
+}

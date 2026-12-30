@@ -193,6 +193,378 @@
   "refuted_if": "A model with fewer than 2n+8 states gives all probabilities of the record for some admissible n, a test needs a shorter time than order n^4, or a step in one of the proofs fails."
  },
  {
+  "name": "ball-cover",
+  "path": "studies/ball-cover/",
+  "title": "How many balls cover a set that grows almost as little as possible?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A set in the binary cube whose large neighborhood is only a bounded factor above minimum can be covered up to a fixed small exception by a bounded number of balls, adding a constant to the radius. At positive entropy rate no enlargement is needed.",
+  "claim": "Under the macroscopic radius and exponential size conditions in MathOverflow 391380, put d = 1 + log(neighborhood ratio / allowed exception). At radius R + O(d), exp(O(d)) balls suffice. At the original size radius R the count is exp(O(d log(e n/d))) for d <= n, or exp(O(d)) at positive entropy rate. Sparse examples need the extra logarithm.",
+  "refuted_if": "A set satisfying the hypotheses requires too many balls, or a step in the error-pattern entropy comparison, contraction argument or covering construction fails."
+ },
+ {
+  "name": "cube-tree",
+  "path": "studies/cube-tree/",
+  "title": "How much information fits in a tree?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "One bit flip moves an answer by at most one tree edge. Minimizing the probability of the most likely answer changes the best collision probability from order 1/n to order n^(-2/3). A sharp separator bound and a stability theorem explain the cost.",
+  "claim": "The minimum largest fiber is a middle binomial layer. At relative slack gamma in [0,1] the minimum collision probability has order 1/[n(gamma+n^(-1/3))]. A near-minimum balanced deletion has two sides close to majority with root-order error. Without the cap one map attains the proved Rényi estimates for all orders and the list bound for all budgets through exponential scale.",
+  "refuted_if": "A balanced deletion violates the middle-band inequality, the near-minimum components evade the orientation estimate, the path bound or the interpolated heights fail, or a list or power sum violates the claimed uniform bounds."
+ },
+ {
+  "name": "delayed-waits",
+  "path": "studies/delayed-waits/",
+  "title": "How narrowly can a zero-free distribution tell time?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A probability generating function without zeros inside the unit disk needs an interval of width at least of order the cube root of its center to hold a fixed majority. We find matching bounds with a degree budget and for signed jump clocks that become probabilities after a delay.",
+  "claim": "For mean n at least one and an integer degree budget N at least 2n, the cube of the smallest standard deviation has order max(n,n^2/(N-2n+sqrt(n))) among probability polynomials with no zeros in the open unit disk. A fixed majority interval about n obeys the same tradeoff without specifying the mean. For a finite signed jump exponent supported at lengths at least h, the least variance at delay a with mean a has order a^(2/3) h^(4/3) as h/a tends to zero. A common power series method fitting several decay rates has a sharp holding threshold of order h^(1/3).",
+  "refuted_if": "A family of zero-free probability polynomials violates a lower bound, the proposed products fail to have nonnegative coefficients for the claimed common power, or a signed convolution family violates the concentration or interpolation threshold."
+ },
+ {
+  "name": "entropy-without-moments",
+  "path": "studies/entropy-without-moments/",
+  "title": "How much entropy survives in a convolution norm?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "On products of hyperbolic groups and for generating walks on acylindrically hyperbolic groups, the norm of averaging over a typical set of positions recovers the Shannon entropy rate. No length moment is required.",
+  "claim": "For any finite-entropy walk on a countable group with a finite-index subgroup embedded in a finite direct product of word-hyperbolic groups, or a semigroup-generating such walk on a countable acylindrically hyperbolic group, finite restrictions of the n-step laws with mass approaching one have optimal achievable convolution norm exp(-nh/2+o(n)) on ell^2. This implies equality with convolution entropy, right continuity of asymptotic Renyi entropy at one and rigidity for nonsingular stationary actions whose Koopman representations are weakly contained in the regular representation.",
+  "refuted_if": "A walk in the stated class has a strictly larger best exponential norm on sets of mass tending to one, or the geometric lists, simultaneous block estimates or passage to two-point constraints fail."
+ },
+ {
+  "name": "equilibrium-clock",
+  "path": "studies/equilibrium-clock/",
+  "title": "How well can two equilibrium readings tell time?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Only two readings of a stationary reversible process are available. The sharp worst-case mean squared error for a lag in a fixed positive interval is asymptotically twice the squared upper endpoint divided by the information budget in nats. A finite uniform chain reaches it. Every optimal sequence must lose information at an asymptotically constant rate.",
+  "claim": "For lags in [a,B] with 0<a<B fixed, K times the equilibrium minimax squared risk tends to 2B^2 both with only K nats of initial mutual information and with at most exp(K) equiprobable states. The normalized information loss of every attaining sequence converges in total variation to the uniform law on [0,B].",
+  "refuted_if": "An asymptotic risk differs from the stated constant, an optimal equilibrium sequence fails the normalized loss constraint, or the graph selection or finite compression fails."
+ },
+ {
+  "name": "finite-sampling",
+  "path": "studies/finite-sampling/",
+  "title": "Any positive sampling interval permits a finite equilibrium chain",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A hidden machine in equilibrium may need infinitely many states to keep running. If finitely many independent predictions describe its record, reading it at any fixed positive interval gives a record a finite equilibrium chain can reproduce exactly. As the interval shrinks, the minimum state count tends to the minimum for continuous time.",
+  "claim": "Every stationary deterministic finite-alphabet record of a strongly continuous self-adjoint Markov semigroup with finite prediction rank has a finite reversible discrete-time realization at each positive spacing. One finite state space works for every gap above a prescribed positive delay. If a bounded-rate equilibrium jump realization exists, one finite self-adjoint matrix exponential can implement all those lags. The minimum grid count converges to the continuous-time minimum in the extended natural numbers.",
+  "refuted_if": "An equilibrium record in the stated finite-rank class needs infinitely many reversible states at some positive grid spacing, the prescribed common-exponential statement fails for a bounded-rate model, the minimum state counts fail to converge along some sequence of spacings tending to zero, or any central proof step fails."
+ },
+ {
+  "name": "forced-factors",
+  "path": "studies/forced-factors/",
+  "title": "A fixed number of predictions can force an arbitrarily large chain",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A lamp switches between two colors. At any cut in its record, 158 possible hidden causes suffice to explain the link between past and future. Yet every equilibrium machine making the record must contain the same chain of states, and the chain can be as large as desired.",
+  "claim": "For every positive integer m a stationary binary law of prediction rank and cut mixture size 158 forces an irreducible 158m-state Markov factor in every strongly continuous equilibrium realization on a standard Borel space, already from 315 consecutive readings at any fixed known spacing. In general a finite common factor exists exactly when the prediction law is unique with finite support and the differences to all feasible neighbors are linearly independent at each atom. Adding a full reset gives rank 160 and a unique equilibrium minimum of 158m+2 states but no common factor for m >= 2.",
+  "refuted_if": "A matching equilibrium realization lacks the stated factor, the rank or cut count differs, an admissible prediction law and drift array contradict the necessary and sufficient condition, or the split reset alters the visible law. A failed modular rank witness would invalidate the corresponding computation."
+ },
+ {
+  "name": "four-readings",
+  "path": "studies/four-readings/",
+  "title": "How much memory can four readings force?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A machine in equilibrium shows one symbol at a time. The probabilities of four readings in a row can force every such machine to store a continuous angle, even with three colors and rational probabilities. Three readings never can. Allowing a small error makes a finite machine possible, and we find how its memory and mixing time must grow.",
+  "claim": "A strictly positive rational distribution of four readings on three colors forces a uniform angle in every stationary reversible explanation. For positive integers r and d there is a fixed strictly positive four-word law for which, at total budget epsilon split between total variation error and one-step reversal relative entropy, minimum state count has order epsilon^(-rd/(2(r+d))), fastest mixing has order epsilon^(-r/(r+d)), and minimum information at lag n is max(0, rd/(2(r+d)) log(1/epsilon) - (d/2) log(1+n)) + O(1). One finite chain reaches all three. Every three-reading equilibrium law on a finite alphabet has a finite equilibrium realization, with bounded or inverse-error mixing.",
+  "refuted_if": "A stationary reversible chain matches one of the four-reading laws without the angle, a chain beats one of the stated orders, or a three-reading equilibrium law has no finite equilibrium realization."
+ },
+ {
+  "name": "hidden-mixing",
+  "path": "studies/hidden-mixing/",
+  "title": "A lamp that forgets quickly can require perfect hidden dependence",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "The colors of this lamp lose their dependence on the past exponentially fast. Yet in every equilibrium machine that makes the record, two hidden states taken any time apart can be distinguished perfectly from two independent draws. Dropping equilibrium permits a countable machine that converges uniformly to stationarity.",
+  "claim": "There is a stationary deterministic binary record of prediction rank 158 with psi(t) at most (187753/168) exp(-t/212), but every continuous-time equilibrium realization has endpoint alpha(t)=1/4, beta(t)=1 and zero spectral gap. A bounded-rate equilibrium realization exists. A countable bounded-rate uniformly ergodic realization exists without detailed balance, and no finite continuous-time chain realizes the full record even without detailed balance.",
+  "refuted_if": "One continuous-time equilibrium machine with the specified grid law has nonmaximal hidden alpha or beta at a positive lag, a pair of visible events violates the bound, the planned-route replacement changes a word probability, the uniform minorization fails, or a finite continuous-time chain realizes every word."
+ },
+ {
+  "name": "occupation-clock",
+  "path": "studies/occupation-clock/",
+  "title": "Two predictions can tell time in one machine and fail in another",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "One binary record fixes the distribution of predictions in every equilibrium machine. In one such machine two predictions reveal exactly how long the lamp was red between them. In another, even two candidate elapsed times cannot be told apart with certainty. Both use the very same conditional predictions at every state.",
+  "claim": "For a binary rank-158 law, a 315-reading joint distribution forces the same nonatomic prediction law in all continuous-time equilibrium realizations. One realization has an exact decoder from two predictions for all 18 layer occupations simultaneously on every interval. Others have heat or bounded jump rates. With layer and b leading binary places at each end, elapsed-time and red occupation mean squared risks have orders 1/sqrt(b), 1/b or one under different dynamics with identical statewise predictions. The 1/b order cannot be improved in the equilibrium class even using arbitrary b-bit first readings and exact final states.",
+  "refuted_if": "An equilibrium realization matching the designated window has another prediction law, the deterministic readout is wrong with positive probability, the replacement changes one conditional prediction, the heat model allows exact recovery, or a central proof step fails."
+ },
+ {
+  "name": "one-sided-entropy",
+  "path": "studies/one-sided-entropy/",
+  "title": "The upper half of the Rényi curve misses a dimension",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Give each edge of a line its own walk on a product of D trees or lines. At each crossing advance the walk on that edge. Every asymptotic Rényi entropy of order at least one agrees with the walk run at a single site. Every positive order below one gives a strict excess.",
+  "claim": "At order 1−ε, with L = log(1/ε), the excess is (D²/8) ε (L−log L+O(1))². The coefficient counts lines and trees equally, independently of their branching.",
+  "refuted_if": "An order on the upper half-line distinguishes the two walks, a positive order below one fails to distinguish them, or the proposed excess fails for some fixed list of factors."
+ },
+ {
+  "name": "quotient-entropy",
+  "path": "studies/quotient-entropy/",
+  "title": "Every entropy between zero and the free entropy",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "For a fixed random walk of finite first word moment on a finitely generated virtually free group, a single normal subgroup can realize any entropy rate from zero to the original value. One can even keep a specified quotient observable and increase the rate to any value short of the maximum while preserving its spectral radius for symmetric laws.",
+  "claim": "The normal spectrum is full under finite first moment without symmetry or a generation assumption. For any quotient Gamma and any target from its entropy inclusive to the ambient entropy exclusive there is a marked extension of Gamma with elementary amenable kernel realizing that target. This answers the closedness question after Tamuz and Zheng's Theorem 1.1 and Ron-George and Yadin's Conjecture 1.3. At every degree at least three, any prescribed finite lower bound on girth still permits the full entropy interval.",
+  "refuted_if": "A finite-first-moment walk on a finitely generated virtually free group omits an intermediate normal entropy, a prescribed quotient obstructs the claimed amenable extension, or a step in the transience, decoding, cost or limiting relation argument fails."
+ },
+ {
+  "name": "rare-steps",
+  "path": "studies/rare-steps/",
+  "title": "Rare moves can reveal entropy below order one",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A walker moves switches among an infinite set of sites. If some symmetric walk can escape with finite mean travel cost, then every finite generating walk on this lamp group has positive Rényi entropy rate at every positive order below one. This can happen even when its Shannon entropy rate vanishes.",
+  "claim": "For a transitive left action on an infinite countable set admitting a symmetric transient law of finite first word moment, every finitely supported semigroup-generating law on the restricted permutational wreath product with a nontrivial finitely generated lamp group has h_a > 0 for 0 < a < 1. The base group is finitely generated.",
+  "refuted_if": "One such generating law has zero rate at a positive order below one, or a doubly stochastic irreducible kernel mixed with a symmetric transient kernel has escape probability bounded by a constant times the mixing weight along a sequence tending to zero."
+ },
+ {
+  "name": "reciprocal-mixing",
+  "path": "studies/reciprocal-mixing/",
+  "title": "When a fixed time to forget has a positive cost",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "For one rapidly mixing lamp, a countable machine can forget its own past with arbitrarily low positive entropy production, while keeping all transitions reciprocal and matching every reading. If the time to forget is fixed in advance, the cost is bounded away from zero even when the prescribed distribution of a finite window has small errors.",
+  "claim": "The binary circle lamp has countable uniformly ergodic realizations with reciprocal support, rates at most 20, entropy production at most 40d^2, mixing time O(d^-2) and stationary entropy at most log(1/d)+O(1). In every sequence of stationary Markov realizations whose two-point reversal errors and errors in one fixed 315-reading grid law vanish, hidden alpha(t) tends to 1/4, beta(t) tends to 1 and endpoint mutual information diverges at every fixed positive lag.",
+  "refuted_if": "A signed-coordinate cancellation fails for one observation word, an actual off-diagonal rate is negative or lacks a reverse, a stated stationary bound fails, or a sequence satisfying the two convergence hypotheses retains nonmaximal hidden endpoint dependence at a fixed lag."
+ },
+ {
+  "name": "spectral-interval",
+  "path": "studies/spectral-interval/",
+  "title": "A whole interval of return rates at every degree",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "At any fixed degree at least three, every spectral radius from that of the tree to one occurs on an infinite Cayley graph. A single ordered family of group quotients varies the return rates of all symmetric walks and the edge Cheeger constants continuously.",
+  "claim": "For a finitely generated group with a finite-index subgroup embedded in a finite direct product of free groups, and any given quotient, every radius between their values for a fixed symmetric law occurs in between. The common chain gives continuous variation for all symmetric laws and all normalized p-energy bottoms with finite p at least one. Infinite Cayley graphs at each degree d at least three realize all spectral radii from 2 sqrt(d-1)/d to 1 and all normalized edge Cheeger constants from 0 to (d-2)/d, even with arbitrary finite girth requirements and residual finiteness at two.",
+  "refuted_if": "An intermediate radius is omitted in the stated setting, the free records fail to remain in the refinable class, the retained transitions admit a closed path that does not lift, or the finite-separation and common-chain argument loses a prescribed value."
+ },
+ {
+  "name": "tree-quotient",
+  "path": "studies/tree-quotient/",
+  "title": "Sharp entropy without a single tree quotient",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Both sharp entropy bounds for symmetric group walks can be equalities without the conjectured quotient onto a tree. A second equality example retains only square-root order entropy in every bounded-degree tree under Lipschitz observation. Its full entropy requires a growing number of trees.",
+  "claim": "The standard walk on F2 x F2 contradicts the necessity conjectured after Example 2.2 of Gouëzel, Mathéus and Maucourant (2015). For equal-degree tree products, matching one or two late observations by a fixed nonexpanding map is equivalent to refinement of the coordinate weights. Three require a permutation. For the edge-lamp equality walk, a nonexpanding image in k trees of the original degree has maximum entropy of order min(n,k sqrt(n)). Preserving the full leading rate is equivalent to k/sqrt(n) tending to infinity. The two-value Poisson boundary condition also suffices for spectral equality, but approximation in every finite mean power does not.",
+  "refuted_if": "A quotient satisfying the cited condition exists for the eight-generator example, its spectral or entropy calculations fail, a nonrefinement evades the box argument, a strict refinement matches three observations, the fixed address map does not match pairs, or an admissible image beats a stated information bound."
+ },
+ {
+  "name": "tree-speed",
+  "path": "studies/tree-speed/",
+  "title": "Exact escape speeds in every fixed degree",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "On infinite Cayley graphs of any fixed degree d at least three, a uniform walk can have every speed from zero to the speed (d−2)/d of the tree. Any finite lower bound on girth can be imposed at the same time.",
+  "claim": "Only the tree attains the upper endpoint. All smaller values are attained with d involutory generators on residually finite groups at the prime two with a locally finite 2-group as kernel over the infinite dihedral group.",
+  "refuted_if": "A speed below the tree value is missing at any fixed degree, the stated kernel and finite observations cannot coexist, or an estimate fails for the order of distant visits, cancellations, or the cost of replay."
+ },
+ {
+  "name": "occupation-fluctuations",
+  "path": "studies/occupation-fluctuations/",
+  "title": "Occupation times determine entropy production fluctuations",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Discarding the order of visits can hide which way a current flows. The long-time generating function of all occupation times still determines every entropy production cumulant per unit time.",
+  "claim": "For a finite irreducible continuous-time chain with bidirectional support, the spectral bound for every real diagonal perturbation determines the joint scaled cumulant generating function of occupation times and stationary path entropy production at all real tilts.",
+  "refuted_if": "Two generators agreeing under every diagonal perturbation but differing after an entropy tilt."
+ },
+ {
+  "name": "hidden-order",
+  "path": "studies/hidden-order/",
+  "title": "A reversible-looking binary signal can hide dissipation to any order",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A binary signal agrees with one equilibrium chain at every choice of fewer than a prescribed number of times. One more reading can force positive dissipation even though the signal still looks identical backwards.",
+  "claim": "For every m at least three there is an irreducible finite bidirectional continuous-time chain with reversal-symmetric binary output, matching one equilibrium two-state law through order m−1. An equally spaced m-point law forces a positive entropy production rate in every finite stationary realization with states fixed by reversal.",
+  "refuted_if": "A discrepancy below order m in the block construction or a sequence of exact m-point realizations with dissipation tending to zero."
+ },
+ {
+  "name": "reflection-gap",
+  "path": "studies/reflection-gap/",
+  "title": "Reflection positivity can miss dissipation",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Compare the past and future with the same classifier on both sides of time zero. Even a binary signal passing every reflection positivity test can give a matrix impossible at equilibrium.",
+  "claim": "For finite continuous-time chains with bidirectional support and states fixed by reversal, the closure of these joint classification matrices for reflection-positive reversal-symmetric binary records is the normalized doubly nonnegative cone. Under detailed balance it is the normalized completely positive cone.",
+  "refuted_if": "A normalized doubly nonnegative matrix excluded from the first closure, or a detailed-balance classification outside the second."
+ },
+ {
+  "name": "thermal-reversals",
+  "path": "studies/thermal-reversals/",
+  "title": "Frequency alone can reverse mean heat flow infinitely often",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Drive opposite faces of a symmetric slab a quarter cycle apart. With a fixed amplitude, increasing frequency reverses the mean heat flow infinitely many times.",
+  "claim": "For a slab of thickness 2L with constant heat capacity, constant outer conductivity and a linear temperature dependence confined to the central layer of thickness 2b, assume the normalized slope times amplitude lies in (0,1). With quadrature boundary forcing at high frequency there is one sign change near each successive multiple of π in 2b times the inverse penetration depth.",
+  "refuted_if": "An admissible slab with only finitely many reversals or a sequence of additional high-frequency zeros."
+ },
+ {
+  "name": "night-heat",
+  "path": "studies/night-heat/",
+  "title": "What a complete thermal spectrum misses about nightside heat",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Even complete thermal spectra at every phase can leave the nightside share of the energy budget uncertain. At half the maximum total emission, identical spectra can give shares ranging from about 29% to 71%.",
+  "claim": "For the static bounded blackbody maps on a synchronously rotating sphere observed from the equatorial plane, at normalized total power one half the largest possible difference in nightside shares for a common full spectrum is √2−1.",
+  "refuted_if": "A pair exceeding the proposed gap at half power, or a failure of the extremizers to match spectra."
+ },
+ {
+  "name": "stellar-orbit",
+  "path": "studies/stellar-orbit/",
+  "title": "A constant-brightness star can mimic a circular orbit",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A rotating star with fixed dark patches can reproduce the photocenter ellipse and radial velocity of a circular orbit while keeping the total light constant. Finite optimization problems bound the largest amplitude for small light losses.",
+  "claim": "With rigid rotation, inclination strictly between pole-on and edge-on, linear limb darkening and identical local line profiles, the limiting maximum amplitude scaled by remaining flux divided by radius and lost flux is positive and lies between M_N cos(π/(N+2)) and M_N.",
+  "refuted_if": "An admissible mask exceeding M_N or a failure of the lower construction to retain the two specified observables."
+ },
+ {
+  "name": "blinking-cost",
+  "path": "studies/blinking-cost/",
+  "title": "Sharp dissipation bounds for a blinking ring",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Only one site of a biased three-state ring is bright. Its entire signal looks the same backwards. Converging bounds determine the least dissipation compatible with that signal even when the hidden state count is unrestricted.",
+  "claim": "For clockwise and counterclockwise rates 1+b and 1−b with 0<b<1, the infimum stationary entropy production rate over exact finite irreducible continuous-time realizations is two thirds of the limiting per-dark-visit cost in the proof. The bracket width is O_b(log N/√N).",
+  "refuted_if": "A finite exact model below the certified lower bound or an upper construction changing the waiting law."
+ },
+ {
+  "name": "hawkes-triples",
+  "path": "studies/hawkes-triples/",
+  "title": "Shorter gaps come first more often in self-exciting triples",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "An event raises the rate of later events by a mixture of decaying exponentials. Among triples with the same two unequal gaps, the shorter gap comes first more often.",
+  "claim": "For a stationary scalar linear Hawkes process with positive constant background and a positive finite exponential mixture of mass strictly between zero and one, the third product density at (0,a,a+b) minus that at (0,b,a+b) is at least Λ r(a+b)(r(a)−r(b)) for 0<a<b.",
+  "refuted_if": "An admissible exponential mixture and two gaps violating the product-density bound."
+ },
+ {
+  "name": "switching-dispersal",
+  "path": "studies/switching-dispersal/",
+  "title": "Faster switching strictly increases optimal dispersal",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "One of two sites is more favorable and may switch independently each generation. Up to a switching probability of one half, faster switching strictly increases the unique dispersal fraction maximizing long-run logarithmic growth.",
+  "claim": "For fixed multipliers a>b>0 and symmetric post-growth dispersal in [0,1], the almost sure growth maximizer increases strictly for 0<p≤1/2 and reaches one half at the endpoint.",
+  "refuted_if": "Two switching probabilities whose optimizers are reversed, or more than one optimum at a single probability."
+ },
+ {
   "name": "all-equilibria",
   "path": "studies/all-equilibria/",
   "title": "What do all equilibrium machines behind one record share?",
@@ -381,6 +753,77 @@
   "refuted_if": "With two services per round, one independent uniform marking gives total variation distance above (1 − 1/c)^m, or the adaptive procedure fails in more than 5% of trials for any tested length."
  },
  {
+  "name": "growth-current",
+  "path": "studies/growth-current/",
+  "title": "Opposite growth modulations measure a stationary current",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Modulate growth at two sites with opposite signs, then reverse the waveform. The cubic response of the total growth rate gives both the direction and size of the stationary current between those sites.",
+  "claim": "For finite irreducible continuous-time migration, take the waveform cos θ + sin 2θ. Multiply the cubic coefficient of the forward minus reversed Floquet growth rate by the cube of frequency. Its limit is three quarters of the stationary current from the positive site to the negative one.",
+  "refuted_if": "A generator and pair of sites for which the scaled cubic response differs from three quarters of the current."
+ },
+ {
+  "name": "reversed-pulses",
+  "path": "studies/reversed-pulses/",
+  "title": "How many pulses reveal an irreversible chain?",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A pulse retains a fraction of the population in each state. Comparing final totals for a sequence and its reverse can reveal circulation even when the intermediate states are hidden.",
+  "claim": "For a stationary continuous-time chain on n states of positive stationary mass, n at least three, with diagonal pulse responses separating every pair, the sharp worst-case number of pulses needed to detect failure of detailed balance is 2n−3.",
+  "refuted_if": "An irreversible chain with separating pulses that no sequence of at most 2n−3 pulses distinguishes, or a smaller universal bound."
+ },
+ {
+  "name": "waveform-order",
+  "path": "studies/waveform-order/",
+  "title": "One waveform can hide circulation until high order",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A single time signal changes growth at all sites with distinct fixed sensitivities. The order at which reversing the signal first reveals circulation can increase with the number of sites.",
+  "claim": "For irreducible finite continuous-time migration on n sites with n at least three, the sharp worst-case Taylor order is 2n−3 for every fixed list of distinct sensitivities. A finite family of smooth signals chosen in advance at one fixed period suffices.",
+  "refuted_if": "A list of distinct sensitivities for which the worst order differs from 2n−3, or a failure of the finite waveform reduction."
+ },
+ {
+  "name": "filtered-current",
+  "path": "studies/filtered-current/",
+  "title": "An unknown filter can conceal a three-state current",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Even all third moments at all lags can agree for a circulating chain and an independent sequence. The ambiguity survives known output levels and nonnegative filters with no frequency zeros.",
+  "claim": "For three known distinct outputs and strictly positive stationary transition matrices, a chain with current 1/26 and an iid chain have identical centered third moments after possibly different unit-gain nonnegative finite filters with no unit-circle zeros.",
+  "refuted_if": "A nonmatching centered third moment or invalid filter in the explicit pair."
+ },
+ {
+  "name": "three-thermometers",
+  "path": "studies/three-thermometers/",
+  "title": "Three thermometers can contradict every pairwise explanation",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Every pair of instruments can agree with an equilibrium model even when all three together cannot. Positive real cross spectra at every frequency do not prevent this contradiction.",
+  "claim": "There is a rational three-channel spectrum with positive real cross spectra, admitting a representation of each pair but no joint representation by finite overdamped Gaussian equilibrium modes and the positive relaxation filters specified in the proof.",
+  "refuted_if": "A joint equilibrium factorization of the displayed spectrum, or a pair that lacks one."
+ },
+ {
   "name": "hidden-celsius",
   "path": "studies/hidden-celsius/",
   "title": "A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records",
@@ -421,6 +864,51 @@
   "summary": "In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show a much smaller excess. The contrast is consistent with rows copied or shifted by a day at the turn of the month.",
   "claim": "In the US cooperative network, 1950-2010, both daily temperatures equal those of the day before 27.9% more often on day 1 of a month than on days 5-25, and after a wet day both temperatures and the rainfall do so 4.4 times as often. Airport estimates are smaller. At Christmas gaps nearly triple while the interval for the change in repeats includes zero.",
   "refuted_if": "With the same data, the interval for the surplus of repeats on day 1 at volunteer stations includes zero, or airports show a surplus of the same size."
+ },
+ {
+  "name": "wash-clock",
+  "path": "studies/wash-clock/",
+  "title": "A river signal follows the change in daylight saving dates",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "The dates of the US clock changes moved. At a downstream gauge, dry-day flow patterns shifted farther in the expected direction at the dates actually used than at the alternative dates in nearly every comparison.",
+  "claim": "At Three Kids the applied calendar wins 49 of 50 paired season comparisons. The exception is spring 1998.",
+  "refuted_if": "A season other than spring 1998 fails to favor the applied calendar or the selection does not yield 50 pairs."
+ },
+ {
+  "name": "river-clock",
+  "path": "studies/river-clock/",
+  "title": "How much of a nighttime flow rise can an upstream release explain?",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A winter release upstream may explain most of the nighttime rise in Boulder Creek. A routing model still attributes about 83% of the contrast to the release after capping predictions and treating missing inputs adversely.",
+  "claim": "In the clear-winter calculation for 75th Street the estimated release contribution is 15.76 cubic feet per second against a night–day difference of 18.93. The upstream predictor reduces squared error by about 41% in the routing comparison.",
+  "refuted_if": "The capped adverse calculation fails to reproduce the reported night contrast, attributed share or held-out error reduction."
+ },
+ {
+  "name": "sakura-delay",
+  "path": "studies/sakura-delay/",
+  "title": "How much could inspection delays shift the cherry blossom trend?",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Suppose an observer confirmed that the flowering threshold had not been reached on the preceding working day. Even adverse delays then keep the adjusted trend within the original confidence interval. Missing one more working day removes that guarantee.",
+  "claim": "For 4103 dates at 58 stations from 1953 through 2025, the conditional range of advances is 0.8715 to 1.5101 days per decade.",
+  "refuted_if": "An allowed single-interval adjustment leaves the original interval, either endpoint is unattainable, or the longer delay still guarantees containment."
  },
  {
   "name": "period-origin",
@@ -537,6 +1025,20 @@
   "summary": "A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.",
   "claim": "For a request stream that remembers only its last request, a FIFO cache of size 5 can miss more often in the long run than one of size 4 (46.23% against 41.19%), whatever the initial cache. For such streams the ratio of the two miss rates, for sizes k + 1 and k, has no upper limit.",
   "refuted_if": "The exact stationary miss rates of the listed chain differ from the stated fractions. For the ring comparison, a failure of the limit formula or of the opposite signs in the parity construction would refute the corresponding result. For the unbounded ratio: failure of the schedule, density or regeneration bounds in unbounded.md would invalidate the proof. The earlier coarse density condition did not guarantee intervening requests on shorter arcs."
+ },
+ {
+  "name": "forecast-witness",
+  "path": "studies/forecast-witness/",
+  "title": "How many forecasts prove a reservoir cannot cope?",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A reservoir operator sees the current inflow before choosing the release. Proving that no policy handles every forecast can require a Fibonacci number of forecasts, even with fixed equipment.",
+  "claim": "With only storage, release and ramp bounds and common actions on identical observed histories, the worst minimum size of an infeasible witness over T periods is the Fibonacci number F(T+1), with F(1)=F(2)=1.",
+  "refuted_if": "An infeasible family with no witness of size at most F(T+1), or a smaller infeasible subfamily in the extremal construction."
  },
  {
   "name": "coset-profile",

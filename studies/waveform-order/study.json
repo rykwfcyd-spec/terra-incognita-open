@@ -1,0 +1,39 @@
+{
+  "title": "One waveform can hide circulation until high order",
+  "summary": "A single time signal changes growth at all sites with distinct fixed sensitivities. The order at which reversing the signal first reveals circulation can increase with the number of sites.",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For irreducible finite continuous-time migration on n sites with n at least three, the sharp worst-case Taylor order is 2n−3 for every fixed list of distinct sensitivities. A finite family of smooth signals chosen in advance at one fixed period suffices.",
+  "refuted_if": "A list of distinct sensitivities for which the worst order differs from 2n−3, or a failure of the finite waveform reduction.",
+  "novelty_label": "partly-known",
+  "novelty": "Growth in periodic environments and the response of the principal eigenvalue are well studied. This study finds the exact Taylor order at which waveform reversal must reveal a circulation when the sensitivities are fixed.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1802.09896",
+    "https://arxiv.org/abs/1910.12912",
+    "https://arxiv.org/abs/2408.11179"
+  ],
+  "weaknesses": [
+    "The criterion uses exact Taylor coefficients and distinct sensitivities."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, independent numerical checks, corrections to the text)"
+  ],
+  "needs": [
+    "Decide which circulations stay detectable when several sites share the same sensitivity."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "FINITE.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md",
+      "FINITE.md"
+    ]
+  }
+}

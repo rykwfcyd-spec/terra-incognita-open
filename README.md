@@ -28,12 +28,12 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-53 studies: 46 self-checked, 2 known, 5 refuted.
+88 studies: 81 self-checked, 2 known, 5 refuted.
 
-- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (22)
-- [Networks and what observers can see](#networks-and-what-observers-can-see) (4)
-- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (7)
-- [Algorithms and computation](#algorithms-and-computation) (14)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (48)
+- [Networks and what observers can see](#networks-and-what-observers-can-see) (9)
+- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (10)
+- [Algorithms and computation](#algorithms-and-computation) (15)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
 ### Laws, hidden states and energy
@@ -90,6 +90,110 @@ Some records look the same forwards and backwards but still cannot come from a m
 In this family of records, 14 causes always explain the link between past and future at any moment. Yet the number of hidden states needed to produce the records grows without limit. Telling the record indexed by a positive multiple n of three from everything that 13 states can produce takes an observation time of order n^4.<br>
 `self-checked` · `proof` · `partly known`
 
+**[How many balls cover a set that grows almost as little as possible?](studies/ball-cover/)**<br>
+A set in the binary cube whose large neighborhood is only a bounded factor above minimum can be covered up to a fixed small exception by a bounded number of balls, adding a constant to the radius. At positive entropy rate no enlargement is needed.<br>
+`self-checked` · `proof` · `partly known`
+
+**[How much information fits in a tree?](studies/cube-tree/)**<br>
+One bit flip moves an answer by at most one tree edge. Minimizing the probability of the most likely answer changes the best collision probability from order 1/n to order n^(-2/3). A sharp separator bound and a stability theorem explain the cost.<br>
+`self-checked` · `proof` · `partly known`
+
+**[How narrowly can a zero-free distribution tell time?](studies/delayed-waits/)**<br>
+A probability generating function without zeros inside the unit disk needs an interval of width at least of order the cube root of its center to hold a fixed majority. We find matching bounds with a degree budget and for signed jump clocks that become probabilities after a delay.<br>
+`self-checked` · `proof` · `partly known`
+
+**[How much entropy survives in a convolution norm?](studies/entropy-without-moments/)**<br>
+On products of hyperbolic groups and for generating walks on acylindrically hyperbolic groups, the norm of averaging over a typical set of positions recovers the Shannon entropy rate. No length moment is required.<br>
+`self-checked` · `proof` · `partly known`
+
+**[How well can two equilibrium readings tell time?](studies/equilibrium-clock/)**<br>
+Only two readings of a stationary reversible process are available. The sharp worst-case mean squared error for a lag in a fixed positive interval is asymptotically twice the squared upper endpoint divided by the information budget in nats. A finite uniform chain reaches it. Every optimal sequence must lose information at an asymptotically constant rate.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Any positive sampling interval permits a finite equilibrium chain](studies/finite-sampling/)**<br>
+A hidden machine in equilibrium may need infinitely many states to keep running. If finitely many independent predictions describe its record, reading it at any fixed positive interval gives a record a finite equilibrium chain can reproduce exactly. As the interval shrinks, the minimum state count tends to the minimum for continuous time.<br>
+`self-checked` · `proof` · `partly known`
+
+**[A fixed number of predictions can force an arbitrarily large chain](studies/forced-factors/)**<br>
+A lamp switches between two colors. At any cut in its record, 158 possible hidden causes suffice to explain the link between past and future. Yet every equilibrium machine making the record must contain the same chain of states, and the chain can be as large as desired.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[How much memory can four readings force?](studies/four-readings/)**<br>
+A machine in equilibrium shows one symbol at a time. The probabilities of four readings in a row can force every such machine to store a continuous angle, even with three colors and rational probabilities. Three readings never can. Allowing a small error makes a finite machine possible, and we find how its memory and mixing time must grow.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[A lamp that forgets quickly can require perfect hidden dependence](studies/hidden-mixing/)**<br>
+The colors of this lamp lose their dependence on the past exponentially fast. Yet in every equilibrium machine that makes the record, two hidden states taken any time apart can be distinguished perfectly from two independent draws. Dropping equilibrium permits a countable machine that converges uniformly to stationarity.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Two predictions can tell time in one machine and fail in another](studies/occupation-clock/)**<br>
+One binary record fixes the distribution of predictions in every equilibrium machine. In one such machine two predictions reveal exactly how long the lamp was red between them. In another, even two candidate elapsed times cannot be told apart with certainty. Both use the very same conditional predictions at every state.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[The upper half of the Rényi curve misses a dimension](studies/one-sided-entropy/)**<br>
+Give each edge of a line its own walk on a product of D trees or lines. At each crossing advance the walk on that edge. Every asymptotic Rényi entropy of order at least one agrees with the walk run at a single site. Every positive order below one gives a strict excess.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Every entropy between zero and the free entropy](studies/quotient-entropy/)**<br>
+For a fixed random walk of finite first word moment on a finitely generated virtually free group, a single normal subgroup can realize any entropy rate from zero to the original value. One can even keep a specified quotient observable and increase the rate to any value short of the maximum while preserving its spectral radius for symmetric laws.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Rare moves can reveal entropy below order one](studies/rare-steps/)**<br>
+A walker moves switches among an infinite set of sites. If some symmetric walk can escape with finite mean travel cost, then every finite generating walk on this lamp group has positive Rényi entropy rate at every positive order below one. This can happen even when its Shannon entropy rate vanishes.<br>
+`self-checked` · `proof` · `partly known`
+
+**[When a fixed time to forget has a positive cost](studies/reciprocal-mixing/)**<br>
+For one rapidly mixing lamp, a countable machine can forget its own past with arbitrarily low positive entropy production, while keeping all transitions reciprocal and matching every reading. If the time to forget is fixed in advance, the cost is bounded away from zero even when the prescribed distribution of a finite window has small errors.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[A whole interval of return rates at every degree](studies/spectral-interval/)**<br>
+At any fixed degree at least three, every spectral radius from that of the tree to one occurs on an infinite Cayley graph. A single ordered family of group quotients varies the return rates of all symmetric walks and the edge Cheeger constants continuously.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Sharp entropy without a single tree quotient](studies/tree-quotient/)**<br>
+Both sharp entropy bounds for symmetric group walks can be equalities without the conjectured quotient onto a tree. A second equality example retains only square-root order entropy in every bounded-degree tree under Lipschitz observation. Its full entropy requires a growing number of trees.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Exact escape speeds in every fixed degree](studies/tree-speed/)**<br>
+On infinite Cayley graphs of any fixed degree d at least three, a uniform walk can have every speed from zero to the speed (d−2)/d of the tree. Any finite lower bound on girth can be imposed at the same time.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Occupation times determine entropy production fluctuations](studies/occupation-fluctuations/)**<br>
+Discarding the order of visits can hide which way a current flows. The long-time generating function of all occupation times still determines every entropy production cumulant per unit time.<br>
+`self-checked` · `proof` · `partly known`
+
+**[A reversible-looking binary signal can hide dissipation to any order](studies/hidden-order/)**<br>
+A binary signal agrees with one equilibrium chain at every choice of fewer than a prescribed number of times. One more reading can force positive dissipation even though the signal still looks identical backwards.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Reflection positivity can miss dissipation](studies/reflection-gap/)**<br>
+Compare the past and future with the same classifier on both sides of time zero. Even a binary signal passing every reflection positivity test can give a matrix impossible at equilibrium.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Frequency alone can reverse mean heat flow infinitely often](studies/thermal-reversals/)**<br>
+Drive opposite faces of a symmetric slab a quarter cycle apart. With a fixed amplitude, increasing frequency reverses the mean heat flow infinitely many times.<br>
+`self-checked` · `proof` · `partly known`
+
+**[What a complete thermal spectrum misses about nightside heat](studies/night-heat/)**<br>
+Even complete thermal spectra at every phase can leave the nightside share of the energy budget uncertain. At half the maximum total emission, identical spectra can give shares ranging from about 29% to 71%.<br>
+`self-checked` · `proof` · `partly known`
+
+**[A constant-brightness star can mimic a circular orbit](studies/stellar-orbit/)**<br>
+A rotating star with fixed dark patches can reproduce the photocenter ellipse and radial velocity of a circular orbit while keeping the total light constant. Finite optimization problems bound the largest amplitude for small light losses.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Sharp dissipation bounds for a blinking ring](studies/blinking-cost/)**<br>
+Only one site of a biased three-state ring is bright. Its entire signal looks the same backwards. Converging bounds determine the least dissipation compatible with that signal even when the hidden state count is unrestricted.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Shorter gaps come first more often in self-exciting triples](studies/hawkes-triples/)**<br>
+An event raises the rate of later events by a mixture of decaying exponentials. Among triples with the same two unequal gaps, the shorter gap comes first more often.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Faster switching strictly increases optimal dispersal](studies/switching-dispersal/)**<br>
+One of two sites is more favorable and may switch independently each generation. Up to a switching probability of one half, faster switching strictly increases the unique dispersal fraction maximizing long-run logarithmic growth.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[What do all equilibrium machines behind one record share?](studies/all-equilibria/)**<br>
 Two hidden machines can make exactly the same predictions, with the same frequencies, yet jump at different rates. We characterize the possible prediction distributions for a given record in equilibrium. When the record fixes a distribution on finitely many points, the directions of motion between those points decide whether every machine must contain the same chain.<br>
 `self-checked` · `proof` · `partly known`
@@ -144,6 +248,26 @@ Two slightly different networks can be impossible to tell apart when only a few 
 An observer sees two random services at a time and must tell two similar networks apart. With a fixed number of mark types, marks placed at random in advance reveal less and less as the network grows. Marks moved in response to what is seen gave the right answer in all 40 trials at each of four sizes.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
+**[Opposite growth modulations measure a stationary current](studies/growth-current/)**<br>
+Modulate growth at two sites with opposite signs, then reverse the waveform. The cubic response of the total growth rate gives both the direction and size of the stationary current between those sites.<br>
+`self-checked` · `proof` · `partly known`
+
+**[How many pulses reveal an irreversible chain?](studies/reversed-pulses/)**<br>
+A pulse retains a fraction of the population in each state. Comparing final totals for a sequence and its reverse can reveal circulation even when the intermediate states are hidden.<br>
+`self-checked` · `proof` · `partly known`
+
+**[One waveform can hide circulation until high order](studies/waveform-order/)**<br>
+A single time signal changes growth at all sites with distinct fixed sensitivities. The order at which reversing the signal first reveals circulation can increase with the number of sites.<br>
+`self-checked` · `proof` · `partly known`
+
+**[An unknown filter can conceal a three-state current](studies/filtered-current/)**<br>
+Even all third moments at all lags can agree for a circulating chain and an independent sequence. The ambiguity survives known output levels and nonnegative filters with no frequency zeros.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Three thermometers can contradict every pairwise explanation](studies/three-thermometers/)**<br>
+Every pair of instruments can agree with an equilibrium model even when all three together cannot. Positive real cross spectra at every frequency do not prevent this contradiction.<br>
+`self-checked` · `proof` · `partly known`
+
 ### Weather, earthquakes and other data
 
 **[A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records](studies/hidden-celsius/)**<br>
@@ -157,6 +281,18 @@ In eleven Romanian series of daily lows, the value filed under 31 December fits 
 **[On the first of the month, weather records repeat the day before](studies/month-first/)**<br>
 In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show a much smaller excess. The contrast is consistent with rows copied or shifted by a day at the turn of the month.<br>
 `self-checked` · `data` · `no match found`
+
+**[A river signal follows the change in daylight saving dates](studies/wash-clock/)**<br>
+The dates of the US clock changes moved. At a downstream gauge, dry-day flow patterns shifted farther in the expected direction at the dates actually used than at the alternative dates in nearly every comparison.<br>
+`self-checked` · `computation` · `data` · `partly known`
+
+**[How much of a nighttime flow rise can an upstream release explain?](studies/river-clock/)**<br>
+A winter release upstream may explain most of the nighttime rise in Boulder Creek. A routing model still attributes about 83% of the contrast to the release after capping predictions and treating missing inputs adversely.<br>
+`self-checked` · `computation` · `data` · `partly known`
+
+**[How much could inspection delays shift the cherry blossom trend?](studies/sakura-delay/)**<br>
+Suppose an observer confirmed that the flowering threshold had not been reached on the preceding working day. Even adverse delays then keep the adjusted trend within the original confidence interval. Missing one more working day removes that guarantee.<br>
+`self-checked` · `computation` · `data` · `partly known`
 
 **[Which clock made an observed period?](studies/period-origin/)**<br>
 For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.<br>
@@ -191,6 +327,10 @@ In a model of a magnet with two groups of points, is it faster to update one who
 **[A bigger cache that misses more, without blaming the start](studies/fifo-markov/)**<br>
 A larger cache can miss more often, an effect known since 1969 as Belady's anomaly. It happens even for a request stream in which only the last request determines what comes next, and whatever the cache held at the start. For such streams, one extra page can multiply the miss rate by as large a factor as desired.<br>
 `self-checked` · `proof` · `computation` · `partly known`
+
+**[How many forecasts prove a reservoir cannot cope?](studies/forecast-witness/)**<br>
+A reservoir operator sees the current inflow before choosing the release. Proving that no policy handles every forecast can require a Fibonacci number of forecasts, even with fixed equipment.<br>
+`self-checked` · `proof` · `partly known`
 
 **[The largest gaps determine how often every gap occurs](studies/coset-profile/)**<br>
 For each size of a selection, keep only the best score. In a counting problem on finite groups, these maxima determine how many selections earn every possible score. If any score is positive, they also reveal the sizes of the hidden blocks that produce the scores.<br>

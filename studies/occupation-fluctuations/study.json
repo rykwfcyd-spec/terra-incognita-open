@@ -1,0 +1,36 @@
+{
+  "title": "Occupation times determine entropy production fluctuations",
+  "summary": "Discarding the order of visits can hide which way a current flows. The long-time generating function of all occupation times still determines every entropy production cumulant per unit time.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For a finite irreducible continuous-time chain with bidirectional support, the spectral bound for every real diagonal perturbation determines the joint scaled cumulant generating function of occupation times and stationary path entropy production at all real tilts.",
+  "refuted_if": "Two generators agreeing under every diagonal perturbation but differing after an entropy tilt.",
+  "novelty_label": "partly-known",
+  "novelty": "Pemmasani shows that the large deviations of occupation times are equivalent to the principal minors of the generator. This study shows that the entropy tilt preserves equality of those minors, so occupation times also determine the joint fluctuations with entropy production.",
+  "closest_prior": [
+    "https://www.cse.iitb.ac.in/~rgurjar/papers/PMESTOC25.pdf",
+    "https://arxiv.org/abs/2611.14587"
+  ],
+  "weaknesses": [
+    "All states are distinguished. A hidden channel on the same edge can change the physical interpretation."
+  ],
+  "ai": [
+    "GPT-6 via Codex (mathematical analysis, exposition and calculations)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
+  ],
+  "needs": [
+    "Extend the result to chains with several channels between the same pair of states."
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "check.py"
+    ],
+    "How it works": [
+      "PROOF.md"
+    ]
+  }
+}
