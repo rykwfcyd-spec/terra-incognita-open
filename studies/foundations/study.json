@@ -112,7 +112,7 @@
     "Codex source notes on conditional word probabilities and reversible prediction spaces (model version unspecified)"
   ],
   "needs": [
-    "Independent comparison with the full aggregated-chain literature, including similarity transformations preserving detailed balance."
+    "The range of entropy production at minimum size when the stationary weights are not uniform."
   ],
   "title_ja": "二色のランプから、見えない動きの何が分かるか",
   "summary_ja": "箱の中で確率の流れが循環していても、平衡にあっても、ランプの色が同じ確率で現れる例があります。必要最小限の状態でその記録を作る装置でも、エントロピー生成率を任意の非負の有限値にできます。一方、平衡だと別の情報から分かれば、見えない遷移率の分散が決まります。"

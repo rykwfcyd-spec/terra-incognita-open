@@ -28,12 +28,12 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-88 studies: 81 self-checked, 2 known, 5 refuted.
+83 studies: 79 self-checked, 1 known, 3 refuted.
 
 - [Laws, hidden states and energy](#laws-hidden-states-and-energy) (48)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (9)
-- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (10)
-- [Algorithms and computation](#algorithms-and-computation) (15)
+- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (9)
+- [Algorithms and computation](#algorithms-and-computation) (11)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
 ### Laws, hidden states and energy
@@ -306,10 +306,6 @@ A published study linked cosmic-ray changes to earthquakes 15 days later. Outsid
 Did people reading thermometers by eye turn a tied record into a new one, or 99 °F into 100 °F? Decades of US records show neither. For 1950–84 at most 0.2% of the new records could be surplus, although the same observers clearly favoured round numbers.<br>
 `refuted` · `data`
 
-**[Refuted: pair labels keep their advantage when the pair is new](studies/relation-label/)**<br>
-Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage vanished in Beijing air-quality data, refuting the general claim. On the road network, a tightened spectral-support bound shows that projection through the other half still beats every binary per-sensor split on both halves, whereas additive sensor scores do not.<br>
-`refuted` · `data`
-
 ### Algorithms and computation
 
 **[The number of extra terms that agree does not tell which guessed recurrence will fail](studies/extra-terms/)**<br>
@@ -340,10 +336,6 @@ For each size of a selection, keep only the best score. In a counting problem on
 Choose positions on a circle so that no three distinct points form an arithmetic progression. Folding the circle in half turns the choice into a set of same-half and different-half constraints. Among half-lengths 3 through 32 only three allow a gain over copying, and every winning pattern has a triangle or a wheel of forced choices.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
-**[How many grid points can avoid a parallelogram?](studies/grid-shapes/)**<br>
-On a square grid, counting distances in parallel rows gives the exact answer. In a cube the same count overestimates the maximum. A cube with four points along each edge holds at most 14 selected points, five below the bound.<br>
-`self-checked` · `proof` · `computation` · `partly known`
-
 **[How many mixed-level orthogonal array types exist?](studies/orthogonal-lattice/)**<br>
 For strength-two mixed-level orthogonal arrays on 2^n runs, the binary logarithm of the number of realizable column-level types grows as (3/8)n^2, and the count of dual atoms grows faster than any polynomial. Across all run counts N, the doubly logarithmic growth rate has exact upper limit (ln 2)/2, exceeding the constant 1/(2e) in an earlier proof sketch. For 2^n runs, the fraction of degrees of freedom below which every divisible type exists lies between 2/3 and sqrt(2) - 1/2.<br>
 `self-checked` · `proof` · `computation` · `partly known`
@@ -359,18 +351,6 @@ Two of n people each send a label using only their identity and b independent fa
 **[A counterexample to Dover's Andre-spread threshold and weight-free representation recovery](studies/spread-overlap/)**<br>
 In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread. This refutes Lemma 2 of Dover (2024), whose threshold is 9. Replacing the threshold by Q^(r-1) repairs both conclusions of Proposition 6. A second result asks when the points of a rank-(n-1) linear set on the projective line over GF(q^n), without their weights, determine the subspace behind it. For q > 2 this holds up to scaling unless the subspace contains a large subspace over an intermediate field, so it always holds when n is prime.<br>
 `self-checked` · `proof` · `computation` · `partly known`
-
-**[How much room does a surplus of sums need?](studies/sum-gaps/)**<br>
-Count the different sums and differences that two sets of integers produce. To get five more sums than differences, a single set needs a span of 32. Allowing the two sets to differ cuts the span to 9.<br>
-`self-checked` · `proof` · `computation` · `partly known`
-
-**[Meeting every line without taking a whole line](studies/blocking-planes/)**<br>
-How few points can touch every line while leaving at least one point of every line untouched? In the affine plane of order four the usual lower bound gives seven. The extra condition raises the minimum to eight.<br>
-`known` · `proof` · `computation`
-
-**[Refuted: repairing with the fewest changes costs more in the long run](studies/smallest-repair/)**<br>
-Does always making the smallest repair cost more in the long run? In a model with random rules the opposite held: the smallest repairs needed fewer changes in total. In larger systems, paying extra helped only when it freed a lot of room, and then by less than 1%.<br>
-`refuted` · `computation`
 
 ### Games, ratings and schedules
 

@@ -38,7 +38,6 @@
     "local model (audit, extensions)"
   ],
   "needs": [
-    "Prior work on relay feedback with moving averages",
-    "An independent check; see window-shape-rule for the explanation so far"
+    "Prior work on relay feedback with moving averages"
   ]
 }

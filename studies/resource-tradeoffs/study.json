@@ -10,7 +10,7 @@
   "title_ja": "同じ色の記録を作るのに必要な資源",
   "summary_ja": "色の記録を再現するのに、見えない装置はどれだけ頻繁に跳ぶ必要があるでしょうか。ある種の信号では、平衡での平均跳躍率の下限が、固定した格子での誤差と内部の散逸をともに小さくしていく有限装置の列から得る下限と一致します。標本の間に短い点滅を挟む例から、標本に合うというだけでは個々の装置にその値を保証できないことも分かります。",
   "novelty_label": "partly-known",
-  "novelty": "Arithmetic reversibilization, finite-valued reversible reduction, angular moment constraints, minimum generative entropy, tests without a null mixing bound and the exact-law rotation cost have precedents. We compare the reversible activity optimum with a one-grid limit, quantify how much stationary mass has to spread, and give testing and clock-dependent state-count bounds for specified experiments. No priority claim is made.",
+  "novelty": "Arithmetic reversibilization, finite-valued reversible reduction, angular moment constraints, minimum generative entropy, tests without a null mixing bound and the exact-law rotation cost have precedents. We compare the reversible activity optimum with a one-grid limit, quantify how much stationary mass has to spread, and give testing and clock-dependent state-count bounds for specified experiments.",
   "claim_ja": "有限次元の対称表現を持つ目標では、平衡での平均跳躍率の下限が、十分な長さの一つの固定格子で誤差と散逸を消す有限機械の列から得る下限と一致する。",
   "refuted_if": "A gap between any two values in Theorem 3 for a target satisfying (1), or an unattained finite minimum on standard Borel spaces, refutes the activity claim. In particular a sequence with vanishing grid error and dissipation and with limiting activity below one for the rate-one flip would suffice. The interpolation and path statements would fail if a qualifying sequence violated the stated orders in Proposition 1a, (B1), (C1), (K1), (L3) or (M2), or if matching the no-switch probability at one duration failed to give path convergence under Theorem C. In the specified rotation experiment, a smaller stationary tail than (14), errors below order m^(-6) at equilibrium for the specified quadratic irrational, or a different testing order under (22) or (A2) would refute the respective bounds. For the discrete experiments, a violation of Theorem 6 or (F1) at the charged step length, or a failure of sampled cancellation, stochasticity or the cost bounds in Appendices G–J, would contradict those results. A gap in (N1) at any positive exponent, including below one, or failure of the tightness criterion in Theorem R would contradict the jump-count statement. For Theorem S a faster tail in one exact equilibrium jump realization than (O2) or (O3), or a qualifying approximation with bounded moments at the stated critical exponent, would suffice. For the two-budget class, a failure of closure, of (37) or of the limiting risks in (39) would refute the respective statement. A sufficient smaller number of freely spaced times than the one proved minimal under the positivity hypothesis of Theorem P would also refute that comparison. The finite witnesses require the exact word, sign and flow identities or numerical enclosures specified in their proofs.",
   "evidence": {
@@ -154,7 +154,7 @@
   "weaknesses": [
     "The script checks finite witnesses. The infinite-dimensional limit and the activity duality are mathematical arguments only.",
     "The sufficient state counts from quantization need not be minimal. The finite-error certificate does not give an optimal exponent.",
-    "The comparisons with Pagès and Pham, Rydén and Kienker use their abstracts. For the block similarity formula we use Wagner and Timmer, equation (1). The separate manuscript cited as reference 10 in Aznagulov v2 was unavailable for direct comparison.",
+    "The comparisons with Pagès and Pham, Rydén and Kienker use their abstracts. For the block similarity formula we use Wagner and Timmer, equation (1).",
     "The sharp state, entropy and testing comparisons concern a specified rotation family. The asymptotic constants in the testing theorem are not numerical calibrations. A single-record stationary mixture is allowed among the competitors.",
     "The finite sign enclosures in Section 10.5 concern four matrices at a single spacing. They give no numerical spacing threshold for the asymptotic construction. Balance and transfer of the projected vectors follow from the algebra, with floating-point comparisons in the script.",
     "The finite rational lists in Sections 11.2 and 11.3 can be very large. A finite tolerance leaves an exact boundary value undecided.",
@@ -165,7 +165,7 @@
     "The fine-step examples check interpolation, the arithmetic in (13), a signed matrix identity with two letters, the orthogonality of three copies and five inverse moments at powers of one eighth-root example. They do not evaluate the asymptotic stochastic construction at a specified finite spacing or supply a numerical threshold for its signs.",
     "Even with (J1) and (J2), the order of the minimum state count for every irrational rotation and every fine-clock regime is not determined. The example (J3) fixes one angle and a sequence of clocks.",
     "The finite-error path bounds from a switch rate or a no-switch probability assume a finite candidate and fixed durations. In the five-state example the exact zero follows by continuity between certified opposite signs.",
-    "For linear path error in Theorem P the arbitrary gaps include gaps tending to zero. The comparison with Fredkin and Rice (1987) uses the indexed abstract only. We could not compare the hypotheses in the text.",
+    "For linear path error in Theorem P the arbitrary gaps include gaps tending to zero. The comparison with Fredkin and Rice (1987) uses the indexed abstract only.",
     "The score in (M1) needs an observation of the whole central interval for switches. Its bound depends on the conditioning of a fixed target basis.",
     "The simultaneous count constraints concern a single sequence for all thresholds. The compactness argument for polynomial obstructions in N.1 does not decide arbitrary infinite families in finite time.",
     "The fixed-threshold lower limits in (O3) give no simultaneous lower bound at large thresholds for an individual finite machine. The state and activity upper bounds in O.6 are not proved optimal in terms of accuracy."
@@ -176,20 +176,8 @@
     "GPT-6.3 Astra via Codex (underlying hidden-dissipation construction, per the public study metadata)"
   ],
   "needs": [
-    "Independent assessment of the passage from bounded flows to an attained reversible jump realization and of the path-level projection estimate.",
     "A direct comparison with the separate manuscript on hidden memory and dissipation cited in Aznagulov v2.",
-    "Independent examination of the type reconstruction in Section 7 and of the conditioning argument with no competitor mixing assumption.",
-    "Independent scrutiny of the countable-coordinate limit and the retention of activity and entropy production after disintegration.",
-    "Check the projection estimate on a vertical line and the two uses of time reversal in the path bound of Appendix C.",
-    "Check the sampled cancellation and the positivity estimates (D7)–(D9) in the binary construction.",
-    "Review the assignments of letter projections in the signed auxiliary system, the rates to other parents' leaves, and the order of constant choices in Appendix G.",
-    "Check uniformity as the observation gap shrinks, especially the same-letter margins and the adjacent-centre quadratic term in H.6.",
-    "Examine the compression by the full logarithm in I.6, the sign of the quadratic subtraction in I.9, and the weighted row sums at the paired groups in I.11.",
-    "Check the spectral projection estimate under nonnormal sampling and the uniform positivity after the power-series substitution in J.5.",
-    "Check the dimension-independent stopped-path estimates in K.2, the treatment of excursions in K.5 and the signs of the cancellations in K.8.",
-    "Examine the derivative criterion (L3) and the lower bound with positive off-diagonal rates, including the number of projections needed in (L5).",
-    "Check the reapplication of (M7) on the trace and the passage to the averaged word basis in M.2.",
-    "Check the rational-time reconstruction without an integrated rate and the simultaneous weighted variation approximation in N.4 and N.5.",
-    "Check that the two-colour restrictions in O.3 suffice to recover each angular law, and that (O8)–(O9) prevent rapid escape in every admissible representation."
+    "The optimal exponent of the finite-error certificate.",
+    "The smallest state counts that the quantization bounds allow."
   ]
 }

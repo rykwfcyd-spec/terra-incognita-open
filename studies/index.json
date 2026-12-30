@@ -955,20 +955,6 @@
   "refuted_if": "Among volunteers in 1950-84, records broken by exactly 1 °F show no surplus against the records of the days a week away, or 100 °F shows no surplus against 90 °F."
  },
  {
-  "name": "relation-label",
-  "path": "studies/relation-label/",
-  "title": "Refuted: pair labels keep their advantage when the pair is new",
-  "field": "data",
-  "status": "refuted",
-  "basis": [
-   "data"
-  ],
-  "novelty_label": "not-applicable",
-  "summary": "Labels attached to pairs of sensors predicted joint changes better than labels attached to single sensors. Once the past of the tested pairs was hidden, that advantage vanished in Beijing air-quality data, refuting the general claim. On the road network, a tightened spectral-support bound shows that projection through the other half still beats every binary per-sensor split on both halves, whereas additive sensor scores do not.",
-  "claim": "One binary label per pair of sensors predicts joint changes better than one label per sensor, even for pairs whose own history was never used.",
-  "refuted_if": "With the history of the target pairs hidden, neither tested method beats the best labels per sensor. This happened in Beijing, refuting the general claim, while on the road data projection exceeds the tightened per-sensor upper bound on both halves."
- },
- {
   "name": "extra-terms",
   "path": "studies/extra-terms/",
   "title": "The number of extra terms that agree does not tell which guessed recurrence will fail",
@@ -1071,21 +1057,6 @@
   "refuted_if": "A feasible support violates the cycle test, a consistent support fails to attain the formula, or a winning support in the stated range has another graph."
  },
  {
-  "name": "grid-shapes",
-  "path": "studies/grid-shapes/",
-  "title": "How many grid points can avoid a parallelogram?",
-  "field": "algorithms",
-  "status": "self-checked",
-  "basis": [
-   "proof",
-   "computation"
-  ],
-  "novelty_label": "partly-known",
-  "summary": "On a square grid, counting distances in parallel rows gives the exact answer. In a cube the same count overestimates the maximum. A cube with four points along each edge holds at most 14 selected points, five below the bound.",
-  "claim": "The largest subsets avoiding nondegenerate parallelograms in cubes of side 2, 3 and 4 have 5, 9 and 14 points.",
-  "refuted_if": "A valid larger set or a failed witness would refute the corresponding extremum."
- },
- {
   "name": "orthogonal-lattice",
   "path": "studies/orthogonal-lattice/",
   "title": "How many mixed-level orthogonal array types exist?",
@@ -1144,50 +1115,6 @@
   "summary": "In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread. This refutes Lemma 2 of Dover (2024), whose threshold is 9. Replacing the threshold by Q^(r-1) repairs both conclusions of Proposition 6. A second result asks when the points of a rank-(n-1) linear set on the projective line over GF(q^n), without their weights, determine the subspace behind it. For q > 2 this holds up to scaling unless the subspace contains a large subspace over an intermediate field, so it always holds when n is prime.",
   "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves both conclusions of Proposition 6 (preservation of the axes and the family of norm surfaces) for all Q > 2 and r >= 3. (2) For q > 2 and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have the same point set L_U = L_V if and only if their determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0. For every q and |L_U| > 1, D_U is reducible iff U contains an (n/d - 1)-dimensional subspace over an intermediate field GF(q^d). For q = 2 and n = 4, 6, complete enumeration shows that a subspace with irreducible D_U is determined by its point set up to scaling.",
   "refuted_if": "T fails to form a regular spread or shares fewer than 10 subspaces with A_I, two distinct regular spreads share more than Q^k + 1 subspaces (k largest proper divisor of r), or two subspaces over GF(q^n) with q > 2 have equal point sets and distinct factors J_U != J_V."
- },
- {
-  "name": "sum-gaps",
-  "path": "studies/sum-gaps/",
-  "title": "How much room does a surplus of sums need?",
-  "field": "algorithms",
-  "status": "self-checked",
-  "basis": [
-   "proof",
-   "computation"
-  ],
-  "novelty_label": "partly-known",
-  "summary": "Count the different sums and differences that two sets of integers produce. To get five more sums than differences, a single set needs a span of 32. Allowing the two sets to differ cuts the span to 9.",
-  "claim": "The least spans for gaps 1 to 5 on the diagonal are 14, 17, 24, 25 and 32. A subgroup admits a positive two-set gap exactly when it is not normal.",
-  "refuted_if": "A smaller diameter attaining a stated gap, a larger group gap, or a subgroup with the wrong sign criterion."
- },
- {
-  "name": "blocking-planes",
-  "path": "studies/blocking-planes/",
-  "title": "Meeting every line without taking a whole line",
-  "field": "algorithms",
-  "status": "known",
-  "basis": [
-   "proof",
-   "computation"
-  ],
-  "novelty_label": "known",
-  "summary": "How few points can touch every line while leaving at least one point of every line untouched? In the affine plane of order four the usual lower bound gives seven. The extra condition raises the minimum to eight.",
-  "claim": "At orders 2, 3, 4, 5 and 7 the projective minima are impossible, 6, 7, 9 and 12. The affine minima are impossible, impossible, 8, 9 and 13.",
-  "refuted_if": "A smaller admissible blocking set, or a listed witness missing or containing a line."
- },
- {
-  "name": "smallest-repair",
-  "path": "studies/smallest-repair/",
-  "title": "Refuted: repairing with the fewest changes costs more in the long run",
-  "field": "algorithms",
-  "status": "refuted",
-  "basis": [
-   "computation"
-  ],
-  "novelty_label": "not-applicable",
-  "summary": "Does always making the smallest repair cost more in the long run? In a model with random rules the opposite held: the smallest repairs needed fewer changes in total. In larger systems, paying extra helped only when it freed a lot of room, and then by less than 1%.",
-  "claim": "When rules keep arriving, always repairing a system with the fewest possible changes leads to more changes in total than paying a little extra each time to keep room.",
-  "refuted_if": "In random rule systems, the total number of changes is not lower for the strategy that pays a little extra each time. This happened. Paying extra only when it frees many variables at once can save less than 1%."
  },
  {
   "name": "order-free-ratings",

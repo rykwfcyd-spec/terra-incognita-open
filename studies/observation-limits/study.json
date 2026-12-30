@@ -145,7 +145,6 @@
     "GPT-6 via Codex (rank certificate correction)"
   ],
   "needs": [
-    "An independent implementation of the word maps, perturbation construction and certificate inequalities.",
     "A determination of how few of these patterns suffice if all competing laws must extend to continuous-time equilibrium."
   ],
   "title_ja": "二色の信号を何時刻で読めばよいか",
