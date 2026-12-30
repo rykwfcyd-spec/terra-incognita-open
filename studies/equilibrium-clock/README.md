@@ -8,21 +8,21 @@
 
 [Proof and sources](PROOF.md) · [Earlier occupation problem](../occupation-clock/README.md)
 
-Read a machine once, walk away and read it again. There is no record of its jumps. The time between readings is somewhere in a fixed interval $[a,B]$ with $0<a<B$. The machine is a stationary reversible Markov process. You can design it and the estimator for that interval.
+Read a machine once, walk away and read it again. There is no record of its jumps. The time between readings is somewhere in a fixed interval $`[a,B]`$ with $`0<a<B`$. The machine is a stationary reversible Markov process. You can design it and the estimator for that interval.
 
 ## The best possible error
 
-Let $b$ be the number of bits. Minimize the worst mean squared error over the interval. Its [sharp asymptotic value](PROOF.md#1-two-extreme-budgets-give-the-same-constant) is
+Let $`b`$ be the number of bits. Minimize the worst mean squared error over the interval. Its [sharp asymptotic value](PROOF.md#1-two-extreme-budgets-give-the-same-constant) is
 
 $$
  \frac{2B^2}{b\log 2}(1+o(1)).
 $$
 
-All the internal states of the machine can fit into $b$ bits. A system with unlimited states and a perfect second reading cannot beat the leading constant if the first reading carries at most $b$ bits of mutual information about the initial state. Bias is allowed.
+All the internal states of the machine can fit into $`b`$ bits. A system with unlimited states and a perfect second reading cannot beat the leading constant if the first reading carries at most $`b`$ bits of mutual information about the initial state. Bias is allowed.
 
 ## What every optimal clock forgets
 
-For a sequence attaining this value, at time $s$ the information shared between the initial reading and the current state must be approximately $b(1-s/B)$ bits up to $B$, with an error small relative to $b$. Even if the earliest possible final reading is quite late, the [information loss](PROOF.md#rigidity-at-equality) is constrained starting at time zero.
+For a sequence attaining this value, at time $`s`$ the information shared between the initial reading and the current state must be approximately $`b(1-s/B)`$ bits up to $`B`$, with an error small relative to $`b`$. Even if the earliest possible final reading is quite late, the [information loss](PROOF.md#rigidity-at-equality) is constrained starting at time zero.
 
 ## How to reach the bound
 

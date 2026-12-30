@@ -10,15 +10,15 @@
 
 ## How much of a walk can one group quotient remember?
 
-Take a walk that multiplies independent identically distributed steps in a group. A quotient identifies positions by a fixed normal subgroup. The steps keep their original probabilities. We ask for the possible rates $h$ of Shannon entropy of the position, in nats per step.
+Take a walk that multiplies independent identically distributed steps in a group. A quotient identifies positions by a fixed normal subgroup. The steps keep their original probabilities. We ask for the possible rates $`h`$ of Shannon entropy of the position, in nats per step.
 
-**The normal spectrum is a closed interval.** For a finitely generated virtually free group $\Pi$ and any step law of finite first word moment, it is $[0,h_\Pi]$. Every value below the maximum is attained by an elementary amenable quotient. This includes, for instance, the modular group. For a free group of rank at least two and a law generating as a semigroup only the original group attains its maximum.
+**The normal spectrum is a closed interval.** For a finitely generated virtually free group $`\Pi`$ and any step law of finite first word moment, it is $`[0,h_\Pi]`$. Every value below the maximum is attained by an elementary amenable quotient. This includes, for instance, the modular group. For a free group of rank at least two and a law generating as a semigroup only the original group attains its maximum.
 
-For the uniform walk on a tree of degree four the interval is $[0,(\log 3)/2]$. Even if the observed graph must have no cycles of length up to a prescribed million, a quotient can retain exactly half that rate. The same conclusion with the appropriate maximum holds at [every degree at least three](DEGREE.md).
+For the uniform walk on a tree of degree four the interval is $`[0,(\log 3)/2]`$. Even if the observed graph must have no cycles of length up to a prescribed million, a quotient can retain exactly half that rate. The same conclusion with the appropriate maximum holds at [every degree at least three](DEGREE.md).
 
 ## A fixed observation can be retained
 
-Let $\Gamma$ be any prescribed quotient of $\Pi$. One can realize every rate from $h_\Gamma$ up to but excluding $h_\Pi$ on a quotient still mapping onto $\Gamma$, with elementary amenable kernel over it. Thus every symmetric step law keeps the [spectral radius it had on $\Gamma$](RELATIVE.md). The choice of quotient can depend on the entropy target and on the law for which it is prescribed.
+Let $`\Gamma`$ be any prescribed quotient of $`\Pi`$. One can realize every rate from $`h_\Gamma`$ up to but excluding $`h_\Pi`$ on a quotient still mapping onto $`\Gamma`$, with elementary amenable kernel over it. Thus every symmetric step law keeps the [spectral radius it had on $\Gamma$](RELATIVE.md). The choice of quotient can depend on the entropy target and on the law for which it is prescribed.
 
 ## How to read the proof
 

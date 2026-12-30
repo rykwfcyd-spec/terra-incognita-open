@@ -8,11 +8,11 @@
 `self-checked` · `proof` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
-A uniform walk on the 3-regular tree gets about one edge farther from its start every three steps. Can an infinite Cayley graph with exactly three choices per step give any fraction of that speed? Yes. The same holds at every fixed degree $d\ge3$, up to the tree speed $(d-2)/d$. Below the maximum the groups can all have a locally finite normal subgroup with infinite dihedral quotient, can be residually finite at two, and can have arbitrarily large prescribed finite girth lower bounds.
+A uniform walk on the 3-regular tree gets about one edge farther from its start every three steps. Can an infinite Cayley graph with exactly three choices per step give any fraction of that speed? Yes. The same holds at every fixed degree $`d\ge3`$, up to the tree speed $`(d-2)/d`$. Below the maximum the groups can all have a locally finite normal subgroup with infinite dihedral quotient, can be residually finite at two, and can have arbitrarily large prescribed finite girth lower bounds.
 
 ## Why counting retained information alone is insufficient
 
-A rare record made a long way away might require an entire round trip to reproduce. One needs to control the distance traveled by a shortest representative. We use two moves along a line and $d-2$ switches. A window records its switches in a finite group and remembers their order relative to two faraway windows. The typical endpoint cost is estimated by grouping the visits to a window until the pointer travels far enough away. Changing that threshold by one changes the cost by little, uniformly in the size of the finite group.
+A rare record made a long way away might require an entire round trip to reproduce. One needs to control the distance traveled by a shortest representative. We use two moves along a line and $`d-2`$ switches. A window records its switches in a finite group and remembers their order relative to two faraway windows. The typical endpoint cost is estimated by grouping the visits to a window until the pointer travels far enough away. Changing that threshold by one changes the cost by little, uniformly in the size of the finite group.
 
 - [The starting point](START.md) uses three fixed sites to stabilize the first switch of a much larger window.
 - [The groups](WINDOWS.md) preserve every identity of the old system on paths of bounded width, even on paths of unlimited duration.

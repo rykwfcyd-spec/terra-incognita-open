@@ -10,13 +10,13 @@
 
 ## The range
 
-The exponential rate of return of simple random walk on an infinite $d$-regular Cayley graph can be **any** number in $[2\sqrt{d-1}/d,1]$, at each $d\ge3$. This includes [degree three](DEGREE.md) and holds with any prescribed finite girth lower bound. All these examples can be taken residually finite at two, meaning that finite groups of order a power of two distinguish their elements.
+The exponential rate of return of simple random walk on an infinite $`d`$-regular Cayley graph can be **any** number in $`[2\sqrt{d-1}/d,1]`$, at each $`d\ge3`$. This includes [degree three](DEGREE.md) and holds with any prescribed finite girth lower bound. All these examples can be taken residually finite at two, meaning that finite groups of order a power of two distinguish their elements.
 
-More generally start with a finitely generated virtually free group $\Pi$, a symmetric step law and a specified quotient $\Gamma$. Keep the law fixed. On the quotients of $\Pi$ still mapping onto $\Gamma$ the spectral radii fill exactly $[\rho_\Pi,\rho_\Gamma]$. There is no moment requirement. The [same proof](PROOF.md) applies when a finite-index subgroup embeds in a finite direct product of free groups.
+More generally start with a finitely generated virtually free group $`\Pi`$, a symmetric step law and a specified quotient $`\Gamma`$. Keep the law fixed. On the quotients of $`\Pi`$ still mapping onto $`\Gamma`$ the spectral radii fill exactly $`[\rho_\Pi,\rho_\Gamma]`$. There is no moment requirement. The [same proof](PROOF.md) applies when a finite-index subgroup embeds in a finite direct product of free groups.
 
 ## What else moves continuously?
 
-There is [one ordered family of quotients](CHAIN.md) along which the radii of **every** symmetric law vary continuously at the same time. The same holds for the normalized edge Cheeger constant and for the bottom of the $p$-energy for every finite $p\ge1$. In particular at fixed degree $d$ the Cheeger constants fill $[0,(d-2)/d]$. This does not give independent prescription of the parameters.
+There is [one ordered family of quotients](CHAIN.md) along which the radii of **every** symmetric law vary continuously at the same time. The same holds for the normalized edge Cheeger constant and for the bottom of the $`p`$-energy for every finite $`p\ge1`$. In particular at fixed degree $`d`$ the Cheeger constants fill $`[0,(d-2)/d]`$. This does not give independent prescription of the parameters.
 
 For the [joint problem with Shannon entropy](JOINT.md), fix any return rate strictly above the tree's. The attainable entropy rates are an interval approaching the tree's entropy from below. The Cheeger constant and the radii of all symmetric walks can stay fixed throughout a nonempty interval. There are only finitely many possible radii at a fixed degree where even approach to the classical sharp lower bound is possible.
 

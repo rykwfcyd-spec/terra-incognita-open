@@ -20,7 +20,7 @@ A slow extra pointer could always be added to a fast machine. [The crucial step]
 
 ## What the colors forget
 
-Only the first seven angular harmonics and the constant enter predictions on the square. On these functions the same [motion has a positive spectral gap](PROOF.md#5-what-the-record-can-remember). For every pair of events in the observed past and future, separated by time $t$, the difference between their probability ratio and one is at most $(187753/168)e^{-t/212}$. The slowly changing functions responsible for the hidden dependence have much higher frequencies.
+Only the first seven angular harmonics and the constant enter predictions on the square. On these functions the same [motion has a positive spectral gap](PROOF.md#5-what-the-record-can-remember). For every pair of events in the observed past and future, separated by time $`t`$, the difference between their probability ratio and one is at most $`(187753/168)e^{-t/212}`$. The slowly changing functions responsible for the hidden dependence have much higher frequencies.
 
 ## Letting the machine run out of equilibrium
 

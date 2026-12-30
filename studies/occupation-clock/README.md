@@ -30,9 +30,9 @@ This example also [rules out a method](PROOF.md#6-a-limit-of-the-jump-argument-f
 
 ## Finite precision and information
 
-With the [first $b$ binary digits](PRECISION.md) of the local angle and the layer at each end, the first machine has optimal mean squared error of order $1/\sqrt b$. A new spacing of the tiny angular steps improves this to $1/b$ with exactly the same conditional predictions. With the heat replacement there is a positive error floor. This applies both to elapsed time on a fixed positive compact interval and to red occupation at a fixed known lag.
+With the [first $`b`$ binary digits](PRECISION.md) of the local angle and the layer at each end, the first machine has optimal mean squared error of order $`1/\sqrt b`$. A new spacing of the tiny angular steps improves this to $`1/b`$ with exactly the same conditional predictions. With the heat replacement there is a positive error floor. This applies both to elapsed time on a fixed positive compact interval and to red occupation at a fixed known lag.
 
-The $1/b$ order is optimal for every equilibrium realization of this record as a lower bound, even if the final hidden state is given in full. For elapsed time the lower bound holds for any reversible Markov semigroup in the stated setting. The first clock also achieves that order if allowed to choose which $b$ bits to retain from an exact prediction. The necessary input resolution and the output size are different resources.
+The $`1/b`$ order is optimal for every equilibrium realization of this record as a lower bound, even if the final hidden state is given in full. For elapsed time the lower bound holds for any reversible Markov semigroup in the stated setting. The first clock also achieves that order if allowed to choose which $`b`$ bits to retain from an exact prediction. The necessary input resolution and the output size are different resources.
 
 ## Reproduction
 

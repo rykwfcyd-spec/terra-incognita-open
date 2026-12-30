@@ -10,12 +10,12 @@
 
 ## The result
 
-Take independent steps of law $\mu$ on a countable group $G$. Let $p_n=\mu^{*n}$ and $h=\lim H(p_n)/n$, using natural logarithms. Assume only finite one-step Shannon entropy in the following settings.
+Take independent steps of law $`\mu`$ on a countable group $`G`$. Let $`p_n=\mu^{*n}`$ and $`h=\lim H(p_n)/n`$, using natural logarithms. Assume only finite one-step Shannon entropy in the following settings.
 
-- A finite-index subgroup of $G$ embeds in a finite direct product of word-hyperbolic groups. Here any such law works.
-- $G$ is acylindrically hyperbolic and the steps generate it as a semigroup. More generally use the [criterion on projected actions](ACYLINDRICAL.md#1-statement).
+- A finite-index subgroup of $`G`$ embeds in a finite direct product of word-hyperbolic groups. Here any such law works.
+- $`G`$ is acylindrically hyperbolic and the steps generate it as a semigroup. More generally use the [criterion on projected actions](ACYLINDRICAL.md#1-statement).
 
-There are finite sets $E_n$ with $p_n(E_n)\to1$ such that convolution on $\ell^2(G)$ satisfies
+There are finite sets $`E_n`$ with $`p_n(E_n)\to1`$ such that convolution on $`\ell^2(G)`$ satisfies
 
 $$
                 \|T_{p_n\mathbf1_{E_n}}\|=\exp(-nh/2+o(n)).

@@ -26,9 +26,9 @@ The [proof](PROOF.md#2-taking-an-equilibrium-limit-despite-changes-of-state-spac
 
 ## Quantitative limits
 
-For small budget $s$ our machine needs at most $C/s$ time and stationary entropy at most $\frac12\log(1/s)+C'$ in nats. The constants are large.
+For small budget $`s`$ our machine needs at most $`C/s`$ time and stationary entropy at most $`\frac12\log(1/s)+C'`$ in nats. The constants are large.
 
-[The quantitative result](QUANTITATIVE.md) treats a window error budget $\xi$ and either continuous time ($\delta=0$) or a hidden step of length $\delta$ dividing the observation interval. Write $\varepsilon=s+\xi+\delta$ in the lamp's fixed time units. Both the least stationary entropy and the least hidden endpoint mutual information have order $\log(1/\varepsilon)$, uniformly up to lags growing as a positive power of $1/\varepsilon$. The best mixing time lies between two powers, with its sharp exponent open. These bounds take the window's joint distribution or an upper bound on its total-variation error as input, rather than a single observed sequence.
+[The quantitative result](QUANTITATIVE.md) treats a window error budget $`\xi`$ and either continuous time ($`\delta=0`$) or a hidden step of length $`\delta`$ dividing the observation interval. Write $`\varepsilon=s+\xi+\delta`$ in the lamp's fixed time units. Both the least stationary entropy and the least hidden endpoint mutual information have order $`\log(1/\varepsilon)`$, uniformly up to lags growing as a positive power of $`1/\varepsilon`$. The best mixing time lies between two powers, with its sharp exponent open. These bounds take the window's joint distribution or an upper bound on its total-variation error as input, rather than a single observed sequence.
 
 ## Reproduction
 

@@ -4,100 +4,100 @@
 
 ## 1. Statements
 
-A stationary continuous-time Markov process on a standard Borel probability space $(S,\pi)$ has a strongly continuous self-adjoint Markov semigroup $P_t$ on $L^2(\pi)$. The observed letter is a deterministic function of the present state, with a finite alphabet. A prediction is a conditional probability of a finite word with arbitrary nonnegative gaps given the hidden present. Equivalently the predictions are products of waits $P_s$ and letter masks $E_b$ applied to $1$. Their linear span $V$ is assumed to have finite dimension $r$. This equals the rank of the joint probability matrix of past and future words with a shared origin by reversibility. On $V$ write $P_t=e^{tQ}$, $Q=Q^*\le0$, and let $e$ denote the constant $1$. Use the same letters for the masks and their restrictions. For the **simple case** assume $\ker Q=\mathbb R e$. This only concerns predictions.
+A stationary continuous-time Markov process on a standard Borel probability space $`(S,\pi)`$ has a strongly continuous self-adjoint Markov semigroup $`P_t`$ on $`L^2(\pi)`$. The observed letter is a deterministic function of the present state, with a finite alphabet. A prediction is a conditional probability of a finite word with arbitrary nonnegative gaps given the hidden present. Equivalently the predictions are products of waits $`P_s`$ and letter masks $`E_b`$ applied to $`1`$. Their linear span $`V`$ is assumed to have finite dimension $`r`$. This equals the rank of the joint probability matrix of past and future words with a shared origin by reversibility. On $`V`$ write $`P_t=e^{tQ}`$, $`Q=Q^*\le0`$, and let $`e`$ denote the constant $`1`$. Use the same letters for the masks and their restrictions. For the **simple case** assume $`\ker Q=\mathbb R e`$. This only concerns predictions.
 
-**Theorem 1.** At **every** fixed spacing $a>0$ the entire sampled law has an exact finite-state, discrete-time reversible realization, with the letter determined by the state. In the simple case the transition matrix can be chosen strictly positive and positive definite in its stationary inner product. In general a finite disjoint union of such chains suffices. No boundedness of the hidden generator is required.
+**Theorem 1.** At **every** fixed spacing $`a>0`$ the entire sampled law has an exact finite-state, discrete-time reversible realization, with the letter determined by the state. In the simple case the transition matrix can be chosen strictly positive and positive definite in its stationary inner product. In general a finite disjoint union of such chains suffices. No boundedness of the hidden generator is required.
 
-In fact the same finite state set, masses and letter map can serve all gaps $t\ge a$, with a reversible matrix $K_t$ for each gap. For any sequence of allowed gaps use these matrices in order. All word probabilities are correct. In this assertion $K_tK_s$ and $K_{s+t}$ need only agree on predictions. On a single grid use powers of $K_a$.
+In fact the same finite state set, masses and letter map can serve all gaps $`t\ge a`$, with a reversible matrix $`K_t`$ for each gap. For any sequence of allowed gaps use these matrices in order. All word probabilities are correct. In this assertion $`K_tK_s`$ and $`K_{s+t}`$ need only agree on predictions. On a single grid use powers of $`K_a`$.
 
-**Theorem 2.** If a realization admits uniformization, the matrices can also satisfy $K_tK_s=K_{s+t}$ on **all** hidden functions for $s,t\ge a$. More precisely, a single finite real self-adjoint matrix $H$ in the stationary inner product gives $K_t=e^{tH}$ for every $t\ge a$, strictly positive within each component. Uniformization means $P_t=\exp(t\Lambda(R-I))$ with $\Lambda>0$ and a reversible Markov kernel $R$. For example, this covers bounded-rate jumps on an uncountable space.
+**Theorem 2.** If a realization admits uniformization, the matrices can also satisfy $`K_tK_s=K_{s+t}`$ on **all** hidden functions for $`s,t\ge a`$. More precisely, a single finite real self-adjoint matrix $`H`$ in the stationary inner product gives $`K_t=e^{tH}`$ for every $`t\ge a`$, strictly positive within each component. Uniformization means $`P_t=\exp(t\Lambda(R-I))`$ with $`\Lambda>0`$ and a reversible Markov kernel $`R`$. For example, this covers bounded-rate jumps on an uncountable space.
 
-The matrix $H$ may have a negative off-diagonal entry. Its exponential is required to be stochastic only from the prescribed delay onward. If the law has no finite continuous-time equilibrium realization, then **every** such matrix for the law has a negative off-diagonal entry. Otherwise it would give a finite equilibrium chain whose grid law agrees at spacing $a$, and the short-window argument in [Section 2 of the factors study](../forced-factors/PROOF.md#a-finite-window) would give agreement at all times. The argument works unchanged with more letters by starting with the number of active letters in place of two.
+The matrix $`H`$ may have a negative off-diagonal entry. Its exponential is required to be stochastic only from the prescribed delay onward. If the law has no finite continuous-time equilibrium realization, then **every** such matrix for the law has a negative off-diagonal entry. Otherwise it would give a finite equilibrium chain whose grid law agrees at spacing $`a`$, and the short-window argument in [Section 2 of the factors study](../forced-factors/PROOF.md#a-finite-window) would give agreement at all times. The argument works unchanged with more letters by starting with the number of active letters in place of two.
 
 Theorem 1 follows from a fixed-duration linear span and a finite compression with a correction of the transition probabilities. Theorem 2 uses a different positivity argument. It arranges a uniform lower bound on every allowed transition **before** compressing.
 
 ## 2. What fits inside one time interval
 
-Fix $t>0$ and assume the simple case. Consider matrices on $V$ of the form
+Fix $`t>0`$ and assume the simple case. Consider matrices on $`V`$ of the form
 
 $$
  A=P_{s_1}E_{b_1} P_{s_2-s_1}E_{b_2}\cdots
  E_{b_k}P_{t-s_k},\qquad 0 < s_1 < \cdots < s_k < t .
 $$
 
-Allow $k=0$. On the hidden space each such operator maps nonnegative functions to nonnegative functions and is bounded above in that order by $P_t$. One simply imposes letter constraints inside a wait.
+Allow $`k=0`$. On the hidden space each such operator maps nonnegative functions to nonnegative functions and is bounded above in that order by $`P_t`$. One simply imposes letter constraints inside a wait.
 
-**Lemma 1.** The span of these restrictions is the full space of real $r$ by $r$ matrices.
+**Lemma 1.** The span of these restrictions is the full space of real $`r`$ by $`r`$ matrices.
 
-*Proof.* Multiply on the right by $e^{-tQ}$ on $V$. This changes the products into ordered products of
+*Proof.* Multiply on the right by $`e^{-tQ}`$ on $`V`$. This changes the products into ordered products of
 
 $$
  M_b(s)=e^{sQ}E_b e^{-sQ}.
 $$
 
-A linear functional annihilating every ordered product annihilates the products for arbitrary real times, in any order. Indeed each scalar expression is real analytic in the $k$ time variables and vanishes on an open simplex. Thus the span after multiplication is the unital algebra $\mathcal A$ generated by all $M_b(s)$ for real $s$. It is closed under transpose, since $M_b(s)^*=M_b(-s)$. It is invariant under conjugation by $e^{uQ}$ and therefore under $[Q,\cdot]$.
+A linear functional annihilating every ordered product annihilates the products for arbitrary real times, in any order. Indeed each scalar expression is real analytic in the $`k`$ time variables and vanishes on an open simplex. Thus the span after multiplication is the unital algebra $`\mathcal A`$ generated by all $`M_b(s)`$ for real $`s`$. It is closed under transpose, since $`M_b(s)^*=M_b(-s)`$. It is invariant under conjugation by $`e^{uQ}`$ and therefore under $`[Q,\cdot]`$.
 
-Let $Q_0$ be the orthogonal projection of $Q$ onto $\mathcal A$ in the trace inner product. For $D=Q-Q_0$ and $A\in\mathcal A$, $[D,A]$ lies in $\mathcal A$. It is also orthogonal to $\mathcal A$, by cyclicity of trace and closure under transpose. Thus $D$ commutes with $\mathcal A$, in particular with $Q_0$, and hence with $Q$. Simplicity gives $De=c e$. As $D$ commutes with all masks and waits, cyclicity of $e$ under these operations gives $D=cI$. Orthogonality to $I$ forces $c=0$. Consequently $Q\in\mathcal A$.
+Let $`Q_0`$ be the orthogonal projection of $`Q`$ onto $`\mathcal A`$ in the trace inner product. For $`D=Q-Q_0`$ and $`A\in\mathcal A`$, $`[D,A]`$ lies in $`\mathcal A`$. It is also orthogonal to $`\mathcal A`$, by cyclicity of trace and closure under transpose. Thus $`D`$ commutes with $`\mathcal A`$, in particular with $`Q_0`$, and hence with $`Q`$. Simplicity gives $`De=c e`$. As $`D`$ commutes with all masks and waits, cyclicity of $`e`$ under these operations gives $`D=cI`$. Orthogonality to $`I`$ forces $`c=0`$. Consequently $`Q\in\mathcal A`$.
 
-Its spectral projection $\Pi_V=ee^*$ is a polynomial in $Q$. Hence the algebra contains $(Ae)(Be)^*$ for $A,B\in\mathcal A$. These rank-one matrices span every matrix by the definition of $V$. Undo the multiplication to conclude. $\square$
+Its spectral projection $`\Pi_V=ee^*`$ is a polynomial in $`Q`$. Hence the algebra contains $`(Ae)(Be)^*`$ for $`A,B\in\mathcal A`$. These rank-one matrices span every matrix by the definition of $`V`$. Undo the multiplication to conclude. $`\square`$
 
-**A finite grid for the span.** If $r=1$ no mask is needed. Otherwise let $d$ count distinct differences of eigenvalues of $Q$. Each $M_b(s)$ is a sum of $d$ fixed matrices weighted by $e^{s\lambda}$ for these differences $\lambda$. Any $d$ consecutive interior equally spaced times span all such conjugates for that letter, by the Vandermonde determinant. Products of at most $r^2-1$ factors span the algebra, since the span starting at the identity increases in dimension at each step until stable. Use consecutive blocks of $d$ times, one per factor. Hence $d(r^2-1)$ interior grid times suffice. As $t\downarrow0$ the coefficients synthesizing any fixed matrix can be taken of at most polynomial growth in $1/t$. Indeed the word matrices on this fixed fractional grid are analytic at zero. Choose a square family independent at one positive time. Its determinant has a zero of finite order at zero, if any, and Cramer's rule applies.
+**A finite grid for the span.** If $`r=1`$ no mask is needed. Otherwise let $`d`$ count distinct differences of eigenvalues of $`Q`$. Each $`M_b(s)`$ is a sum of $`d`$ fixed matrices weighted by $`e^{s\lambda}`$ for these differences $`\lambda`$. Any $`d`$ consecutive interior equally spaced times span all such conjugates for that letter, by the Vandermonde determinant. Products of at most $`r^2-1`$ factors span the algebra, since the span starting at the identity increases in dimension at each step until stable. Use consecutive blocks of $`d`$ times, one per factor. Hence $`d(r^2-1)`$ interior grid times suffice. As $`t\downarrow0`$ the coefficients synthesizing any fixed matrix can be taken of at most polynomial growth in $`1/t`$. Indeed the word matrices on this fixed fractional grid are analytic at zero. Choose a square family independent at one positive time. Its determinant has a zero of finite order at zero, if any, and Cramer's rule applies.
 
 ### Adding independent replacement at a fixed lag
 
-Select real coefficients such that $\sum c_j A_j=\Pi_V$. Use the same constrained waits on the original space and symmetrize this sum by averaging with its adjoint, obtaining $D_t$. It satisfies
+Select real coefficients such that $`\sum c_j A_j=\Pi_V`$. Use the same constrained waits on the original space and symmetrize this sum by averaging with its adjoint, obtaining $`D_t`$. It satisfies
 
 $$
  D_t|_V=\Pi_V,\quad D_t1=1,\qquad -C_tP_t\le D_t\le C_t P_t,\qquad
  C_t=\sum |c_j| .
 $$
 
-Here inequalities compare actions on nonnegative functions throughout. Write $\Pi f=\int f\,d\pi$ on the full space. For $0<\eta\le 1/C_t$,
+Here inequalities compare actions on nonnegative functions throughout. Write $`\Pi f=\int f\,d\pi`$ on the full space. For $`0<\eta\le 1/C_t`$,
 
 $$
  B_t=P_t-\eta D_t+\eta\Pi \qquad\text{(1)}
 $$
 
-is self-adjoint and Markov, has precisely the original action on $V$ and satisfies $B_t\ge\eta\Pi$. It can be used in place of $P_t$ in any observation product at this lag. Only the marginal lag operator $B_t$ enters this product; the conditional path law at intermediate instants inside the interval is unused.
+is self-adjoint and Markov, has precisely the original action on $`V`$ and satisfies $`B_t\ge\eta\Pi`$. It can be used in place of $`P_t`$ in any observation product at this lag. Only the marginal lag operator $`B_t`$ enters this product; the conditional path law at intermediate instants inside the interval is unused.
 
-For all $t\ge a$ the same $\eta$ works. Surround $D_a$ by $P_{(t-a)/2}$ on either side, using $\Pi_V e^{sQ}=\Pi_V$. This gives the required $D_t$, with $C_a$ as a common bound. For small $a$ the finite-grid argument permits $\eta\ge c a^d$ with some finite exponent (here independent of the earlier use of $d$).
+For all $`t\ge a`$ the same $`\eta`$ works. Surround $`D_a`$ by $`P_{(t-a)/2}`$ on either side, using $`\Pi_V e^{sQ}=\Pi_V`$. This gives the required $`D_t`$, with $`C_a`$ as a common bound. For small $`a`$ the finite-grid argument permits $`\eta\ge c a^d`$ with some finite exponent (here independent of the earlier use of $`d`$).
 
-In particular the observable past and future separated by any fixed positive gap obey a **uniform lower bound on likelihood ratios**. For a past event and a future event their probabilities conditional on the respective endpoints are nonnegative functions in $V$ by a monotone class argument. Their inner product across $P_t$ equals that across $B_t$. Thus the probability of both is at least $\eta$ times the product of their probabilities. The hidden kernel $P_t$ itself can be singular relative to $\pi$ in every row.
+In particular the observable past and future separated by any fixed positive gap obey a **uniform lower bound on likelihood ratios**. For a past event and a future event their probabilities conditional on the respective endpoints are nonnegative functions in $`V`$ by a monotone class argument. Their inner product across $`P_t`$ equals that across $`B_t`$. Thus the probability of both is at least $`\eta`$ times the product of their probabilities. The hidden kernel $`P_t`$ itself can be singular relative to $`\pi`$ in every row.
 
 ## 3. Exact finite compression with a small correction
 
-Take an orthonormal basis of $V$ and let $x$ be its column of values at a state. These functions are bounded, since a finite basis consists of finite linear combinations of probabilities. Thus $\int xx^*d\pi=I$, $\langle x,e\rangle=1$, and each $x$ lies in the range of its letter projection, almost surely.
+Take an orthonormal basis of $`V`$ and let $`x`$ be its column of values at a state. These functions are bounded, since a finite basis consists of finite linear combinations of probabilities. Thus $`\int xx^*d\pi=I`$, $`\langle x,e\rangle=1`$, and each $`x`$ lies in the range of its letter projection, almost surely.
 
-Partition according to letter and cells of diameter at most $\varepsilon$ in these bounded coordinates. Drop cells of mass zero. Let $p_i$ be cell masses, $y_i$ cell means, and $C=\sum_i p_i y_i y_i^*$. By conditional variance, $0\le I-C\le\varepsilon^2 I$ in quadratic form order. Also $Ce=e$, and $C$ commutes with letter projections. Put $x_i=C^{-1/2}y_i$ for $\varepsilon<1/2$. Then
+Partition according to letter and cells of diameter at most $`\varepsilon`$ in these bounded coordinates. Drop cells of mass zero. Let $`p_i`$ be cell masses, $`y_i`$ cell means, and $`C=\sum_i p_i y_i y_i^*`$. By conditional variance, $`0\le I-C\le\varepsilon^2 I`$ in quadratic form order. Also $`Ce=e`$, and $`C`$ commutes with letter projections. Put $`x_i=C^{-1/2}y_i`$ for $`\varepsilon<1/2`$. Then
 
 $$
  (U f)_i=x_i^*f
 $$
 
-defines an isometry to the finite weighted space with masses $p_i$, respecting masks and constants. Each $x_i$ differs from the original feature vector in its cell by $O(\varepsilon)$ uniformly.
+defines an isometry to the finite weighted space with masses $`p_i`$, respecting masks and constants. Each $`x_i`$ differs from the original feature vector in its cell by $`O(\varepsilon)`$ uniformly.
 
-For a self-adjoint Markov kernel $B$ on the original space preserving $V$ with restriction $T$, form
+For a self-adjoint Markov kernel $`B`$ on the original space preserving $`V`$ with restriction $`T`$, form
 
 $$
  A_{ij}=p_i^{-1}\langle 1_i,B1_j\rangle,\qquad
  D=UT-AU .
 $$
 
-Here $1_i$ is a cell indicator. $A$ is reversible. The rows of $D$ have norm $O(\varepsilon)$ uniformly in $B$, by the cell error, contractivity, and $Bx=Tx$ on the coordinate functions. With adjoints taken in the indicated inner products, set
+Here $`1_i`$ is a cell indicator. $`A`$ is reversible. The rows of $`D`$ have norm $`O(\varepsilon)`$ uniformly in $`B`$, by the cell error, contractivity, and $`Bx=Tx`$ on the coordinate functions. With adjoints taken in the indicated inner products, set
 
 $$
  S=DU^*+UD^*-U(U^*D)U^* . \qquad\text{(2)}
 $$
 
-Since $U^*D=T-U^*AU$ is self-adjoint, so is $S$. We have $SU=D$ and $S1=0$ because $De=0$. Furthermore $|S_{ij}|\le C_0\varepsilon p_j$ independently of how small the cell masses are. This follows by multiplying the bounded rows of $U$ and the small rows of $D$ with their weighted adjoints.
+Since $`U^*D=T-U^*AU`$ is self-adjoint, so is $`S`$. We have $`SU=D`$ and $`S1=0`$ because $`De=0`$. Furthermore $`|S_{ij}|\le C_0\varepsilon p_j`$ independently of how small the cell masses are. This follows by multiplying the bounded rows of $`U`$ and the small rows of $`D`$ with their weighted adjoints.
 
-Use (2) for the kernels (1) at every $t\ge a/2$, selecting $\varepsilon$ with $C_0\varepsilon<\eta/2$. Then $A+S$ has entries at least $\eta p_j/2$ and acts exactly as $e^{tQ}$ on $U V$. For $t\ge a$ square the corrected matrix at $t/2$. It is now positive semidefinite. If necessary add a sufficiently small positive multiple of $I-UU^*$ to make it positive definite. Indeed $V$ has strictly positive eigenvalues for $e^{tQ}$, and the negative off-diagonal entries of $I-UU^*$ are bounded in magnitude by a constant times $p_j$. This last adjustment preserves constants, reversibility and the action on $U V$. Multiplying through any sequence of waits and masks proves exact agreement, since the initial and terminal constant is $Ue$.
+Use (2) for the kernels (1) at every $`t\ge a/2`$, selecting $`\varepsilon`$ with $`C_0\varepsilon<\eta/2`$. Then $`A+S`$ has entries at least $`\eta p_j/2`$ and acts exactly as $`e^{tQ}`$ on $`U V`$. For $`t\ge a`$ square the corrected matrix at $`t/2`$. It is now positive semidefinite. If necessary add a sufficiently small positive multiple of $`I-UU^*`$ to make it positive definite. Indeed $`V`$ has strictly positive eigenvalues for $`e^{tQ}`$, and the negative off-diagonal entries of $`I-UU^*`$ are bounded in magnitude by a constant times $`p_j`$. This last adjustment preserves constants, reversibility and the action on $`U V`$. Multiplying through any sequence of waits and masks proves exact agreement, since the initial and terminal constant is $`Ue`$.
 
 ### Several stationary components
 
-Let $P_\infty$ be the spectral projection onto fixed functions of the full semigroup, the strong limit as $t\to\infty$ by the spectral theorem. For a bounded fixed function $g$, stationarity gives $\mathbb E|g(X_t)-g(X_0)|^2=0$ at each $t$. Multiplication by $g$ therefore commutes with every $P_t$ and with $P_\infty$. If $g\in P_\infty V$, multiplication by $g$ sends every word vector to the same product of waits and masks applied to $g$ and hence into $V$. Thus $P_\infty V$ is a finite-dimensional algebra containing $1$. Its elements take finitely many values almost surely, by linear dependence of their powers. Interpolation on the joint values of a basis gives the indicators of a finite invariant partition.
+Let $`P_\infty`$ be the spectral projection onto fixed functions of the full semigroup, the strong limit as $`t\to\infty`$ by the spectral theorem. For a bounded fixed function $`g`$, stationarity gives $`\mathbb E|g(X_t)-g(X_0)|^2=0`$ at each $`t`$. Multiplication by $`g`$ therefore commutes with every $`P_t`$ and with $`P_\infty`$. If $`g\in P_\infty V`$, multiplication by $`g`$ sends every word vector to the same product of waits and masks applied to $`g`$ and hence into $`V`$. Thus $`P_\infty V`$ is a finite-dimensional algebra containing $`1`$. Its elements take finitely many values almost surely, by linear dependence of their powers. Interpolation on the joint values of a basis gives the indicators of a finite invariant partition.
 
-On each positive-mass part, $V$ restricts exactly to the span of the restricted predictions, since the indicator times $V$ lies in $V$. Its fixed functions are the constants on that part. Apply the simple case and mix using the part masses. This proves Theorem 1. In the uniformizable case the parts are invariant also under $R$ by differentiation. Thus it suffices to prove Theorem 2 in the simple case.
+On each positive-mass part, $`V`$ restricts exactly to the span of the restricted predictions, since the indicator times $`V`$ lies in $`V`$. Its fixed functions are the constants on that part. Apply the simple case and mix using the part masses. This proves Theorem 1. In the uniformizable case the parts are invariant also under $`R`$ by differentiation. Thus it suffices to prove Theorem 2 in the simple case.
 
 ## 4. One finite exponential for every allowed gap
 
@@ -105,43 +105,43 @@ The following construction deals with a subtlety. Formula (1) supplies a separat
 
 ### A power series with a prescribed delay
 
-Let $T=R|_V=I+Q/\Lambda$. Denote the distinct eigenvalues of $T$ other than $1$ by $u_1,\ldots,u_d$ in $[-1,1)$. Take real coefficients $b_j$ for $j=0,\ldots,d$ by polynomial interpolation so the series
+Let $`T=R|_V=I+Q/\Lambda`$. Denote the distinct eigenvalues of $`T`$ other than $`1`$ by $`u_1,\ldots,u_d`$ in $`[-1,1)`$. Take real coefficients $`b_j`$ for $`j=0,\ldots,d`$ by polynomial interpolation so the series
 
 $$
  b(z)=\sum_{j=0}^d b_j z^j+\sum_{j>d} \frac{2^{-j}}{(j+1)^2}z^j
 $$
 
-satisfies $b(1)=-1$ and $b(u_i)=0$ for every $i$. In particular $b(T)=-\Pi_V$. We claim that for sufficiently small $\delta>0$ all coefficients of
+satisfies $`b(1)=-1`$ and $`b(u_i)=0`$ for every $`i`$. In particular $`b(T)=-\Pi_V`$. We claim that for sufficiently small $`\delta>0`$ all coefficients of
 
 $$
  F_t(z)=\exp\{t\Lambda(z-1)+t\delta b(z)\}
 $$
 
-are nonnegative simultaneously for $a\le t\le2a$.
+are nonnegative simultaneously for $`a\le t\le2a`$.
 
-Write $v_j=2^{-j}/(j+1)^2$. Splitting the convolution at $j/2$ gives $(v*v)_j\le C v_j$ because $\sum(k+1)^{-2}$ converges. Thus $|[z^j]b^k|\le M^k C^{k-1} v_j$ with $M=\sup_j |b_j|/v_j$, taking $b_j=v_j$ above $d$. In the exponential $e^{t\delta b}$ the coefficients from terms of order at least two in $\delta$ are bounded in magnitude by $C_1\delta^2 v_j$, uniformly on the interval for $0<\delta\le1$. Hence every coefficient above $d$ is at least $(a\delta/2)v_j$ for small $\delta$. Among the first $d+1$ coefficients the constant is positive and the others are bounded below by $-C_2\delta$.
+Write $`v_j=2^{-j}/(j+1)^2`$. Splitting the convolution at $`j/2`$ gives $`(v*v)_j\le C v_j`$ because $`\sum(k+1)^{-2}`$ converges. Thus $`|[z^j]b^k|\le M^k C^{k-1} v_j`$ with $`M=\sup_j |b_j|/v_j`$, taking $`b_j=v_j`$ above $`d`$. In the exponential $`e^{t\delta b}`$ the coefficients from terms of order at least two in $`\delta`$ are bounded in magnitude by $`C_1\delta^2 v_j`$, uniformly on the interval for $`0<\delta\le1`$. Hence every coefficient above $`d`$ is at least $`(a\delta/2)v_j`$ for small $`\delta`$. Among the first $`d+1`$ coefficients the constant is positive and the others are bounded below by $`-C_2\delta`$.
 
-Multiply by the Poisson series with coefficients $w_j(t)=e^{-t\Lambda}(t\Lambda)^j/j!$. For $j>d$ the positive contribution $w_0(t)(a\delta/2)v_j$ dominates $C_2\delta\sum_{k=1}^d w_{j-k}(t)$ once $j$ is large, uniformly in $t$. This cutoff is independent of $\delta$. The finitely many earlier coefficients are strictly positive at $\delta=0$ uniformly on the interval. Continuity proves the claim for a single $\delta>0$.
+Multiply by the Poisson series with coefficients $`w_j(t)=e^{-t\Lambda}(t\Lambda)^j/j!`$. For $`j>d`$ the positive contribution $`w_0(t)(a\delta/2)v_j`$ dominates $`C_2\delta\sum_{k=1}^d w_{j-k}(t)`$ once $`j`$ is large, uniformly in $`t`$. This cutoff is independent of $`\delta`$. The finitely many earlier coefficients are strictly positive at $`\delta=0`$ uniformly on the interval. Continuity proves the claim for a single $`\delta>0`$.
 
-For any reversible Markov matrix $A$ with stationary projection onto constants $\Pi_p$ (regardless of other fixed vectors), put
+For any reversible Markov matrix $`A`$ with stationary projection onto constants $`\Pi_p`$ (regardless of other fixed vectors), put
 
 $$
  L_A=\Lambda(A-I)+\delta\big(\Pi_p+b(A)\big).
 $$
 
-Constants are fixed by its exponential. Since $A\Pi_p=\Pi_p A=\Pi_p$ and $F_t(1)=e^{-t\delta}$,
+Constants are fixed by its exponential. Since $`A\Pi_p=\Pi_p A=\Pi_p`$ and $`F_t(1)=e^{-t\delta}`$,
 
 $$
  e^{tL_A}=F_t(A)+(1-e^{-t\delta})\Pi_p .
 $$
 
-On $[a,2a]$ this is a Markov matrix with entries at least $(1-e^{-a\delta})p_j$. All constants here depend on $a,\Lambda,T$, independently of $A$ and of its number of states.
+On $`[a,2a]`$ this is a Markov matrix with entries at least $`(1-e^{-a\delta})p_j`$. All constants here depend on $`a,\Lambda,T`$, independently of $`A`$ and of its number of states.
 
 ### Preserve the predictions exactly
 
-Compress $R$ to the cells of Section 3 to get $A$ and apply (2) with $T=R|_V$. The corrected $\widetilde A=A+S$ can have negative entries. It is self-adjoint, preserves constants and satisfies $\widetilde A U=UT$. Let $H=L_{\widetilde A}$ using the same power series. Because $b(T)=-\Pi_V$, we have $HU=UQ$.
+Compress $`R`$ to the cells of Section 3 to get $`A`$ and apply (2) with $`T=R|_V`$. The corrected $`\widetilde A=A+S`$ can have negative entries. It is self-adjoint, preserves constants and satisfies $`\widetilde A U=UT`$. Let $`H=L_{\widetilde A}`$ using the same power series. Because $`b(T)=-\Pi_V`$, we have $`HU=UQ`$.
 
-We verify that exponentiation costs only an entrywise error $O(\varepsilon)p_j$. For a finite matrix $Y$ define
+We verify that exponentiation costs only an entrywise error $`O(\varepsilon)p_j`$. For a finite matrix $`Y`$ define
 
 $$
  \|Y\|_{\rm row}=\max_i\sum_j |Y_{ij}|,\quad
@@ -149,19 +149,19 @@ $$
  |Y|_p=\max_{ij}|Y_{ij}|/p_j .
 $$
 
-The first two norms are submultiplicative and equal one for $A$. Both are bounded by $1+C_0\varepsilon$ for $\widetilde A$. Also $|XYZ|_p\le\|X\|_{\rm row}|Y|_p\|Z\|_{\rm col}$. Telescoping the powers gives
+The first two norms are submultiplicative and equal one for $`A`$. Both are bounded by $`1+C_0\varepsilon`$ for $`\widetilde A`$. Also $`|XYZ|_p\le\|X\|_{\rm row}|Y|_p\|Z\|_{\rm col}`$. Telescoping the powers gives
 
 $$
  |\widetilde A^k-A^k|_p\le k(1+C_0\varepsilon)^{k-1} C_0\varepsilon .
 $$
 
-The radius of convergence of $b$ is two, so $|H-L_A|_p=O(\varepsilon)$ and the first two norms of both generators are uniformly bounded for small $\varepsilon$. In the integral formula
+The radius of convergence of $`b`$ is two, so $`|H-L_A|_p=O(\varepsilon)`$ and the first two norms of both generators are uniformly bounded for small $`\varepsilon`$. In the integral formula
 
 $$
  e^{tH}-e^{tL_A}=\int_0^t e^{sH}(H-L_A)e^{(t-s)L_A}\,ds
 $$
 
-the same product inequality gives the desired bound uniformly on $[a,2a]$. Take $\varepsilon$ small compared with $1-e^{-a\delta}$. Then $e^{tH}$ is strictly positive there and preserves constants. Every $t\ge a$ is a sum of gaps in $[a,2a]$ (split into $\lfloor t/a\rfloor$ equal pieces). The semigroup identity proves positivity for all allowed $t$. Intertwining on $V$ gives all word probabilities. This proves Theorem 2. $\square$
+the same product inequality gives the desired bound uniformly on $`[a,2a]`$. Take $`\varepsilon`$ small compared with $`1-e^{-a\delta}`$. Then $`e^{tH}`$ is strictly positive there and preserves constants. Every $`t\ge a`$ is a sum of gaps in $`[a,2a]`$ (split into $`\lfloor t/a\rfloor`$ equal pieces). The semigroup identity proves positivity for all allowed $`t`$. Intertwining on $`V`$ gives all word probabilities. This proves Theorem 2. $`\square`$
 
 ## 5. What happens as the clock gets finer
 
@@ -170,9 +170,9 @@ the same product inequality gives the desired bound uniformly on $[a,2a]$. Take 
 - Every positive grid spacing has infinite reflected rank. No finite state-emitting hidden Markov chain can match even one full grid law.
 - Every positive spacing has the same finite reflected rank, and every full grid law has a finite reversible discrete-time realization.
 
-Indeed the closed prediction space for a single spacing $s$ is invariant under masks and $P_s$. It is invariant under $P_t=(P_s)^{t/s}$ for each $t>0$, by spectral calculus and uniform approximation of $x^{t/s}$ by polynomials on $[0,1]$. Hence the grid space is exactly the continuous-time prediction space. In the infinite-rank case the rank across a disjoint cut is also infinite, since the Gram form with $P_s$ between the two sides is strictly positive on every finite-dimensional subspace. Here $P_s$ is injective by the spectral theorem for a strongly continuous self-adjoint semigroup. Conditional independence across that cut in a finite state-emitting model bounds the rank by the number of hidden states. The finite case is Theorem 1.
+Indeed the closed prediction space for a single spacing $`s`$ is invariant under masks and $`P_s`$. It is invariant under $`P_t=(P_s)^{t/s}`$ for each $`t>0`$, by spectral calculus and uniform approximation of $`x^{t/s}`$ by polynomials on $`[0,1]`$. Hence the grid space is exactly the continuous-time prediction space. In the infinite-rank case the rank across a disjoint cut is also infinite, since the Gram form with $`P_s`$ between the two sides is strictly positive on every finite-dimensional subspace. Here $`P_s`$ is injective by the spectral theorem for a strongly continuous self-adjoint semigroup. Conditional independence across that cut in a finite state-emitting model bounds the rank by the number of hidden states. The finite case is Theorem 1.
 
-Let $N(s)$ be the smallest discrete-time reversible state count for the full grid of spacing $s$ and $N_{\rm ct}$ the corresponding minimum for a continuous-time equilibrium chain. Use infinity when the relevant finite model does not exist. Then
+Let $`N(s)`$ be the smallest discrete-time reversible state count for the full grid of spacing $`s`$ and $`N_{\rm ct}`$ the corresponding minimum for a continuous-time equilibrium chain. Use infinity when the relevant finite model does not exist. Then
 
 $$
  \lim_{s\downarrow0}N(s)=N_{\rm ct}
@@ -180,23 +180,23 @@ $$
 
 in the extended natural numbers. If the right side is finite there is **eventual exact equality**, with no nesting condition on the grids.
 
-To see this, sampling gives $N(s)\le N_{\rm ct}$. Suppose a sequence of grids with spacings $s_j\to0$ has models with at most $M$ states. Poissonize each discrete transition $K_j$ to a continuous-time generator $(K_j-I)/s_j$ with the same stationary masses and labels. Its word probability for gaps $t_i$ is the original record's probability averaged over independent gaps $s_j\,\mathrm{Poisson}(t_i/s_j)$. These gaps converge in probability to the specified ones. Stochastic continuity of the stationary letter process gives convergence of every joint probability, by the union bound over its finitely many letters in time.
+To see this, sampling gives $`N(s)\le N_{\rm ct}`$. Suppose a sequence of grids with spacings $`s_j\to0`$ has models with at most $`M`$ states. Poissonize each discrete transition $`K_j`$ to a continuous-time generator $`(K_j-I)/s_j`$ with the same stationary masses and labels. Its word probability for gaps $`t_i`$ is the original record's probability averaged over independent gaps $`s_j\,\mathrm{Poisson}(t_i/s_j)`$. These gaps converge in probability to the specified ones. Stochastic continuity of the stationary letter process gives convergence of every joint probability, by the union bound over its finitely many letters in time.
 
-For clarity, the limit retains the count bound even if some rates diverge. For each Poissonized model use the vector of all conditional word probabilities with rational gaps, in the countable product of copies of $[0,1]$. Its stationary law has at most $M$ atoms. Pass to a weak limit, also with at most $M$ atoms, and take convergent subsequences of the exchangeable pairs at rational delays. Coordinate products and the conditional prediction identities tested against continuous functions of the initial vector pass to the limit. [Theorem 1 of the all-equilibria study](../all-equilibria/PROOF.md#1-setting-and-results) gives an equilibrium machine on this prediction law. Its stationary support is finite, so its strongly continuous semigroup is that of a chain on at most $M$ states. This proves the limit.
+For clarity, the limit retains the count bound even if some rates diverge. For each Poissonized model use the vector of all conditional word probabilities with rational gaps, in the countable product of copies of $`[0,1]`$. Its stationary law has at most $`M`$ atoms. Pass to a weak limit, also with at most $`M`$ atoms, and take convergent subsequences of the exchangeable pairs at rational delays. Coordinate products and the conditional prediction identities tested against continuous functions of the initial vector pass to the limit. [Theorem 1 of the all-equilibria study](../all-equilibria/PROOF.md#1-setting-and-results) gives an equilibrium machine on this prediction law. Its stationary support is finite, so its strongly continuous semigroup is that of a chain on at most $`M`$ states. This proves the limit.
 
 The same limit argument without an atom bound applies to any stationary finite-letter process continuous in probability, before assuming equilibrium. In particular, for a process of finite reflected rank, equilibrium is equivalent to finite reversible discrete-time realizability on **some sequence** of grids with spacing tending to zero. In the forward direction every spacing then works. In the reverse direction the Poissonization argument applies even if the discrete matrices have negative eigenvalues.
 
 ## 6. Two exact calculations
 
-Take the three sites of a path, with rate one in each direction along its two edges, and letters red, red, blue. In site order $0,1,2$ write $G$ for its generator. The orthogonal projections $P_0,P_1,P_3$ on the vectors $(1,1,1),(1,0,-1),(1,-2,1)$ give
+Take the three sites of a path, with rate one in each direction along its two edges, and letters red, red, blue. In site order $`0,1,2`$ write $`G`$ for its generator. The orthogonal projections $`P_0,P_1,P_3`$ on the vectors $`(1,1,1),(1,0,-1),(1,-2,1)`$ give
 
 $$
  e^{tG}=P_0+e^{-t}P_1+e^{-3t}P_3 .
 $$
 
-The rank is three, since the two letter indicators and $G$ applied to blue span all functions.
+The rank is three, since the two letter indicators and $`G`$ applied to blue span all functions.
 
-**Constrained waits.** Use gap $\log 2$ between consecutive points, including the endpoints. As the number of interior points increases from one to four, the matrix spans for all interior letter choices have dimensions $2,4,7,9$. With four interior points the 16 restrictions therefore span the whole matrix space. The rational elimination in [check.py](check.py) prints coefficients for $P_0$ and the inverse sum of their absolute values. This verifies the fixed-time synthesis and one possible positive replacement weight. It need not maximize that weight.
+**Constrained waits.** Use gap $`\log 2`$ between consecutive points, including the endpoints. As the number of interior points increases from one to four, the matrix spans for all interior letter choices have dimensions $`2,4,7,9`$. With four interior points the 16 restrictions therefore span the whole matrix space. The rational elimination in [check.py](check.py) prints coefficients for $`P_0`$ and the inverse sum of their absolute values. This verifies the fixed-time synthesis and one possible positive replacement weight. It need not maximize that weight.
 
 **A clock that must not be read too early.** Set
 
@@ -205,7 +205,7 @@ $$
  p=(6/25,32/75,1/3).
 $$
 
-Then $U$ is an isometry from uniform weights to $p$ preserving masks and constants. Thus $H=UGU^{-1}$ is self-adjoint for $p$, and every allowed exponential product gives the original letter probabilities. Yet $H_{02}=-1/6$. At $t=\log(10/9)$ the $(0,2)$ entry of the exponential is $-113/12000$. At all $t\ge\log 2$ every entry is at least $21/400$. For $x=2e^{-t}\in[0,1]$ the matrix is a cubic polynomial with degree-three Bernstein coefficients
+Then $`U`$ is an isometry from uniform weights to $`p`$ preserving masks and constants. Thus $`H=UGU^{-1}`$ is self-adjoint for $`p`$, and every allowed exponential product gives the original letter probabilities. Yet $`H_{02}=-1/6`$. At $`t=\log(10/9)`$ the $`(0,2)`$ entry of the exponential is $`-113/12000`$. At all $`t\ge\log 2`$ every entry is at least $`21/400`$. For $`x=2e^{-t}\in[0,1]`$ the matrix is a cubic polynomial with degree-three Bernstein coefficients
 
 $$
  U\left(P_0+\frac{k}{6}P_1+\frac{\binom{k}{3}}8 P_3\right)U^{-1},\qquad 0\le k\le3.
