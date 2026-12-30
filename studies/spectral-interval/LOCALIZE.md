@@ -14,17 +14,17 @@ Suppose there is a random choice of retained transitions with the following prop
 
 Then
 
-$$
+```math
                           \rho_{G'}\le \rho_G+\delta+\epsilon.\qquad\text{(1)}
-$$
+```
 
 To prove this take any nonnegative finitely supported unit vector on $`G'`$. In each connected component of the retained graph, lift one vertex to $`G`$ and lift paths from it using their labels. The third condition makes the lift independent of the path, and projection shows it is injective. Distinct components project to disjoint sets, so these lifts together embed all retained transitions. Transfer the vector to the lift with value zero elsewhere. The sum of its retained quadratic contributions is bounded by the full quadratic form there, hence by $`\rho_G`$. This counts multiplicities correctly since each transition has its original label and weight. Take expectations. Every discarded label outside $`T`$ costs in total at most $`\delta`$ by Cauchy–Schwarz for translations, and the expected loss inside $`T`$ is at most $`\epsilon`$ in the same way. Taking the supremum proves (1).
 
 Use the setting of [the finite refinement lemma](PROOF.md#4-the-finite-refinement-lemma). One coordinate, the image in $`\Gamma`$, is left unchanged. In the other coordinates we replace $`F^m\rtimes P`$ by $`H_{\mathcal A}^m\rtimes P`$. We call the $`m`$ free components rows. Right multiplication by a step first permutes the row words of that **step** according to the current permutation and appends them to the current rows. It does not reindex the previous data. The current permutation then advances by the step permutation. Throughout take
 
-$$
+```math
         L\ge1
-$$
+```
 
 at least the sum of lengths of the reduced row words of each $`s\in T`$ before any replacement. For each step follow also the individual letters inside its row words. At the reverse transition the same rows traverse these letters in reverse with inverse signs, by the semidirect product inverse formula.
 
@@ -38,9 +38,9 @@ Retain a transition labeled in $`T`$ if along its row spellings **no** tree edge
 
 On any path of retained transitions, in each fixed row all full records stay in their respective tree components even at intermediate letters. The full record tuple stays within sum distance $`2kN`$ of its initial tuple. By [the signed-flow estimate (2)](RECORDS.md#5-a-bound-on-the-spread-of-pointers-in-the-initial-system), all pointer sites of this row therefore stay in the ball of radius $`2kN`$ of its initial site in $`Q`$. Choose
 
-$$
+```math
                               D>4kN+2 .
-$$
+```
 
 This ball is a tree because $`Q`$ has no reduced relation of length up to $`D`$. A closed path in the new group returns each pointer to its initial value. Each corresponding row word therefore traces a closed walk in a tree and freely reduces to identity. This is precisely the required lifting statement to the original group, regardless of the fixed extra coordinate. Formula (1) bounds the first increase by $`\delta+L/N`$.
 
@@ -48,11 +48,11 @@ This ball is a tree because $`Q`$ has no reduced relation of length up to $`D`$.
 
 Consider two successive systems with the later one forbidding the additional orbit $`\mathcal O`$ of pairs of edges. Use the map $`\phi`$ of [the pointer construction](RECORDS.md#2-a-map-of-the-pointer-into-euclidean-space). Choose a standard Gaussian vector $`Z`$ in its finite-dimensional Euclidean space, a number $`W>0`$, and an independent uniform $`U`$ on $`[0,W)`$. Give each pointer site the integer
 
-$$
+```math
                    b(x)=\left\lfloor
                          \frac{\langle Z,\phi(x)\rangle+U}{W}
                          \right\rfloor .
-$$
+```
 
 For adjacent $`x,y`$, the chance that $`b(x)\ne b(y)`$ is at most $`1/W`$. Indeed condition on $`Z`$ and use the uniform shift. The expected absolute difference of the two scalar projections is $`\sqrt{2/\pi}`$. For $`d_Q(x,y)\ge R`$, the chance that $`b(x)=b(y)`$ is at most $`W/\sqrt R`$. Agreement requires a centered Gaussian of standard deviation at least $`\sqrt R`$ to have absolute value less than $`W`$, and the density bound gives the estimate.
 
@@ -60,9 +60,9 @@ Call an edge unusable when its positive initial vertex has the same integer as t
 
 Retain a transition labeled in $`T`$ if every individual letter in every row stays within one integer class and uses an edge that is not unusable. These tests depend on the absolute pointer path in the row and are unchanged under reversal. A union bound gives
 
-$$
+```math
                \epsilon\le L\left(\frac1W+\frac{2W}{\sqrt R}\right).
-$$
+```
 
 In a connected path of retained transitions, all visited pointer sites of any one row have the same integer. Consequently the set of edges it uses cannot contain both members of a pair in $`\mathcal O`$. If the path closes in the new group, every current row record returns to its starting word. By [restriction to the used edges](RECORDS.md#4-from-one-free-word-to-a-virtually-abelian-image) every old row record does too. This proves lifting one step back. Thus (1) applies with the displayed bound **independently of the number and size of the remaining records**.
 

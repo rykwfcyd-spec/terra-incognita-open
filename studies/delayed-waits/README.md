@@ -20,9 +20,9 @@ For any fixed fraction strictly between half and one, the smallest possible half
 
 Let the mean be $`n\ge1`$. The polynomial has to have degree at least $`2n`$. For an integer degree budget $`N\ge2n`$ the least possible standard deviation $`d`$ satisfies
 
-$$
+```math
        d^3\asymp \max\{n,n^2/(N-2n+\sqrt n)\}.
-$$
+```
 
 The same formula holds up to factors depending on the fraction when $`n`$ is a specified majority center instead of a prescribed mean and $`d`$ is the interval half-width. [The lower bound](DEGREE.md) combines the phase estimate with the constraint on each root. [The upper bound](BLOCKS.md) makes a product with controlled roots. Although one factor has a negative coefficient, a fixed integer power of the product has strictly positive coefficients in **all** degrees.
 
@@ -32,9 +32,9 @@ For example, when the allowed degree is just twice the mean, the minimum varianc
 
 Suppose a random time increases by jumps of lengths at least $`h`$. With ordinary nonnegative jump rates, variance at mean time $`a`$ is at least $`ah`$. Allow signed rates, while insisting that at every real time $`t\ge a`$ the resulting waiting time has a genuine probability law, with mean $`t`$. For $`h/a\to0`$ the best variance at $`a`$ now has order
 
-$$
+```math
                               a^{2/3}h^{4/3}.
-$$
+```
 
 The [lower bound](PROOF.md) needs positivity only at $`a`$ and allows arbitrary real lengths. The [upper bound](CONSTRUCTION.md) uses a finite list of lengths on the lattice of step $`h`$ and works simultaneously for every allowed time. There is a gap in the **logarithm** of the Laplace transform. A gap just in the support of a probability law would allow a point mass far from zero.
 

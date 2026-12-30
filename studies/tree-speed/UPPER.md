@@ -4,13 +4,13 @@
 
 For an old system $`A`$ of width $`B`$, any finite replacement $`Q`$, $`W>4B`$ and $`R>10W`$, put $`r=R-4W`$. We will prove
 
-$$
+```math
  \begin{split}
  v(A)&\le \liminf_n M_R(A,n)+e,\\
  v(A_{Q,W,R})&\le \liminf_n M_R(Q,n)+e,\\
  e&=C_d\left(B^2/W+\sqrt{B/W}+\sqrt{W/R}\right).                   \qquad\text{(1)}
  \end{split}
-$$
+```
 
 Use $`P=A`$ in the first line and $`P=Q`$ in the second. The construction gives a path spelling the exact endpoint, including the terminal pointer.
 
@@ -39,9 +39,9 @@ Each run therefore receives the correct total in $`Q(T)`$ by the preceding local
 
 Average over a uniformly chosen residue class independent of the original walk. The expected number $`H`$ of times before letters in strips is $`nB/p`$. For the moment keep the original positions at all these times, preceded by the starting site and followed by the terminal site. Write $`D_0`$ for the sum of successive absolute displacements in this list. Conditional on the residue class, these times, stopped at $`n`$ and padded by $`n`$ if necessary, are bounded stopping times of the line martingale. Orthogonality of successive stopped increments gives expected sum of squared displacements at most $`n`$. Hence
 
-$$
+```math
                         \mathbb E D_0\le \sqrt{n(1+nB/p)}.
-$$
+```
 
 Link these positions by shortest segments, including all original strip switches at cost at most $`H`$.
 
@@ -51,10 +51,10 @@ For the inverse strip word in a patch episode, visit all the original strip posi
 
 Averaging over the residue class gives $`\mathbb E N_r/p`$ insertions in expectation and expected total first-word cost $`nW M_r(P,n)/p`$. Thus the expected distance divided by $`n`$ is at most
 
-$$
+```math
  \frac Wp M_r(P,n)+C\left(
             \frac{(B+1)B}{p}+\sqrt{\frac1n+\frac Bp}
                         +\frac{W\mathbb E N_r}{np}\right).
-$$
+```
 
 Use [the start count](VISITS.md#1-counting-starts), $`M_r\le1`$ and $`W/p=1+B/p`$. To replace $`r`$ by $`R`$, apply [the threshold estimate](VISITS.md#2-moving-the-threshold), in two increments of $`2W`$ if needed. Taking the liminf proves (1). $`\square`$

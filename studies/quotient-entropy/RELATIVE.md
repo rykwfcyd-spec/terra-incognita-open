@@ -6,9 +6,9 @@
 
 In the setting of [the interval theorem](RANGE.md), fix **any** marked quotient $`\Gamma`$ of $`F`$. For each $`h_\Gamma\le t< h_F`$ there is a diagram of marked surjections
 
-$$
+```math
                         F\twoheadrightarrow G\twoheadrightarrow\Gamma
-$$
+```
 
 with $`h_G=t`$ and elementary amenable kernel over $`\Gamma`$. All such $`G`$ have the same spectral radius as $`\Gamma`$ for any symmetric step law pushed down from $`F`$. In fact their convolution operator norms agree for **every** nonnegative summable function pushed down from $`F`$, even without symmetry. Thus at the spectral radius of any proper quotient, all higher entropies short of the free one are available. The measure whose entropy is prescribed is kept fixed.
 
@@ -18,38 +18,38 @@ Here and below the diagonal product of two quotients means the image of the **sa
 
 Let $`G_1,G_2,\ldots`$ be iid steps of finite entropy in any countable group, and let $`Y_n`$ be their product projected to a fixed quotient. Let $`\mathcal T`$ be the tail of the sequence of positions $`Y_n`$. There can also be finitely many register observations $`A^i`$ of the same walk, each a group image. For example a step can first be sent through an automorphism and then through a register system. Write $`A_n^i`$ for the endpoints and $`W_i`$ for the corresponding limiting lamp arrays. Assume for each that
 
-$$
+```math
                             H(A^i_n\mid W_i)=o(n)
-$$
+```
 
 and that a prefix acts on its remaining array by an invertible transformation determined by the register endpoint, as in [the information lemma](BOUNDARY.md#1-the-entropy-is-the-information-in-the-limiting-array). Then
 
-$$
+```math
         \lim_n \frac{H(Y_n,(A_n^i)_i)}n
                        = I(G_1;\mathcal T,(W_i)_i).\qquad\text{(1)}
-$$
+```
 
 The general joining principle for diagonal products appears in [Tamuz and Zheng, Lemma 4.1](https://ems.press/content/serial-article-files/51221#page=14). Here are details that avoid any assumption about a boundary model for the fixed quotient. For $`m\ge n`$, the information in the positions from $`m`$ onward about the first $`n`$ steps is $`H(Y_m)-H(Y_{m-n})`$, by independence of the future and cancellation in the group. For $`n=1`$ this quantity decreases to the entropy rate $`h_Y`$ by data processing and averaging. Taking the decreasing limit for arbitrary fixed $`n`$ gives $`I(G_1,\ldots,G_n;\mathcal T)=n h_Y`$. One can first use a finite partition of the prefix, apply reverse martingale convergence, then bound the loss by the remaining entropy of the prefix. We may work with the raw Borel tail up to null events. Indeed if an event has a representative in every completed future field, the limsup of these representatives belongs to the raw tail and agrees almost surely. The tail and the first $`n`$ steps are conditionally independent given $`Y_n`$. Thus
 
-$$
+```math
                      H(Y_n\mid\mathcal T)=H(Y_n)-n h_Y=o(n).
-$$
+```
 
 Given any fixed initial sequence of steps of positive probability, the tail field on the remaining path is exactly the pullback of the whole tail. Deleting a fixed prefix and translating the later positions by the inverse of its endpoint takes tail events to tail events, as does inserting a fixed prefix and translating the remaining positions. The lamp transformations are likewise invertible. Independence of the remaining steps therefore gives
 
-$$
+```math
      I(G_1,\ldots,G_n;\mathcal T,(W_i)_i)
                             = n I(G_1;\mathcal T,(W_i)_i)
-$$
+```
 
 by the chain rule. The left side is the information of the joint endpoint with these observations since their conditional law uses the prefix only through that endpoint. The remaining conditional entropy of the joint endpoint is at most the sum of the separate conditional entropies, hence $`o(n)`$. This proves (1).
 
 In particular one may approximate the right side from below while retaining $`\mathcal T`$ and observing just a finite list $`D`$ of lamp values. If a second collection of arrays $`(W'_i)_i`$ decodes $`D`$ with arbitrarily small error, then
 
-$$
+```math
         I(G_1;\mathcal T,(W'_i)_i)
              \ \ge\ I(G_1;\mathcal T,D)-H(D\mid(W'_i)_i).
-$$
+```
 
 The error term can be made arbitrarily small since $`D`$ has finite range. This argument imposes no independence between the fixed quotient and the registers.
 

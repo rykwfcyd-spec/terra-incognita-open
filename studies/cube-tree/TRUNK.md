@@ -4,9 +4,9 @@
 
 Let $`m=2^{-n}\binom{n}{\lfloor n/2\rfloor}`$. If $`f`$ sends every edge of $`Q_n`$ to an edge or a vertex of a tree and $`\max p(v)\le m`$, then **at least $`c n^{1/3}`$ consecutive vertices of a path have mass at least $`c m`$ each**. In particular
 
-$$
+```math
                               \sum_v p(v)^2\ge c n^{-2/3}.               \qquad\text{(1)}
-$$
+```
 
 The tree degree need not be bounded.
 
@@ -14,16 +14,16 @@ The tree degree need not be bounded.
 
 Set $`t=n^{-1/6}`$, so $`m\asymp t^3`$. Orient the cube by signs with sum $`S`$ as in [the direction estimate](FLUX.md). Consider a rooted subtree at a vertex $`v`$ with preimage $`B`$. Write $`Z=f^{-1}(v)`$, $`O=B^c`$, $`F=B\setminus Z`$ and partition $`F`$ according to the child subtrees of $`v`$. Different children cannot be adjacent in the input. Suppose
 
-$$
+```math
                          \mu(B\triangle\{S>0\})\le C_0 t.              \qquad\text{(2)}
-$$
+```
 
 Constants below may depend on fixed $`C_0`$. The function $`b=\mathbf1_F+\mathbf1_Z/2`$ differs from the reference $`b_0`$ of the direction estimate on mass $`O(t)`$, since the middle layers have mass $`O(m)`$. Hence
 
-$$
+```math
   \mathbb E[|S-s_0|\, |b-b_0|]/\sqrt n\le C t^2,\qquad
   \text{number of wrong directions at }Z\ \le C n m t^2\,2^n .          \qquad\text{(3)}
-$$
+```
 
 Also $`\mu(Z)\ge m(1-C t^2)`$ by the same edge identity $`n\mu(Z)\ge2\mathbb E[S b]`$.
 
@@ -33,9 +33,9 @@ A good $`z`$ can touch a vertex of $`F\setminus R`$ **only** from its chosen chi
 
 Write $`E_i`$ for the child sets after removing $`R`$. For **any** division of the indices into two groups, let $`A,A'`$ denote the two unions of these sets. Their outer vertex boundaries satisfy
 
-$$
+```math
                 \mu(\partial A)+\mu(\partial A')\le m+C m t^2 .       \qquad\text{(4)}
-$$
+```
 
 Indeed the only possible boundary vertices are in $`Z\cup R`$, and only the bad set and $`R`$ can be counted twice.
 
@@ -43,27 +43,27 @@ Indeed the only possible boundary vertices are in $`Z\cup R`$, and only the bad 
 
 We show there is a single main child such that the union $`E`$ of the remaining trimmed sets has
 
-$$
+```math
                         \mu(E)\le C t^2,\qquad \mu(\partial E)\le C m t^2.  \qquad\text{(5)}
-$$
+```
 
 Use the [polygon](WAIST.md#2-a-binomial-polygon-for-many-colors) on a set of mass $`a`$ with boundary mass $`z`$, giving $`z\ge F_n(a+z/2)`$. Here are elementary bounds we will use:
 
-$$
+```math
  \begin{aligned}
  F_n(u)&\ge m\big(2u+c\min(u,1/2-u)\big) &&(0\le u\le1/2),\\
  F_n(u)&\ge m\big(1-C(u-1/2)^2-C/n\big) &&(|u-1/2|\le c_1).
  \end{aligned}
-$$
+```
 
 For the first, $`F_n(1/4)/m`$ tends by the binomial central and local limit estimates to $`\exp(-(\Phi^{-1}(1/4))^2/2)>1/2`$, with $`\Phi`$ the normal distribution function. Use concavity on either side of $`1/4`$. For the second, within $`\sqrt n`$ levels of center the knot spacing is at least $`c/\sqrt n`$ by Stirling and consecutive slopes differ by $`4/(n+1)`$. Sum the slope changes from the center, using $`|u-1/2|/\sqrt n\le (u-1/2)^2+1/n`$. Only sufficiently large $`n`$ is needed.
 
 In (4) take $`a=\mu(A)\ge a'=\mu(A')`$, where $`a+a'=1/2+O(t)`$. Both boundary masses are $`O(m)`$. To retain the leading coefficient we apply the displayed lower bounds at the shifted arguments themselves. The first bound, by symmetry if an argument exceeds $`1/2`$, gives
 
-$$
+```math
             \mu(\partial A)+\mu(\partial A')
                     \ge m(1+c' a'-O(t)).
-$$
+```
 
 Indeed the smaller argument is at most $`1/4+O(t)`$, the larger at most $`1/2+O(t)`$, and their sum is $`1/2+O(t)`$. Hence $`a'=O(t)`$. The second bound at $`a+\mu(\partial A)/2`$ now gives $`\mu(\partial A)\ge m(1-Ct^2)`$. Subtract this from (4) and use the first bound at the smaller argument to obtain both estimates in (5) for $`A'`$.
 
@@ -73,9 +73,9 @@ This works for every grouping. Thus there is a child carrying more than half of 
 
 Root at a median $`o`$. Its fiber is a smallest balanced separator by [the exact bound](WAIST.md). By [the classification](SHAPE.md), one can orient the bits and start in a branch with preimage $`B_1`$ satisfying
 
-$$
+```math
                 \{S>6\}\subseteq B_1\subseteq\{S\ge-6\}.              \qquad\text{(6)}
-$$
+```
 
 Indeed for a plain middle layer the two sides are connected and cannot go into the same branch. For either projection in the classification the side of mass $`1/2`$ is connected for sufficiently large $`n`$. To see this for the parity projection, increase the ordinary bits to all ones, where the pair may be changed freely. The projected signed sum differs from the full one by at most three. The half-mass side fills its branch.
 

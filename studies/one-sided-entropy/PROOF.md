@@ -10,26 +10,26 @@ Put a copy of $`B`$ on every edge of $`\mathbb Z`$. Run a simple symmetric point
 
 For either walk write $`p_n`$ for its endpoint law and put
 
-$$
+```math
    \Phi(a)=\lim_n\frac1n\log\sum_g p_n(g)^a,\qquad
    h_a=\Phi(a)/(1-a)\quad(0< a\ne1).
-$$
+```
 
 These limits exist by the convolution inequalities for sums of powers, using subadditivity below 1 and superadditivity above 1. Use the Shannon rate at 1 and the rate of negative log maximum probability at infinity. All logs are natural.
 
 **Theorem.** One has
 
-$$
+```math
   h_a(\Gamma)=h_a(B)\quad(1\le a\le\infty),\qquad
   h_a(\Gamma)>h_a(B)\quad(0< a<1).
-$$
+```
 
 In particular adding any finite number of line coordinates to the lamp does not change **any** of the values at or above 1. But for $`\epsilon\downarrow0`$ and $`L=\log(1/\epsilon)`$,
 
-$$
+```math
        h_{1-\epsilon}(\Gamma)-h_{1-\epsilon}(B)
              =\frac{D^2}{8}\epsilon\big(L-\log L+O(1)\big)^2.\qquad\text{(1)}
-$$
+```
 
 Thus the left derivative at 1 is negative infinite, even for nonamenable examples where the right derivative is finite and strictly negative. The coefficient counts each line and each tree once, irrespective of the branching numbers.
 
@@ -37,14 +37,14 @@ Thus the left derivative at 1 is negative infinite, even for nonamenable example
 
 For tree coordinates put $`b_i=d_i-1`$, $`p_i=b_i/(b_i+1)`$, $`u_i=2p_i-1`$ and $`\rho_i=2\sqrt{b_i}/(1+b_i)`$. In a sum over trees omit all line coordinates. Then
 
-$$
+```math
  \begin{aligned}
        h:=h_1(B)&=\sum_i u_i\log b_i,\\
        \Phi_B(a)&=\sum_i a\log\frac{b_i^{1/a}+b_i^{1-1/a}}{1+b_i}
                                                     &&(0< a\le2),\\
        \Phi_B(a)&=\sum_i a\log\rho_i                &&(a\ge2).
  \end{aligned}\qquad\text{(2)}
-$$
+```
 
 The tree formulas are the radial calculation of [Golubeva, Pan and Tamuz, §3](https://arxiv.org/abs/2307.15827). We give the details needed for bounds uniform in the number of ticks.
 
@@ -52,19 +52,19 @@ For one tree let $`R_j`$ be the distance from the root after $`j`$ ticks. The sp
 
 For $`a<2`$ set
 
-$$
+```math
        \lambda=(1-a)(\log b)/a,\quad
        M=p e^\lambda+(1-p)e^{-\lambda},\quad
        p'=p e^\lambda/M>1/2 .
-$$
+```
 
 The sum of the $`a`$-powers of the tree endpoint probabilities differs from $`(\mathbb E e^{\lambda R_j})^a`$ by at most polynomial factors in $`j+1`$ in either direction. Indeed compare the sum of powers of $`\Pr(R_j=l)e^{\lambda l}`$ with the power of their sum, using the sphere sizes. Tilting the free signs gives $`M^j`$ times the expected exponential of the correction with parameter $`\lambda`$ under $`p'`$. For $`\lambda\ge0`$ this factor is bounded above since $`(1-p')/p'=b^{-1}e^{-2\lambda}`$, and below by one. For $`\lambda<0`$ it lies between the positive probability of never going negative and one. At $`a=2`$ the free signs become fair, and even the event of never going negative up to $`j`$ has polynomial probability by reflection. This proves (2) up through order two.
 
 For every $`a\ge1`$ one has the finite-time estimate
 
-$$
+```math
                        \|p_j^B\|_a\le \exp(j\Phi_B(a)/a),\qquad\text{(3)}
-$$
+```
 
 interpreting the exponent by continuity at infinity. For $`1< a<2`$ on a tree use the [positive eigenfunction bound](../spectral-interval/SHARPNESS.md#3-the-heights-and-all-the-walk-norms) on the $`\ell^a`$ operator norm. For $`a\ge2`$ bound by the $`\ell^2`$ norm, at most $`\rho^j`$ for one tree. The maximum atom has that same exponential rate by the even return probability and appending a fixed step at odd times. For a line the rate is zero by polynomial support and the norm is at most one. Independence multiplies the norms. This also proves the rest of (2).
 
@@ -78,40 +78,40 @@ Above 1 the triangle inequality for the norm and (3) give the upper bound on the
 
 Write $`a=1-\epsilon\in(0,1)`$. For an arbitrary alternative path law $`Q`$, relative to the original path law $`P`$, the finite-time variational formula is
 
-$$
+```math
      \log\sum_g p_n^\Gamma(g)^a
         =\sup_Q\{\epsilon H_Q(X_n)-a\,{\rm KL}(Q\Vert P)\}.\qquad\text{(4)}
-$$
+```
 
 Here $`X_n`$ is the entire endpoint. Indeed first choose the original conditional bridges, then the maximizing endpoint law is proportional to $`(p_n^\Gamma)^a`$.
 
 Give the pointer drift $`v\in(0,1)`$ to the right with independent steps. Its cost per tick is
 
-$$
+```math
        I(v)=\tfrac12[(1+v)\log(1+v)+(1-v)\log(1-v)].
-$$
+```
 
 At each tree give positive radii the outward probability $`p'`$ of Section 2, keeping all outward choices uniform and leaving the rule at zero unchanged. Keep the lines unchanged. The relative entropy cost for $`j`$ ticks of the tree is at most $`j\,{\rm KL}({\rm Ber}(p')\Vert{\rm Ber}(p))`$ by the chain rule. Its endpoint entropy is at least
 
-$$
+```math
             j(2p'-1)\log b+\tfrac12\log(j+1)-C .
-$$
+```
 
 In fact the tilted radius has maximum atom at most $`C/\sqrt{j+1}`$. The probability of being at zero at time $`l`$ is exponentially small in $`l`$ by comparison with the free signs. Split at the last zero and use the maximum binomial probability for the remaining free steps after the first forced outward one, dropping the restriction of no further zero. The term for a last zero at $`j`$ itself is exponentially small. This proves the asserted bound by summing a geometric tail. The constant can be uniform near $`a=1`$. For a line just use the binomial atom bound, with zero linear term.
 
 The linear terms in (4) per tree tick give exactly $`a\log M`$, by exponential tilting. Conditional endpoint entropy given the pointer path is a lower bound for endpoint entropy. Hence
 
-$$
+```math
   \Phi_\Gamma(a)-\Phi_B(a)
     \ge -a I(v)+\epsilon v\left(\frac D2\log(1/v)-C\right).\qquad\text{(5)}
-$$
+```
 
 Here is the crossing-count justification. For an infinite biased pointer path each edge to the right has total crossing count $`N`$ with law
 
-$$
+```math
                  \Pr\{N=2l+1\}=(1-r_0)r_0^l,\qquad
                              r_0=(1-v)/(1+v).
-$$
+```
 
 From the right endpoint after crossing, the chance of ever crossing back is $`r_0`$, and then a forward recrossing occurs almost surely. In particular $`\mathbb E\log(N+1)\ge\log(1/v)-C`$ uniformly near zero. For example use $`\Pr\{N+1< x/v\}\le C x`$ for $`0< x<1`$ and integrate the negative log tail.
 
@@ -123,82 +123,82 @@ The counts are strongly dependent. Encoding them separately on their whole scale
 
 Fix the number $`r\in[1,n]`$ of visited edges. Use an arbitrary $`Q`$ supported on this event, still measuring divergence from the original $`P`$. Write
 
-$$
+```math
         K={\rm KL}(Q\Vert P)=K_{\rm ptr}+K_{\rm lamp}
-$$
+```
 
 by conditioning first on the pointer path. For each factor let $`R_i`$ be its observed radius on edge $`i`$ or its signed displacement for a line. Write $`u`$ for its original speed on a tree and zero for a line. Set $`s=\sqrt{n/r}`$. Given the visited interval and $`J`$, the entropy of this vector is bounded by
 
-$$
+```math
        r\log s+C r+s^{-1}\mathbb E_Q\sum_{i=1}^r|R_i-R_{i-1}|,
                       \qquad R_0=0,\qquad\text{(6)}
-$$
+```
 
 where the entropy is averaged over the interval and $`J`$. Use independent reference probabilities proportional to $`\exp(-|l|/s)`$ on each integer difference, with normalizer at most $`C s`$. Three integer coordinates specifying the interval and $`J`$ cost $`O(\log(n+1))`$.
 
 For small real $`t`$ the original one-factor law at $`j`$ ticks satisfies
 
-$$
+```math
                  \log\mathbb E e^{t(R-uj)}\le C j t^2+C |t|.\qquad\text{(7)}
-$$
+```
 
 For a line use the elementary sign moment bound. For a tree use the free signs and their correction from Section 2. Cauchy–Schwarz and a uniform exponential moment of the nonnegative correction suffice for positive $`t`$, and it can be dropped for negative $`t`$. Thus, conditioned on each pointer path, the exponential moment at $`1/s`$ of a sufficiently small fixed constant times $`\sum_i |R_i-uN_i|`$ is at most $`\exp(Cr)`$, by independence, (7) and $`\sum N_i=n`$. The entropy inequality $`\mathbb E_Q F\le {\rm KL}(Q\Vert P)+\log\mathbb E_P e^F`$ applied conditionally gives
 
-$$
+```math
           s^{-1}\mathbb E_Q\sum_i|R_i-uN_i|\le C(K_{\rm lamp}+r).\qquad\text{(8)}
-$$
+```
 
 Now index sites on the original integer line and let $`D_j`$ be the number of departures from $`j`$ to the right minus the number to the left. The net crossings of each edge are in $`\{-1,0,1\}`$. Thus the difference of counts on the right and left edges at $`j`$ is $`2D_j`$ up to an error at most two. This includes the first site with zero count on the left.
 
 For any fixed signs $`\sigma_j`$ on any fixed interval of $`r`$ sites, extended by zero elsewhere, $`\sum_j \sigma_j D_j`$ is a sum of $`n`$ martingale differences bounded by one under the original pointer law. Its exponential moment at $`1/s`$ is at most $`\exp(n/(2s^2))`$. Sum over $`2^r`$ sign choices and at most $`2n+1`$ locations of the left endpoint. Taking the maximum inside the exponential is bounded by this sum. Apply the entropy inequality to get
 
-$$
+```math
        s^{-1}\mathbb E_Q\sum_{i=1}^r|N_i-N_{i-1}|
                  \le C(K_{\rm ptr}+r+\log(n+1)),\qquad N_0=0.\qquad\text{(9)}
-$$
+```
 
 Equations (6)–(9) control the radius entropy for each factor by $`r\log s+C(K+r+\log(n+1))`$.
 
 Conditional on these vectors the remaining positions cost at most the log sizes of their spheres. For the linear part of this cost, use (7) on all trees, conditionally on the pointer, at $`t=2\epsilon\log b_i`$ for each tree. The entropy inequality for the single sum gives
 
-$$
+```math
    \epsilon\mathbb E_Q\sum_{\rm trees}\sum_{i=1}^r R_i\log b
         \le\epsilon n h+\tfrac12 K_{\rm lamp}+C\epsilon^2 n+C\epsilon r .
-$$
+```
 
 Here $`b`$ denotes the branching number of the tree in the outer sum. Combining these bounds in (4), the conditional lamp cost left over is nonpositive for all sufficiently small $`\epsilon`$. The remaining coefficient charged for $`K_{\rm ptr}`$ is at least $`1-C\epsilon`$.
 
 The pointer must have range at least $`r`$, so
 
-$$
+```math
                       K_{\rm ptr}\ge r^2/(2n)-C\log(n+1).
-$$
+```
 
 Indeed some two times separated by at most $`n`$ have displacement of magnitude $`r`$. Use the sign tail bound and a union bound over the times. This use of the interval of the **entire path** also covers paths whose final displacement is small.
 
 Finally a general $`Q`$ is a mixture over $`r`$. The endpoint entropy is at most the average of its conditional entropies plus $`H_Q(r)`$. The average of the divergences measured against the original $`P`$ is $`K+H_Q(r)`$. Thus the total cost of fixing a favorable $`r`$ in this upper bound is at most $`\log(n+1)`$. Letting $`n`$ tend to infinity and putting $`A=D/2`$ gives
 
-$$
+```math
  \Phi_\Gamma(1-\epsilon)\le\epsilon h+C\epsilon^2+
      \sup_{0< x\le1}\left\{\epsilon A x\log(1/x)+C\epsilon x-
                                          (1-C\epsilon)x^2/2\right\}.\qquad\text{(10)}
-$$
+```
 
 ## 6. Optimization and comparison
 
 By (2), $`\Phi_B(1-\epsilon)=\epsilon h+O(\epsilon^2)`$. The maximizing $`x`$ in (10) satisfies
 
-$$
+```math
          x=\frac{\epsilon A}{1-C\epsilon}\big(\log(1/x)+O(1)\big)
             =\epsilon A\big(L-\log L+O(1)\big).
-$$
+```
 
 For the second equality, first bound $`x/(\epsilon A)`$ between fixed positive multiples of $`L`$ in the first equation and substitute back. For the lower bound (5) take $`v=\epsilon A(L-\log L)`$ and use $`I(v)=v^2/2+O(v^4)`$. The two bounds give
 
-$$
+```math
        \Phi_\Gamma(1-\epsilon)-\Phi_B(1-\epsilon)
           =\tfrac12 A^2\epsilon^2\big(L^2-2L\log L+O(L)\big).
-$$
+```
 
 Dividing by $`\epsilon`$ proves (1). $`\square`$
 

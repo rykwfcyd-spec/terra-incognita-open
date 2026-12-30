@@ -6,23 +6,23 @@
 
 Fix the binary record of [the circle machine](../hidden-mixing/PROOF.md#2-the-circle-machine). Keep its physical time unit. A hidden machine is stationary and its color is a deterministic function of the present state. A stationary jump process with law $`\pi`$ and rates $`q`$ has entropy production per unit time
 
-$$
+```math
  \sigma=\sum_{\{i,j\}}(F_{ij}-F_{ji})\log(F_{ij}/F_{ji}),
  \qquad F_{ij}=\pi_iq_{ij}.
-$$
+```
 
 Sum once per unordered pair, omitting absent edges. Use natural logarithms. Reversal fixes every hidden state. Write $`\beta(t)`$ for total variation between the joint law of the hidden endpoints and its product law, $`\alpha(t)`$ for the supremum of absolute covariances of endpoint indicators, and $`I(t)`$ for endpoint mutual information. Let
 
-$$
+```math
  t_{\rm mix}=\inf\{t:\sup_i\|P_t(i,\cdot)-\pi\|_{\rm TV}\le1/4\}.
-$$
+```
 
 **Theorem 1 (construction).** For each $`0 < d\le1`$ the exact record at **all times** has an irreducible countable realization with reciprocal support, exit rates at most 20, uniform exponential convergence, and
 
-$$
+```math
  0<\sigma\le40d^2,\qquad t_{\rm mix}\le C/d^2,\qquad
  H(\pi)\le\log(1/d)+C'.
-$$
+```
 
 The constants are finite and independent of $`d`$. At budget $`s\downarrow0`$ this gives mixing time $`O(1/s)`$ and stationary information at most $`\frac12\log(1/s)+O(1)`$.
 
@@ -33,10 +33,10 @@ The constants are finite and independent of $`d`$. At budget $`s\downarrow0`$ th
 
 Then at **each fixed** $`t>0`$,
 
-$$
+```math
  \alpha(t)\longrightarrow1/4,\qquad
  \beta(t)\longrightarrow1,\qquad I(t)\longrightarrow\infty .
-$$
+```
 
 The largest stationary atom tends to zero. In particular the hypotheses hold for stationary nonexplosive countable jump chains of finite mean activity with $`\sigma\to0`$ and the stated observation error tending to zero. No common rate bound is needed. Every such sequence has $`t_{\rm mix}\to\infty`$. Thus a fixed upper bound on mixing time has a strictly positive dissipation cost, even allowing sufficiently small errors in **one fixed finite window**.
 
@@ -82,9 +82,9 @@ The remainder proves Theorem 1. Here is the idea. Add a physical corridor betwee
 
 Uniformize the [reference machine](../hidden-mixing/PROOF.md#2-the-circle-machine) at rate 20 and write $`R=I+G/20`$. Take $`\gamma=(3+4\mathrm i)/5`$, $`\zeta=\exp(2\pi\mathrm i/15)`$. On square layers use phases
 
-$$
+```math
  z=\gamma^n\zeta^j,\qquad x=(n,j)\in\mathbb Z\times\mathbb Z/15 .
-$$
+```
 
 On the probes use $`z^L`$ with $`L=3`$ or 5, taking $`j`$ modulo $`15/L`$. Copies have the coordinates of their main states. The twisted edge changes $`n`$ by one, and no probe changes $`n`$. All the required roots exist on this countable set. We do not assume a stationary probability for $`R`$ there.
 
@@ -96,9 +96,9 @@ The prediction space $`V`$ consists of degree-seven trigonometric polynomials se
 
 Set $`J=28`$, $`L_*=4J=112`$, $`m=L_*-1=111`$. For $`p=0,\ldots,J`$ take the route of $`p`$ positive circuits followed by $`J-p`$ negative circuits. Write $`k_p=2p-J`$ and $`S_k(n,j)=(n+k,j)`$. The route starts at $`(0,x)`$ and ends at $`(0,S_{k_p}x)`$, where both zeros stand for the main center layer. The [exact weights](../hidden-mixing/PROOF.md#choosing-the-routes) $`w_p`$ are positive, sum to one and satisfy
 
-$$
+```math
  \sum_p w_p\gamma^{\pm \ell k_p}=0\quad (1\le\ell\le7).
-$$
+```
 
 Thus transporting a layer-0 prediction by this mixture, from either end, gives its mean under $`\nu`$. At each fixed position of a fixed route the map from starting coordinates to current coordinates is bijective, being an integer shift of $`n`$.
 
@@ -109,12 +109,12 @@ Use two sets of corridors, each with interior positions $`l=1,\ldots,m`$.
 
 Write $`A`$ for the adjacency matrix of the interior line of $`m`$ positions, with ones to immediate neighbors. Use $`A_s,A_r`$ for its direct sums on signed and physical corridors. Let $`C_s,C_r`$ act on base functions, copying the value at each endpoint to the adjacent interior position and setting all other positions to zero. Let $`B_s,B_r`$ act in the other direction, vanishing away from main layer 0. At $`(0,x)`$ their values on respective interior functions $`f,g`$ are
 
-$$
+```math
  \begin{split}
  (B_s f)(0,x)&=\sum_p w_p\big[f(p,x,1)+f(p,S_{-k_p}x,m)\big],\\
  (B_r g)(0,x)&=\sum_y \nu(y)\big[g(x,y,1)+g(y,x,m)\big].
  \end{split}
-$$
+```
 
 Both have total row weight two there. Covering both ends will permit reverse transitions.
 
@@ -122,13 +122,13 @@ Both have total row weight two there. Covering both ends will permit reverse tra
 
 Let $`N=4096`$, $`b=2^{-30}`$, $`a=bd`$. In coordinates consisting of base, signed, and physical functions, in that order, use the operator
 
-$$
+```math
  K_0=\begin{pmatrix}
  R&-aB_s&aB_r\\
  aC_s&bA_s&0\\
  aC_r&0&bA_r
  \end{pmatrix}. \qquad\text{(1)}
-$$
+```
 
 The negative sign applies only in linear coordinates. We now exhibit an ordinary nonnegative matrix, including its values off this space.
 
@@ -136,17 +136,17 @@ The negative sign applies only in linear coordinates. We now exhibit an ordinary
 
 Replace each base state $`i`$ by $`N`$ states $`(i,h)`$ of its color, $`h\in\{0,1\}^{12}`$. Their average coordinate is the base value. Associate each pair $`(p,l)`$ to a distinct nonconstant Walsh character $`\chi_{pl}(h)=(-1)^{v_{pl}\cdot h}`$, for example using the 12-bit representations of $`1+mp+(l-1)`$. This is possible since $`29\cdot111 < N`$. At a square main site $`i`$ in layer $`v`$ use the characters for $`(p,l)`$ that visit this layer. There is exactly one $`x=x(i,p,l)`$ putting this route at $`i`$ there. Encode a base function $`f`$ and signed values $`u`$ as
 
-$$
+```math
  f(i)+c_v^{-1/2}\sum_{(p,l)\ {\rm here}}\chi_{pl}(h)\,u(p,x(i,p,l),l). \qquad\text{(2)}
-$$
+```
 
 Elsewhere encode only $`f(i)`$. Decode by averaging and by $`\sqrt{c_v}`$ times the average against each relevant character. Use the identity on physical corridors. Orthogonality makes decoding after encoding the identity. Any unused character is killed by decoding. Masks commute with these operations since a position always has the color of its carrier.
 
 Let $`K`$ denote (1) decoded on input and encoded on output, acting on functions of the ordinary and physical states. The base block contributes $`R(i,i')/N`$ to an ordinary entry. The signed interior block contributes only along square edges. For each character at the row there are at most two neighbors and each contribution has magnitude at most $`5b/N`$ since $`\sqrt{c_{v'}/c_v}\le\sqrt{20}`$. The two signed boundary blocks together contribute only along square edges and have absolute value at most $`16Na/N`$ per entry. Indeed the ingress has at most $`2\cdot29`$ terms with coefficients of magnitude at most $`\sqrt{10}\,a/N`$, and the egress at most $`N`$ of magnitude at most $`\sqrt2\,a/N`$. Thus, measured in units $`1/N`$, separate bounds for the interior and boundary perturbations are $`16Nb`$ and $`16Na`$. Every relevant $`R(i,i')`$ is at least $`1/200`$ and $`16Nb\le 1/(32\cdot200)`$. It follows that all ordinary entries on the original support stay positive, with
 
-$$
+```math
  K((i,h),(i',h'))\ge R(i,i')/(2N).
-$$
+```
 
 No other ordinary transition is created. Physical corridors have positive nearest-neighbor entries $`b`$, entrance weights $`a\nu(y)`$ for the other endpoint $`y`$, and exits of weight $`a/N`$ to each copy of their adjacent endpoint. In particular the whole support is reciprocal.
 
@@ -154,15 +154,15 @@ No other ordinary transition is created. Physical corridors have positive neares
 
 Put
 
-$$
+```math
  g=(I-bA)^{-1}a(e_1+e_m).
-$$
+```
 
 The nonnegative series gives $`a b^{55}\le g_l\le a/(1-2b)<2a`$. Use this same vector on every corridor. The vector $`(1,g,g)`$ in (1) is fixed, because $`B_s g=B_r g`$. Its encoding $`H`$ has physical values $`g_l`$ and ordinary values between $`1/2`$ and $`3/2`$, since $`2\sqrt2 Na<1/2`$. Define
 
-$$
+```math
  P_{ij}=K_{ij}H_j/H_i .
-$$
+```
 
 This is a transition matrix. The final generator is $`20(P-I)`$. This normalization does not change any support or colors.
 
@@ -188,9 +188,9 @@ An ordinary move has probability at least $`R(i,i')/(8N)`$ per destination copy 
 
 Consequently at step 60 there is probability at least $`b^{55}1600^{-60}/2`$ of being at some ordinary center. From any such state cross a physical corridor left to right in 112 steps. The contribution to any specified ordinary center copy $`(y,h')`$ is at least
 
-$$
+```math
  a^2 b^{110}\nu(y)/(4N).
-$$
+```
 
 Multiplying gives $`P^{172}\ge\kappa d^2\mathbf1\,\omega`$ for a constant $`\kappa>0`$, with $`\omega`$ the $`\nu`$ law on ordinary center states and uniform copies. All states can be reached from those centers. For probes use any preimage with positive weight, which exists by the positive sum over the roots. Thus the chain is irreducible. Contraction every 172 steps gives a unique stationary probability, also stationary for $`P`$, and total variation error at step $`k`$ at most $`(1-\kappa d^2)^{\lfloor k/172\rfloor}`$. Averaging over a rate-20 Poisson count gives an exponential bound and $`t_{\rm mix}\le C/d^2`$, for instance by bounding the step error by $`\exp(\kappa d^2-\kappa d^2 k/172)`$.
 
@@ -200,28 +200,28 @@ Shifting the initialized records forward by arbitrarily many steps in Section 5 
 
 Give the ordinary copies weights $`\rho_i/N`$ and each physical interior state $`(x,y,l)`$ weight $`c_0\nu(x)\nu(y)`$. Call the resulting weights $`r`$. Real corridor edges, including the endpoints, balance exactly for $`K`$ under $`r`$. On ordinary states temporarily omit the signed boundary blocks in (1). Every matrix entry then balances up to the ratio of the integer weights. In fact in (2) the two factors $`c_v^{-1/2}`$ and $`\sqrt{c_{v'}}`$ give the same coefficient $`\sqrt{c_v c_{v'}}`$ after row weighting in either direction. The interior line is symmetric, and the physical neighbors of a signed step are also neighbors on the square. This argument still applies for negative contributions since all terms for the same entry have the same ratio. The base part has this ratio too. Restoring the boundary blocks gives a relative change in each direction of magnitude at most $`d/31`$ by Section 4. Hence for all edges
 
-$$
+```math
  \left|\log\frac{r_iK_{ij}}{r_jK_{ji}}\right|\le
  d+2d/30\le 2d .
-$$
+```
 
 The same expression is the log imbalance $`A_{ij}`$ for $`P`$ with weights $`m_i=r_i H_i^2`$.
 
 It remains to justify replacing the unknown $`\pi`$ by this comparison in the entropy calculation. Draw a stationary step $`(i,j)`$ of $`P`$. Write $`U_i=\log(\pi_i/m_i)`$ and
 
-$$
+```math
  L_{ij}=\log\frac{\pi_iP_{ij}}{\pi_jP_{ji}}=A_{ij}+U_i-U_j.
-$$
+```
 
 The negative part of $`L`$ has expectation at most one by $`x\log(y/x)\le y`$ for $`x < y`$. Since $`A`$ is bounded, the negative part of $`U_i-U_j`$ is integrable. Its positive and negative parts have equal integrals, possibly initially infinite, since for every real threshold the upcrossing and downcrossing probabilities agree by stationarity. Integrating over thresholds proves both finite and their equality. In particular $`\mathbb E L=\mathbb E A`$ without any prior integrability hypothesis on $`U_i`$.
 
 Self steps add zero. With $`F_{ij}=20\pi_iP_{ij}`$ for distinct states, use $`(x-y)\log(x/y)\ge2(x-y)^2/(x+y)`$ and Cauchy–Schwarz to get
 
-$$
+```math
  \sigma=\sum_{\{i,j\}}(F_{ij}-F_{ji})A_{ij}
  \le \sqrt{\sigma/2}\sqrt{\sum_{\{i,j\}}(F_{ij}+F_{ji})A_{ij}^2}
  \le \sqrt{\sigma/2}\sqrt{80d^2}.
-$$
+```
 
 Thus $`\sigma\le40d^2`$. Equality to zero would give a countable equilibrium realization, impossible by [the forced Haar phase](../hidden-mixing/PROOF.md#which-distribution-of-phases-occurs).
 
@@ -231,21 +231,21 @@ A direct estimate from the very long time between crossings would lose a factor 
 
 The stationary row $`\pi/H`$ is a left fixed vector of $`K`$, absolutely summable for fixed $`d`$. Apply that row to encoded functions (2). Let $`p`$ denote its component acting on base functions. Thus $`p_i=\sum_h\pi(i,h)/H(i,h)`$, a positive measure of mass at most 2. Let $`p_0`$ denote its restriction to ordinary main layer 0. Solving the two interior left equations in (1) by the geometric series gives, for every bounded base $`f`$,
 
-$$
+```math
  p(I-R)f=
  \xi\left[2p_0(1)\nu(f_0)
   -\sum_x p_0(x)\sum_q w_q
      \big(f_0(S_{k_q}x)+f_0(S_{-k_q}x)\big)\right],\quad
  \xi=a^2[(I-bA)^{-1}]_{1m}>0. \qquad\text{(3)}
-$$
+```
 
 Indeed the two same-end terms have identical diagonal entries of the inverse line matrix and cancel. Opposite-end terms have the common entry displayed. In particular $`\xi`$ is a fixed positive multiple of $`d^2`$.
 
 Set $`y=n+v/4`$ on square layer $`v`$, $`y=n`$ on probes, and copy the main value on waits. The two square moves at each main square site change $`y`$ by $`\pm1/4`$ with equal probabilities, including across the twist. All other moves preserve $`y`$. Thus $`R y^2-y^2\le1`$. The bounded functions $`f=\min(y^2,M)`$ satisfy $`Rf-f\le1`$ too, by considering whether the original value is truncated. In (3) this bounds the sum of the two shifted integrals above by
 
-$$
+```math
  2p_0(1)\nu(n^2)+2/\xi=O(d^{-2}).
-$$
+```
 
 Monotone convergence and $`(n+k)^2+(n-k)^2\ge2n^2`$ give $`p_0(n^2)=O(d^{-2})`$. The stationary ordinary mass is comparable with $`p`$. From every ordinary state there is a common positive probability in three steps of being at an ordinary center with integer coordinate differing by at most three. Integrating this event under $`\pi`$ bounds the second moment on all ordinary states by $`O(d^{-2})`$.
 

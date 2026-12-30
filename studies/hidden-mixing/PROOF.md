@@ -7,9 +7,9 @@
 For stationary variables at two times define $`\alpha(t)`$ as the supremum of
 $`|\Pr(A\cap B)-\Pr(A)\Pr(B)|`$ over events at the two respective times, and $`\beta(t)`$ as the total variation distance of their joint law from the product of their laws. Use total variation with maximum one. We will attain the largest possible values already at two endpoints, hence also for the entire past and future. For the visible record define $`\psi(t)`$ as the supremum of
 
-$$
+```math
  \left|\frac{\Pr(A\cap B)}{\Pr(A)\Pr(B)}-1\right|
-$$
+```
 
 over **all** positive-probability past events through time zero and future events from $`t`$ onward.
 
@@ -28,23 +28,23 @@ Use the following continuum version of [the finite factor construction](../force
 
 There are four square layers numbered $`0,1,2,3`$, each with a phase $`z\in\mathbb T`$. A circuit in increasing order sends $`z`$ to $`\gamma z`$. Only the edge from $`3`$ to $`0`$ changes phase, and its reverse undoes the change. Square edges have conductance one. Five probe layers $`v=4,\ldots,8`$ have coordinate $`s\in\mathbb T`$. Write $`b(z)=1-\mathrm{Re}\,z`$. Use the following pairs $`(L,a)`$ in layer order,
 
-$$
+```math
  (3,b),\quad(3,2-b),\quad(5,b),\quad(5,b^2),\quad(5,6-b-b^2).
-$$
+```
 
 A probe edge joins $`(0,z)`$ to $`(v,z^L)`$ with conductance density $`a(z)`$ relative to $`m(dz)`$. Every profile is nonnegative. In the reverse direction, conditional on a move to $`0`$ from $`s`$, the $`L`$ roots are drawn with probabilities $`a(z)/(L\bar a)`$ where $`\bar a=\int a\,dm`$. Their sum is one since every profile has degree less than $`L`$.
 
 The total incident main-edge densities with respect to the uniform phase on **each** layer are
 
-$$
+```math
  u=(10,2,2,2,1,1,1,3/2,7/2).
-$$
+```
 
 Set $`\lambda_v=v+1`$. At a main site in layer $`v`$ take main edges at total rate $`\lambda_v`$, distributing the rate in proportion to the indicated conductances, and enter a private waiting copy at rate $`\lambda_v`$. A copy returns to the same site at rate one. Layers $`0,2`$ are red and the other main layers blue. A waiting copy has the opposite color. Every jump changes color. The stationary weights of a main layer and its copy are $`u_v/\lambda_v`$ and $`u_v`$, each times $`m`$, divided by
 
-$$
+```math
  M=\sum_v u_v(1+1/\lambda_v)=187753/5040 .
-$$
+```
 
 The edge measures are symmetric. The exit rate is at most 18, so one may take independent Poisson opportunities of rate 20 and use transition $`I+G/20`$ for the generator $`G`$ just defined, including stays.
 
@@ -64,29 +64,29 @@ By [the finite-window isometry](../forced-factors/PROOF.md#2-transporting-the-li
 
 On a square layer put $`Z_k=J(z^k)`$ with the layer restriction understood. The identity $`Z_0=1`$ and unit conditional second moments follow by isometry. Write $`Z=Z_1`$. Translates of $`b`$ and $`b^2`$ have nonnegative images by positive transfers along the square and the edges from probes. The integer powers of $`\gamma`$ are dense on the circle. Take a common full-measure set for this countable family and use continuity in the rotation parameter $`\theta`$ to obtain
 
-$$
+```math
  1-\mathrm{Re}(e^{-\mathrm i\theta}Z)\ge0,\qquad
  \tfrac32-2\mathrm{Re}(e^{-\mathrm i\theta}Z)
        +\tfrac12\mathrm{Re}(e^{-2\mathrm i\theta}Z_2)\ge0 .
-$$
+```
 
 The first bound and the norm force $`|Z|=1`$. Taking $`\theta=\arg Z`$ in the second gives $`\mathrm{Re}(\bar Z^2 Z_2)\ge1`$. The norm forces $`Z_2=Z^2`$.
 
 For $`k=3,6`$ take the probe with $`(3,b)`$ and for $`k=5`$ the one with $`(5,b)`$. The real and imaginary parts of the image of $`s^{k/L}`$ are bounded. Transfer the bounding inequalities to the square as above and rotate, obtaining for a finite $`C`$,
 
-$$
+```math
  \left|Z_k-\tfrac12(e^{-\mathrm i\theta}Z_{k+1}
                       +e^{\mathrm i\theta}Z_{k-1})\right|
        \le C(1-\mathrm{Re}(e^{-\mathrm i\theta}Z)).
-$$
+```
 
 At $`\arg Z`$ the right side has a double zero. Both the value **and the derivative** of the complex expression on the left must vanish. This gives $`Z_{k+1}=Z Z_k`$ and $`Z_{k-1}=\bar Z Z_k`$. The order $`3,5,6`$ recovers all remaining powers.
 
 On a probe the normalized map from square functions to the probe is positive in the transported order, unital on those layers, and sends $`z^L`$ to $`s`$. The bounds $`\mathrm{Re}(\bar w z^L)\le1`$ transfer for all unit $`w`$ by a countable dense subset. Thus the image of $`s`$ has modulus one by its norm. The inequality
 
-$$
+```math
  2-2\mathrm{Re}(\bar w^j z^{Lj})\le j^2(2-2\mathrm{Re}(\bar w z^L))
-$$
+```
 
 transfers for retained powers. At $`w`$ equal to the transported first character it forces the $`j`$th character to be its $`j`$th power, again by the norm. The same argument applies along the matching edge to each waiting copy. We now have a measurable layer and phase map $`\phi`$ such that $`Jf=f\circ\phi`$ for all $`f\in V`$.
 
@@ -94,9 +94,9 @@ transfers for retained powers. At $`w`$ equal to the transported first character
 
 Only the low harmonics have so far been identified. We verify the factor for **all** bounded functions. Write $`\Phi f=f\circ\phi`$ and use $`P_t`$ for the competing semigroup. For $`f\in V`$, the bounded finite-dimensional evolution gives
 
-$$
+```math
  P_t\Phi f=\Phi f+t\Phi Gf+O_f(t^2)
-$$
+```
 
 in essential supremum. Fix the initial layer and phase $`u`$. For a destination layer let $`\nu`$ be the subprobability of its phase $`y`$ at time $`t`$, conditional on the full initial hidden state. All estimates below are uniform up to null sets.
 
@@ -114,9 +114,9 @@ The pushforward law is reversible for $`G`$ by the intertwining. The finite jump
 
 Define the circle variable $`A`$ to be $`z^{15}`$ on the square and $`s^{15/L}`$ on each probe, with identical definitions on copies. It is uniform in each layer. It changes only on the twisted edge, by $`\gamma^{15}`$ or its inverse. The factor has a bounded-rate construction, so for each lag $`t`$ the pair satisfies
 
-$$
+```math
  A_t/A_0\in\{\gamma^{15j}:j\in\mathbb Z\}
-$$
+```
 
 almost surely. Under independent endpoints this event has probability zero. Thus $`\beta_X(t)=1`$ and the relative entropy of the joint law with respect to the product is infinite in every realization.
 
@@ -128,10 +128,10 @@ For the factor itself any function of zero energy must agree across almost every
 
 An event in the entire future has a conditional probability $`f`$ given the starting state that lies in $`V`$, by the cylinder formula and a monotone class argument. The same holds for a past event by reversibility. On a layer of conditional dimension $`d=2k+1`$, each Fourier coefficient of a nonnegative $`f`$ has magnitude at most its conditional mean. Thus $`\|f\|_\infty`$ is at most $`\max_v(d_v^{\rm dim}/p_v)\,\mathbb E f`$, where $`p_v`$ here denotes the stationary mass of a layer, including copies separately. Consequently
 
-$$
+```math
  \|f\|_2^2\le C(\mathbb E f)^2,\qquad
  C=\max_v d_v^{\rm dim}/p_v=187753/168.
-$$
+```
 
 ### A gap on the prediction space
 
@@ -139,32 +139,32 @@ Multiply the Dirichlet energy by the normalization $`M`$ and call the result $`\
 
 For a group of probes with the same $`L`$, fix $`s`$ and average over the $`L`$ roots. Denote that average by $`E`$. Write $`g=f_0-E f_0`$. Minimizing the energy contributions of these probes over their values at $`s`$ gives
 
-$$
+```math
  \Big(\sum_a \bar a\Big) E |g|^2 -
  \sum_a\frac{|E((a-\bar a)g)|^2}{\bar a}
  \ \ge\
  \left(\sum_a\bar a-\sum_a\frac{\mathrm{Var}(a)}{\bar a}\right)E|g|^2 .
-$$
+```
 
 Here $`\sum a`$ is constant and the first two moments of each profile are the circle moments, since twice its degree is less than $`L`$. The bracket equals $`1`$ for the three-root probes and $`58/21`$ for the five-root probes. In the latter case the variances are $`1/2,17/8,37/8`$ with means $`1,3/2,7/2`$.
 
 Conditional averaging over $`L`$ roots keeps just the multiples of $`L`$. No nonzero frequency of absolute value at most seven is a multiple of both three and five. Adding the two bounds and integrating therefore gives
 
-$$
+```math
  \|f_0-c\|^2\le \mathcal E_{\rm probes}.
-$$
+```
 
 For the other square layers a path of at most two edges from layer $`0`$ and Cauchy–Schwarz give $`\|f_v-c\|^2\le3\mathcal E`$. For a probe,
 
-$$
+```math
  u_v\|f_v-c\|^2\le 2\mathcal E_{v,0}+2\|a\|_\infty\|f_0-c\|^2 .
-$$
+```
 
 Summing $`u_v\|f_v-c\|^2`$ on the main layers gives at most $`(10+3\cdot6+6+6+6+10+14)\mathcal E=70\mathcal E`$. In the stationary variance use $`c`$ as comparison constant, $`1/\lambda_v\le1`$, and bound each waiting-copy square by twice the main square plus twice the matching-edge square. This yields
 
-$$
+```math
  M\,\mathrm{Var}_\pi(f)\le (3\cdot70+2)\mathcal E=212\mathcal E .
-$$
+```
 
 Thus the spectral gap on $`V`$ is at least $`1/212`$.
 
@@ -178,17 +178,17 @@ Drop detailed balance. Keep the **same continuous clock**, uniformizing at rate 
 
 Write $`r=\gamma^2`$. For each $`\ell=1,\ldots,7`$ let $`d_\ell`$ be the first positive integer such that $`\mathrm{Re}\,r^{\ell d_\ell} < 0`$. These exist by irrationality. Form
 
-$$
+```math
  B(X)=\prod_{\ell=1}^7
  (1-2\mathrm{Re}(r^{\ell d_\ell})X^{d_\ell}+X^{2d_\ell}),
  \qquad \frac{B(X)}{B(1)}=\sum_{j=0}^{K}w_j X^j .
-$$
+```
 
 All coefficients are nonnegative and sum to one after normalization. The $`\ell`$th factor vanishes at $`r^\ell`$. Thus
 
-$$
+```math
  \sum_j w_j\gamma^{(2j-K)\ell}=0\qquad (1\le|\ell|\le7).
-$$
+```
 
 The list of $`d_\ell`$ is $`(1,1,3,2,1,2,4)`$, so $`K=28`$. This is a positive quadrature on finitely many points of a dense orbit. No rounding of angles is required.
 
@@ -208,9 +208,9 @@ The trial probability, conditional on its chosen plan and initial phase, is the 
 
 Starting from any state, the first step can be a stay, clearing any active plan. In at most three more steps reach idle main layer $`0`$ via a shortest route, first leaving a copy if necessary. A probe returns to $`0`$ with a fixed positive total probability. Pad unused steps by stays. Each of the four required steps has probability at least $`1/200`$ uniformly in phase. From there a complete plan has probability $`p^K`$, so with $`D=4+4K=116`$ the step kernel $`R`$ satisfies
 
-$$
+```math
  R^D(x,\cdot)\ge 200^{-4}p^K \,\nu(\cdot)
-$$
+```
 
 for every state, where $`\nu`$ is uniform on the eight fresh idle phases at layer $`0`$. This minorization gives a contraction in total variation every $`D`$ steps by a factor at most $`1-200^{-4}p^K`$. Completeness of probability measures in that distance gives a unique stationary law for $`R^D`$, also invariant for $`R`$ by uniqueness, and uniform exponential convergence. The bound proves positivity of a rate of convergence. Its small numerical value gives no useful short mixing time.
 

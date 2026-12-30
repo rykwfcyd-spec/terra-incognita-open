@@ -14,18 +14,18 @@ Put $`\varepsilon=s+\xi+\delta`$ in the fixed time units. Use total variation wi
 
 **Theorem.** There are positive $`b,c,C`$ such that for every sufficiently small $`0<\varepsilon<1`$ and every candidate, at all available lags $`0\le t\le\varepsilon^{-b}`$, the hidden endpoints satisfy
 
-$$
+```math
  \alpha(t)\ge\tfrac14-C\varepsilon^b,\qquad
  \beta(t)\ge1-C\varepsilon^b,\qquad
  H(\pi)\ \ge\ I(t)\ \ge\ c\log(1/\varepsilon). \qquad\text{(1)}
-$$
+```
 
 In fact one can partition the initial states into at least $`\varepsilon^{-b}`$ parts of nearly uniform probability so that the initial part is recoverable from the later state with probability at least $`1-C\varepsilon^b`$. A single initial partition works throughout the interval. The decoder may depend on the lag. For the same budgets there is a candidate with
 
-$$
+```math
  H(\pi)\le C\log(1/\varepsilon),\qquad
  t_{\rm mix}\le C\varepsilon^{-C}. \qquad\text{(2)}
-$$
+```
 
 Here $`t_{\rm mix}`$ uses the worst-start distance threshold $`1/4`$ as [before](PROOF.md#1-results). Thus the minimum necessary stationary entropy and the minimum endpoint information up to the indicated lags both have order $`\log(1/\varepsilon)`$. Mixing time is between two powers of $`1/\varepsilon`$. Its sharp exponent is not determined.
 
@@ -37,18 +37,18 @@ In the continuous case set $`d=h/\lceil h/\varepsilon\rceil`$ and sample at spac
 
 Write $`Q`$ for the reference generator on the 158-dimensional prediction space $`V`$, $`B=\exp(hQ)`$ and $`e=1`$. Select a basis of grid words with at most 156 steps, including both single letters. It exists by growth from two dimensions until the full span, as in [the finite-window proof](../forced-factors/PROOF.md#2-transporting-the-linear-predictions). Send them to their conditional predictions under $`R^m`$, extending linearly to a map $`J`$. Then $`Je=1`$, $`J`$ commutes with color masks, and $`\|J\|_{V\to L^\infty(\pi)}`$ is bounded by a fixed constant. The Gram matrices, including zero, one or two intermediate grid steps, use at most $`2\cdot156+2+1=315`$ readings. Hence
 
-$$
+```math
  J^*R^{jm}J=B^j+O(\sqrt{\varepsilon})\quad(j=0,1,2),\qquad
  \|R^mJ-JB\|_2=O(\varepsilon^{1/4}).
-$$
+```
 
 The last estimate follows by expanding the squared norm. This argument for grid predictions is related to [Lemma 1 of the resource study](../resource-tradeoffs/PROOF.md#2-what-a-finite-grid-supplies).
 
 For **even** $`l>0`$ and $`u=ld\le 2`$,
 
-$$
+```math
  \|R^l J-J e^{uQ}\|_2\le C\varepsilon^{1/4}. \qquad\text{(3)}
-$$
+```
 
 For a reference eigenvalue $`\lambda`$ put $`z=e^{h\lambda}>0`$. On $`x\in[-1,1]`$, $`|x^l-z^{l/m}|\le C|x^m-z|`$. For $`x^m\ge0`$ apply the power function with exponent $`l/m\le2/h`$ away from zero near $`z`$, using boundedness elsewhere. For $`x^m<0`$ the right factor $`|x^m-z|`$ is at least $`z`$. Apply spectral calculus to the finitely many reference eigenvectors. Thus no information at additional observation times is being assumed. This also handles odd sampling counts $`m`$ and arbitrary negative eigenvalues in the discrete candidate.
 
@@ -56,9 +56,9 @@ For a reference eigenvalue $`\lambda`$ put $`z=e^{h\lambda}>0`$. On $`x\in[-1,1]
 
 Take $`u=2d\lceil\varepsilon^{1/8}/(2d)\rceil`$ and $`T=R^{u/d}`$. Thus $`u`$ is comparable to $`\varepsilon^{1/8}`$. Let $`S`$ be $`T`$ with cross-color entries deleted, and $`F_u=(T-S)/u`$. In the reference let $`D`$ be the diagonal holding part, equal to $`-2\lambda_v`$ on each main layer and $`-1`$ on the copies, and $`F=Q-D`$. All reference jumps flip color. From (3) and the masks we get
 
-$$
+```math
  SJ=J e^{uD}+O_2(u^2),\qquad F_u J=JF+O_2(u).
-$$
+```
 
 All operator errors with subscript 2 are on the fixed reference space into $`L^2(\pi)`$.
 
@@ -66,9 +66,9 @@ All operator errors with subscript 2 are on the fixed reference space into $`L^2
 
 For a nonnegative symmetric kernel $`A`$ in the stationary inner product with $`AJ=JB_0+O_2(\eta)`$, take a fixed threshold $`L>\|JB_0e\|_\infty+1`$ uniformly over the candidates. Set $`w=\min(1,L/(A1))`$, taking 1 for a zero row sum. Replace $`A`$ by $`A'=wAw`$ with diagonal multipliers. This kernel has row sums at most $`L`$ and stationary $`L^2`$ norm at most $`L`$ by symmetry. It still satisfies $`A'J=JB_0+O_2(\eta)`$ when $`B_0`$ is fixed. Indeed $`\|(A1-L)_+\|_2=O(\eta)`$, which controls the left change on every bounded input. Also $`\|1-w\|_2=O(\eta)`$, and
 
-$$
+```math
  wA(1-w)=wAw\,(1/w-1),\qquad 1/w-1=(A1-L)_+/L .
-$$
+```
 
 This controls the right change too. The formula applies to the bounded kernels here, without a uniform bound on the original $`A`$. Use it on $`F_u`$ and call the result $`\widehat F`$.
 
@@ -78,15 +78,15 @@ Let $`P_0`$ project onto all waiting copies in the reference. With $`L_0=\tfrac1
 
 For layer $`v`$ use $`\tau=1/(2\lambda_v)`$. The reference
 
-$$
+```math
  P_0 F e^{\tau D}F P_0
-$$
+```
 
 is zero off the waiting layers and acts by $`\lambda_j e^{-2\tau\lambda_j}`$ on waiting layer $`j`$. Divide by the unique maximum at $`j=v`$, and take powers. The normalized reference operator has norm one and its powers approach the projection onto waiting layer $`v`$ with error $`O(r^k)`$ for a fixed $`0 < r < 1`$. The candidate product built with $`\widehat P_0,\widehat F,S^{\lfloor\tau/u\rfloor}`$, normalized by the same scalar, has norm bounded by a fixed $`C_1\ge2`$ and one-product error on $`J`$ at most $`C_2 u^{1/4}`$. For
 
-$$
+```math
  k=\left\lfloor \frac{\log(1/u)}{8\log C_1}\right\rfloor
-$$
+```
 
 the telescoping error is at most $`C_2 k C_1^k u^{1/4}`$, bounded by a power. Multiplication on both sides by $`\widehat F`$ and division by $`\lambda_v`$ give the main-layer projection too. In particular for each reference layer $`i`$ there is a positive operator $`L_i`$ satisfying $`\|L_iJ-J E_i^{\rm layer}\|_2`$ bounded by a power.
 
@@ -102,24 +102,24 @@ On a square part let $`Z_j`$ denote $`J z^j`$ restricted there for $`1\le j\le7`
 
 For an ordered pair of layers put
 
-$$
+```math
  \Gamma_{ij}(dx,dy)=1_{S_i}(x)\pi(dx)\widehat F(x,dy)1_{S_j}(y).
-$$
+```
 
 The first marginal has density $`1_{S_i}\widehat F1_{S_j}`$ against $`\pi`$. Up to an $`L^2`$ error bounded by a power this is $`J(1_i F1_j)`$ restricted to $`S_i`$, by the bounded norm and the recovered indicators. The transpose gives the second marginal. More generally the same assertion holds with a bounded coordinate function from layer $`j`$ in place of its indicator. All densities here are uniformly bounded. In particular, on a square edge whose reference rotation is $`\rho`$, after dividing by the positive reference edge flow, the marginals differ from the conditional stationary laws by at most a power in total variation, and
 
-$$
+```math
  \int |Z_k(y)-\rho^k Z_k(x)|^2\,d\Gamma_{ij}(x,y)
-$$
+```
 
 is bounded by a power for $`1\le k\le7`$. Expand the square. The two norm terms are the respective constant rates times the restricted squared norms with the correct layer masses. For the cross term apply the estimate on $`\widehat F`$ to the destination character. Its reference image on the origin layer is the rate times $`\rho^k z^k`$. The leading terms cancel. The same argument works for a main layer and its copy with their available degrees.
 
 On part 0 let $`\nu`$ be the conditional law of the bounded vector $`\mathbf Z=(Z_1,\ldots,Z_7)`$. Let $`D_w`$ multiply its $`j`$th entry by $`w^j`$. For every test of supremum and Lipschitz norms at most one, going around the four square edges and using Cauchy–Schwarz gives
 
-$$
+```math
  \left|\int (f(D_\gamma \mathbf Z)-f(\mathbf Z))\,d\nu\right|
        \le C\varepsilon^{p} \qquad\text{(4)}
-$$
+```
 
 for some $`p>0`$. The notation $`D_w`$ is separate from the holding operator in Section 3.
 
@@ -135,33 +135,33 @@ In particular, if a fixed nonnegative Lipschitz test has mean bounded by a power
 
 From $`\widehat F`$ applied to the appropriate probe indicators, the negative parts of
 
-$$
+```math
  1-\mathrm{Re}\,Z,\qquad
  3/2-2\,\mathrm{Re}\,Z+\tfrac12\,\mathrm{Re}\,Z_2
-$$
+```
 
 have means bounded by powers. These are positive reference rate factors times the corresponding profiles, with the factors divided out. The rotation estimate applies to the negative parts. Consequently $`\mathbb E(|Z|-1)_+`$ is small. The second moment then gives $`\mathbb E||Z|^2-1|`$ bounded by a power. Put $`z=Z/|Z|`$ with arbitrary unit value at zero, here and below using lower-case letters also for the recovered unit coordinates. We have $`\mathbb E|Z-z|^2`$ small. Evaluate the rotated second inequality with $`w=\bar z`$ to get
 
-$$
+```math
  \mathbb E\,\mathrm{Re}(\bar z^2 Z_2)\ge1-C\varepsilon^{p_1}
-$$
+```
 
 for some $`p_1>0`$. The squared norm gives $`\mathbb E|Z_2-z^2|^2`$ bounded by a power.
 
 For $`k=3,5,6`$ use the matching probe with profile $`1-\mathrm{Re}\,z`$ and $`L=3,5,3`$ respectively. Its $`s^{k/L}`$ image is uniformly bounded. Positivity of $`\widehat F`$ and the edge estimates imply that the positive part of
 
-$$
+```math
  \left|Z_k-\tfrac12(Z_{k+1}+Z_{k-1})\right|
        - C(1-\mathrm{Re}\,Z)
-$$
+```
 
 has mean bounded by a power. Indeed multiplying by the appropriate rate constant gives the edge action on the probe character bounded by $`C`$ times the action on the indicator. This test is Lipschitz on the bounded set. Hence simultaneously in $`\theta`$,
 
-$$
+```math
  |H_k(\theta)|\le C(1-\mathrm{Re}(e^{-\mathrm i\theta}Z))+r,\qquad
  H_k(\theta)= Z_k-\tfrac12(e^{-\mathrm i\theta} Z_{k+1}
                                +e^{\mathrm i\theta} Z_{k-1}),
-$$
+```
 
 where the bounded nonnegative random error $`r`$ has expectation bounded by a power. At $`\theta_0=\arg z`$ the right side is at most $`R=r+C||Z|-1|`$. At $`\theta_0+v`$ it is at most $`R+C'v^2`$. The second derivative of $`H_k`$ is uniformly bounded. A difference quotient at $`v=\sqrt R`$ for $`0 < R\le1`$ gives $`|H'_k(\theta_0)|\le C''\sqrt R`$. At zero take a limit, and at $`R>1`$ use boundedness. Thus both the value and the derivative vanish up to errors bounded by powers in $`L^2`$. Solving the two linear equations gives $`Z_{k+1}\simeq z Z_k`$ and $`Z_{k-1}\simeq\bar z Z_k`$, where $`\simeq`$ means an $`L^2`$ error bounded by a power. In order $`3,5,6`$ this proves $`Z_j\simeq z^j`$ for every $`j`$.
 
@@ -171,9 +171,9 @@ By the rotation average the recovered $`z`$ is close to Haar against every unit 
 
 For a probe with root count $`L`$, let $`Y`$ be the transported first character of $`s`$. Under the edge measure from this probe to layer 0,
 
-$$
+```math
  \int |Y(x)-z(y)^L|^2\,d\Gamma_{\mathrm{probe},0}(x,y)
-$$
+```
 
 is bounded by a power. The first marginal is the constant return rate times the restricted stationary law up to a power error. The second squared term uses the exact unit modulus of $`z`$. For the cross term, the action of the reference return on $`z^L`$ is the constant return rate times $`s`$. Replace $`z^L`$ by $`Z_L`$ at a power cost and apply the edge estimate. Thus the normalized first character on the probe approximates $`Y`$ in $`L^2`$. Its law is close to Haar in bounded Lipschitz tests. Indeed its comparison law is the pushforward of the profile-weighted square law by $`z\mapsto z^L`$. The density on the square side is the rate times its profile up to a power error by the recovered first two powers. Each profile has degree strictly below $`L`$, so its normalized Haar pushforward is Haar by averaging over the roots. The copy edges transfer these conclusions to the waiting parts. For copies of square layers the higher powers transfer as well.
 
@@ -183,10 +183,10 @@ We have assigned **a unit coordinate on every part**. In particular define the f
 
 We can now forget the proof-only kernels in Sections 3–4. Use the actual reversible comparison $`R`$. There is a fixed $`0 < q < 1/4`$ such that for every $`0 < v\le 1`$ with $`v/d`$ an even integer, and every integer $`k\ge1`$,
 
-$$
+```math
  \mathbb E_R |A(X_{v})^k-A(X_0)^k|^2
  \le C\{k^2(v^2+\varepsilon^q)+v|\gamma^{15k}-1|^2\}. \qquad\text{(5)}
-$$
+```
 
 Physical-time indices here stand for the requisite integer number of steps. Decrease $`q`$ if necessary so the distributional estimate at the end of Section 4 is also $`O(\varepsilon^q)`$.
 
@@ -196,11 +196,11 @@ In the reference the discrepancy vanishes with zero jumps on a single part or on
 
 Put $`w=q/10`$, $`v=2d\lceil\varepsilon^{q/2}/(2d)\rceil`$ and $`N=\lfloor\varepsilon^{-w}\rfloor`$. By the pigeonhole principle there is $`1\le k\le N`$ with $`|\gamma^{15k}-1|\le 2\pi/N`$. In contrast to Section 4 this step only requires an upper approximation by a rotation close to the identity. Set $`Y=A^k`$, and take $`j=\lceil\varepsilon^{-w}/v\rceil`$, $`T_*=jv`$. Reversibility gives
 
-$$
+```math
  \mathbb E_R|Y(X_{T_*})-Y(X_0)|^2
  \le j\,\mathbb E_R|Y(X_v)-Y(X_0)|^2
  \le C\varepsilon^w . \qquad\text{(6)}
-$$
+```
 
 Indeed $`1-x^j\le j(1-x)`$ for $`x\in[0,1]`$ and $`R^{v/d}`$ is a positive semidefinite contraction. The first term from (5) contributes $`O(\varepsilon^{q/2-3w})`$, the other $`O(\varepsilon^w)`$. The actual endpoint law differs in TV by at most $`\sqrt{T_*s}/2=O(\varepsilon^{(1-w)/2})`$ from Section 2. Thus (6) also holds in the original candidate. The law of $`Y`$ is within $`C\varepsilon^{q-w}`$ of uniform in bounded Lipschitz tests since the power map has Lipschitz constant $`k`$ and preserves Haar.
 

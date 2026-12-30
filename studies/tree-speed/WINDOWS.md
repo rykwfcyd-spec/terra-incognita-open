@@ -22,15 +22,15 @@ We use the elementary residual fact that free products of finitely many finite 2
 
 Fix $`W>4B`$ and $`R>10W`$. For each interval $`I`$ of $`W`$ consecutive sites put
 
-$$
+```math
  I_-=I-(R+W-1),\qquad I_+=I+(R+W-1).
-$$
+```
 
 The distance from $`I`$ to each of the other intervals is $`R`$. Record the word in
 
-$$
+```math
        Q(I) * \big( Q(I_-)\times Q(I_+) \big).                       \qquad\text{(1)}
-$$
+```
 
 At each site in one of the three intervals use the corresponding switch of that factor. Ignore sites outside. Include all masks and parities. Denote the resulting system by $`A_{Q,W,R}`$. The free product remembers the order in which one visits the middle and the outside, up to reductions. Keeping masks costs no extra relations here since individual switch deletions induce endomorphisms in each factor. Section 2 applies again, with a larger finite width. The projection onto each $`Q(I)`$ retains all its old finite readings.
 
@@ -46,10 +46,10 @@ For a walk of $`n`$ letters use the sites **before** the letters as the time seq
 
 Set
 
-$$
+```math
  M_R(P,n)=\frac1{nW}\,\mathbb E
        \sum_{|I|=W}\ \sum_{\text{episodes of }I} m_I^P([u]_P).
                                                                     \qquad\text{(2)}
-$$
+```
 
 We suppress $`W`$ in this notation. The first sum runs over every translate, once per interval. Only finitely many contribute and $`0\le M_R(P,n)\le1`$, since each letter starts in exactly $`W`$ intervals. We will compare two group speeds with this same quantity. No limit of (2) is needed.

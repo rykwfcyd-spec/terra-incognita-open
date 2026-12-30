@@ -4,9 +4,9 @@
 
 Consider the system $`A_b`$ recording the free product of the individual switches in each interval of $`2b+1`$ sites, for $`b\ge1`$. Include the masks and parities as usual. These are [admissible local records](WINDOWS.md#2-local-records). We show that
 
-$$
+```math
                          v(A_b)\longrightarrow (d-2)/d.
-$$
+```
 
 ## 1. Three sites prevent a late change of the initial switch
 
@@ -24,16 +24,16 @@ In the tree the first letter of the reduced walk is determined by the first surv
 
 Let $`S`$ be the first random step and $`X_n`$ the group endpoint in any system. For entropy with natural logarithms,
 
-$$
+```math
  I(S;X_n)=H(X_n)-H(X_{n-1})\ \downarrow\ h,
  \qquad h=\lim_n H(X_n)/n.
-$$
+```
 
 The identity follows by independence and translation, monotonicity by data processing, and the limit by averaging. The tree walk, from its first neighbor, returns to the root with probability $`1/(d-1)`$, by stopping the radial harmonic function $`(d-1)^{-k}`$ at 0 or a distant sphere. On returning its eventual direction is uniform. Thus given $`S`$, the probability that $`Y=S`$ is $`(d-1)/d`$, with probability $`1/(d(d-1))`$ on each other letter. It follows that
 
-$$
+```math
                           I(S;Y)=\frac{d-2}{d}\log(d-1).
-$$
+```
 
 By the finite alphabet convergence and data processing, $`\liminf_b h(A_b)\ge I(S;Y)`$.
 

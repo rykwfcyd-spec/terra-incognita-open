@@ -8,9 +8,9 @@ Let $`\Pi`$ be a finitely generated virtually free group. Let $`\mu`$ be **any**
 
 **Theorem.** The normal spectrum is full,
 
-$$
+```math
                       \{h_{\Pi/N}:N\triangleleft\Pi\}=[0,h_\Pi].
-$$
+```
 
 Every value strictly below $`h_\Pi`$ can be obtained on an elementary amenable quotient. More generally, for any fixed marked quotient $`\Gamma`$ and any $`h_\Gamma\le t< h_\Pi`$ there is a marked quotient $`Q`$ of $`\Pi`$ with $`h_Q=t`$ admitting a marked surjection onto $`\Gamma`$ with elementary amenable kernel. In particular this preserves the spectral radius for every symmetric step law by [the norm comparison](RELATIVE.md#4-why-the-spectral-radius-stays-fixed).
 
@@ -24,9 +24,9 @@ Use [the pointer construction](POINTER.md) to choose a normal finite-index free 
 
 For any fixed homomorphic image $`Q`$ of $`\Pi`$ write $`h_Q^{\rm ind}`$ for the rate per return using $`\nu`$ and the restriction of that homomorphism to $`M`$. We have
 
-$$
+```math
                               h_Q^{\rm ind}=a h_Q.\qquad\text{(1)}
-$$
+```
 
 Related induced entropy formulas are classical, see [Hartman, Lima and Tamuz, p. 2](https://arxiv.org/pdf/1204.5414#page=2). A direct comparison works even when returns are defined before taking a quotient. Set $`n_j=\lfloor aj\rfloor`$. The mean absolute difference $`\mathbb E|\tau_j-n_j|`$ is $`o(j)`$ by the iid return lengths. The event that step $`i`$ lies in the gap between the two times, excluding the earlier endpoint and including the later, is measurable before that step. Thus the expected sum of spelled lengths in the gap is $`o(j)`$. Its product as an element of $`\Pi`$ has entropy $`o(j)`$ by the first-moment length bound and at most exponential growth. This product and one bit for the order of times transform either projected endpoint to the other. Their entropies differ by $`o(j)`$, proving (1).
 
@@ -36,16 +36,16 @@ Choose representatives $`g_i`$ for $`\Pi/M`$ including identity. Write $`\alpha_
 
 For a common register homomorphism $`A`$ on $`M`$ put
 
-$$
+```math
           R(A)=\bigcap_i\alpha_i^{-1}(\ker A),\qquad
           Q(A)=\Pi/(\ker(\Pi\to\Gamma)\cap R(A)).
-$$
+```
 
 Here $`R(A)`$ is normal in $`\Pi`$. It is the intersection of all conjugates of a subgroup normal in $`M`$, since inner conjugations in $`M`$ preserve that subgroup. For an $`M`$-word, its position in $`Q(A)`$ is equivalent to the tuple
 
-$$
+```math
                          \bigl(Y,(A(\alpha_i(x)))_i\bigr),\qquad\text{(2)}
-$$
+```
 
 where $`Y`$ is its position in $`\Gamma`$. This is a simultaneous record of the **same** induced walk, not an independent choice of the index $`i`$. Denote the rate of (2) per return by $`f(A)`$. Equation (1) gives $`f(A)=a h_{Q(A)}`$.
 
@@ -61,17 +61,17 @@ Indeed use [the simultaneous interpolation](FAMILY.md#5-the-cost-and-the-preserv
 
 Suppose $`h_\Gamma< t< h_\Pi`$. Apply the construction of [the interval proof](RANGE.md#3-preserving-an-upper-bound-at-a-finite-time) to the induced walk on $`M`$ and the tuples (2) with target $`at`$. For precision, take an initial $`A_1`$ with $`f(A_1)>at`$. At stage $`j`$ choose a finite time and a finite set of $`M`$-endpoints so that the entropy per return of (2) at this time is at most $`f(A_j)+2^{-j}`$ and the entropy per return of the tail variable outside the finite set is at most $`2^{-j}`$. Choose $`b_j`$ nondecreasing and at least $`j`$, including the diameters of the pointer paths of
 
-$$
+```math
                              \alpha_i(u^{-1}v)
-$$
+```
 
 for **every** pair of endpoints in the finite set and every representative $`i`$. Then each identification by the tuple at this stage persists under all later interpolations. Choose a tolerance less than both $`2^{-j}`$ and $`(f(A_j)-at)/2`$, and take the first new layer strictly above $`at`$ for $`A_{j+1}`$. Thus $`f(A_j)`$ converges to $`at`$ from above.
 
 The individual register kernels on $`M`$ stabilize on every fixed word by the increasing diameter cutoffs. Let $`K`$ be their eventual kernel. The limiting tuple therefore has ambient kernel
 
-$$
+```math
                N=\ker(\Pi\to\Gamma)\ \cap\ \bigcap_i\alpha_i^{-1}K ,
-$$
+```
 
 a normal subgroup of $`\Pi`$ contained in $`M`$. Indeed on each fixed $`M`$-word there are only finitely many conjugates to test and the fixed component is unchanged. Its entropy per return is at least $`at`$ by finite-time convergence of the entropy of the tuples, as in [Section 4 of the interval proof](RANGE.md#4-one-limiting-normal-subgroup). It is at most $`f(A_j)+2^{1-j}`$ for every $`j`$ by the preserved finite sets, so equals $`at`$. By (1) the quotient $`Q=\Pi/N`$ has $`h_Q=t`$.
 

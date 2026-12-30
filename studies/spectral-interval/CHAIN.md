@@ -12,10 +12,10 @@ Let $`\Pi`$ be finitely generated with a finite-index subgroup embedded in a fin
 - For every symmetric probability $`\mu`$ the radius $`\rho_{G_r}(\mu)`$ varies continuously and nondecreasingly. If its support generates $`\Pi`$, it varies strictly increasingly.
 - For every probability $`\mu`$ and every $`1\le p<\infty`$, the bottom of the normalized $`p`$-energy
 
-$$
+```math
    c_p(G,\mu)=\inf_{\|f\|_p=1}
               \frac12\sum_{x\in G}\sum_{s\in\Pi}\mu(s)|f(xs)-f(x)|^p
-$$
+```
 
 varies continuously and nonincreasingly along the chain. For each $`\mu`$ the continuity is even uniform in $`p`$ in this normalization.
 - The residual finiteness conclusions of [the interval theorem](PROOF.md#1-the-theorem) can be imposed simultaneously at **all** parameters.
@@ -34,10 +34,10 @@ If the kernel is amenable the reverse inequality holds as well. For a finitely s
 
 Now take a pair of groups and random retained transitions as in [the lifting comparison](LOCALIZE.md#1-a-comparison-by-retaining-labeled-transitions), with finite symmetric list $`T`$ and per-transition deletion probability at most $`\epsilon`$ inside the list. For **every** law $`\mu`$ and **every** $`p`$ in our range,
 
-$$
+```math
        0\le c_p(G,\mu)-c_p(G',\mu)
                                \le \epsilon+\mu(\Pi\setminus T).\qquad\text{(1)}
-$$
+```
 
 To see the upper bound, place a nonnegative unit test on $`G'`$ at its lifted vertices in $`G`$. Its retained energy there equals the retained energy below. For each omitted edge from a lifted vertex, charge half the $`p`$-th power of its value to that vertex. Charge the analogous amount for edges arriving at lifted vertices, including from outside the lift. This bounds the omitted energy since a retained incoming label always has its unique lifted source. For each label and each vertex both the outgoing and incoming deletion probabilities satisfy the same bound. Expectation and the infimum now give (1). Equivalently one can symmetrize $`\mu`$ without changing $`c_p`$.
 

@@ -8,10 +8,10 @@ Write $`F=F_d`$ for the free group of rank $`2\le d<\infty`$. Suppose the suppor
 
 **Theorem.** There are proper solvable quotients $`G_R`$ of $`F`$, each virtually metabelian, with
 
-$$
+```math
          h(G_R,\mu)< h(F,\mu),\qquad
          \lim_{R\to\infty} h(G_R,\mu)=h(F,\mu).\qquad\text{(1)}
-$$
+```
 
 One sequence works for every such $`\mu`$. In particular the entropies of the free solvable groups $`F/F^{(k)}`$ increase to the free entropy as the derived length tends to infinity. Here increase permits equality between successive terms.
 
@@ -23,15 +23,15 @@ The main assertion behind (1) is stronger than convergence of a number. In the c
 
 Let $`K`$ be the kernel of reduction of the abelianization modulo two. Then
 
-$$
+```math
                Q=F/[K,K]
-$$
+```
 
 is an extension of the finite group $`(\mathbb Z/2)^d`$ by the normal lattice $`K/[K,K]\simeq\mathbb Z^r`$ of rank $`r=1+2^d(d-1)>2`$. This rank follows by lifting the bouquet of $`d`$ loops to its $`2^d`$-sheeted connected cover and counting edges outside a spanning tree. We will use the following bound with positions $`S_j`$ of the walk projected to $`Q`$,
 
-$$
+```math
             b_N=\sup_{z\in Q}\sum_{j\ge N}\Pr(S_j=z)\to0 .\qquad\text{(2)}
-$$
+```
 
 Here is a proof that also works for a general finite extension of a lattice of rank greater than two. First make the walk lazy by mixing its law equally with a hold. Some fixed convolution power of the lazy step dominates a positive multiple of the law uniform on zero and the positive and negative basis vectors of the lattice. Indeed the support generates as a semigroup and the hold pads all the words to the same length. In a sequence of independent blocks of this length, realize the dominated law by independent Bernoulli choices with this fixed positive probability. Except for exponentially small probability, a positive fraction of all blocks are chosen. Condition on the choices and all unchosen blocks. Moving the selected factors to the left conjugates them by known elements, since the lattice is abelian and normal. There are only finitely many resulting lattice automorphisms. A positive fraction of the selected factors therefore undergo the same automorphism.
 
@@ -43,17 +43,17 @@ Use finite nilpotent quotients $`D_R`$ of $`F`$ injective on the word ball of ra
 
 Let $`B_R`$ be the diagonal image of $`F`$ in $`Q\times D_R`$, with its marked Cayley graph. It projects to $`Q`$ and is locally the original tree on arbitrarily large balls as $`R`$ grows. It is virtually abelian and solvable. Let $`E_R`$ denote the unoriented edges in this graph. A word in the free generators determines its endpoint in $`B_R`$ and the parity of the number of traversals of **each** edge. Canceling an adjacent inverse pair leaves these data unchanged. Concatenation translates the second edge record by the first endpoint and adds modulo two. We have therefore defined a homomorphism with image
 
-$$
+```math
        G_R\ \le\ \left(\bigoplus_{E_R}\mathbb Z/2\right)\rtimes B_R .
-$$
+```
 
 The marking sends a generator to its endpoint and a toggle of the edge traversed. The groups are solvable and virtually metabelian. They are proper quotients since $`F`$ is not solvable. All the choices so far are independent of $`\mu`$.
 
 At a step given by an arbitrary word, traverse its reduced spelling to update the parities. Every fixed edge has an almost surely eventual parity. In fact (2) controls late traversals **uniformly over $`R`$**. For one specified oriented edge and the $`k`$-th letter of an increment $`g`$, arriving at the required starting vertex of that edge prescribes a single possible projected position in $`Q`$ before the increment. This position depends on the edge and $`g,k`$. The increment is independent of the preceding walk. Thus the expected number of such traversals during increments following time $`N`$, summed over letters and both orientations of an unoriented edge, is at most
 
-$$
+```math
                            2 b_N\sum_g\mu(g)|g| .\qquad\text{(3)}
-$$
+```
 
 The same bound applies on the original tree with the same projection to $`Q`$. At $`N=0`$ it proves stabilization. Taking the limit of a lamp at a named edge of the absolute graph is invariant under deleting any finite initial segment of the **positions in $`G_R`$**. The current position already includes the accumulated parities. Consequently these limiting lamps are measurable on the Poisson boundary. No identification of the full boundary of a wreath product is required.
 
@@ -65,9 +65,9 @@ Match the finite list of edges through depth $`l`$ with the corresponding edges 
 
 Let $`U`$ be the original first increment and $`\mathcal B_R`$ the invariant information of the quotient walk. The Poisson boundary entropy formula gives
 
-$$
+```math
  h(G_R,\mu)= I(U;\mathcal B_R).
-$$
+```
 
 Indeed the first projected increment is a function of $`U`$, and given it the later projected walk uses independent increments, so knowing the rest of $`U`$ adds nothing. For the projected increment the identity is the usual formula, obtained by integrating the relative entropies of the conditional boundary laws against their common marginal. See [Tamuz and Zheng, Sections 1–2](https://arxiv.org/pdf/1903.01312#page=3) for the boundary convention and [Kaimanovich's entropy criterion](https://arxiv.org/abs/math/9802132). All one-step entropies are finite since the length has finite mean and the number of words of each length grows at most exponentially.
 

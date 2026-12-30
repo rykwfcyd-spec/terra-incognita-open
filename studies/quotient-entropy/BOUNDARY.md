@@ -8,25 +8,25 @@ Use a fixed register system of [Section 4](LOCAL.md#4-registers-used-in-the-cons
 
 **Lemma.** For every fixed register system,
 
-$$
+```math
                        h=\lim_n H(X_n)/n=I(G_1;W).\qquad\text{(1)}
-$$
+```
 
 This includes the lower-dimensional systems obtained by quotienting the lamp vectors by invariant subspaces. We only need information equality.
 
 Let $`Y_n`$ be the data without the lamps, namely the pointer, counters, integer positions and finite local group elements. Then $`H(Y_n)=o(n)`$. To verify this, record the endpoints of the interval of pointer positions visited, the final pointer and total spelled length $`T_n`$. This costs $`O(\log(n+2))`$ entropy since $`\mathbb E T_n=O(n)`$ and a nonnegative integer of mean $`m`$ has entropy at most $`\log(e(1+m))`$, by comparison with a geometric law. The number of potentially nontrivial anchors and counters is at most a fixed multiple of the width plus one, of expectation $`o(n)`$ by [recurrence and width](LOCAL.md#2-a-line-walk-that-handles-nonsymmetric-increments). The finite local group data cost at most a constant per such anchor. For $`k`$ signed counters with total absolute value at most $`T_n`$, a bound on the number of choices is
 
-$$
+```math
                      2^k{T_n+k\choose k}.
-$$
+```
 
 The expected logarithm is $`o(n)`$ by the upper bound $`k\log(2e(1+T_n/k))`$ and concavity in $`(k,T_n)`$, with cost zero for $`k=0`$. The integer positions are derived from the counters.
 
 We claim
 
-$$
+```math
                          H(X_n\mid W)=o(n).\qquad\text{(2)}
-$$
+```
 
 Here are details, since an infinite collection of unstable positions could otherwise contribute an extra rate. Cut the increments into blocks of fixed length $`m`$ and a last incomplete block. Give the $`Y`$ data at every cut. By the group rule and independent increments, the entropy per complete block is at most $`H(Y_m)`$. Give also the last incomplete word of increments. For the complete blocks choose a finite list of likely words of $`m`$ increments and encode a special symbol for those on the list, the entire word otherwise. For fixed $`m`$ the entropy per block of this extra variable can be made arbitrarily small since $`H(G_1,\ldots,G_m)<\infty`$.
 
@@ -36,9 +36,9 @@ Encode an exception bit per candidate slot, padding the list, and a vector for e
 
 For each $`k`$, conditional on the first $`k`$ increments, the limit $`W`$ is a bijective transformation of the limiting array of the remaining increments. It uses the group position $`X_k`$ alone. The transformation moves the anchors by the pointer, translates the address at each anchor, applies the invertible local linear action, and adds the lamps of the prefix. Thus
 
-$$
+```math
           I(X_n;W)=I(G_1,\ldots,G_n;W)=nI(G_1;W)
-$$
+```
 
 by independence of the future and the mutual information chain rule. This proves (1) using (2). In particular the right side of (1) is approached from below by the information of finite lists of lamp values. For instance restrict $`G_1`$ to a finite partition with small remaining conditional entropy, then use martingale convergence for the conditional probabilities of this partition as the lists exhaust the addresses.
 
@@ -54,9 +54,9 @@ Fix a particular positive tree edge $`(z,za)`$, $`z\in F`$, which may subsequent
 
 The limiting tree parities through any fixed depth give the prefix of the limiting ray. That ray is the Poisson boundary and its information on the first step is $`h(F,\mu)`$ by the classical results used in [Section 4 of the maximum proof](PROOF.md#4-recovering-prefixes-and-passing-to-entropy). Thus (1), data processing and recovery of all fixed prefixes give
 
-$$
+```math
                 \lim_{R\to\infty}h(\text{initial system }R,\mu)
                                       =h(F,\mu).\qquad\text{(3)}
-$$
+```
 
 The construction handles generators projecting to loops and does not assume the support consists of single letters.

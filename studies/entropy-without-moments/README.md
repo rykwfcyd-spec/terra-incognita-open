@@ -17,9 +17,9 @@ Take independent steps of law $`\mu`$ on a countable group $`G`$. Let $`p_n=\mu^
 
 There are finite sets $`E_n`$ with $`p_n(E_n)\to1`$ such that convolution on $`\ell^2(G)`$ satisfies
 
-$$
+```math
                 \|T_{p_n\mathbf1_{E_n}}\|=\exp(-nh/2+o(n)).
-$$
+```
 
 No restriction of mass bounded away from zero can improve that exponent. No moment of the length, even logarithmic, is required.
 

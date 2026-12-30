@@ -6,10 +6,10 @@
 
 Fix $`\rho,\sigma>0`$. For nonempty $`S\subseteq\{0,1\}^n`$ let $`R`$ be the least radius of a Hamming ball containing at least $`|S|`$ points **by count**, without requiring it to contain $`S`$. Let $`V(k,r)`$ be the minimum size of a closed $`r`$-neighborhood of $`k`$ points. Suppose
 
-$$
+```math
      r\ge\rho n,\qquad |N_r(S)|\le 2^{(1-\sigma)n},\qquad
      A=\frac{|N_r(S)|}{V(|S|,r)} .
-$$
+```
 
 For $`0<\varepsilon\le1/2`$, put $`d=1+\log A+\log(1/\varepsilon)`$. A fraction at least $`1-\varepsilon`$ of $`S`$ can be covered by
 
@@ -25,9 +25,9 @@ The [one-ball result](COMMON.md#3-a-fixed-center), using [the weighted neighborh
 
 Apply this to any remainder $`S'\subset S`$ of size at least $`\varepsilon|S|`$. Write $`R'`$ for its least radius. In the range up to $`R+r\le(1/2-c)n`$ consecutive ball volumes grow by a factor at least $`1+c'`$. Since $`B(R')\ge|S'|>\varepsilon B(R-1)`$,
 
-$$
+```math
                  R-R'\le C(1+\log(1/\varepsilon)).
-$$
+```
 
 For radii from $`R'+r-1`$ to $`R+r`$ the adjacent ratios are also bounded above by a constant because $`r\ge\rho n`$. Thus the neighborhood ratio of $`S'`$ is at most $`A B(R+r)/B(R'+r-1)\le\exp(Cd)`$. This uses [Harper's initial segment theorem](https://arxiv.org/pdf/1806.11061#page=2) at the two sizes. All arguments are for sufficiently large $`n`$ and bounded dimensions are covered by enlarging $`C`$. Singletons can be taken directly.
 

@@ -8,17 +8,17 @@ Let $`F`$ be free on a finite basis $`S`$ with $`d=|S|\ge2`$. Let $`\mu`$ be a p
 
 Use the projection
 
-$$
+```math
   F\longrightarrow D=\langle r,s\mid r^2=s^2=1\rangle
-$$
+```
 
 taking the first two generators to $`r,s`$ and the rest to the identity. Denote projection by a bar. The pointer is the current position in $`D`$. Its word graph for $`r,s`$ is a line. The directed port $`(x,a)`$, $`x\in D`$, $`a\in S`$, is traversed positively by reading $`a`$ at $`x`$ and negatively by reading $`a^{-1}`$ at $`x\bar a`$. Even for $`\bar a^2=1`$, the ports $`(x,a)`$ and $`(x\bar a,a)`$ are distinct when $`\bar a\ne1`$. A port with $`\bar a=1`$ is a loop. Let $`N(x,a)`$ record its signed net number of traversals. Keep all these counters as well as the pointer.
 
 For every $`y\in D`$ define an address $`U_y\in\mathbb Z^3`$. Choose three elements $`d_i`$ of $`D`$ so that the pairs $`\{d_i,d_i r\}`$ are disjoint. For the first generator $`a_1`$ take
 
-$$
+```math
                       U_y=(N(y d_i,a_1))_{i=1}^3 .
-$$
+```
 
 Thus in all addresses combined a single letter has total variation at most three in the sum of the $`\ell^1`$ norms.
 
@@ -53,15 +53,15 @@ Condition on the contents of cycle $`j`$. Each traversal in that cycle prescribe
 
 Let $`P`$ be a finite group of order a power of two, including the trivial group, and $`V`$ a finite-dimensional vector space over $`\mathbb F_2`$ with a linear $`P`$-action. Use
 
-$$
+```math
         L=V^{(\mathbb Z^3)}\rtimes(\mathbb Z^3\times P).
-$$
+```
 
 Here the first factor is the direct sum of finitely supported arrays, called lamps, and $`(t,h)`$ acts by $`(t,h)f(z)=h f(z-t)`$. Thus a local state is $`(f,t,h)`$ and an update $`(b,u,k)`$ changes it to
 
-$$
+```math
                   (f+(t,h)b,\ t+u,\ hk).
-$$
+```
 
 The integer component is required to be $`U_y`$, enforced by taking the corresponding port increments in the update. Positive updates use a fixed finite set of addresses for $`b`$, and inverses have the same property. Call these systems, including the counters of Section 1, the register systems. A fixed register system uses a fixed finite set of relative ports. Its quotient group is solvable. Indeed finite 2-groups are solvable, the two additive groups are abelian, and the direct sum over anchors has the same derived-length bound as a single register. The remaining pointer group is soluble as well.
 

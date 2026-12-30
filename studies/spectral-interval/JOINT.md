@@ -6,18 +6,18 @@
 
 Use the simple walk on an infinite $`d`$-regular Cayley graph with $`d\ge3`$. Set
 
-$$
+```math
  r_d=\frac{2\sqrt{d-1}}d,\qquad
  v_d=\frac{d-2}d,\qquad h_d=v_d\log(d-1).
-$$
+```
 
 Write $`r`$ for the spectral radius, $`c`$ for the normalized edge Cheeger constant, $`h`$ for the asymptotic Shannon entropy and $`\ell`$ for the speed in word distance. We may require any fixed finite lower bound on the girth.
 
 **Proposition.** For any $`r_*\in(r_d,1]`$ there is $`h_*< h_d`$ such that **every** pair
 
-$$
+```math
                            r_*\le r\le1,\qquad h_*\le h< h_d\qquad\text{(1)}
-$$
+```
 
 is attained. The examples can all be taken with $`d`$ distinct involutory generators. At each fixed $`r`$ in (1) the construction keeps $`c`$, all the finite-exponent energy bottoms and the return rates of **all** symmetric laws on the marked generators and their words unchanged while varying $`h`$ over that interval. At $`r=1`$ the entire $`[0,h_d)`$ occurs.
 
@@ -31,17 +31,17 @@ At each fixed $`r>r_d`$ one also has $`\sup\ell=v_d`$. Indeed the sphere of radi
 
 [Gouëzel, Mathéus and Maucourant, Theorem 1.2](https://ems.press/content/serial-article-files/29744#page=3) give
 
-$$
+```math
                      h\ge F(r)=2\sqrt{1-r^2}\mathrm{atanh}\,\sqrt{1-r^2}.
-$$
+```
 
 For a fixed $`d`$, even approach to equality requires
 
-$$
+```math
               r\ \longrightarrow\ \text{the finite set }\ 
       \mathcal R_d=\left\{\frac{2\sqrt{k(d-k)}}d:1\le k< d/2\right\}
                                      \cup\{1\}.\qquad\text{(2)}
-$$
+```
 
 In particular the drop of $`h`$ from its tree value tends uniformly to zero as $`r\downarrow r_d`$. The speed then tends to $`v_d`$ as well.
 

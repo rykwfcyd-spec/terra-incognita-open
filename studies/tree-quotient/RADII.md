@@ -12,20 +12,20 @@ We give the local estimates to specify exactly which periodicity is used. The Fo
 
 For probabilities $`a=(a_i)_{i=1}^k`$ and the walk on $`k`$ trees, let $`D_n`$ denote its depth vector from the starting point after $`n`$ steps. Then in total variation,
 
-$$
+```math
  D_n\ \sim\ \text{lattice Gaussian on }\sum_i x_i\equiv n\pmod 2,
  \qquad c_n=n u a,\quad \Sigma_a=\mathrm{diag}(a)-u^2 a a^{\mathsf T}.\qquad\text{(1)}
-$$
+```
 
 Here and below $`\sim`$ for laws means their total variation distance tends to zero. Since $`0< u<1`$, the covariance is positive definite by weighted Cauchy–Schwarz.
 
 First take independent free increments equal to $`e_i`$ or $`-e_i`$ with probabilities $`a_i b/d`$ and $`a_i/d`$. Their one-step characteristic function $`\chi`$ has modulus one only at $`0`$ and $`(\pi,\ldots,\pi)`$ modulo $`2\pi`$, by equality in the triangle inequality on all the phases $`\exp(\pm i\theta_j)`$. At zero,
 
-$$
+```math
        \log\chi(\theta)=i u a^{\mathsf T}\theta
                      -\tfrac12\theta^{\mathsf T}\Sigma_a\theta
                      +O(|\theta|^3).
-$$
+```
 
 In a small fixed neighborhood, $`|\chi(\theta)|^n\le e^{-c n|\theta|^2}`$. After scaling by $`\sqrt n`$ and centering, dominated convergence in the Fourier integral gives the Gaussian density with uniform absolute error $`o(n^{-k/2})`$ in the lattice mass. Uniformity follows because the remaining phase depending on the site has modulus one. The other neighborhood gives the identical term multiplied by $`(-1)^{n-\sum x_i}`$, and the rest is exponentially small. Thus the correct lattice factor is two. Summing over a central box and using the second moment outside proves (1) for the free sum.
 
@@ -41,9 +41,9 @@ Indeed the singletons alone give exponential decay on the complement of a neighb
 
 Apply (1) to the target vector $`\beta`$. In each group use the total $`t_i`$ and all but the last depth as coordinates. This change is unimodular. The parity constraint becomes just $`\sum_i t_i\equiv n\pmod 2`$. In the corresponding continuous normal law, the totals have center $`n u\alpha`$ and covariance $`n\Sigma_\alpha`$. Subtract $`\gamma_{< s}t_i`$ from the retained depths in each group. The resulting deviations are independent across groups, independent of the totals, centered and have covariance
 
-$$
+```math
                             n\alpha_i V_i .
-$$
+```
 
 To check this, the linear subtraction annihilates the rank-one part $`-u^2\beta\beta^{\mathsf T}`$ of the covariance in every row for a deviation. The diagonal part then gives zero covariance with the group sum and the stated within-group matrix. Gaussianity gives independence.
 

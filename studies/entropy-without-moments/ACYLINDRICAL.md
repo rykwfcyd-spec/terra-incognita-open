@@ -11,10 +11,10 @@ Let $`G`$ be any countable group and $`\mu`$ a law of finite Shannon entropy. Le
 
 Let $`h_*`$ be the entropy rate of the **joint** projection. There are finite sets $`E_n`$ of $`p_n`$-mass tending to one with
 
-$$
+```math
               \limsup_n \frac1n\log \|T_{p_n\mathbf1_{E_n}}\|_{2\to2}
                                  \le -h_*/2.                         \qquad\text{(1)}
-$$
+```
 
 Here the operator is on $`G`$. In particular, when $`h_*=h`$, all the equalities of [the convolution and stationary-action argument](ENTROPY.md) hold. This includes every semigroup-generating finite-entropy walk on a countable acylindrically hyperbolic group. Take its identity projection and use [Osin, Theorems 1.1 and 1.2](https://arxiv.org/pdf/1304.1246#page=3) to choose the action on a hyperbolic Cayley graph.
 

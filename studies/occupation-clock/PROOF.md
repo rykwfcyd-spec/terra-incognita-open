@@ -21,26 +21,26 @@ Use the nine main circles and their private copies from [the hidden dependence s
 
 The four main square layers $`0,1,2,3`$ carry $`z\in\mathbb T`$. Consecutive layers around the square are connected by matching edges of conductance one, relative to normalized Haar measure. The edge $`3\to0`$ multiplies $`z`$ by $`\gamma`$, defined below. The reverse undoes this. The other square edges leave $`z`$ alone. For probes $`v=4,\ldots,8`$ the coordinate is $`s=z^{L_v}`$, with profiles
 
-$$
+```math
  (L_v,a_v)=(3,b),(3,2-b),(5,b),(5,b^2),(5,6-b-b^2),\qquad b=1-\mathrm{Re} z .
-$$
+```
 
 These edges from $`0`$ have conductance density $`a_v(z)`$ relative to Haar measure on $`z`$. In reverse, choose each root of $`s`$ with probability $`a_v(z)/(L_v\bar a_v)`$, where $`\bar a_v`$ is the Haar mean. The probabilities sum to one by averaging the frequencies over the roots. Put $`L_v=1`$ for the square and use the same $`L_v`$ on each corresponding copy.
 
 The total incident main-edge densities are
 
-$$
+```math
  u=(10,2,2,2,1,1,1,3/2,7/2).
-$$
+```
 
 At main layer $`v`$, take main edges at rate $`\lambda_v=v+1`$ in proportion to the conductances and enter the corresponding copy at rate $`\lambda_v`$ without changing its coordinate. A copy returns at rate 1 with the coordinate unchanged. Write $`d_v=2\lambda_v`$. All layer changes flip the color. Main layers 0 and 2 are red, the other main layers are blue, and each copy has the opposite color to its main layer. For indexing give the copy of $`v`$ the number $`v+9`$. The stationary weights are proportional to $`u_v/\lambda_v`$ on the main layer and $`u_v`$ on the copy, times Haar measure. Detailed balance holds on every edge. The label "copy" now describes the matching rule, not a frozen angle.
 
 Put
 
-$$
+```math
  n_j=2^{j^2},\quad \theta_j=\pi/(15 n_j),\quad
  \gamma=\exp\left(\frac{2\pi\mathrm i}{15}\sum_{j\ge1}1/n_j\right),\qquad j\ge1 .
-$$
+```
 
 The binary expansion of the sum has ones at the positive squares and unbounded gaps, so it is irrational. In particular powers of $`\gamma`$ are dense. Also $`(\gamma^{15})^{n_j}\to1`$ since the earlier terms give integral turns and $`\sum_{k>j}n_j/n_k\to0`$.
 
@@ -50,15 +50,15 @@ Partition the positive integers by $`I_w=\{j\ge1:j-1\equiv w\pmod{18}\}`$. For e
 
 The angular semigroup acts on character $`k`$ in layer $`w`$ by $`\exp(-t c_{w,k})`$, where
 
-$$
+```math
  c_{w,k}=\sum_{j\in I_w}(1-\cos(k L_w\theta_j)).
-$$
+```
 
 It is symmetric and strongly continuous by the Fourier basis. Adding the bounded reversible generator of layer changes gives the required equilibrium semigroup, also seen by expanding over the ordered Poisson opportunities. All nonconstant modes have strictly positive decay rate in each layer. For $`0<|k|L_w\le7`$,
 
-$$
+```math
  0<c_{w,k}\le\frac{49\pi^2}{450}\sum_{j\ge1}2^{-2j^2}<1.            \qquad\text{(1)}
-$$
+```
 
 ## 3. Identifying the prediction space and the layer masks
 
@@ -66,9 +66,9 @@ Use on each square layer the trigonometric polynomials of degree at most seven. 
 
 Write $`Q`$ for the restriction of the generator and $`E_c`$ for the two color masks. Put
 
-$$
+```math
  D=\sum_c E_c Q E_c,\qquad F=Q-D,\qquad P=\lim_{t\to\infty}e^{t(D+I)}.
-$$
+```
 
 $`D`$ has eigenvalues $`-d_v-c_{v,k}`$ on main layers and $`-1-c_{v+9,k}`$ on copies. Now $`P`$ projects just onto the constants on the separate copies. Both $`F`$ and $`e^{tD}`$ are limits of positive operations in the colors and waits. Use the off-color blocks divided by time, and powers of the sum of the same-color blocks at time $`t/n`$, respectively. These facts also apply in the order transported from any matching equilibrium model.
 
@@ -93,30 +93,30 @@ It follows that every layer projection is actual multiplication on this space. T
 
 For completeness here is the angular argument of [the earlier circle model](../hidden-mixing/PROOF.md#3-the-entire-machine-is-a-factor). It only uses the cross blocks and the established layer masks. Write $`Z_k`$ for the images of the square characters on one square layer, $`Z=Z_1`$. Rotating the nonnegative profiles $`b,b^2`$ gives
 
-$$
+```math
  1-\mathrm{Re}(e^{-\mathrm i\theta} Z)\ge0,\qquad
  3/2-2\mathrm{Re}(e^{-\mathrm i\theta} Z)
       +\mathrm{Re}(e^{-2\mathrm i\theta} Z_2)/2\ge0
-$$
+```
 
 simultaneously for all real $`\theta`$ almost surely, by a countable dense set of angles. Each retained character has conditional squared norm one. The first bound gives $`|Z|=1`$. At $`\theta=\arg Z`$ the second bound and the norm force $`Z_2=Z^2`$.
 
 For $`k=3,6`$ use the three-root probe with profile $`b`$, and for $`k=5`$ the five-root probe with that profile. Transfer bounds on the real and imaginary parts of the probe character $`s^{k/L_v}`$ to layer 0 and rotate, then transport around the square. Up to an irrelevant unit complex factor this gives
 
-$$
+```math
  \left|Z_k-\tfrac12(e^{-\mathrm i\theta}Z_{k+1}
                          +e^{\mathrm i\theta}Z_{k-1})\right|
  \le C(1-\mathrm{Re}(e^{-\mathrm i\theta}Z)).
-$$
+```
 
 The right side has a double zero at $`\arg Z`$. The expression inside the absolute value and its derivative both vanish there. Hence $`Z_{k+1}=Z Z_k`$ and $`Z_{k-1}=\bar Z Z_k`$. The order $`3,5,6`$ gives all powers.
 
 The positive transfer from square functions to probe functions, normalized to send the layer constant to the layer constant, sends $`z^{L_v}`$ to $`s`$. Transfer the bounds on all rotated real parts and use the squared norm again to get a genuine first character there. For the higher powers transfer
 
-$$
+```math
  2-2\mathrm{Re}(\bar u^j z^{L_vj})
  \le j^2 (2-2\mathrm{Re}(\bar u z^{L_v})),\qquad |u|=1 ,
-$$
+```
 
 then set $`u`$ equal to the transported first character and use the norm. The private edges give the same result on the copies. All predictions therefore evaluate at points of the specified circles. The evaluations are distinct by the indicators and the first characters.
 
@@ -130,41 +130,41 @@ From the prediction take the folded phase $`A=z^{15}`$ on square layers or $`A=s
 
 Let $`T_w(r)`$ be the total time in layer $`w`$ up to $`r`$. Write $`S_j(u)`$ for the signed count of the driver of index $`j`$ by its own time $`u`$, and $`N_j`$ for its unsigned count. For any interval $`[r,t]`$ put $`D=A_t/A_r`$. Then with $`w(j)`$ the residue class of $`j-1`$,
 
-$$
+```math
  D=(\gamma^{15})^m\exp\left(\mathrm i\pi\sum_{k\ge1}
       \frac{S_k(T_{w(k)}(t))-S_k(T_{w(k)}(r))}{n_k}\right),          \qquad\text{(2)}
-$$
+```
 
 where $`m`$ is the net twist count. All earlier indices $`k<j`$ disappear in $`D^{n_j}`$ since $`n_j/n_k`$ is even. At $`j`$ the sign of each count is immaterial. For any finite horizon $`B`$,
 
-$$
+```math
  \mathbb E\sum_{j\ge1}\sum_{k>j} (n_j/n_k) N_k(B)
  =B\sum_{j\ge1}\sum_{k>j}2^{j^2-k^2}<\infty .
-$$
+```
 
 For example the inner sum is bounded by $`\sum_{d\ge1}2^{-(2j+1)d}`$. Hence the later indices make an error tending to zero almost surely, uniformly over intervals up to $`B`$. The twisted factor tends to one uniformly there as well, since the number of layer changes is finite. Thus for $`j\in I_w`$
 
-$$
+```math
  D^{n_j}=(-1)^{N_j(T_w(t))-N_j(T_w(r))}+o(1).                   \qquad\text{(3)}
-$$
+```
 
 On each fixed residue class the independent processes satisfy almost surely
 
-$$
+```math
  \lim_{M\to\infty}\frac1M\sum_{j\in I_w(M)}
              (-1)^{N_j(v)-N_j(u)}= e^{-2(v-u)}
  \quad\text{uniformly for }0\le u\le v\le B ,                 \qquad\text{(4)}
-$$
+```
 
 where $`I_w(M)`$ consists of its first $`M`$ indices. At rational arguments use the strong law and the Poisson generating function. To pass to all arguments use a finite rational mesh of $`[0,B]`$ with integer $`B`$. The cost of moving either endpoint within a mesh interval is at most twice the average count on that interval, converging to twice its length simultaneously on each fixed mesh. Let the mesh tend to zero and intersect the events for all positive integer horizons and all layers.
 
 Uniformity matters because the occupations depend on the drivers through the choice of edges. Equations (3) and (4) give the Borel formula
 
-$$
+```math
  \boxed{\displaystyle
  T_w(t)-T_w(r)=-\tfrac12\log\left(\lim_{M\to\infty}\frac1M
                   \sum_{j\in I_w(M)}\mathrm{Re} D^{n_j}\right).}   \qquad\text{(5)}
-$$
+```
 
 One can assign zero on inputs where a limit fails to lie in $`(0,1]`$ or fails to exist. Sum the outputs to recover the elapsed time, or sum on the red layers to recover red occupation. This construction uses the actual prediction function on the canonical state space, defined everywhere by the finite representation.
 
@@ -178,25 +178,25 @@ Only finitely many angular decay rates occur on $`V`$. We give one replacement w
 
 For a fixed layer $`w`$ write
 
-$$
+```math
  v(\theta)=(1-\cos(k\theta))_{k=1}^7,\qquad
  m_w=\sum_{j\in I_w}v(\theta_j),\qquad q=(k^2)_{k=1}^7.
-$$
+```
 
 The coordinate $`kL_w`$ of $`m_w`$ is $`c_{w,k}`$ when $`k`$ is a required positive local character. The first seven vectors in this series are linearly independent. Indeed $`(1-\cos(k\theta))/(1-\cos\theta)`$ is a polynomial of degree $`k-1`$ in $`\cos\theta`$, with nonzero leading coefficient by the Chebyshev recurrence. The seven arguments are distinct. Thus the coefficients on the first seven terms can be perturbed slightly in **any** direction of the moment vector without losing positivity.
 
 In fact **seven pairs of jumps per layer suffice**, with every total rate per pair between $`1/2`$ and $`3/2`$. Order the indices on this layer as $`j_i`$, and put $`x_i=\cos\theta_{j_i}`$ and $`a_i'=1-x_i`$. Choose $`\sigma=0`$ for the bounded-rate model or $`\sigma=a_7'/4`$ for the model with heat, separately on each layer. Change the weights on the first seven from one to one plus the entries of
 
-$$
+```math
  [v(\theta_{j_1})\ \cdots\ v(\theta_{j_7})]^{-1}
  \left(\sum_{i>7} v(\theta_{j_i})-\sigma q\right).                   \qquad\text{(6)}
-$$
+```
 
 Discard all later angular jumps and add Brownian motion with generator $`\sigma L_w^2\partial_\phi^2`$ on the local phase. This realizes the target moments exactly. To bound the correction, let $`\ell_i`$ be the Lagrange polynomials on $`x_1,\ldots,x_7`$. The quotients in the independence proof extend at 1 with values $`k^2`$. Thus correction $`i`$ is
 
-$$
+```math
  \frac{\sum_{j>7}a_j'\ell_i(x_j)-\sigma\ell_i(1)}{a_i'} .
-$$
+```
 
 By $`2y/\pi\le\sin y\le y`$ for $`0\le y\le\pi/2`$, even consecutive global indices have ratio of $`1-\cos\theta`$ at most $`(\pi^2/4)2^{-6}<1/16`$. Consequently $`\sum_{j>7}a_j'\le a_7'/15`$. For $`x_7\le x\le1`$, each factor $`|(x-x_k)/(x_i-x_k)|`$ in $`\ell_i(x)`$ is at most $`16/15`$, since the numerator is at most $`a_k'`$ and the denominator at least $`(15/16)\max(a_i',a_k')`$. The correction has magnitude at most $`(16/15)^6(1/15+1/4)<1/2`$. This proof avoids numerical inversion at extremely close nodes. In the bounded-rate realization the total rate is at most $`18+7(3/2)<29`$.
 
@@ -222,9 +222,9 @@ Suppose an off-layer block of $`J`$ from $`v`$ to $`w`$ has positive total flux.
 
 Thus for no regular $`R_\delta`$ of row norm $`o(\delta)`$ can
 
-$$
+```math
  P_b(I-\delta J+R_\delta)\ge0
-$$
+```
 
 hold as $`\delta\downarrow0`$, by testing the event above. Kernel order gives positivity of the stationary pair measure on all measurable events, by the rectangle test and the monotone class theorem.
 

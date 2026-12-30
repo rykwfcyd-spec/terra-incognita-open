@@ -4,10 +4,10 @@
 
 Let $`v(P)`$ be the limit of the expected word distance divided by time for the system $`P`$. It exists by subadditivity. For $`R>10W`$ we prove
 
-$$
+```math
  \limsup_n M_R(Q,n)
  \le v(A_{Q,W,R})+ C_d \sqrt{W/R+(3/4)^W}.                         \qquad\text{(1)}
-$$
+```
 
 Here $`Q`$ is any finite replacement retaining the individual switch parities.
 
@@ -15,9 +15,9 @@ Here $`Q`$ is any finite replacement retaining the individual switch parities.
 
 For each $`I`$ reduce the word in the free product
 
-$$
+```math
                        Q(I)*(Q(I_-)\times Q(I_+)).
-$$
+```
 
 For every remaining syllable $`g`$ in the first factor charge $`m_I^Q(g)`$. Every path representing the same endpoint pays at least the sum of all these charges divided by $`W`$.
 
@@ -29,25 +29,25 @@ For the actual random word, the middle blocks are exactly the episodes in $`M_R`
 
 At the start of any block consider its complete value through the next change of factor on the infinite continuation. The chance that it is any **specified** group element, even one chosen from the history up to that start, is at most
 
-$$
+```math
                          \beta=2W/R+(3/4)^W.                        \qquad\text{(2)}
-$$
+```
 
 To see this, look at the particular interval of $`W`$ sites in which this block starts. With probability at least $`1-2W/R`$ it visits all those sites before the factor changes. For either missed endpoint, exit toward the opposite side must precede that endpoint, with probability at most $`W/R`$ by the same line calculation as in [the visit estimates](VISITS.md). This estimate applies also when the block starts in an outside interval. The line returns almost surely, as is seen by sending the opposite barrier to infinity. Each visited site in this interval has a departure by a movement before or at the transition to the other factor.
 
 More explicitly, generate the infinite sequence of movement directions first. It is simple symmetric walk. Before each movement independently take $`K`$ switches at the current site with $`\Pr(K=k)=(1-2/d)^k(2/d)`$, their types independent uniform. This description starts afresh at the block start by the Markov property. Conditional on the moving walk, the parity of the count of one fixed type in such a batch has larger atom $`3/4`$. Indeed its expected sign is
 
-$$
+```math
              \mathbb E(1-2/(d-2))^K=1/2.
-$$
+```
 
 Use a first batch at each of the $`W`$ distinct sites and fix all other batches. The block value prescribes all these parities because the factors retain them. This proves (2).
 
 Process the alternating list of block values by the ordinary stack reduction. Call a block exceptional if it gives the identity, or if it exactly cancels the current top of the same factor. The expected total number of exceptional blocks is at most
 
-$$
+```math
   2\beta\big(2\mathbb E N_R+3(W+C_d\sqrt n)\big)+3(W+C_d\sqrt n).     \qquad\text{(3)}
-$$
+```
 
 For each start use (2) on the infinite continuation for both prescribed values. The last possibly unfinished block per touched interval is charged once more without imposing any condition on its time of completion.
 

@@ -8,9 +8,9 @@ Let $`\Pi`$ be a finitely generated virtually free group, and let $`\mu`$ be **a
 
 **Theorem.** For any fixed marked quotient $`\Gamma`$ the values of $`\rho_Q`$ for diagrams of marked surjections
 
-$$
+```math
                     \Pi\twoheadrightarrow Q\twoheadrightarrow\Gamma
-$$
+```
 
 form the full interval $`[\rho_\Pi,\rho_\Gamma]`$. In particular the spectrum on all normal quotients is $`[\rho_\Pi,1]`$.
 
@@ -24,17 +24,17 @@ The proof works for any finitely generated $`\Pi`$ with a finite-index subgroup 
 
 For a symmetric probability, the convolution matrix has nonnegative entries. Its norm is the supremum of its Rayleigh quotients on nonnegative finitely supported vectors, by taking absolute values. It is also
 
-$$
+```math
                   \rho=\sup_{n\ge1}\mu^{*2n}(1)^{1/(2n)}.
-$$
+```
 
 For example, each even return is bounded by the corresponding power of the norm. Conversely compress to a finite set. The trace of its even power is at least the corresponding power of its top eigenvalue and at most the cardinality of the set times the unrestricted even return from identity by translation invariance. Take roots and exhaust the group. In particular the radius increases weakly on taking a quotient. It is unchanged on quotienting by an amenable normal subgroup, by [the Følner comparison](../quotient-entropy/RELATIVE.md#4-why-the-spectral-radius-stays-fixed).
 
 For increasing normal subgroups $`N_j`$ of $`\Pi`$,
 
-$$
+```math
                  \rho_{\Pi/\bigcup_jN_j}=\sup_j\rho_{\Pi/N_j}.\qquad\text{(1)}
-$$
+```
 
 Indeed at every fixed even time the return probabilities increase to the return probability for the union by monotone convergence. The two suprema commute. Equality (1) is a reason for insisting on a chain of **actual quotients**.
 
@@ -44,15 +44,15 @@ Call a countable group admissible here if it has a normal subgroup of finite ind
 
 Every admissible group embeds in
 
-$$
+```math
                           F^m\rtimes P\qquad\text{(2)}
-$$
+```
 
 for a free group $`F`$ of finite rank and a finite permutation group $`P`$ permuting the $`m`$ factors. In the version at two, $`P`$ is a 2-group. To see this, choose the normal subgroup $`B`$ as above and a section $`s`$ of the quotient $`P_0=A/B`$ with $`s(1)=1`$. For $`g\in A`$ keep $`\bar g\in P_0`$ and the $`B`$-coordinates
 
-$$
+```math
                         s(x)g\,s(x\bar g)^{-1}\qquad (x\in P_0).
-$$
+```
 
 In a product the second array is reindexed by $`x\mapsto x\bar g`$ before multiplication with the first. This is an injective homomorphism. Embed the $`B`$-coordinates in their direct products, enlarging to a common free rank if necessary. The resulting permutations act on the copies and require no automorphism inside any free group. This elementary version of the wreath embedding is also why the later construction may be repeated.
 

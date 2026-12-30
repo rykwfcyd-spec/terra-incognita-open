@@ -4,9 +4,9 @@
 
 For every integer $`d\ge3`$ the set of spectral radii of simple walks on infinite $`d`$-regular Cayley graphs equals
 
-$$
+```math
                     \left[\frac{2\sqrt{d-1}}d,1\right].\qquad\text{(1)}
-$$
+```
 
 This still holds if we require the group to be residually finite at two, the generators all to be involutions, and the girth to exceed **any prescribed finite bound**. In particular the statement does not require large degree. Taking the union over $`d`$ gives $`(0,1]`$.
 

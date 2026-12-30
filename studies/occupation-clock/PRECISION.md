@@ -6,15 +6,15 @@
 
 For a fixed nondegenerate compact interval $`[a,B]\subset(0,\infty)`$ define the elapsed-time risk as
 
-$$
+```math
  \inf_{\widehat t}\ \sup_{a\le t\le B}\mathbb E_t(\widehat t-t)^2 .
-$$
+```
 
 For fixed known $`t>0`$ define the occupation risk as
 
-$$
+```math
  \inf_{\widehat R}\ \mathbb E_t\left(\widehat R-\int_0^t 1_{\rm red}(X_s)\,ds\right)^2 .
-$$
+```
 
 Each estimate may use the two specified readings, at times $`0,t`$. The first problem does not supply $`t`$ to the instrument or the estimator. Arbitrary bias is allowed. Start in stationarity. Use natural logarithms for information.
 
@@ -32,42 +32,42 @@ The lower bound of order $`1/(b+1)`$ for elapsed time holds for **every stationa
 
 Let $`P_s`$ be any strongly continuous self-adjoint Markov semigroup on a probability space and let $`f`$ be a bounded probability density. Write $`p_s=P_s f`$ and $`H(s)=\int p_s\log p_s\,d\pi`$. For a partition $`0=s_0<\cdots<s_n=t`$ put
 
-$$
+```math
  \mathcal R=\sum_{i=1}^n\frac{(s_i-s_{i-1})^2}{H(s_{i-1})-H(s_i)} .
-$$
+```
 
 Use $`+\infty`$ for a summand with zero denominator. For every bounded real $`g`$,
 
-$$
+```math
  2\mathcal R\left|\frac{d}{dt}\int p_t g\,d\pi\right|^2
  \ \le\ \int p_t g^2\,d\pi-\int f(P_t g)^2\,d\pi .              \qquad\text{(1)}
-$$
+```
 
 A zero denominator forces the derivative to be zero. The right side is the expectation of the conditional variance given the initial state. In particular the Fisher information for the elapsed time satisfies
 
-$$
+```math
  \mathcal I_t=\int\frac{(\partial_t p_t)^2}{p_t}\,d\pi
  \le\frac1{2\mathcal R}\le\frac{H(0)-H(t)}{2t^2}.                \qquad\text{(2)}
-$$
+```
 
 Here $`0/0`$ is zero. The last inequality, with entropy production in the numerator, has important precedents for finite jump and Langevin dynamics in [Nishiyama and Hasegawa, equations (27) and (36)](https://arxiv.org/pdf/2504.04790#page=5). For a reversible finite chain started at $`f\,d\pi`$ that production is exactly the entropy decrease. The proof below gives the partition refinement, the conditional variance and arbitrary self-adjoint Markov semigroups. It needs neither a jump-rate bound nor a smooth transition density.
 
 **Proof.** First bound $`f`$ below by a positive constant. At an interior time $`0<s<t`$ put $`p=p_s`$ and $`u=P_{t-s}g`$. Write $`G`$ for the generator. The scalar $`c=\langle Gp,u\rangle`$ is independent of $`s`$ and is the derivative in (1). Define $`V(s)=\int p_s(P_{t-s}g)^2\,d\pi`$. Then
 
-$$
+```math
  -H'(s)=-\langle Gp,\log p\rangle,\qquad
  V'(s)=\langle Gp,u^2\rangle-2\langle pu,Gu\rangle .
-$$
+```
 
 These differentiations use $`L^2`$ differentiability at positive times by self-adjoint spectral calculus, uniform boundedness and the lower bound for $`p`$. In particular the squared-increment remainders in the integrals are $`O((\Delta s)^2)`$ on interior compact intervals.
 
 For the stationary reversible pair $`(x,y)`$ at gap $`h`$, let $`\Delta p=p(y)-p(x)`$ and similarly for other functions. By Cauchy–Schwarz and the logarithmic mean bound $`(v-w)/(\log v-\log w)\le(v+w)/2`$,
 
-$$
+```math
  \left|\frac{\mathbb E(\Delta p\,\Delta u)}{2h}\right|^2
  \le\frac{\mathbb E(\Delta p\,\Delta\log p)}{2h}
         \frac{\mathbb E[p(x)(\Delta u)^2]}{2h}.
-$$
+```
 
 The left side tends to $`|c|^2`$. The two factors tend to $`-H'(s)`$ and $`V'(s)/2`$. For the second limit transfer the operator to $`p`$ in the term involving $`u(y)^2`$ by reversibility. This avoids any generator domain assumption on $`u^2`$ or $`\log p`$.
 
@@ -81,10 +81,10 @@ Let $`S`$ be a finite first reading, with distribution $`\rho`$, possibly obtain
 
 Let $`P^S_t`$ denote the joint law of $`S,X_t`$, and let $`H(S)`$ be the Shannon entropy. From (2) or directly (1) applied to indicators,
 
-$$
+```math
  \|P^S_t-P^S_u\|_{\rm TV}
  \le \sqrt{H(S)/8}\,|\log(t/u)|,\qquad t,u>0 .                 \qquad\text{(3)}
-$$
+```
 
 Indeed conditional variance is at most total variance, at most $`1/4`$ for an indicator. Integrate its derivative and take the supremum. The same estimate holds for an initial joint density of $`S,X_0`$ with marginals $`\rho,\pi`$ bounded relative to their product, using its mutual information in place of $`H(S)`$.
 
@@ -98,15 +98,15 @@ Writing $`M_i`$ for the layer projections, the off-layer operators $`M_i P_h M_j
 
 Consider starting in red main layer 0, moving just once, to its private blue copy 9 at time $`u`$, and staying there to time $`t`$. This component has strictly positive density
 
-$$
+```math
  w(u)=\pi_0\lambda_0\exp(-d_0 u-(t-u)),\qquad 0<u<t,            \qquad\text{(4)}
-$$
+```
 
 where $`\pi_0`$ is the stationary layer weight. Conditional on $`u`$ in this component, the endpoint kernel is
 
-$$
+```math
  K^{0}_u\, B_{0,9}\,K^{9}_{t-u} .
-$$
+```
 
 Here $`K^i`$ denotes the reversible semigroup after removing the killing. $`B_{0,9}`$ is the corresponding jump block divided by $`\lambda_0`$. It is Markov and sends the conditional stationary law on 0 to that on 9 by detailed balance and the constant return rate. The red occupation is $`u`$.
 
@@ -116,9 +116,9 @@ On $`[t/4,3t/4]`$ the total variation distance between the conditional data laws
 
 For completeness, if conditional risks at $`u,u+\delta`$ are $`r(u),r(u+\delta)`$ and the corresponding total variation distance is at most $`1/2`$, the same nearest-value test gives
 
-$$
+```math
  r(u)+r(u+\delta)\ge\delta^2/8 .                             \qquad\text{(5)}
-$$
+```
 
 Set $`\delta=c_t/\sqrt{b+1}`$ small enough and integrate on $`[t/4,t/2]`$, using the positive lower bound for (4). This proves the occupation lower bound $`c_t'/(b+1)`$ for every equilibrium model of this binary law. No conditional unbiasedness is required.
 
@@ -130,10 +130,10 @@ Keep the notation $`A,n_j,I_w,N_j,T_w`$ of the [exact decoder](PROOF.md#4-a-deco
 
 Put $`s_j(A)=\mathrm{sign}\mathrm{Re} A^{n_j}`$, using either fixed sign at a tie. For $`j\in I_w`$ consider the product $`s_j(A_0)s_j(A_t)`$. Its target is the parity $`Y_j(T_w(t))`$ where $`Y_j(u)=(-1)^{N_j(u)}`$. The expansion of the exact decoder gives
 
-$$
+```math
  \mathbb E\, |(A_t/A_0)^{n_j}-Y_j(T_w(t))|
  \le C_B\sum_{k>j} n_j/n_k \le C_B'2^{-2j}.
-$$
+```
 
 Indeed the later counts are bounded by $`N_k(B)`$, and the absolute twist count is at most the number of layer opportunities, of expectation $`18B`$. These estimates do not freeze the layer path. Except with probability $`O_B(2^{-j})`$, the displayed discrepancy is at most $`2^{-j}`$ and $`|\mathrm{Re} A_0^{n_j}|>2^{-j}`$. This uses Markov's inequality and the uniform initial folded phase. The product is then exactly correct.
 
@@ -141,11 +141,11 @@ If only $`b`$ places of the local angle in turns are supplied, compute the signs
 
 For $`M`$ indices of one residue the parity average on a common clock has the uniform bound
 
-$$
+```math
  \mathbb E\sup_{0\le u\le B}
  \left|\frac1M\sum_j Y_j(u)-e^{-2u}\right|^2
  \le 4(e^{4B}-1)/M .
-$$
+```
 
 Indeed $`e^{2u}Y_j(u)`$ are independent martingales of mean one in their own common clock parameter. Apply the $`L^2`$ maximal inequality to the centered average, then undo the integrating factor. The supremum permits insertion of the random time $`T_w(t)`$ despite selection of later layers according to the angles.
 
@@ -169,10 +169,10 @@ Here the jumps are not sparse enough for the approximate parity argument. We use
 
 Fix $`d=4`$ and $`m_j=2^{dj}`$. Begin with the bounded-rate replacement in [the exact argument, equation (6)](PROOF.md#5-two-other-motions-with-exactly-the-same-predictions). Add independent symmetric jumps of rate $`\rho`$ per index $`j\in I_w`$ while in layer $`w`$, displacing the local angle by $`\pm L_w\phi_j`$ for $`\phi_j=\pi/(15m_j)`$. Their absolute sizes are summable. In each layer subtract from the seven old rates the entries of
 
-$$
+```math
  \rho [v(\theta_{j_1})\ \cdots\ v(\theta_{j_7})]^{-1}
               \sum_{j\in I_w}v(\phi_j).
-$$
+```
 
 The columns here are the old sparse angles in that layer. All matrices are invertible and all sums converge. The old rates exceed $`1/2`$. For instance, divide $`1/4`$ by one plus the maximum absolute entry of these 18 correction vectors at $`\rho=1`$ to choose one common positive $`\rho`$. Then all rates stay positive. This holds the angular decay rates on the prediction space exactly fixed. Keep all layer edges, including the same twist. The resulting equilibrium process has the same conditional word functions and prediction distribution. This is an existence argument with potentially very poor finite constants.
 
@@ -182,26 +182,26 @@ Use indices satisfying $`126^2<dj\le b`$ so that every retained old jump disappe
 
 Form the nonnegative matrix
 
-$$
+```math
  C_{wv}=\rho\sum_{\substack{k\ge0\\w+k\equiv v\ (\mathrm{mod}\ 18)}}
              (1-\cos(\pi 2^{-dk})).
-$$
+```
 
 Each diagonal entry is at least $`2\rho`$ and the total from $`k\ge1`$ in each row is at most $`\rho\pi^2/[2(2^{2d}-1)]<\rho`$. Thus $`C`$ is invertible by strict diagonal dominance. For $`j\in I_w`$ the processes
 
-$$
+```math
  Z_j(t)=\chi_j(t)\exp((C T(t))_w)
-$$
+```
 
 are bounded martingales on $`[0,B]`$ with initial value one. To see this, run independent rate-$`\rho`$ signed drivers in physical time, accepting each point only when its layer is active just before it arrives. This has the same transition laws by independent Poisson increments between layer opportunities. The conditional infinitesimal drift of $`\chi_j`$ at active layer $`v`$ is $`-C_{wv}\chi_j`$. Only the accepted angular jumps change $`\chi_j`$. The compensator calculation is justified by absolute summability of jump amplitudes for fixed $`j`$. The integrating factor is continuous and of finite variation, canceling the drift.
 
 For $`j'\ge j`$ only common drivers of index $`r\ge j'`$ contribute to the expected product of centered martingales. The jump of either martingale has magnitude at most a horizon-dependent constant times $`2^{-d(r-j)}`$ or $`2^{-d(r-j')}`$ respectively. The martingale product identity therefore gives
 
-$$
+```math
  \left|\mathbb E (Z_j(t)-1)\overline{(Z_{j'}(t)-1)}\right|
  \le C_B\rho\sum_{r\ge j'}2^{-d(r-j)}2^{-d(r-j')}
  \le C_B'2^{-d(j'-j)}.
-$$
+```
 
 Equivalently, apply the compensated Poisson isometry to the two stochastic integrals, whose integrands are predictable and square summable. The estimate uses no independence after conditioning on the switching history. On averaging over $`M`$ indices in one residue, the squared error about one is $`O_B(1/M)`$. The common inverse integrating factor in that residue is at most one. Hence the average of $`\mathrm{Re}\chi_j(t)`$ estimates $`\exp(-(CT(t))_w)`$ to the same mean squared order.
 
@@ -209,10 +209,10 @@ Equivalently, apply the compensated Poisson isometry to the two stochastic integ
 
 For $`N=\lfloor b/d\rfloor`$ the twist satisfies
 
-$$
+```math
  \sum_{j=1}^N |(\gamma^{15})^{m_j}-1|
  \le 2\pi\sum_{j=1}^N\sum_{k^2>dj} 2^{dj-k^2}=O(\sqrt N).
-$$
+```
 
 For $`k^2\le dN`$ sum first in $`j`$, obtaining a bounded geometric series per square. For $`k^2>dN`$ the remaining total is bounded by a constant times $`\sum_{k^2>dN}2^{dN-k^2}`$, also bounded. The net twist count has second moment bounded on $`[0,B]`$ by the layer opportunities. Restoring the twists therefore changes a residue average by at most $`O_B(\sqrt N/M)`$ in root mean square. Since $`M`$ is asymptotically $`N/18`$, this adds only $`O_B(1/M)`$ in squared error.
 

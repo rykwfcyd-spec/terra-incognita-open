@@ -11,16 +11,16 @@ Read one letter from a stationary hidden Markov chain at each integer time. Use 
 1. It comes from a stationary, mixing, reversible process. In every exact reversible realization the state determines a layer and $`r`$ angles. These evolve by the **same** Markov kernel in every realization, even conditional on the full current hidden state. At every finite lag the joint law of the hidden endpoints is singular relative to the product of their marginals. No finite reversible realization is possible.
 2. Among reversible chains at error $`\epsilon`$ the infimum of internal mixing time satisfies
 
-$$
+```math
                    t_{\rm opt}(\epsilon)\asymp
                            \epsilon^{-r/(r+d)}.                   \qquad\text{(1)}
-$$
+```
 
    The upper bound uses finite reversible chains. The lower bound permits arbitrary state spaces and even drops detailed balance if
 
-$$
+```math
               D(\pi(dx)P(x,dy)\ \|\ \pi(dy)P(y,dx))\le\epsilon.  \qquad\text{(2)}
-$$
+```
 
    Stationarity is still required. The error and reversal budgets can independently be decreased for the lower bound.
 
@@ -32,21 +32,21 @@ Without a reversal restriction the same positive four-letter distribution has a 
 
 Use $`\mathbb T=\mathbb R/\mathbb Z`$ for angles in turns, identifying a turn $`x`$ with $`e^{2\pi\mathrm i x}`$ when using complex coordinates. Let $`\Theta`$ have $`d`$ rows $`\theta_j\in\mathbb T^r`$ and require for a constant $`c_*>0`$
 
-$$
+```math
  \Delta(k)=\max_{1\le j\le d}\|k\cdot\theta_j\|_{\mathbb T}
                  \ge c_* |k|_\infty^{-r/d},
                   \qquad 0\ne k\in\mathbb Z^r.                  \qquad\text{(3)}
-$$
+```
 
 The norm on turns is distance to an integer. Section 6 supplies such matrices for all $`r,d`$.
 
 Use $`m=d+2`$ layers $`0,\ldots,d+1`$. The oriented turn $`a_{ij}`$ is zero except for $`a_{1,j+1}=\theta_j`$ and its negative on the reverse edge. Let $`\rho_{ij}`$ be the corresponding vector of unit complex numbers. Multiplication of phase vectors is componentwise. Start with an independent uniform layer and Haar phase $`z\in\mathbb T^r`$. From $`(i,z)`$ choose a uniform layer $`j`$, independently, and go to $`(j,\rho_{ij}z)`$. At every reading emit the layer and $`r`$ pairs of signs. Given the layer and phase, draw all signs independently with
 
-$$
+```math
         W_l=S_l+\mathrm i T_l,\qquad
         \mathbb E[S_l\mid z]=\mathrm{Re}z_l,\qquad
         \mathbb E[T_l\mid z]=\mathrm{Im}z_l .
-$$
+```
 
 Include the fresh signs in the state. Reversibility follows by reversing the layer edge and the rotation, with the same two independent emission laws attached to its ends. Every word has positive probability since on each fixed layer path the exceptional initial phases where a required sign has zero probability have Haar measure zero.
 
@@ -54,15 +54,15 @@ These prescriptions specify $`p`$ by four emissions and three steps. Equivalentl
 
 For any $`k\in\mathbb Z^r`$, on functions of the form $`h(i)z^k`$ the underlying transition acts by the Hermitian layer matrix
 
-$$
+```math
                  T(k)_{ij}=m^{-1}\exp(2\pi\mathrm i k\cdot a_{ij}).
-$$
+```
 
 Its operator norm for $`k\ne0`$ satisfies
 
-$$
+```math
                          \|T(k)\|\le 1-c\Delta(k)^2 .             \qquad\text{(4)}
-$$
+```
 
 Indeed $`I-T(k)`$ has quadratic form $`\sum_{ij}|h_i-\rho_{ij}^k h_j|^2/(2m)`$ in ordinary Euclidean coordinates. The edges through zero control all $`h_i-h_0`$. The triangle through the edge maximizing (3) then controls $`\Delta(k)|h_0|`$ by a constant times the square root of the form. This bounds the form below by $`c\Delta(k)^2\|h\|^2`$. At the negative end the diagonal $`1/m`$ and absolute off-diagonal row sum $`1-1/m`$ bound every eigenvalue below by $`-1+2/m`$. This proves (4). The zero mode averages the layers in one step. Trigonometric polynomial density and contraction give convergence of powers on each fixed $`L^2`$ function to its mean. The signs are redrawn, so this holds for the full source as well.
 
@@ -70,23 +70,23 @@ Indeed $`I-T(k)`$ has quadratic form $`\sum_{ij}|h_i-\rho_{ij}^k h_j|^2/(2m)`$ i
 
 First take a reversible candidate at TV error $`e_0`$. Write $`i(x)`$ for its displayed layer and $`W_l(x)`$ for the displayed complex signs. Define
 
-$$
+```math
  Z_l(x)=\mathbb E[\overline{\rho_{i(x),i(X_1),l}} W_l(X_1)\mid X_0=x],
  \quad
  p_j(x)=\Pr(i(X_1)=j\mid X_0=x),\quad
  U_l(x)=m\,\mathbb E[1_{\{i(X_1)=0\}}W_l(X_1)\mid X_0=x] .
-$$
+```
 
 All these functions are bounded by fixed constants, with $`|Z_l|\le\sqrt2`$. In the source $`Z_l=U_l=z_l`$ and $`p_j=1/m`$. In **any** reversible candidate,
 
-$$
+```math
  \begin{split}
   |\mathbb E |Z_l|^2-1|+\mathbb E |U_l-Z_l|^2+
                   \sum_j\mathbb E |p_j-1/m|^2 &\le C e_0,\\
   \mathbb E |Z_l(X_1)-\rho_{i(X_0),i(X_1),l} Z_l(X_0)|^2
                                                     &\le C e_0 . \qquad\text{(5)}
  \end{split}
-$$
+```
 
 To check the first line, any product of two conditional expectations of functions of the present and next readings can be averaged by putting the first test on the present and **previous** readings. This uses reversibility and conditional independence and takes three readings. In the second line the only new term after expansion is the cross term. Given $`X_0,X_1`$, the prediction at $`X_0`$ can use the previous reading while the prediction at $`X_1`$ uses the following one. The factor $`\rho`$ is observed at the two central positions. Thus it is a bounded four-letter expectation. All the squared discrepancies vanish in the source. This proves (5), with error linear in TV.
 
@@ -94,10 +94,10 @@ At zero error the conditional next layer is uniform and $`Z`$ follows the stated
 
 For use with growing frequencies we need only
 
-$$
+```math
   \mathbb E A(Z)^2\to1,\qquad
                     A(z)=\min(1,|z_1|,\ldots,|z_r|).              \qquad\text{(6)}
-$$
+```
 
 Indeed take any convergent subsequence of the laws of the two adjacent layer and $`Z`$ pairs in their fixed compact range. Equation (5) passes the rotation relation to the limit. The next layer is uniform independently of the current pair in the limit by Cauchy–Schwarz applied to $`p_j-1/m`$. The distance of $`U_l`$ to the square tends to zero in mean square because its two real coordinates have absolute value at most $`m p_0`$. Thus the preceding square and invariance argument applies to the limit. Every limit gives (6). This step requires no rate for approaching the circle.
 
@@ -105,31 +105,31 @@ Indeed take any convergent subsequence of the laws of the two adjacent layer and
 
 Keep the reversible comparison error $`e_0\le C_0\epsilon`$ with $`C_0`$ fixed. For $`k\ne0`$ use
 
-$$
+```math
        f_k(z)= A(z)\prod_l (z_l/|z_l|)^{k_l},
-$$
+```
 
 set to zero if any coordinate vanishes. Its modulus is at most one. Its Lipschitz constant is at most $`C_r |k|_\infty`$, by subtracting the amplitudes first, then weighting the angular difference by the smaller amplitude. For nonzero $`z,w`$ in one coordinate use
 $`\min(|z|,|w|)|z/|z|-w/|w||\le2|z-w|`$.
 Write $`f=f_k(Z)`$. From (5),
 
-$$
+```math
                  \mathbb E|f(X_1)-f(X_0)|^2
                     \le C(|k|_\infty^2\epsilon+\Delta(k)^2).    \qquad\text{(7)}
-$$
+```
 
 Moreover if $`b_i=\mathbb E[1_{\{i(X_0)=i\}} f(X_0)]`$, then
 
-$$
+```math
                   |b_j-\rho_{ij}^k b_i|\le C |k|_\infty\sqrt\epsilon .
-$$
+```
 
 In fact replace $`f(X_1)`$ on the edge $`ij`$ by $`\rho_{ij}^k f(X_0)`$ at that mean absolute cost. At the start use $`p_j=1/m+O_2(\sqrt\epsilon)`$ and at the end use the reversed probability $`p_i`$. The original two edge integrals are therefore within that error of $`b_j/m`$ and $`\rho_{ij}^k b_i/m`$. The triangles through zero yield
 
-$$
+```math
                     |\mathbb E f|\le
                      C |k|_\infty\sqrt\epsilon/\Delta(k).        \qquad\text{(8)}
-$$
+```
 
 This prevents a near resonance from giving a nearly constant test.
 
@@ -137,10 +137,10 @@ Choose $`K=\lfloor c_2\epsilon^{-d/(2(r+d))}\rfloor`$. Among the images under $`
 
 For every integer $`n\ge1`$ the reversible chain has
 
-$$
+```math
             \mathbb E|f(X_n)-f(X_0)|^2
                        \le n\,\mathbb E|f(X_1)-f(X_0)|^2
-$$
+```
 
 by $`1-x^n\le n(1-x)`$ on $`[-1,1]`$ and self-adjoint spectral calculus. At $`n=\lfloor c_3\epsilon^{-r/(r+d)}\rfloor`$ for small $`c_3>0`$ the real part of the covariance with conjugation is at least $`3/4`$. For a bounded complex test of modulus at most one the absolute covariance is at most $`2d(n)`$. This proves the lower bound for reversible candidates.
 
@@ -158,36 +158,36 @@ Given the layer sequence, couple to the original exact shifts started from the s
 
 To bound the worst starting error let $`k`$ range over integer representatives of the grid frequencies, $`-N/2\le k_l<N/2`$. Let $`T_N(k)`$ be the layer matrix on mode $`k`$ before redrawing signs. In comparison to $`T(k)`$ its entries have the extra factors of the characteristic functions of the rounding errors and of the added noise. The noise factor is
 
-$$
+```math
                \prod_l \cos^2(\pi k_l/N)\le e^{-c |k|_\infty^2/N^2}.
-$$
+```
 
 The other factors have modulus at most one. Row and column sums of absolute values therefore bound $`\|T_N(k)\|`$ by this same upper bound. Also $`\|T_N(k)-T(k)\|\le C |k|_\infty^2/N^2`$ by centering the perturbations and the real Taylor remainder for the complex exponential. Combine with (4), separating whether $`C |k|_\infty^2/N^2`$ is at most half of the loss in (4) or larger. With a new $`c>0`$ this gives
 
-$$
+```math
         \|T_N(k)\|\le\exp\{-c (|k|_\infty^2/N^2+\Delta(k)^2)\},
                            \qquad k\ne0 .                       \qquad\text{(9)}
-$$
+```
 
 There is no logarithmic loss from summing the modes. Write $`D_N=N^{-r/(r+d)}`$. Send $`k`$ to
 
-$$
+```math
         v_k=(k/N,\Theta k-\mathrm{nint}(\Theta k))\in\mathbb R^{r+d},
-$$
+```
 
 using any nearest integers. For different $`k,k'`$ their distance is at least
 
-$$
+```math
  \max\{|k-k'|_\infty/N,\ c_* |k-k'|_\infty^{-r/d}\}
                    \ge c_4 D_N .
-$$
+```
 
 This includes distance from $`v_0=0`$. Disjoint balls give at most $`C_4(j+1)^{r+d}`$ vectors within distance $`(j+1)c_4 D_N`$ of zero for $`j\ge1`$. Consequently (9) gives
 
-$$
+```math
           \sum_{k\ne0}\|T_N(k)\|^{2n}
           \le C_4\sum_{j\ge1}(j+1)^{r+d} e^{-c_5 n D_N^2 j^2}.
-$$
+```
 
 For any fixed starting layer and grid point the squared $`L^2`$ error of the density relative to stationary uniform mass is bounded by $`m`$ times the left side, by finite Fourier orthogonality. Indeed the initial layer row is a point mass of Euclidean norm one on every frequency, the zero mode is exact after the first step, and converting to a density costs a factor $`m`$ in the squared norm. For $`n=\lceil C_5 D_N^{-2}\rceil`$ with $`C_5`$ sufficiently large, the TV distance is at most $`1/4`$ by Cauchy–Schwarz. Conditional signs are freshly correct after any positive step, so the same bound holds for the full state. This proves the upper half of (1). $`\square`$
 
@@ -195,9 +195,9 @@ For any fixed starting layer and grid point the squared $`L^2`$ error of the den
 
 Here is an elementary version of the number-field construction for badly approximable systems. Set $`D=r+d`$ and take the monic polynomial
 
-$$
+```math
                     \prod_{j=1}^D (x-6j)-2 .
-$$
+```
 
 It is irreducible by Eisenstein at two and has $`D`$ real distinct roots. At the two endpoints $`6j\pm1`$ the products before subtracting two have opposite signs and magnitude at least $`5^{D-1}`$. Order the roots increasingly. For the first $`d`$ roots, let $`B`$ be the matrix of powers $`0,\ldots,d-1`$ and $`C`$ that of powers $`d,\ldots,D-1`$, with one root per row. Take $`\Theta=B^{-1}C`$ modulo one. For $`k\ne0`$ choose integers $`p`$ so $`p+B^{-1}C k`$ has maximum norm $`\Delta(k)`$, hence $`|p|_\infty\le C_6 |k|_\infty`$.
 

@@ -6,29 +6,29 @@ Let $`\Pi`$ be a countable group, with marked images $`G_j,G`$. Let $`\lambda_j\
 
 Suppose that for every symmetric finitely supported probability $`\eta`$ on $`\Pi`$,
 
-$$
+```math
                         \limsup_j \rho_{G_j}(\eta)\le \rho_G(\eta).       \qquad\text{(1)}
-$$
+```
 
 Then
 
-$$
+```math
                                    \liminf_j h_j\ge h .                 \qquad\text{(2)}
-$$
+```
 
 For a fixed step law it suffices in (1) to use a sequence of symmetric finite tests depending on the limit law. In fact, use the following construction.
 
 Fix $`n`$ and a finite sublaw $`\sigma\le p_n`$ at the limit from a restriction to a finite set. Lift the contributing paths to $`\Pi^n`$ with their original iid weights. Keep a **finite** list approximating their mass arbitrarily well. Write $`\beta`$ for the resulting finite endpoint sublaw on $`\Pi`$, of mass $`m>0`$. Use the same list with weights from $`\lambda_j`$ to obtain $`\beta_j`$. Its image on $`G_j`$ is bounded by the corresponding $`n`$-step law. As $`\|\beta_j-\beta\|_1\to0`$, (1) with
 
-$$
+```math
                           \eta=\check\beta*\beta/m^2
-$$
+```
 
 gives $`\limsup_j\|T_{\beta_j}\|_{2,G_j}\le\|T_\beta\|_{2,G}`$. Indeed the squares of the norms at fixed weights are $`m^2`$ times the respective spectral radii. Now apply [the general lower bound](ENTROPY.md#1-a-bound-from-one-part-of-a-single-convolution-power) on each $`G_j`$. This gives
 
-$$
+```math
           \liminf_j h_j\ge\frac{2m}n\log\frac{m}{\|T_\beta\|_{2,G}} .
-$$
+```
 
 Pass to full lists by norm continuity in $`\ell^1`$ on $`G`$ and use the good sets as $`n\to\infty`$. This proves (2).
 

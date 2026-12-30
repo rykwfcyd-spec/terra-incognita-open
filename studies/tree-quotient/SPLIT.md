@@ -6,10 +6,10 @@
 
 Let $`\beta`$ be a refinement of $`\alpha`$ as in [the distributional theorem](BOX.md). There is a fixed deterministic map $`F`$ of vertices taking the input root to the output root, taking every edge to an edge, and satisfying
 
-$$
+```math
  \|\mathcal L(F(X_n),F(X_{n+1}))-\mathcal L(Y_n,Y_{n+1})\|_{\rm TV}
                                               \longrightarrow 0.\qquad\text{(1)}
-$$
+```
 
 For a strict refinement [three consecutive observations](BOX.md#3-three-observations-and-entire-paths) cannot be matched. Every random choice in the construction below is a deterministic function of letters in a vertex address. No new randomness is available to $`F`$.
 
@@ -17,11 +17,11 @@ Treat a single input coordinate with its assigned group of $`s`$ output coordina
 
 The output must reproduce the distribution of the **vector** of depths. If their sum is $`t`$ near $`u\alpha_i n`$, the target deviations of the first $`s-1`$ depths about $`t\gamma`$ have to look locally Gaussian with covariance approximately
 
-$$
+```math
            \frac{t}{u} V,\qquad
  V=\mathrm{diag}(\gamma_1,\ldots,\gamma_{s-1})
                       -\gamma_{< s}\gamma_{< s}^{\mathsf T}.\qquad\text{(2)}
-$$
+```
 
 The last depth is fixed by the sum. [The radial calculation](RADII.md) proves the required total variation version with the parity constraint on the sums. Assigning letters independently to output trees with frequencies $`\gamma`$ would give covariance $`t V`$ and miss the factor $`1/u`$.
 
@@ -47,10 +47,10 @@ Let $`G_{t,\gamma}`$ be the lattice Gaussian approximation in [the radial calcul
 
 First use ideal independent count and rotation laws. In a complete block the count vector has mean $`L\gamma`$ and its first $`s-1`$ coordinates have covariance
 
-$$
+```math
           \left(L+J(J-1)\lfloor\theta L/J\rfloor\right)V
                             =(L/u+O(1))V.
-$$
+```
 
 Summed over completed blocks, a positive limiting fraction of the positions are independent singletons. The local limit proof in [the radial calculation](RADII.md#3-the-distribution-inside-one-group) gives the claimed Gaussian shape for their total together with the size-$`J`$ groups, with the total completed length in place of $`t`$. Omitting any fixed initial number of blocks does not affect this assertion.
 

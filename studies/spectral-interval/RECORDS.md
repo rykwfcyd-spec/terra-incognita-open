@@ -8,9 +8,9 @@ Take a free group $`F`$ with finite basis $`S`$. Enlarge the ambient free group 
 
 Choose finite 2-group images of $`F`$ with surjections
 
-$$
+```math
                     F\twoheadrightarrow B\twoheadrightarrow C
-$$
+```
 
 such that $`C`$ has no nonempty reduced relation of length $`\le 2R+4`$ and $`B`$ none of length $`\le D`$. For instance take [finite truncated polynomial images](../quotient-entropy/BOUNDARY.md#2-initial-systems-close-to-the-free-entropy) and, in choosing $`B`$, take also the diagonal with $`C`$. These word graphs have no loops, doubled edges or involutory letters. The sizes of the graphs are not bounded as $`R,D`$ grow.
 
@@ -20,10 +20,10 @@ Take one more finite 2-group image $`Q`$. For a word in $`F`$ record its endpoin
 
 Let $`E(B)`$ be the set of positively oriented edges of $`B`$. Put $`\phi(x)\in\{0,1\}^{E(B)}`$ equal to the parity vector of $`x\in Q`$, now regarded as a point of real Euclidean space. Define $`d_Q`$ by the marked word metric of $`Q`$. Then
 
-$$
+```math
   \|\phi(x)-\phi(y)\|_2=1\quad\text{on edges},\qquad
   d_Q(x,y)\ge R\Longrightarrow\|\phi(x)-\phi(y)\|_2\ge\sqrt R.\qquad\text{(1)}
-$$
+```
 
 This is the short-distance wall argument for binary homology covers, compare [Arzhantseva, Guentner and Špakula, Proposition 3.11](https://www.mat.univie.ac.at/~arjantseva/Abs/CE-not-A.pdf#page=9).
 
@@ -37,9 +37,9 @@ For a subset $`A`$ of the positively oriented edges $`E(Q)`$ take the free group
 
 Take any finite $`Q`$-invariant family $`\mathcal A`$ of such subsets. Retain the pointer endpoint $`q(w)`$ as well as all $`r_A(w)`$. For concatenation,
 
-$$
+```math
  r_A(wv)=r_A(w)\,\bigl(q(w)\cdot r_{q(w)^{-1}A}(v)\bigr),
-$$
+```
 
 where the dot relabels edges by left translation. Adjacent inverse letters cancel in all records. Hence this is a homomorphism to a semidirect product of a finite product of free groups by $`Q`$. Denote its image by $`H_{\mathcal A}`$. It is admissible in the sense of [the interval proof](PROOF.md#3-the-class-preserved-by-refinement), also at two. Dropping an invariant collection of records gives an actual quotient. The formula also explains how to continue from any current state. Each coordinate appends the signed names of edges from the **actual** pointer position, with the same subset $`A`$ in absolute coordinates.
 
@@ -55,16 +55,16 @@ Here is the precise local lifting property. Let $`U\subset E(Q)`$ contain no pai
 
 For a vertex of the initial image regard its $`k`$ full records as a point of a product of free trees, using distance equal to the **sum** of the word distances. A single free letter changes this distance by one. Denote the point by $`r(x)`$ and the pointer by $`q(x)`$. Then
 
-$$
+```math
                          d_Q(q(x),q(y))\le d(r(x),r(y)).\qquad\text{(2)}
-$$
+```
 
 Indeed let $`c(x)`$ be the integer signed edge counts given by exponent sums of the full records, and take the boundary of each directed edge to be its terminal minus its initial vertex. We have
 
-$$
+```math
    \partial(c(y)-c(x))=\delta_{q(y)}-\delta_{q(x)},\qquad
    \|c(y)-c(x)\|_1\le d(r(x),r(y)).
-$$
+```
 
 Evaluate the boundary on the distance function from $`q(x)`$, which changes by at most one across each edge. This proves (2). It is essential that the $`k`$ color classes **partition** the edges. Their number is independent of the large girth parameter, although the ranks of their free groups can be enormous.
 

@@ -14,18 +14,18 @@ Start with $`n`$ independent fair bits. The output is a vertex of an infinite re
 
 The smallest possible largest probability is
 
-$$
+```math
                    m=2^{-n}\binom n{\lfloor n/2\rfloor}.
-$$
+```
 
 Returning the number of ones along a path attains it. Now draw two inputs independently. How rarely can the answers coincide? Without any other restriction the best probability is of order $`1/n`$. Requiring the best possible largest probability changes this to $`n^{-2/3}`$. The ordinary weight map gives order $`n^{-1/2}`$.
 
 More generally, if every $`p(v)\le (1+\gamma)m`$ with $`0\le\gamma\le1`$, the [minimum collision probability](SLACK.md) satisfies
 
-$$
+```math
                         \min \sum_v p(v)^2\asymp
                               \frac1{n(\gamma+n^{-1/3})}.
-$$
+```
 
 A vanishing relative tolerance always costs an unbounded number of nats in order-two entropy. At zero tolerance [a path of order $`n^{1/3}`$ heavy vertices is compulsory](TRUNK.md). A [two-count construction](SWEEP.md) improves on the order achieved by the ordinary weight map. [Interpolating monotone heights](RAMPS.md) then gave a matching example.
 
@@ -41,9 +41,9 @@ For Rényi entropy of fixed order below one, the maximum grows linearly in $`n`$
 
 A single map for each $`n`$ attains all these estimates with their stated precision. One can decide **afterward** how many candidate vertices to name. Let $`A(s)`$ be the probability covered by the $`\lfloor e^s\rfloor`$ most likely vertices. For $`1\le s\le c n`$ the [same construction](UNIVERSAL.md) achieves
 
-$$
+```math
                           -\log(1-A(s))\asymp s^{3/2}/\sqrt n .
-$$
+```
 
 Every map satisfies the lower bound. This simultaneous result allows a constant factor in the largest probability. The collision theorem explains why making that factor exactly one changes the answer.
 

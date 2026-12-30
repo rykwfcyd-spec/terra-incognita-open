@@ -8,18 +8,18 @@
 
 各世代の子孫の平均密度を足したものを $`r=\sum_{n\ge1}k^{*n}`$ とし、始点も含めた応答を $`R=\delta_0+r`$ とする。$`r`$ は負の時刻で零である。Laplace 変換は $`\widehat R=(1-\widehat k)^{-1}`$。異なる $`\beta_i`$ を昇順に並べると $`1-\sum_i c_i/(\beta_i+z)`$ は各極の間で狭義増加し、零点は $`-\beta_1`$ と 0 の間および隣り合う極の間に一つずつある。導関数が正なので $`\widehat R`$ の極の留数は正である。従って
 
-$$
+```math
 r(t)=\sum_i A_i e^{-p_i t},\qquad A_i,p_i>0.
-$$
+```
 
 逆に任意のこの形の $`r`$ から $`\widehat k=1-1/(1+\widehat r)`$ を作れば、同じ極の議論で正の指数和となり $`\widehat k(0)\in(0,1)`$ になる。重複する指数はまとめる。
 
 三点の順序を入れ替えても定数項と二点相関の和は変わらないので、差には三次キュムラントだけが残る。$`t_1=0,t_2=a,t_3=T=a+b`$ とする。三次キュムラント密度を $`\Lambda`$ で割った値を $`F(a,b)`$ と書くと
 
-$$
+```math
 F(a,b)=\int\prod_{i=1}^3 R(t_i-v)\,dv+
 \sum_{i=1}^3\iint R(t_i-u)\,r(v-u)\,R(t_j-v)R(t_k-v)\,du\,dv, \qquad\text{(1)}
-$$
+```
 
 ただし各項で $`j,k`$ は $`i`$ 以外の二つ。積分は実直線全体でとる。
 
@@ -27,27 +27,27 @@ $$
 
 $`H(x)=\int_0^\infty r(s)r(s+x)\,ds`$ と置く。$`x>0`$ に対し $`C(x)=r(x)+H(x)`$ とする。$`R`$ の自己相関は $`\delta_0+C(|x|)`$ である。(1) の $`u`$ 積分はこの自己相関から $`R(t_i-v)`$ を引いたもの。従って $`v<0`$、$`0<v<a`$ と点質量を分けると
 
-$$
+```math
 \begin{aligned}
 F(a,b)={}&r(a)r(T)+H(a)r(T)+r(a)H(T)+C(a)r(b)\\
 &+\int_0^\infty \{ C(s)r(a+s)r(T+s)\\
 &\qquad +r(s)H(a+s)r(T+s)+r(s)r(a+s)H(T+s)\}\,ds\\
 &+\int_0^a C(v)r(a-v)r(T-v)\,dv.                         \qquad\text{(2)}
 \end{aligned}
-$$
+```
 
 ## 指数和での厳密な式
 
 $`h_i=\sum_k A_k/(p_i+p_k)`$ とすると $`H(x)=\sum_i A_i h_i e^{-p_i x}`$。$`i,j,k`$ の指数をそれぞれ $`u,v,w`$ と略記し
 
-$$
+```math
 P_{ij}=e^{-u a-vT},\quad Q_{kj}=e^{-w a-vb},\quad
 J_{ijk}=\frac{Q_{kj}-P_{ij}}{u+v-w}
-$$
+```
 
 と置く。$`u+v=w`$ のときは $`J_{ijk}=aP_{ij}`$。振幅に関する次数ごとに (2) を書くと
 
-$$
+```math
 \begin{aligned}
 F_2&=r(a)r(T)+r(a)r(b),\\
 F_3&=H(a)r(T)+r(a)H(T)+H(a)r(b)
@@ -55,13 +55,13 @@ F_3&=H(a)r(T)+r(a)H(T)+H(a)r(b)
 F_4&=\sum_{ijk} A_i A_j A_k
 \left[\frac{(h_i+h_j+h_k)P_{ij}}{u+v+w}+h_k J_{ijk}\right].
 \end{aligned}
-$$
+```
 
 求める差は $`\Lambda \sum_{\ell=2}^4 (F_\ell(a,b)-F_\ell(b,a))`$。一種類 $`r(t)=A e^{-pt}`$ では四次が消え、
 
-$$
+```math
 \Lambda A^2\left(1+\frac{A}{3p}\right)e^{-pT}(e^{-pa}-e^{-pb})
-$$
+```
 
 となり厳密に正である。
 
