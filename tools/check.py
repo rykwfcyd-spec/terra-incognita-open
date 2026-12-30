@@ -57,7 +57,7 @@ def check_math_rendering(page):
         sys.exit(f"{page.relative_to(ROOT)}: start the next line of a fenced formula with the line break.")
     # In a fenced formula "<i" is read as an HTML tag.
     if any(re.search(r"<[A-Za-z/!?]", b) for b in math_blocks):
-        sys.exit(f"{page.relative_to(ROOT)}: write \\\\lt before a letter in a fenced formula.")
+        sys.exit(f"{page.relative_to(ROOT)}: write \\lt before a letter in a fenced formula.")
     # Without blank lines around it a display pair stays raw text on GitHub.
     lines, inside = prose.split("\n"), False
     for i, line in enumerate(lines):
