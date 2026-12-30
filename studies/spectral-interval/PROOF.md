@@ -7,9 +7,11 @@
 Let $\Pi$ be a finitely generated virtually free group, and let $\mu$ be **any symmetric probability law** on it. For every quotient use the pushed-forward law without changing the step probabilities. Denote by $\rho$ the norm of convolution on $\ell^2$ of the group, equivalently the exponential rate of even return probabilities. No moment or generation hypothesis is needed.
 
 **Theorem.** For any fixed marked quotient $\Gamma$ the values of $\rho_Q$ for diagrams of marked surjections
+
 $$
                     \Pi\twoheadrightarrow Q\twoheadrightarrow\Gamma
 $$
+
 form the full interval $[\rho_\Pi,\rho_\Gamma]$. In particular the spectrum on all normal quotients is $[\rho_\Pi,1]$.
 
 If $\Gamma$ is residually finite, all the intermediate groups can be required to be residually finite. For $\Pi$ free, or a free product of finitely many infinite cyclic and order-two groups, one may similarly retain residual finiteness at the prime two if $\Gamma$ has it. Residually finite at two means that every nonidentity element survives in some finite group of order a power of two.
@@ -21,15 +23,19 @@ The proof works for any finitely generated $\Pi$ with a finite-index subgroup em
 ## 2. Elementary norm facts
 
 For a symmetric probability, the convolution matrix has nonnegative entries. Its norm is the supremum of its Rayleigh quotients on nonnegative finitely supported vectors, by taking absolute values. It is also
+
 $$
                   \rho=\sup_{n\ge1}\mu^{*2n}(1)^{1/(2n)}.
 $$
+
 For example, each even return is bounded by the corresponding power of the norm. Conversely compress to a finite set. The trace of its even power is at least the corresponding power of its top eigenvalue and at most the cardinality of the set times the unrestricted even return from identity by translation invariance. Take roots and exhaust the group. In particular the radius increases weakly on taking a quotient. It is unchanged on quotienting by an amenable normal subgroup, by [the Følner comparison](../quotient-entropy/RELATIVE.md#4-why-the-spectral-radius-stays-fixed).
 
 For increasing normal subgroups $N_j$ of $\Pi$,
+
 $$
                  \rho_{\Pi/\bigcup_jN_j}=\sup_j\rho_{\Pi/N_j}.\qquad\text{(1)}
 $$
+
 Indeed at every fixed even time the return probabilities increase to the return probability for the union by monotone convergence. The two suprema commute. Equality (1) is a reason for insisting on a chain of **actual quotients**.
 
 ## 3. The class preserved by refinement
@@ -37,13 +43,17 @@ Indeed at every fixed even time the return probabilities increase to the return 
 Call a countable group admissible here if it has a normal subgroup of finite index embedded in a finite product of free groups of finite rank. For the version at two require the index to be a power of two. Subgroups inherit the condition, by intersection with the normal subgroup. Finite products preserve it. So does a finite extension with the same proviso on the index for a normal extension. If $B\triangleleft A$ has finite index and $C\triangleleft B$ is a suitable normal subgroup, intersect the finitely many $A$-conjugates of $C$. Its index in $B$ divides a product of the indices by the diagonal embedding into the product of finite quotients. The intersection still embeds in the original direct product of free groups.
 
 Every admissible group embeds in
+
 $$
                           F^m\rtimes P\qquad\text{(2)}
 $$
+
 for a free group $F$ of finite rank and a finite permutation group $P$ permuting the $m$ factors. In the version at two, $P$ is a 2-group. To see this, choose the normal subgroup $B$ as above and a section $s$ of the quotient $P_0=A/B$ with $s(1)=1$. For $g\in A$ keep $\bar g\in P_0$ and the $B$-coordinates
+
 $$
                         s(x)g\,s(x\bar g)^{-1}\qquad (x\in P_0).
 $$
+
 In a product the second array is reindexed by $x\mapsto x\bar g$ before multiplication with the first. This is an injective homomorphism. Embed the $B$-coordinates in their direct products, enlarging to a common free rank if necessary. The resulting permutations act on the copies and require no automorphism inside any free group. This elementary version of the wreath embedding is also why the later construction may be repeated.
 
 Admissible groups are residually finite, with the corresponding assertion at two. Free groups have finite 2-group quotients separating arbitrary finite balls by [truncated polynomials](../quotient-entropy/BOUNDARY.md#2-initial-systems-close-to-the-free-entropy). Use the product for the normal subgroup and intersect the finitely many conjugates of a separating normal subgroup of finite index there, as above. A virtually free group has the required normal free subgroup by taking a finite-index core. For the indicated free products take the kernel of reduction modulo two on all generators. It acts freely on the tree without inversions, as it contains no conjugate of an involutory generator.

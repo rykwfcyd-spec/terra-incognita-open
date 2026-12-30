@@ -5,11 +5,13 @@
 ## 1. Maximal failure even at fixed degree
 
 Fix an integer $D\ge3$. Put $q=D-1$, $u=(q-1)/(q+1)$. There are symmetric simple walks of degree $D$ on **amenable** groups $G_R$ such that
+
 $$
   \rho_R=1,\qquad h_R\to u\log q,\qquad
   \mathrm{dist}(\log K_R(g,\xi),\{-\log q,\log q\})
                    \to0\quad\text{in every finite } L^p .\qquad\text{(1)}
 $$
+
 The last law is the product of the uniform step and the **full Poisson boundary law** of that walk. Each log derivative is bounded in absolute value by $\log D$. This disproves stability under averaged convergence in the [spectral converse](CONVERSE.md). The spectral radius at exact equality would be $2\sqrt q/(q+1)<1$.
 
 ## 2. The construction works also in odd degree
@@ -25,14 +27,18 @@ For completeness, $\rho_R=1$ can also be seen without using the amenability crit
 In the coupling of Section 2, write $U$ for the first letter, $\Xi$ for the limiting ray in the original tree and $J$ for its first direction. The argument with [stabilized parities](../quotient-entropy/PROOF.md#4-recovering-prefixes-and-passing-to-entropy) gives functions $J_R$ of the quotient boundary with $\Pr(J_R\ne J)\to0$. Only the $D$ parities at the origin are needed.
 
 By symmetry of the tree, from the first step at a neighbor the chance of ever coming back is $1/q$. This follows by stopping $q^{-\mathrm{distance}}$ at zero or a high level. If the walk never comes back, $J=U$. Otherwise $J$ is a new uniform choice. Bayes' rule thus gives
+
 $$
      D\Pr(U=i\mid J=j)=
                 \begin{cases} q&i=j,\\1/q&i\ne j.\end{cases}\qquad\text{(2)}
 $$
+
 In particular $I(U;J)=u\log q$. The full entropy of the tree walk is also $u\log q$ by [the direct radius calculation](PROOF.md#2-calculation). If $\mathcal B_R$ denotes the invariant information on the quotient,
+
 $$
              I(U;J_R)\le I(U;\mathcal B_R)=h_R\le u\log q .
 $$
+
 The outer terms approach one another by the finite-alphabet coupling. The difference of the first two terms is the expected relative entropy between the conditional letter laws given $\mathcal B_R$ and given $J_R$. Pinsker's inequality makes their mean absolute discrepancy tend to zero. The conditional law given $J_R$ also approaches (2) in the stated coupling. Since $D\Pr(U=i\mid\mathcal B_R)=K_R(s_i,\xi)$ this proves the two-value approximation in probability. Stationarity gives $K_R\le D$ and the inverse transform gives $K_R\ge1/D$, proving (1). $\square$
 
 The inverse implication fails as strongly as possible on the high side of the spectral radius. In the upper bound by an essential supremum in [equation (5)](CONVERSE.md), the supremum stays one even though the conditional mean square-root ratio converges in every finite moment to $2\sqrt q/(q+1)$.

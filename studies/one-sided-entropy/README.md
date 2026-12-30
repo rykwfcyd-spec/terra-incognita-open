@@ -13,14 +13,18 @@ Consider the uncertainty of the endpoint of a walk, measured per step. For Rény
 Put a regular tree on every edge of the integer line. A pointer takes fair steps on the line. When it crosses an edge, the walk on that tree takes a step. Put another copy of the integer line on each edge, and have the new coordinate take its own independent step at each crossing. The upper half of the curve is unchanged. This remains true however many such coordinates are added.
 
 For $D$ simultaneous coordinates per edge, each a line or a regular tree, let $B$ be their joint walk run on **one** edge for all time. Then $\Gamma$, the walk with the pointer, satisfies
+
 $$
  h_a(\Gamma)=h_a(B) \quad (1\le a\le\infty),\qquad
  h_a(\Gamma)>h_a(B) \quad (0< a<1).
 $$
+
 At order $1-\epsilon$ with $L=\log(1/\epsilon)$ the excess is
+
 $$
                    \frac{D^2}{8}\epsilon(L-\log L+O(1))^2.
 $$
+
 In particular the left derivative at one is infinite in magnitude. The right derivative is finite. The coefficient counts a tree with positive speed and a line with zero speed equally.
 
 ## What sets the coefficient?

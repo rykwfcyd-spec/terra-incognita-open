@@ -7,11 +7,13 @@
 A stationary discrete-time Markov chain on a standard Borel space displays a letter $Y_t$ from a finite alphabet as a function of its state $X_t$. Reversibility means invariance of the stationary one-step law under swapping its two entries. A random emission made independently given the state can be included in the state with the fresh randomness redrawn at every step. This preserves reversibility.
 
 Use total variation with maximum one. For the internal transition $P$ and stationary law $\pi$, set
+
 $$
         d(n)=\mathrm*{ess\,sup}_{x\sim\pi}
                     \|P^n(x,\cdot)-\pi\|_{\rm TV},\qquad
         t_{\rm mix}=\inf\{n\ge1:d(n)\le1/4\}.
 $$
+
 An empty infimum is infinite. A lower bound also holds with the supremum over all starting states. Our upper bounds use finite chains with all states of positive mass.
 
 Let $p_{abc}$ be a stationary triple distribution. For each central letter $b$ form $M_b=(p_{abc})_{a,c}$. Stationarity here means $\sum_c p_{abc}=\sum_c p_{cab}$ for each pair $a,b$. A matrix is completely positive in the matrix factorization sense if it is a sum of outer products of nonnegative real columns with themselves.
@@ -28,15 +30,19 @@ These two conclusions hold for the reversible infimum, the unrestricted infimum,
 ## 2. Compressing the middle state
 
 At state $x$ write $u_a(x)=\Pr(Y_1=a\mid X_0=x)$. In a reversible realization, given the middle state, the preceding and following letters are independent with the same law $u(x)$. Therefore
+
 $$
                M_b=\int_{Y(x)=b}u(x)u(x)^*\,d\pi(x).
 $$
+
 Here $^*$ denotes transpose for real vectors. For a positive-mass letter, normalize the integral to a probability average. The range of the outer product on the closed probability simplex is compact, in the affine hyperplane of symmetric matrices with entry sum one. Carathéodory's theorem gives an average of at most $m(m+1)/2$ of them. This also follows from the moment principle of [Bayer and Teichmann](https://arxiv.org/abs/math/0502473). Conversely any completely positive decomposition can be normalized in this form by dividing the nonzero columns by their sums and using the squared sums as weights.
 
 Make a state $x$ of color $b$ for each such term, with mass $v_x>0$ including the probability of that color. Denote its vector by $u(x)$. Write $p_{bc}$ for the two-letter probability. By summing rows or columns and using stationarity and symmetry, $p_{bc}=p_{cb}$ and $\sum_{x:Y(x)=b}v_x u_c(x)=p_{bc}$. Give a state $x$ of color $b$ and a state $y$ of color $c$ joint one-step mass
+
 $$
              J_{xy}=\frac{v_x u_c(x)\ v_y u_b(y)}{p_{bc}}
 $$
+
 when $p_{bc}>0$, zero otherwise. This includes $b=c$ and permits $x=y$. The mass is symmetric and summing over the second states of color $c$ gives $v_x u_c(x)$. Thus $J_{xy}/v_x$ is the required reversible transition, matching all triples.
 
 ## 3. When does the finite realization mix?

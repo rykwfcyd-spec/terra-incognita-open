@@ -5,10 +5,12 @@
 ## 1. The theorem
 
 Fix $\rho,\sigma>0$. For nonempty $S\subseteq\{0,1\}^n$ let $R$ be the least radius of a Hamming ball containing at least $|S|$ points **by count**, without requiring it to contain $S$. Let $V(k,r)$ be the minimum size of a closed $r$-neighborhood of $k$ points. Suppose
+
 $$
      r\ge\rho n,\qquad |N_r(S)|\le 2^{(1-\sigma)n},\qquad
      A=\frac{|N_r(S)|}{V(|S|,r)} .
 $$
+
 For $0<\varepsilon\le1/2$, put $d=1+\log A+\log(1/\varepsilon)$. A fraction at least $1-\varepsilon$ of $S$ can be covered by
 
 * at most $\exp(Cd)$ balls of radius $R+\lceil Cd\rceil$,
@@ -22,9 +24,11 @@ Constants depend only on $\rho,\sigma$ and on $\kappa$ when marked. The first an
 The [one-ball result](COMMON.md#3-a-fixed-center), using [the weighted neighborhood and prediction bounds](MISTAKES.md), gives a ball of radius $R+O(1+\log A)$ capturing a fraction at least $\exp(-C(1+\log A))$. Its only dependency on the earlier argument beyond elementary volume estimates is [the scalar inequality](MOVE.md#1-a-scalar-inequality).
 
 Apply this to any remainder $S'\subset S$ of size at least $\varepsilon|S|$. Write $R'$ for its least radius. In the range up to $R+r\le(1/2-c)n$ consecutive ball volumes grow by a factor at least $1+c'$. Since $B(R')\ge|S'|>\varepsilon B(R-1)$,
+
 $$
                  R-R'\le C(1+\log(1/\varepsilon)).
 $$
+
 For radii from $R'+r-1$ to $R+r$ the adjacent ratios are also bounded above by a constant because $r\ge\rho n$. Thus the neighborhood ratio of $S'$ is at most $A B(R+r)/B(R'+r-1)\le\exp(Cd)$. This uses [Harper's initial segment theorem](https://arxiv.org/pdf/1806.11061#page=2) at the two sizes. All arguments are for sufficiently large $n$ and bounded dimensions are covered by enlarging $C$. Singletons can be taken directly.
 
 Consequently at each step we can remove a fraction at least $e^{-C d}$ of the remainder using one ball of radius $R+l$, where $l=\lceil C d\rceil$ is fixed for the whole procedure. After at most $\lceil e^{Cd}\log(1/\varepsilon)\rceil$ steps the uncovered mass is at most $\varepsilon$. This proves the first bound. The second follows as in [the earlier proof](PROOF.md#4-covering-the-required-fraction) by replacing each ball with all centers at distance at most $l$ and radius $R$.

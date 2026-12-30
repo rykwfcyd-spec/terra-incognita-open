@@ -5,20 +5,24 @@
 ## 1. Statement and plan
 
 Let $\beta$ be a refinement of $\alpha$ as in [the distributional theorem](BOX.md). There is a fixed deterministic map $F$ of vertices taking the input root to the output root, taking every edge to an edge, and satisfying
+
 $$
  \|\mathcal L(F(X_n),F(X_{n+1}))-\mathcal L(Y_n,Y_{n+1})\|_{\rm TV}
                                               \longrightarrow 0.\qquad\text{(1)}
 $$
+
 For a strict refinement [three consecutive observations](BOX.md#3-three-observations-and-entire-paths) cannot be matched. Every random choice in the construction below is a deterministic function of letters in a vertex address. No new randomness is available to $F$.
 
 Treat a single input coordinate with its assigned group of $s$ output coordinates. When $s=1$ use the identity. Otherwise write $\gamma$ for the within-group weights, so $\beta_j=\alpha_i\gamma_j$ there. As before $b=d-1$ and $u=(d-2)/d$. Label the successors of each rooted tree by $d$ symbols at its root and by $b$ symbols thereafter. At depth $m$ a uniform vertex has independent uniform address letters with these alphabet sizes. The word from the root to any input vertex will determine a walk from the output root. Reading one more letter always makes one edge step. This ensures a nonexpanding map with no restrictions on the order in which input addresses are visited by the actual random walk.
 
 The output must reproduce the distribution of the **vector** of depths. If their sum is $t$ near $u\alpha_i n$, the target deviations of the first $s-1$ depths about $t\gamma$ have to look locally Gaussian with covariance approximately
+
 $$
            \frac{t}{u} V,\qquad
  V=\mathrm{diag}(\gamma_1,\ldots,\gamma_{s-1})
                       -\gamma_{< s}\gamma_{< s}^{\mathsf T}.\qquad\text{(2)}
 $$
+
 The last depth is fixed by the sum. [The radial calculation](RADII.md) proves the required total variation version with the parity constraint on the sums. Assigning letters independently to output trees with frequencies $\gamma$ would give covariance $t V$ and miss the factor $1/u$.
 
 ## 2. The address rule
@@ -42,10 +46,12 @@ Condition on the input depth $m$ and the length of the initial seed. Exclude the
 Let $G_{t,\gamma}$ be the lattice Gaussian approximation in [the radial calculation](RADII.md#1-lattice-convention) with center $t\gamma_{< s}$ and covariance $(t/u)V$. Complete the last coordinate to sum $t$. We claim that the depth vector has this law up to vanishing total variation error. Moreover, for **either** the last or the next assignment label separately, its joint law with the depths is within vanishing total variation of the product with $\gamma$.
 
 First use ideal independent count and rotation laws. In a complete block the count vector has mean $L\gamma$ and its first $s-1$ coordinates have covariance
+
 $$
           \left(L+J(J-1)\lfloor\theta L/J\rfloor\right)V
                             =(L/u+O(1))V.
 $$
+
 Summed over completed blocks, a positive limiting fraction of the positions are independent singletons. The local limit proof in [the radial calculation](RADII.md#3-the-distribution-inside-one-group) gives the claimed Gaussian shape for their total together with the size-$J$ groups, with the total completed length in place of $t$. Omitting any fixed initial number of blocks does not affect this assertion.
 
 The current partial block of $a$ payload letters contributes $a\gamma+O_{\Pr}(\sqrt L+1)$ by the count variance and the cyclic interval bound. This error is $o_{\Pr}(\sqrt t)$, and $L=o(t)$. Its entire assignment word is independent of the completed blocks. Conditional on that word we can translate the completed Gaussian by the partial counts and the fixed initial directions. By continuity on the scale $\sqrt t$ the expected total variation error relative to $G_{t,\gamma}$ tends to zero. The label at either specified position has law $\gamma$ by the uniform rotation and the mean counts. This proves the joint assertion. Independence of the two labels from **each other** is neither required nor claimed.

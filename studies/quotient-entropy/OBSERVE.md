@@ -5,9 +5,11 @@
 ## 1. The interpolation step
 
 Fix a register system $A$ with quotient entropy $h_A$. For any prescribed finite diameter $b$ and any $\epsilon>0$, we construct a finite sequence of new register systems
+
 $$
                           B_0,B_1,\ldots,B_m
 $$
+
 with the following properties.
 
 1. Every word trivial in $A$ whose spelled pointer range has diameter at most $b$ is trivial in every $B_i$. This includes words of unbounded length.
@@ -29,18 +31,22 @@ For property 1, suppose a word is trivial in $A$. Its pointer and counters are t
 Over $\mathbb F_2$ a finite 2-group acting linearly on a nonzero finite vector space has a fixed nonzero vector. Indeed the number of nonzero vectors is odd and the orbit sizes are powers of two. Take its span and repeat on the quotient. Thus $\mathbb F_2[P]$ has a full invariant flag. Take the successive quotients by the subspaces of this flag in **decreasing** order of the removed subspace, from dimension zero of the visible vector space to the full visible space of dimension $m=|P|$. These are $B_0,\ldots,B_m$. Each refinement needs just one more bit per possibly written address, even if the coarser vector there is zero. All projected lamps still have the same address shifts and compatible linear actions. The zero layer has entropy rate zero by [the nonlamp estimate](BOUNDARY.md#1-the-entropy-is-the-information-in-the-limiting-array).
 
 We must pay for the addresses themselves, since even the location of a canceled write might have been lost by projection. At each anchor list in order the addresses at the remote traversals, compressing consecutive repeats in that list to one. Let $K_n$ be the total length of all these lists through $n$ increments. Uniformly in the finite group and in the refinement index,
+
 $$
                 \lim_{l\to\infty}\limsup_{n\to\infty}
                                     \mathbb E K_n/n=0.\qquad\text{(1)}
 $$
+
 Indeed the first entry per anchor costs at most the number of visited pointer sites, of mean $o(n)$ by [the line estimate](LOCAL.md#2-a-line-walk-that-handles-nonsymmetric-increments). For any subsequent change, consider the gap from the **previous** occurrence of the same port. Between occurrences the pointer must reach one of the ports updating the address at this anchor. Thus, starting at the previous occurrence, the pointer travels at least $l-C$ away from the starting port before the next occurrence, for a constant independent of $l$.
 
 To bound the number of such gaps, attach to each letter using a port of type $a_1$ in one independent increment the indicator that its next use of that same port along the continued infinite path exists and that the intervening displacement reaches $l-C$. Allow either orientation. This sum has the same law at every increment, by translating the pointer at its start to the identity. On the common infinite path the sum tends to zero as $l$ grows since each existing next use is at a finite time. It is bounded by the spelled length of that single increment, which is integrable. Summing expectations and using dominated convergence proves (1). No higher moment or uniform bound on the length of an increment is used.
 
 To reconstruct a finer endpoint from the coarser one, record the interval of pointer visits, the total spelled length $T_n$ and $K_n$. This costs $O(\log(n+2))$ entropy. The possible anchors are known by translating the visited sites on the right by $w^{-1}$. Their number has mean $o(n)$. Give their individual list lengths, at cost at most one bit per anchor plus $K_n$ bits by unary encoding. Starting with zero in every list, the total absolute variation of the three integer components is at most $3T_n$ by the address rule. Thus the ordered differences admit at most
+
 $$
                      2^{3K_n}{3T_n+3K_n\choose 3K_n}
 $$
+
 choices. Finally give one bit per list entry, choosing the finer value within its fiber over the coarser one, using any fixed section. This works for repeated nonconsecutive addresses as well. Untouched lamps are zero in both systems. By the same concavity bound as in [the nonlamp estimate](BOUNDARY.md#1-the-entropy-is-the-information-in-the-limiting-array), the expected log cost divided by $n$ tends to zero in the order of (1). Since the conditional entropy of the finer endpoint given the coarser one bounds the entropy increase, this proves property 2 for all sufficiently large $l$. Crucially, $l$ can be chosen **before** the size of $P$.
 
 ## 4. There is a surviving remote observation

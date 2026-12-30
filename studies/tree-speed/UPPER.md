@@ -3,6 +3,7 @@
 [Groups and costs](WINDOWS.md) · [Estimates for visits](VISITS.md) · [Lower bound](LOWER.md) · [Range theorem](PROOF.md)
 
 For an old system $A$ of width $B$, any finite replacement $Q$, $W>4B$ and $R>10W$, put $r=R-4W$. We will prove
+
 $$
  \begin{split}
  v(A)&\le \liminf_n M_R(A,n)+e,\\
@@ -10,6 +11,7 @@ $$
  e&=C_d\left(B^2/W+\sqrt{B/W}+\sqrt{W/R}\right).                   \qquad\text{(1)}
  \end{split}
 $$
+
 Use $P=A$ in the first line and $P=Q$ in the second. The construction gives a path spelling the exact endpoint, including the terminal pointer.
 
 ## 1. A covering of the line and what to play
@@ -36,9 +38,11 @@ Each run therefore receives the correct total in $Q(T)$ by the preceding local a
 ## 3. Travel cost
 
 Average over a uniformly chosen residue class independent of the original walk. The expected number $H$ of times before letters in strips is $nB/p$. For the moment keep the original positions at all these times, preceded by the starting site and followed by the terminal site. Write $D_0$ for the sum of successive absolute displacements in this list. Conditional on the residue class, these times, stopped at $n$ and padded by $n$ if necessary, are bounded stopping times of the line martingale. Orthogonality of successive stopped increments gives expected sum of squared displacements at most $n$. Hence
+
 $$
                         \mathbb E D_0\le \sqrt{n(1+nB/p)}.
 $$
+
 Link these positions by shortest segments, including all original strip switches at cost at most $H$.
 
 To insert a pair of words, its time label is at a position in its patch. We can include these time labels in the list of positions before playing the insertions. Between successive strip times, and also in the initial and final gaps, the original walk stays, except for the endpoints, within a single interior if there are any intervening times. All positions in such a gap have diameter at most $W+1$. Adding each time label thus costs at most $2(W+1)$ extra travel. From that position we can go to the free start of the first word, go from its end to the second word, and return to the position, for at most $3W$ additional moves per insertion.
@@ -46,9 +50,11 @@ To insert a pair of words, its time label is at a position in its patch. We can 
 For the inverse strip word in a patch episode, visit all the original strip positions of that patch in the episode backwards, including times without a switch. Over all patches the number of these visits is at most $2H$. Movements between successive visits in the same strip cost at most $B$ each. A transition from one strip to the other in this list corresponds to consecutive visits in the **global** strip list. Indeed on the line one cannot visit any different strip in between without revisiting one of the two. Such a transition belongs to only one patch and episode. Thus the inverse words, including all their switches, cost at most $2(B+1)H+D_0$ in total, apart from the linking costs already counted.
 
 Averaging over the residue class gives $\mathbb E N_r/p$ insertions in expectation and expected total first-word cost $nW M_r(P,n)/p$. Thus the expected distance divided by $n$ is at most
+
 $$
  \frac Wp M_r(P,n)+C\left(
             \frac{(B+1)B}{p}+\sqrt{\frac1n+\frac Bp}
                         +\frac{W\mathbb E N_r}{np}\right).
 $$
+
 Use [the start count](VISITS.md#1-counting-starts), $M_r\le1$ and $W/p=1+B/p$. To replace $r$ by $R$, apply [the threshold estimate](VISITS.md#2-moving-the-threshold), in two increments of $2W$ if needed. Taking the liminf proves (1). $\square$

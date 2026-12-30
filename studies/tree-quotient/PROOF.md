@@ -5,10 +5,12 @@
 ## 1. The published question
 
 In *Sharp lower bounds for the asymptotic entropy of symmetric random walks*, Groups, Geometry, and Dynamics 9 (2015), 711–735, [Gouëzel, Mathéus and Maucourant, Theorem 1.2](https://ems.press/content/serial-article-files/29744#page=3) give two bounds for symmetric walks. In the case of unit length steps in a word metric they are
+
 $$
          2\sqrt{1-\rho^2}\mathrm{atanh}\,\sqrt{1-\rho^2}\le h,
              \qquad 2\ell\mathrm{atanh}\,\ell\le h .\qquad\text{(1)}
 $$
+
 Here $h$ is asymptotic Shannon entropy in nats per step, $\ell$ is speed and $\rho$ is the limsup of the $n$-th roots of return probabilities. The word metric has step second-moment norm one.
 
 [After Example 2.2, p. 716](https://ems.press/content/serial-article-files/29744#page=6) they conjecture that the situation of their (2.1) is necessary for equality. It involves a group epimorphism onto a group whose Cayley graph is a tree, with the step law projecting to the uniform law on the tree generators and with speed, entropy and spectral radius preserved. The [preprint](https://arxiv.org/pdf/1209.3378#page=5) has the same question.
@@ -18,14 +20,18 @@ Here $h$ is asymptotic Shannon entropy in nats per step, $\ell$ is speed and $\r
 ## 2. Calculation
 
 Let $T_d$ be the infinite regular tree of degree $d\ge3$. Give the Cartesian product of $m$ such trees the sum distance. At each step choose coordinate $i$ with probability $\alpha_i>0$, $\sum_i\alpha_i=1$, then a uniform neighbor in that tree only. Write
+
 $$
              b=d-1,\quad u=(d-2)/d,\quad r=2\sqrt b/d .
 $$
+
 For a group example in every degree take $m$ copies of the free product of $d$ groups of order two, using the separate generators. For $d=4$ one can equally take $F_2$ in each coordinate. The walk is symmetric and the word distance is exactly the sum distance. The results are
+
 $$
                   \ell=u,\qquad h=u\log b,\qquad
                   \rho=r,\qquad v=\log b ,\qquad\text{(2)}
 $$
+
 where $v$ denotes exponential volume growth in logarithmic units.
 
 * **Speed.** In a tree, distance from the root goes out with probability $b/d$ and in with probability $1/d$ away from zero. At zero it goes out. Coupled to free signs by reversing negative signs at zero, the correction is the least even nonnegative integer covering the negative running minimum. Its tail is exponentially bounded uniformly over time, by stopping the martingale $b^{-\text{free position}}$. The mean distance after $k$ steps is $uk+O(1)$. Condition on the counts of coordinate choices and add.
@@ -40,14 +46,18 @@ Now $\sqrt{1-r^2}=u$ and $2\mathrm{atanh}\,u=\log b$. This gives equality in bot
 A uniform walk on a tree Cayley graph preserving these parameters must have degree $d$ by the single-tree formulas. Finite or line cases have zero entropy. The quotient of a finitely generated group with the stated pushforward has finite degree. Each of the original steps must project to a neighbor, since all have positive weight and the projected law has no holding. The resulting vertex map would send the transition at **each** vertex to the uniform transition at its image.
 
 Here is a local contradiction whenever $m>1$. Fix $x$ and a neighbor $y$ in coordinate $i$. Write their images as $X,Y$. The total probability from $x$ of moves in the other coordinates with image different from $Y$ is at least
+
 $$
                      1-\alpha_i-1/d+\alpha_i/d .
 $$
+
 Each such move to $z$ makes a commuting square with $xy$. In the target tree the images of $y$ and $z$ are distinct neighbors of $X$. Their only common neighbor is $X$. Thus from $y$ the corresponding moves must **all** lead to image $X$. Together with the return edge they send at least
+
 $$
                1-\alpha_i-1/d+2\alpha_i/d
                  =1/d+(1-\alpha_i)(1-2/d)>1/d
 $$
+
 to $X$, a contradiction. For the unweighted two-factor example, at least four of the eight moves at $y$ would lead back to $X$, where only two are allowed.
 
 This rules out every choice of kernel or target generators in the conjecture. A quotient that merely forgets one coordinate has holding and loses entropy per unit time. A projection allowed to remember the path is a different operation.

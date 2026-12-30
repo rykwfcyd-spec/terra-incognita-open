@@ -29,11 +29,13 @@ Otherwise $w=1/2$. Split along any coordinate. Both $w_b\le1/2+m_k/2$ are on the
 In the odd case the color of mass $1/2$ is the size of a ball of radius $k$. In the last even case each color is the size of a ball of radius $k-1$. In both cases its outer boundary is contained in $Z$ and already needs all $|Z|$ vertices by Harper. Uniqueness for exact ball sizes, for instance [Keevash and Long, Theorem 1.1 and the following remarks](https://arxiv.org/pdf/1807.09618#page=2), makes the color a ball, so $Z$ is a middle layer.
 
 It remains to treat a color of size $2^{2k-1}$ in even dimension. Its outer boundary is again exactly $Z$. The case $k=1$ is immediate by inspecting whether the two points are adjacent. For $k\ge2$ use [Keevash and Long, Theorem 1.3](https://arxiv.org/pdf/1807.09618#page=3) with the paper's $x=2k-1$ and its $k$ equal to ours. In their decreasing convention the size and boundary are
+
 $$
         \sum_{i\ge k+1}\binom{2k}{i}+\binom{2k-1}{k},\qquad
         \binom{2k}{k}-\binom{2k-1}{k}+\binom{2k-1}{k-1}
              =\binom{2k}{k}.
 $$
+
 These give equality in their Lovász bound. Taking the tolerance arbitrarily small shows the set is a generalized Hamming ball of one of their two types. The parameter $s$ in their definitions must be $2k-1$ by size, since this size lies strictly between two consecutive complete-layer sums.
 
 The first type consists of all sets of size at least $k+1$ and all $k$-subsets of $[2k-1]$. This means at least $k$ ones in the first $2k-1$ positions. For the second type add to the levels of size at least $k+1$ all $k$-sets and $(k-1)$-sets in $[2k-2]$. If $t$ is the number of ones outside the last pair, the condition is $t\ge k-1$ for an equal pair and $t\ge k$ for an unequal pair. Thus one may use the bit indicating agreement of the pair, which differs from their sum modulo two by a flip. In both cases the boundary has the indicated inverse-image description. $\square$

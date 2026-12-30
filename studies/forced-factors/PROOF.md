@@ -19,17 +19,21 @@ The decisive distinction is whether each state has a unique way to distribute it
 ### Conventions
 
 An equilibrium realization has a stationary probability on a standard Borel space, a deterministic finite-valued letter map and a strongly continuous self-adjoint Markov semigroup $P_t$ on stationary $L^2$. Time reversal fixes the hidden state. We identify functions up to stationary null sets. A finite factor with generator $G$ and stationary law $p$ is a map $\phi$ of the present state with law $p$, preserving the letter, such that for all $t\ge0$ and functions $f$,
+
 $$
  P_t(f\circ\phi)=(e^{tG}f)\circ\phi .
 $$
+
 All factor states have positive mass. For a general factor use its transition semigroup in this identity. A factor of a finite realization has a finite stationary support. A common factor is one fixed stationary lettered machine that is a factor of every realization in the class. We are given probabilities, not a sample sequence from which to infer $\phi$.
 
 ## 2. Transporting the linear predictions
 
 With $E_a$ the letter indicators acting by multiplication, a prediction is the function
+
 $$
  g_w=E_{a_0}P_{u_1}E_{a_1}\cdots P_{u_k} E_{a_k}1
 $$
+
 for a word $w$ with gaps $u_i\ge0$. Their closed linear span is the prediction space. Its dimension $r$ is the rank of the matrix of joint probabilities of reversed past words and future words sharing their start. Indeed the matrix is the Gram matrix by the Markov property and reversibility. The ones function is in this space. The space is invariant under masks and waits, using a sum over the initial letter for a wait. Equal record laws therefore give a canonical isometry $J$ between their prediction spaces which takes predictions to predictions and intertwines masks and waits. It need not preserve arbitrary products or inequalities.
 
 In finite dimension take a real orthonormal basis, write $x$ for its vector of values at a hidden state and $Q$ for the symmetric generator on predictions. Thus $P_t x=e^{tQ}x$ componentwise. A finite basis can be chosen from linear combinations of words, so $x$ is bounded. Let $\mathcal M$ be the set of stationary laws of $x$ among equilibrium realizations. Coordinates are fixed across machines by $J$. Each prediction, including each letter, is a fixed linear function of $x$. See [the characterization by exchangeable pairs and monotone fields](../all-equilibria/PROOF.md#1-setting-and-results). The criterion below only needs the definition of $\mathcal M$.
@@ -37,9 +41,11 @@ In finite dimension take a real orthonormal basis, write $x$ for its vector of v
 ### A finite window
 
 For completeness use the [finite-motion argument](../finite-motion/PROOF.md#2-why-one-spacing-suffices). In a rank-$r$ target with two active colors, the span on the grid after $k$ steps starts at dimension two and grows until it is invariant under both masks and $B=e^{hQ}$. Polynomial interpolation on the distinct eigenvalues of $B$ recovers $Q$, hence all waits. So $k=r-2$ steps suffice. For words of at most this length on either side, separate the starts by $j=0,1,2$ steps, marginalizing unused times. All entries $\langle g_u,B^j g_v\rangle$ are fixed by $2k+3$ readings. For a matching machine with $K=P_h$, the three identities give an isometry $J$ onto the span of its selected words, intertwining masks, with
+
 $$
  J^*KJ=B,\qquad J^*K^2J=B^2.
 $$
+
 Expanding the squared norm of $KJf-JBf$ gives zero. Since $P_{h/2}=P_{h/4}^2$ is positive semidefinite, uniqueness of the positive square root gives intertwining at half the spacing on the reducing subspace. Iteration and strong continuity give all times. Thus the selected span already contains every prediction and the two records agree. This uses exactly the count in [Chen, Theorem 1 and Section 1](https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#1-extrapolating-a-short-block). No minimality of this grid for the examples is needed.
 
 ## 3. When a finite common factor exists
@@ -58,28 +64,36 @@ For every $i$, the vectors $x_j-x_i$ for $j\in D_i$ are linearly independent.
 In condition 1 finite support entails finite rank by the Gram identity, so the criterion also excludes infinite rank. Condition 2 can be checked by finite linear programs and rank tests once the distribution in 1 is known. It gives no general algorithm to decide 1. The factor has exactly $N$ states. Its off-diagonal rates are $c_{ij}/p_i$ and its map is the prediction vector. One may use any basis with the drift in (1) transformed accordingly.
 
 **Finite reduction.** Given any machine with a finite prediction law, let $S_i$ be its prediction classes. As in [Petkov, Lemma D.2](https://hexagonmath.org/pdf/2611.00658v1#page=18), put
+
 $$
  c_{ij}(t)=t^{-1}\langle 1_{S_i},P_t1_{S_j}\rangle,\qquad i\ne j .
 $$
+
 These quantities are nonnegative and symmetric. They are bounded as $t\downarrow0$, since
+
 $$
  \tfrac12\sum_{i\ne j}c_{ij}(t)|x_i-x_j|^2
  =t^{-1}\sum_a\langle x^{(a)},(I-P_t)x^{(a)}\rangle
 $$
+
 has a finite limit by the finite-dimensional evolution of the coordinate functions $x^{(a)}$. The distinct $x_i$ have positive minimum separation when $N>1$. Integrating $(P_t x-x)/t$ on each class shows that every limit array solves (1). Conversely every solution of (1) gives a reversible chain on these $N$ points. Its generator acts correctly on the coordinate functions, which already include constants and are invariant under letter masks in their span. Consequently it gives the same predictions, including their distinct values at the stated points, and the same record.
 
 **Necessity.** If a common finite factor exists then iterating its intertwining relation through the letters shows that the predictions are functions of that factor, with the same law in every machine. This gives 1. The factor needs at least $N$ states and must itself be obtainable from the $N$-point reduction. Hence it has exactly $N$, distinct predictions, and its map is prescribed by them.
 
 There is an array in (1) positive on every permitted edge, by averaging one witness for each of finitely many edges. If independence fails at $i$, choose nonzero coefficients $a_j$ on $D_i$ with $\sum a_j(x_j-x_i)=0$. Split state $i$ into two states of mass $p_i/2$, each with prediction $x_i$. Assign the two symmetric edge flows to $j$ as
+
 $$
  (c_{ij}+\eta a_j)/2,\qquad(c_{ij}-\eta a_j)/2
 $$
+
 with $\eta>0$ small enough to preserve strict positivity. Keep all other edges. The drift equations still hold at both copies and at every other vertex. The same coordinate argument gives the same record. Yet the two copies have different rates into at least one prediction class. Their derivatives at zero exclude the required factor.
 
 **Sufficiency.** Independence gives a unique array, so $c_{ij}(t)\to c_{ij}$. On $S_i$ let $u_j(t)=t^{-1}P_t1_{S_j}$ for $j\ne i$. Off $D_i$ these nonnegative functions tend to zero in $L^1(S_i)$, since their integrals do. On $S_i$,
+
 $$
  \sum_{j\ne i}u_j(t)(x_j-x_i)=t^{-1}(e^{tQ}-I)x_i\longrightarrow Qx_i.
 $$
+
 Remove the vanishing terms and apply a left inverse to the remaining independent columns. This gives $u_j(t)\to c_{ij}/p_i$ in $L^1(S_i)$ even when the hidden state space is infinite. Row sums give the diagonal. For the pullback $\Phi$ of functions on the points, $P_t\Phi-\Phi e^{tG}=o(t)$ from the finite-dimensional sup norm to stationary $L^1$. Telescope at $t/k$ and use contraction of the two semigroups in the corresponding norms. The error at $t$ is at most $k\,o(t/k)\to0$. This proves the factor identity without assuming that partition indicators are in an $L^2$ generator domain. $\square$
 
 In particular, if the number of atoms equals the rank, the evaluation vectors are a basis and independence follows. This recovers [Theorem 4 of the all-equilibria study](../all-equilibria/PROOF.md#5-proof-of-theorem-4). At larger support sizes, uniqueness of the *symmetric* flow alone need not imply the row condition.
@@ -87,23 +101,28 @@ In particular, if the number of atoms equals the rank, the evaluation vectors ar
 ## 4. The machine
 
 Write $n=15m$, $\delta=\pi/n$, $\omega=e^{2\mathrm i\delta}$, $c=\cos\delta$ and $U_n=\{z:z^n=1\}$. Define
+
 $$
  b(z)=c-\mathrm{Re}(e^{-\mathrm i\delta}z).
 $$
+
 On $U_n$ it lies in $[0,2)$ and vanishes exactly at $1,\omega$. The two zeros are essential.
 
 **Main sites.** There are four layers $v=0,1,2,3$ of sites $(v,z)$ with $z\in U_n$. Join consecutive layers on a square by matching edges of conductance one. The edges from $3$ to $0$ take $z$ to $\omega z$, and the other three match equal angles. Edges are undirected.
 
 Attach five further layers to layer $0$. In a layer with parameters $(L,a)$, the sites are indexed by $s\in U_{n/L}$. Join $(0,z)$ to $(v,z^L)$ with conductance $a(z)$, omitting zeros. In order, the five choices for $v=4,\ldots,8$ are
+
 $$
  (3,b),\quad (3,2-b),\quad
  (5,b),\quad (5,b^2),\quad (5,6-b-b^2).
 $$
+
 For Theorem B only, add layer $9$ with $(L,a)=(n,1)$, a single site. Call this the reset. The layers with $L=3,5$ keep the power $z^L$ and only forget which root it came from.
 
 Let $D_v$ be the total main-edge conductance at a site in layer $v$. This is constant in each layer. At layer $0$ it is $10$ without the reset and $11$ with it, and it is $2$ on the other three square layers. For an attached layer it is $L$ times the circle mean of $a$, since the averaging over $L$ roots kills all the nonconstant frequencies of $a$. Each $D_v$ is positive. The square traverses every phase and all attached sites have neighbors, so the graph is connected.
 
 **Rates and colors.** Put $\lambda_v=v+1$, $d_v=2\lambda_v$. The rate along a main edge of conductance $a$ from layer $v$ is $\lambda_v a/D_v$. Give every site a private waiting copy, entered at rate $\lambda_v$ and returning at rate one. The unnormalized stationary weights of a main site and its copy are $D_v/\lambda_v$ and $D_v$, respectively. This checks detailed balance on every edge. Main sites in layers $0,2$ are red and all other main sites blue. Copies have the opposite color. Every jump changes color. The number of sites including copies in Theorem A is
+
 $$
  2(4n+2n/3+3n/5)=158m.
 $$
@@ -111,9 +130,11 @@ $$
 ## 5. Why the rank stays fixed
 
 Let $V$ consist of trigonometric polynomials independently on each layer and on its waiting layer. Use degree at most $7$ on the square, degree at most $2$ in $s$ on the three-root layers, degree at most $1$ in $s$ on the five-root layers, and constants at the optional reset. The real dimension without the reset is
+
 $$
  2(4\cdot15+2\cdot5+3\cdot3)=158 .
 $$
+
 The reset adds two. The dimensions are exact even at $m=1$ because the frequencies on each layer remain distinct modulo its grid size.
 
 Let $G$ be the full generator. The space is invariant under colors and $G$. In the direction from layer $0$ toward an attachment, applying the off-diagonal block to $s^q$ gives a scalar times $a(z)z^{Lq}$ of degree at most seven. In reverse one averages $a(z)z^k$ over $z^L=s$. For $L=3$ only multiples of three of absolute value at most eight can survive, giving degree at most two in $s$. For $L=5$ the corresponding bound is nine, giving degree at most one. Matching edges act by rotations, and all diagonal terms are layer constants.
@@ -121,14 +142,18 @@ Let $G$ be the full generator. The space is invariant under colors and $G$. In t
 ### Obtaining the layer projections
 
 We detail the order argument because signed interpolation alone would give too little information. Let
+
 $$
  L_0=\sum_{a\ \mathrm{color}} E_a G E_a,\qquad F=G-L_0,\qquad
  P=\lim_{t\to\infty} e^{t(L_0+I)} .
 $$
+
 $L_0$ is diagonal with entries $-d_v$ and $-1$, hence $P$ projects onto all waiting copies. All three operations $F,e^{tL_0},P$ are limits built from nonnegative sums and products of masks and waits. Use the cross-color derivative at zero for $F$ and the limit of $(\sum_a E_a e^{tG/k}E_a)^k$ for $e^{tL_0}$. On the waiting layer of $v$,
+
 $$
  P F e^{tL_0} F P=\lambda_v e^{-td_v} I .
 $$
+
 At $t=1/d_v$ the multiplier is uniquely largest there because $x e^{-x/d_v}$ is maximal at $d_v$. Divide by that multiplier and take high powers to obtain the whole waiting-layer projection $W_v$. The projection onto main layer $v$ is $F W_v F/\lambda_v$. This is the private-wait construction of [finite motion](../finite-motion/PROOF.md#1-a-positive-operation-for-each-waiting-state) and [forced diffusion](../forced-diffusion/PROOF.md#3-what-the-words-span), here with no within-color motion.
 
 ### Generating all frequencies
@@ -153,16 +178,20 @@ Transport $V$ by $J$ to an arbitrary matching equilibrium realization. An operat
 ### The first two powers
 
 On any square layer let $Z_k$ be the image of $z^k$ on that layer, $Z_0=1$, $Z_{-k}=\overline{Z_k}$. Isometry gives conditional second moments $\mathbb E|Z_k|^2=1$. By the positive operations at the ends of the edge blocks and the circuit, images of every cyclic translate of $b,b^2$ are nonnegative. Write $Z=Z_1$. This puts $Z$ in the polygon
+
 $$
  \mathrm{Re}(e^{-\mathrm i(2j+1)\delta} Z)\le c,\qquad j=0,\ldots,n-1 .
 $$
+
 The half-planes cut out exactly the convex hull of $U_n$, since consecutive boundary lines meet at its vertices. Hence $|Z|\le1$, and its second moment forces $Z\in U_n$ almost surely.
 
 At a vertex $Z$, choose the two adjacent normal angles $\theta=\arg Z\pm\delta$. The transported square of the corresponding profile gives
+
 $$
  0\le c^2-2c\mathrm{Re}(e^{-\mathrm i\theta}Z)+
  \tfrac12+\tfrac12\mathrm{Re}(e^{-2\mathrm i\theta}Z_2).
 $$
+
 Average the two inequalities. Since $2c^2-1=\cos(2\delta)>0$, this gives $\mathrm{Re}(\bar Z^2 Z_2)\ge1$. The conditional mean of $|Z_2-Z^2|^2$ is therefore at most zero.
 
 ### How zeros identify the remaining powers
@@ -170,19 +199,23 @@ Average the two inequalities. Since $2c^2-1=\cos(2\delta)>0$, this gives $\mathr
 For $k=3,6$ use the three-root attachment with profile $b$. For $k=5$ use its five-root counterpart. The function $s^{k/L}$ on that attachment has bounded image under $J$. Apply the positive edge block to a bounding constant times its layer indicator plus or minus its real or imaginary part. On layer $0$ this bounds the transported real and imaginary parts of $b(z)z^k$ by a constant times the transported $b$. The same bounds hold after any square rotation and transport to any square layer, keeping track of a scalar phase of modulus one. In particular both parts vanish wherever the corresponding rotated $b$ vanishes.
 
 At a vertex $Z$ this happens for the two adjacent normals, hence
+
 $$
  2c Z_k=e^{-\mathrm i\theta}Z_{k+1}+e^{\mathrm i\theta}Z_{k-1},
  \qquad \theta=\arg Z\pm\delta .
 $$
+
 Subtract and add to get $Z_{k+1}=Z Z_k$ and $Z_{k-1}=\bar Z Z_k$. First $k=3$ propagates the known $Z_2$ to $Z_3,Z_4$. Then $k=5$ gives $Z_5,Z_6$, and $k=6$ gives $Z_7$. No assumption that $J$ preserves multiplication has been used.
 
 ### The attachments and waiting layers
 
 The reverse edge from a probe to layer $0$, divided by its constant total rate, is positive in the transported order and sends $1$ on the square layer to $1$ on the probe. It sends $z^L$ to $s$. Apply it to the half-plane inequalities for $z^L\in U_{n/L}$, now justified by the pointwise identities on the square. The image $S$ of $s$ lies in the corresponding polygon. Its unit second moment again forces membership in $U_{n/L}$. For the second power on a three-root layer, the inequalities
+
 $$
  2-2\mathrm{Re}(\bar u^2 z^{2L})
  \le 4(2-2\mathrm{Re}(\bar u z^L)),\qquad u\in U_{n/L},
 $$
+
 transfer linearly. At $u=S$ they give $\mathrm{Re}(\bar S^2 J(s^2))\ge1$, with layer restrictions understood. The norm forces equality of the powers. On a waiting layer the matching move from the copy to its main site transfers all the same inequalities, including
 $2-2\mathrm{Re}(\bar u^k z^k)\le k^2(2-2\mathrm{Re}(\bar u z))$ for each retained $k$. Singleton layers are already identified.
 
@@ -193,9 +226,11 @@ Every prediction vector is now an evaluation at a site of the target. The evalua
 Apply the finite reduction of Section 3 to any prediction law that occurs. It gives a reversible chain on some subset of the sites with the prescribed action on $V$. Consider **any** such chain.
 
 *Layer totals.* The layer indicators give the rate to every other layer at each occupied site. There is no movement within a layer. Indeed, apply the drift equation to its first character extended by zero off the layer. The known departure term cancels the target diagonal term, leaving
+
 $$
  \sum_{y\ne x\ \text{in the same layer}} q_{xy}(z_y-z_x)=0 .
 $$
+
 After multiplication by $\bar z_x$, every summand of positive rate has strictly negative real part. For a probe use its own character $s$, and singleton layers need no argument.
 
 *Matching edges.* For a square edge, a waiting edge or a move from $0$ into an attachment, the normalized average of the first character at its destination, when the total rate is positive, is a prescribed point of modulus one. A convex combination of unit complex numbers has modulus one only when they all agree. Thus these moves are fixed, including the angular shift and the power map. For the reset the destination is a single site.

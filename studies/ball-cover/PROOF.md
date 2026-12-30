@@ -5,10 +5,12 @@
 ## 1. Statement
 
 Work in $\{0,1\}^n$ with Hamming distance. Let $B(j)$ denote the number of points in a closed ball of integer radius $j$, zero for $j<0$. For a nonempty set $S$, let $R$ be the least $j$ with $B(j)\ge |S|$. Write $N_r(S)$ for the closed $r$-neighborhood and $V(k,r)$ for the smallest size of such a neighborhood among sets of size $k$. Use natural logs, and fix $\rho,\sigma>0$. Assume
+
 $$
        r\ge\rho n,\quad |N_r(S)|\le 2^{(1-\sigma)n},\qquad
        d=\log\frac{|N_r(S)|}{V(|S|,r)}+\log(n+1).
 $$
+
 For any $0<\varepsilon\le1/2$ set $D=d+\log(1/\varepsilon)$. The constants below may depend on $\rho,\sigma$. A fraction at least $1-\varepsilon$ of $S$ can be covered
 
 * by at most $\exp(CD)$ balls of radius $R+CD$,
@@ -22,35 +24,47 @@ In particular, the answer to [Milovanov's 2021 question](https://mathoverflow.ne
 ## 2. Two classical estimates
 
 [Harper's vertex theorem for all neighborhoods, as stated by Räty](https://arxiv.org/pdf/1806.11061#page=2), compares with the initial segment in simplicial order. Such a segment of size $|S|$ is between consecutive complete balls. Thus
+
 $$
                  B(R+r-1)\le V(|S|,r)\le B(R+r).
 $$
+
 For $R=0$ use the singleton directly. Write $h(u)=-u\log u-(1-u)\log(1-u)$, with $0\log 0=0$. For $0\le j\le n/2$,
+
 $$
                  e^{n h(j/n)}/(n+1)\le B(j)\le e^{n h(j/n)}.
 $$
+
 Indeed use the most likely level under independent bits of parameter $j/n$ for the lower bound, and the minimum individual probability up to that level for the upper bound.
 
 For large $n$ the neighborhood size assumption implies $R+r\le (1/2-c)n$ for some $c>0$. Write $p\in[0,1/2]$ for the solution of $n h(p)=\log|S|$. Since $h'$ is bounded below by a positive constant up to $1/2-c$, the estimates yield
+
 $$
                             np\le R\le np+C\log(n+1).                 \qquad\text{(1)}
 $$
+
 For every $0\le j\le r$ the least radius $R_j$ accommodating $|N_j(S)|$ points satisfies
+
 $$
                             R_j\le np+j+C d.                           \qquad\text{(2)}
 $$
+
 Indeed $B(R_j+r-j-1)\le |N_r(S)|$ by applying Harper to $N_j(S)$. Compare this with $e^d B(R+r)$ and use the same derivative bound since both radii stay away from the middle. If the left radius is negative the result is immediate. Consequently for any $q$ in a compact subinterval of $(0,1/2)$ and $s=h'(q)$, the tangent to $h$ gives
+
 $$
              \log|N_j(S)|\le n h(q)+s(j-n(q-p))+C d.                 \qquad\text{(3)}
 $$
+
 The constant can depend on the compact interval.
 
 ## 3. One ball with appreciable mass
 
 The central step is
+
 $$
         \max_z \frac{|S\cap B(z,R+C d)|}{|S|}\ge\exp(-C d),            \qquad\text{(4)}
 $$
+
 where $B(z,l)$ is a ball as a set. The singleton case is immediate. Here is a guide to the argument for larger sets.
 
 1. [Move bits toward their conditional minority](MOVE.md) while charging for each change. The entropy of the resulting string $Y$ is bounded from above by (3). Near equality controls the cumulative error in predicting the bias and orientation of a bit, in any fixed ordering.
@@ -62,14 +76,18 @@ These three steps use no covering assertion from this section other than the ele
 ## 4. Covering the required fraction
 
 While the remainder $T$ has size at least $\varepsilon |S|$, it satisfies the same neighborhood hypotheses. If $R'$ is the least radius for $|T|$, then $R'\le R$ and
+
 $$
                R-R'\le C(\log(n+1)+\log(1/\varepsilon))
 $$
+
 by (1) and the derivative bound. Since $R'+r\ge\rho n$ and $R+r$ stays away from the middle,
+
 $$
  \log\frac{|N_r(T)|}{V(|T|,r)}
         \le d+\log\frac{B(R+r)}{B(R'+r-1)}\le C D .
 $$
+
 The last comparison uses the bounded derivative of $h$ in this range, or consecutive binomial ratios. Thus (4) removes at least a fraction $e^{-C D}$ of the current remainder using one ball of radius at most $R+CD$. At most $\exp(C'D)$ steps suffice, by geometric decrease.
 
 For radius exactly $R$, any ball of radius $R+l$ can be covered using centers obtained by changing up to $l$ coordinates of the original center. Move towards each point outside radius $R$ until it is within distance $R$. For $l=\lceil CD\rceil$ this costs at most $\exp(O(D\log(e n/D)))$ per ball if $D\le n$, using $2^n$ when $l>n/2$.

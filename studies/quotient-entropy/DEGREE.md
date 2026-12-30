@@ -3,9 +3,11 @@
 [Full theorem](VIRTUAL.md) · [Boundary derivatives](../tree-quotient/APPROXIMATION.md)
 
 Let $d\ge3$. Put $h_d=\frac{d-2}{d}\log(d-1)$. Among the simple random walks on infinite $d$-regular Cayley graphs, even with any prescribed finite lower bound on the girth, the exact set of entropy rates is
+
 $$
                                 [0,h_d].
 $$
+
 All values below $h_d$ occur on elementary amenable groups. Among **amenable** groups the interval is exactly $[0,h_d)$.
 
 ## Upper bound and its equality case

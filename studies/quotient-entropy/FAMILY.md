@@ -18,18 +18,24 @@ Write $\bar a=p(a)$ for $a\in S$. Use positive ports $(x,a)$ with endpoints $x,x
 For each $i$ choose the sequence of steps in the second hypothesis, spelling its steps by reduced words in $S^{\pm1}$. Let $c_i$ denote its array of signed port counts when started at identity. It is finite and has one entry $k_i$ that is odd. Fix its index $(v_i,a_i)$. From a starting point $z$ the array is the left translate $z c_i$.
 
 We specify a finite vector pattern $d_{v,a}\in\mathbb Z^3$ and a finite scalar pattern $m_{v,a}\in\{0,1\}$ on $D\times S$, zero outside their indicated supports. For each $i$, each left coset $E$ of $\Delta_i$ in $D$ and each $j=1,2,3,4$, choose $u=u_{i,E,j}\in E$. Make all the translated finite supports $u\,\mathrm{supp}(c_i)$ pairwise disjoint. This is possible greedily since there are finitely many choices to make, each in an infinite coset, and each earlier finite support excludes only finitely many translates. At $(u v_i,a_i)$ put
+
 $$
           d_{u v_i,a_i}=e_j\quad(j=1,2,3),\qquad
           m_{u v_i,a_i}=1\quad(j=4),
 $$
+
 with $e_j$ the integer coordinate vectors. Other entries are zero. The address of anchor $y$ is now
+
 $$
                     U_y=\sum_{x,a}d_{y^{-1}x,a}N(x,a).
 $$
+
 The total address variation over all anchors per letter is bounded by a fixed constant, by finite support. For the remote readout at distance $l$ choose $w\in D$, $|w|=l$. A port $(x,a)$ is marked for this anchor if
+
 $$
                              m_{(yw)^{-1}x,a}=1 .
 $$
+
 Each port can be marked for only a bounded number of anchors. At a large enough distance marked ports are disjoint from the support of the previous local rules including the address. All other choices for a new register in [the interpolation step](OBSERVE.md#2-the-new-registers) are unchanged, with the toggle made at every marked port in either orientation.
 
 ## 3. Recurrence and fixed-address transience
@@ -59,9 +65,11 @@ The potential anchors are determined by the visited interval and the translated 
 ## 6. An odd readout for each anchor
 
 Fix $i,y,w$ and take $E=(yw)^{-1}\Delta_i$. The chosen loop for $i$ started at
+
 $$
                       z=yw u_{i,E,4}\in\Delta_i
 $$
+
 has odd total count of marked traversals at this anchor, by the scalar pattern of Section 2. Its whole letter path lies within a fixed distance of $yw$, uniformly over the finitely many choices used in the pattern. Thus for all sufficiently large $l$ it leaves the address at $y$ unchanged throughout. Choose a lazy block length also large enough for Section 3. At visits of the block walk to $z$, a fixed positive part of the law is a fair mixture of this loop and an empty block of holds. These two options have the same ending pointer and identical effect on the address at $y$. Their marked parities differ at exactly the current address.
 
 The unrevealed-coin argument of [the remote observation lemma](OBSERVE.md#4-there-is-a-surviving-remote-observation) now applies. The site $z$ is visited infinitely often but only finitely often at any fixed address, by Section 3. Independent fair coins at infinitely many distinct addresses force at least one odd total almost surely. This is a separate probability-one assertion for each $i,y$ and does not require independence across anchors or walks.

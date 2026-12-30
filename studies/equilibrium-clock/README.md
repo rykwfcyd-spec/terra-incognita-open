@@ -13,9 +13,11 @@ Read a machine once, walk away and read it again. There is no record of its jump
 ## The best possible error
 
 Let $b$ be the number of bits. Minimize the worst mean squared error over the interval. Its [sharp asymptotic value](PROOF.md#1-two-extreme-budgets-give-the-same-constant) is
+
 $$
  \frac{2B^2}{b\log 2}(1+o(1)).
 $$
+
 All the internal states of the machine can fit into $b$ bits. A system with unlimited states and a perfect second reading cannot beat the leading constant if the first reading carries at most $b$ bits of mutual information about the initial state. Bias is allowed.
 
 ## What every optimal clock forgets
