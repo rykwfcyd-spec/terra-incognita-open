@@ -8,7 +8,7 @@ namespace HiddenDissipation
 
 section
 
-coped ENNReal
+open scoped ENNReal
 
 /-- Contribution of a pair of states with flows `a` and `b`: zero without flow, infinite when only
 one direction is possible, and `(a - b) log (a / b)` otherwise. -/
@@ -20,7 +20,7 @@ in the sum, hence the factor 1/2; the diagonal contributes zero. -/
 noncomputable def dissipation {S : Type*} [Fintype S] (Q : Matrix S S ℝ) (p : S → ℝ) : ℝ≥0∞ :=
   (∑ s, ∑ t, cost (p s * Q s t) (p t * Q t s)) / 2
 
-def sgend
+end
 
 section
 
