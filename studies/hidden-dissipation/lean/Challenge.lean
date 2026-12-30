@@ -8,22 +8,6 @@ namespace HiddenDissipation
 
 section
 
-open scoped ENNReal
-
-/-- Contribution of a pair of states with flows `a` and `b`: zero without flow, infinite when only
-one direction is possible, and `(a - b) log (a / b)` otherwise. -/
-noncomputable def cost (a b : ℝ) : ℝ≥0∞ :=
-  if a = 0 ∧ b = 0 then 0 else if a = 0 ∨ b = 0 then ⊤ else ENNReal.ofReal ((a - b) * Real.log (a / b))
-
-/-- Dissipation (entropy production rate) of a machine. Each unordered pair of states appears twice
-in the sum, hence the factor 1/2; the diagonal contributes zero. -/
-noncomputable def dissipation {S : Type*} [Fintype S] (Q : Matrix S S ℝ) (p : S → ℝ) : ℝ≥0∞ :=
-  (∑ s, ∑ t, cost (p s * Q s t) (p t * Q t s)) / 2
-
-end
-
-section
-
 open NormedSpace
 
 variable {S : Type*} [Fintype S] [DecidableEq S] {A : Type*} [DecidableEq A]
@@ -199,7 +183,23 @@ theorem record_needs_dissipation {α : ℝ} (hα : Irrational α) :
     ∀ (S : Type) [Fintype S] [DecidableEq S] (Q : Matrix S S ℝ) (p : S → ℝ) (c : S → Bool),
       IsMachine Q p → Produces Q p c α → ¬ IsEquilibrium Q p := sorry
 
+-- Each source module starts with a fresh cache of auxiliary lemmas.
+-- Preserve their names when separate modules use the same numeral proofs.
+run_cmd Lean.modifyEnv (Lean.Meta.auxLemmasExt.setState · {})
+
 open scoped ENNReal
+
+/-- Contribution of a pair of states with flows `a` and `b`: zero without flow, infinite when only
+one direction is possible, and `(a - b) log (a / b)` otherwise. -/
+noncomputable def cost (a b : ℝ) : ℝ≥0∞ :=
+  if a = 0 ∧ b = 0 then 0 else if a = 0 ∨ b = 0 then ⊤ else ENNReal.ofReal ((a - b) * Real.log (a / b))
+
+/-- Dissipation (entropy production rate) of a machine. Each unordered pair of states appears twice
+in the sum, hence the factor 1/2; the diagonal contributes zero. -/
+noncomputable def dissipation {S : Type*} [Fintype S] (Q : Matrix S S ℝ) (p : S → ℝ) : ℝ≥0∞ :=
+  (∑ s, ∑ t, cost (p s * Q s t) (p t * Q t s)) / 2
+
+run_cmd Lean.modifyEnv (Lean.Meta.auxLemmasExt.setState · {})
 
 def sg (b : Bool) : ℝ := if b then 1 else -1
 
@@ -239,6 +239,8 @@ noncomputable def recordProb3 (ρ α : ℝ) (w : List (ℝ × Option Bool)) : �
 def Produces3 {S : Type*} [Fintype S] [DecidableEq S] (Q : Matrix S S ℝ) (p : S → ℝ)
     (c : S → Option Bool) (ρ α : ℝ) : Prop :=
   ∀ w, Forward w → prob p Q c 1 w = recordProb3 ρ α w
+
+run_cmd Lean.modifyEnv (Lean.Meta.auxLemmasExt.setState · {})
 
 /-- Some machine with at most `m` states produces the two-letter record and dissipates at most `x`. -/
 def Achieves (α : ℝ) (m : ℕ) (x : ℝ≥0∞) : Prop :=

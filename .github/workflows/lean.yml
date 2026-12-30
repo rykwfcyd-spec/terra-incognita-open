@@ -85,21 +85,3 @@ jobs:
       - name: 命題または照合条件の変更
         if: always() && steps.base.outputs.changed == 'true'
         run: exit 1
-      - name: Locate differences in elaborated constants
-        if: failure() && matrix.baseline == 'A' && matrix.study == 'hidden-dissipation'
-        working-directory: ${{ env.PROJECT }}
-        run: |
-          lake build Challenge
-          for m in Challenge NoFiniteEquilibrium; do
-            {
-              echo "import $m"
-              echo 'set_option pp.all true'
-              echo 'set_option pp.proofs true'
-              echo 'set_option pp.deepTerms true'
-              echo 'set_option pp.maxSteps 1000000'
-              for n in cost dissipation Achieves IsMachine recordProb Produces Forward reading prob gen3 Produces3; do
-                echo "#print HiddenDissipation.$n"
-              done
-            } | lake env lean --stdin > "$RUNNER_TEMP/$m"
-          done
-          diff -U2 "$RUNNER_TEMP/Challenge" "$RUNNER_TEMP/NoFiniteEquilibrium" | head -150
