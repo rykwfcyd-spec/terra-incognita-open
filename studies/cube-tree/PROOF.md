@@ -42,7 +42,7 @@ $$
 
 using the limiting coefficient $`1/2`$ at infinity.
 
-In particular the leading log coefficient at fixed $`a>1`$ is $`a/[2(a-1)]`$. At $`a=1`$ the order is the cube root, and at any fixed lower order it is linear. In defining the maximum we allow a different map for each $`n,a`$. In fact [one map for each $n$](UNIVERSAL.md) attains all these estimates simultaneously. The cube root upper bound at order one also follows from [a separate product argument](../tree-quotient/TENSOR.md) that requires no cube isoperimetry.
+In particular the leading log coefficient at fixed $`a>1`$ is $`a/[2(a-1)]`$. At $`a=1`$ the order is the cube root, and at any fixed lower order it is linear. In defining the maximum we allow a different map for each $`n,a`$. In fact [one map for each dimension](UNIVERSAL.md) attains all these estimates simultaneously. The cube root upper bound at order one also follows from [a separate product argument](../tree-quotient/TENSOR.md) that requires no cube isoperimetry.
 
 ## 2. From the upper information tail to (1)
 

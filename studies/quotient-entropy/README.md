@@ -18,7 +18,7 @@ For the uniform walk on a tree of degree four the interval is $`[0,(\log 3)/2]`$
 
 ## A fixed observation can be retained
 
-Let $`\Gamma`$ be any prescribed quotient of $`\Pi`$. One can realize every rate from $`h_\Gamma`$ up to but excluding $`h_\Pi`$ on a quotient still mapping onto $`\Gamma`$, with elementary amenable kernel over it. Thus every symmetric step law keeps the [spectral radius it had on $\Gamma$](RELATIVE.md). The choice of quotient can depend on the entropy target and on the law for which it is prescribed.
+Let $`\Gamma`$ be any prescribed quotient of $`\Pi`$. One can realize every rate from $`h_\Gamma`$ up to but excluding $`h_\Pi`$ on a quotient still mapping onto $`\Gamma`$, with elementary amenable kernel over it. Thus every symmetric step law keeps the [spectral radius it had on the prescribed quotient](RELATIVE.md). The choice of quotient can depend on the entropy target and on the law for which it is prescribed.
 
 ## How to read the proof
 
