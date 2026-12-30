@@ -110,8 +110,17 @@ def load():
         basis = m.get("basis")
         if not isinstance(basis, list) or not basis or basis != [b for b in BASIS if b in basis]:
             bad.append("basis")
-        elif "lean" in basis and not any((d / "lean").rglob("*.lean")):
-            bad.append("basis (no Lean files)")
+        elif "lean" in basis:
+            project = d / "lean"
+            for name in ("Challenge.lean", "comparator.json"):
+                if not (project / name).is_file():
+                    bad.append(f"lean/{name}")
+            if not any(p.name != "Challenge.lean" for p in project.rglob("*.lean")):
+                bad.append("basis (no Lean solution)")
+            workflow = (ROOT / ".github/workflows/lean.yml").read_text(encoding="utf-8")
+            studies = re.search(r"^        study: \[([^\]\n]+)\]$", workflow, re.M)
+            if not studies or d.name not in (item.strip() for item in studies[1].split(",")):
+                bad.append("lean.yml study matrix")
         if bad:
             sys.exit(f"{d.name}: missing or invalid: {', '.join(bad)}")
         for page in d.rglob("*.md"):

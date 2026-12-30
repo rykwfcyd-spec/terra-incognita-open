@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "ExactMacroLaws",
+  "theorem_names": [
+    "MacroLaw.periodic",
+    "MacroLaw.periodic_of_memory"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
