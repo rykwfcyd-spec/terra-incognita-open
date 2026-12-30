@@ -52,6 +52,9 @@ def check_math_rendering(page):
     math_blocks = [m[0] for m in fences.finditer(text) if m[2].strip() == "math"]
     if r"\operatorname" in prose or any(r"\operatorname" in b for b in math_blocks):
         sys.exit(f"{page.relative_to(ROOT)}: GitHub rejects \\operatorname. Use \\mathrm for upright names.")
+    # GitHub adds a backslash after one that ends a line, which breaks the formula.
+    if any(re.search(r"\\[ \t]*$", b, re.M) for b in math_blocks):
+        sys.exit(f"{page.relative_to(ROOT)}: start the next line of a fenced formula with the line break.")
     # Without blank lines around it a display pair stays raw text on GitHub.
     lines, inside = prose.split("\n"), False
     for i, line in enumerate(lines):

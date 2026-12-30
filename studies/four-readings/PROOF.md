@@ -82,8 +82,8 @@ All these functions are bounded by fixed constants, with $`|Z_l|\le\sqrt2`$. In 
 ```math
  \begin{split}
   |\mathbb E |Z_l|^2-1|+\mathbb E |U_l-Z_l|^2+
-                  \sum_j\mathbb E |p_j-1/m|^2 &\le C e_0,\\
-  \mathbb E |Z_l(X_1)-\rho_{i(X_0),i(X_1),l} Z_l(X_0)|^2
+                  \sum_j\mathbb E |p_j-1/m|^2 &\le C e_0,
+ \\ \mathbb E |Z_l(X_1)-\rho_{i(X_0),i(X_1),l} Z_l(X_0)|^2
                                                     &\le C e_0 . \qquad\text{(5)}
  \end{split}
 ```

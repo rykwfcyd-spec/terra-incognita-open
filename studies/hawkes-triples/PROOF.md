@@ -64,8 +64,8 @@ $`p=q+r`$ なら第一変数による $`-\partial_1 K(p,r)`$ を使う。$`K`$ �
 \begin{aligned}
 W_3(p,q,r)&=\sum_{\rm perm}
 \left\{\left(\frac1S+\frac1{p+q}+\frac1{p+r}\right)F+
- \frac B{p+q}+J\right\},\\
-W_4(p,q,r,s)&=\sum_{\rm perm}
+ \frac B{p+q}+J\right\},
+ \\ W_4(p,q,r,s)&=\sum_{\rm perm}
 \left\{\left(\frac1{p+s}+\frac1{q+s}+\frac1{r+s}\right)\frac F S+
  \frac J{p+s}\right\}.                                      \qquad\text{(3)}
 \end{aligned}

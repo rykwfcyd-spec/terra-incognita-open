@@ -78,8 +78,8 @@ For a finite set $`F`$ containing $`o`$, let $`f`$ be the probability of hitting
 ```math
  \begin{aligned}
    \Pr_o^{P_t}(\text{exit }F\text{ before returning})
-        &=\langle f,(I-P_t)f\rangle\\
-        &=(1-t)\mathcal E_P(f)+t\mathcal E_R(f),
+        &=\langle f,(I-P_t)f\rangle
+ \\ &=(1-t)\mathcal E_P(f)+t\mathcal E_R(f),
  \qquad
  \mathcal E_S(f)=\tfrac12\sum_{x,y}S(x,y)(f(y)-f(x))^2 .
  \end{aligned}

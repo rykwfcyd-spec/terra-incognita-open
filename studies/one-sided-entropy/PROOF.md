@@ -39,10 +39,10 @@ For tree coordinates put $`b_i=d_i-1`$, $`p_i=b_i/(b_i+1)`$, $`u_i=2p_i-1`$ and 
 
 ```math
  \begin{aligned}
-       h:=h_1(B)&=\sum_i u_i\log b_i,\\
-       \Phi_B(a)&=\sum_i a\log\frac{b_i^{1/a}+b_i^{1-1/a}}{1+b_i}
-                                                    &&(0< a\le2),\\
-       \Phi_B(a)&=\sum_i a\log\rho_i                &&(a\ge2).
+       h:=h_1(B)&=\sum_i u_i\log b_i,
+ \\ \Phi_B(a)&=\sum_i a\log\frac{b_i^{1/a}+b_i^{1-1/a}}{1+b_i}
+                                                    &&(0< a\le2),
+ \\ \Phi_B(a)&=\sum_i a\log\rho_i                &&(a\ge2).
  \end{aligned}\qquad\text{(2)}
 ```
 

@@ -74,8 +74,8 @@ Let $`\widehat M_i`$ be the less probable value of $`Y_i`$ given $`Y_{<i}`$, wit
 
 ```math
  \begin{aligned}
-    \mathbb E (U_i-p)^2+\Pr(M_i\ne\widehat M_i)&\le C e_i,\\
-                    \mathbb E D_B(U_i\Vert p)&\le C L e_i .            \qquad\text{(4)}
+    \mathbb E (U_i-p)^2+\Pr(M_i\ne\widehat M_i)&\le C e_i,
+ \\ \mathbb E D_B(U_i\Vert p)&\le C L e_i .            \qquad\text{(4)}
  \end{aligned}
 ```
 

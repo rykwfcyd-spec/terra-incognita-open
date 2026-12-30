@@ -89,8 +89,8 @@ For $`r\ge e^{1/(\ell m)}`$,
 ```math
  \begin{aligned}
  |\Delta_{D_m}(r,\theta)|
-    &\le C_k\ell^{-1} m^{-3}r^{(k+2)\ell m}\min\{1,(m\theta)^2\},\\
- \Delta_{T_m}(r,\theta)
+    &\le C_k\ell^{-1} m^{-3}r^{(k+2)\ell m}\min\{1,(m\theta)^2\},
+ \\ \Delta_{T_m}(r,\theta)
     &\ge c e^{-N/(2\ell)} m^{-3}r^{Nm}\min\{1,(m\theta)^2\}.
  \end{aligned}
 ```

@@ -31,9 +31,9 @@ Given $`X`$ and $`P`$, sample $`U`$ with the conditional law of $`Y_A`$ given $`
 
 ```math
  \begin{aligned}
- I(X;C_*)&\le I(X;U,V\mid P)\\
- &\le I(X;U\mid P)+I(X;V\mid P)\\
- &= I(X_B;Y_A\mid P)+I(X_A;\widetilde Y_B\mid P)\le C d .
+ I(X;C_*)&\le I(X;U,V\mid P)
+ \\ &\le I(X;U\mid P)+I(X;V\mid P)
+ \\ &= I(X_B;Y_A\mid P)+I(X_A;\widetilde Y_B\mid P)\le C d .
  \end{aligned}                                                       \qquad\text{(2)}
 ```
 

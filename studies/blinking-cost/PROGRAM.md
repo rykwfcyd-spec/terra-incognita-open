@@ -37,11 +37,11 @@ P=N(NI-Q)^{-1},\quad \alpha=p_{\rm in} P/r_0,\quad q=\mathbf1-P\mathbf1
 
 ```math
 \begin{aligned}
-\lambda'&=K\lambda/(N+\lambda),&\gamma'&=K\gamma/(N+\gamma),\\
-A'&=KNA/[(N+\lambda)^2r_0],&B'&=KNB/[(N+\gamma)^2r_0],\\
-z'&=1-\lambda'/K,&v'&=1-\gamma'/K,\\
-g_n&=\alpha P^n q=(A'z'^n-B'v'^n)/K,\\
-g(t)&=A'e^{-\lambda't}-B'e^{-\gamma't}.
+\lambda'&=K\lambda/(N+\lambda),&\gamma'&=K\gamma/(N+\gamma),
+ \\ A'&=KNA/[(N+\lambda)^2r_0],&B'&=KNB/[(N+\gamma)^2r_0],
+ \\ z'&=1-\lambda'/K,&v'&=1-\gamma'/K,
+ \\ g_n&=\alpha P^n q=(A'z'^n-B'v'^n)/K,
+ \\ g(t)&=A'e^{-\lambda't}-B'e^{-\gamma't}.
 \end{aligned}
 ```
 
@@ -73,10 +73,10 @@ q_i=F_{i*}/h_i,\quad P_{ij}=F_{ij}/h_i\quad(i,j\ne *).
 
 ```math
 \begin{aligned}
-Pl&\le v_0 l,&\alpha l&\le4H,\\
-|q_i-s_{i0}|&\le\tau,&
-|(P s_{n-1})_i-s_{in}|&\le2\tau\quad(1\le n<n_0),\\
-|\alpha s_n-d_n|&\le4\tau\quad(0\le n<n_0).
+Pl&\le v_0 l,&\alpha l&\le4H,
+ \\ |q_i-s_{i0}|&\le\tau,&
+|(P s_{n-1})_i-s_{in}|&\le2\tau\quad(1\le n<n_0),
+ \\ |\alpha s_n-d_n|&\le4\tau\quad(0\le n<n_0).
 \end{aligned}
 ```
 
@@ -149,9 +149,9 @@ r_0(1-\tau) C_N\le V. \qquad\text{(2)}
 
 ```math
 \begin{aligned}
- f&=(1-\epsilon)\tilde g+(\epsilon-\delta)f_1+\delta f_2,\\
- f_1&=[f-(1-\epsilon)g-\delta E]/(\epsilon-\delta),\\
- f_2&=E+\frac{1-\epsilon}{\delta}(g-\tilde g).
+ f&=(1-\epsilon)\tilde g+(\epsilon-\delta)f_1+\delta f_2,
+ \\ f_1&=[f-(1-\epsilon)g-\delta E]/(\epsilon-\delta),
+ \\ f_2&=E+\frac{1-\epsilon}{\delta}(g-\tilde g).
 \end{aligned} \qquad\text{(3)}
 ```
 
@@ -192,9 +192,9 @@ X'=1-\lambda'/8,\quad Y'=1-\gamma'/8,\quad X_M=1-M_0/8
 
 ```math
 \begin{aligned}
- D_1&=A/[8(\epsilon-\delta)],\quad u_1=X,\\
- L_1&=\mathrm{diag}(X'/X,Y/X,Y'/X,X_M/X),\quad \rho_1=\|L_1\|_\infty<1,\\
- B_1&=1+(A'+B+B'+\delta M_0)/A,\quad \eta_1=\epsilon c^2/(2A)
+ D_1&=A/[8(\epsilon-\delta)],\quad u_1=X,
+ \\ L_1&=\mathrm{diag}(X'/X,Y/X,Y'/X,X_M/X),\quad \rho_1=\|L_1\|_\infty<1,
+ \\ B_1&=1+(A'+B+B'+\delta M_0)/A,\quad \eta_1=\epsilon c^2/(2A)
 \end{aligned}
 ```
 
@@ -238,9 +238,9 @@ $`Pl\le v_0 l`$ より行列ノルムの条件が成り立つ。列と行の原�
 
 ```math
 \boxed{\begin{aligned}
- a_N&=r_0(1-\tau)L_N,\\
- b_N&=(1-\epsilon)U_N+(\epsilon-\delta)\mathcal B_1+\delta\mathcal B_2,\\
- V&=\lim a_N=\lim b_N,\qquad \sigma_{\inf}=\tfrac23 V .
+ a_N&=r_0(1-\tau)L_N,
+ \\ b_N&=(1-\epsilon)U_N+(\epsilon-\delta)\mathcal B_1+\delta\mathcal B_2,
+ \\ V&=\lim a_N=\lim b_N,\qquad \sigma_{\inf}=\tfrac23 V .
 \end{aligned}}
 ```
 

@@ -20,10 +20,10 @@ Fix large positive constants $`A,\alpha,B`$ in that order as below. They are unr
 
 ```math
  \begin{aligned}
- F_m(z)={}&2(z-1)-\tfrac12(z^2-1)+\frac{\alpha}{m}(z-1)\\
-   &+\frac{A}{m}\sum_{j\in\mathcal D_m}
-                  \left[(z-1)-\frac{z^j-1}{j^2}\right]\\
-   &+\frac{B}{m^4}\sum_{j=5m}^{6m}(z^j-1).                     \qquad\text{(1)}
+ F_m(z)={}&2(z-1)-\tfrac12(z^2-1)+\frac{\alpha}{m}(z-1)
+ \\ &+\frac{A}{m}\sum_{j\in\mathcal D_m}
+                  \left[(z-1)-\frac{z^j-1}{j^2}\right]
+ \\ &+\frac{B}{m^4}\sum_{j=5m}^{6m}(z^j-1).                     \qquad\text{(1)}
  \end{aligned}
 ```
 
@@ -75,8 +75,8 @@ Here and below constants independent of $`m`$ can change from line to line. Firs
 
 ```math
  \begin{aligned}
- \sum_{\mathcal D_m}(1-D_j)&\ge c_1\log(1+b)-C_1,\\
- \sum_{\mathcal D_m}(r^{j-1}-1)D_j
+ \sum_{\mathcal D_m}(1-D_j)&\ge c_1\log(1+b)-C_1,
+ \\ \sum_{\mathcal D_m}(r^{j-1}-1)D_j
            &\le C_2 t e^t/(1+b).
  \end{aligned}                                                \qquad\text{(6)}
 ```
@@ -98,9 +98,9 @@ For later use put $`H_m(r)=B m^{-4}\sum_{j=5m}^{6m}j^2 r^j`$. For $`r\ge1`$,
 ```math
  \begin{aligned}
  c\,r^{5m}/m\le H_m(r)\le C r^{6m}/m,\quad
- V_{F_m}(r)&\asymp H_m(r)+r/m,\\
- W_{F_m}(r)&\le C r^{6m},\\
- \Delta_{F_m}(r,\theta)&\ge c V_{F_m}(r)\theta^2
+ V_{F_m}(r)&\asymp H_m(r)+r/m,
+ \\ W_{F_m}(r)&\le C r^{6m},
+ \\ \Delta_{F_m}(r,\theta)&\ge c V_{F_m}(r)\theta^2
                        \qquad (|\theta|\le 1/(6m)).          \qquad\text{(7)}
  \end{aligned}
 ```

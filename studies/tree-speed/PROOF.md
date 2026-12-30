@@ -34,9 +34,9 @@ Indeed for each $`W>4B`$, finite replacement $`Q`$ and $`R>10W`$, [the lower bou
 
 ```math
  \begin{split}
- \limsup_n |v(A_{Q,W,R})-M_R(Q,n)|&\le E(W,R),\\
- v(A)&\le \liminf_n M_R(A,n)+E(W,R),\\
- E(W,R)&=C_d\big(B^2/W+\sqrt{B/W}+\sqrt{W/R}+(3/4)^{W/2}\big).
+ \limsup_n |v(A_{Q,W,R})-M_R(Q,n)|&\le E(W,R),
+ \\ v(A)&\le \liminf_n M_R(A,n)+E(W,R),
+ \\ E(W,R)&=C_d\big(B^2/W+\sqrt{B/W}+\sqrt{W/R}+(3/4)^{W/2}\big).
  \end{split}
 ```
 

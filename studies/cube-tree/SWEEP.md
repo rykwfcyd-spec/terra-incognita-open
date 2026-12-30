@@ -18,9 +18,9 @@ Let $`W`$ be the weight, $`k=\lfloor n/2\rfloor`$ and $`y`$ the number of ones i
 
 ```math
  \begin{aligned}
- \Pr(x=a)&\le m-c\min(a^2/n,1)/\sqrt n,\\
- \Pr(x=a,y=b)&\le C/n,\quad \Pr(x=a\mid y=b)\le C/\sqrt n,\\
- |\Pr(x=a+h,y\le b)-\Pr(x=a,y\le b)|&\le C h/n .
+ \Pr(x=a)&\le m-c\min(a^2/n,1)/\sqrt n,
+ \\ \Pr(x=a,y=b)&\le C/n,\quad \Pr(x=a\mid y=b)\le C/\sqrt n,
+ \\ |\Pr(x=a+h,y\le b)-\Pr(x=a,y\le b)|&\le C h/n .
  \end{aligned}                                                              \qquad\text{(2)}
 ```
 
@@ -46,9 +46,9 @@ For the next interval $`b<y\le b'`$ take
 
 ```math
  \begin{aligned}
- A' &=\{x\ge u+1+h\,\mathbf1_{\{y\le b'\}}\},\\
- D  &=\{u+1\le x\le u+h-1,\quad b+2\le y\le b'-1\},\\
- Z  &=A\setminus(A'\cup D).
+ A' &=\{x\ge u+1+h\,\mathbf1_{\{y\le b'\}}\},
+ \\ D  &=\{u+1\le x\le u+h-1,\quad b+2\le y\le b'-1\},
+ \\ Z  &=A\setminus(A'\cup D).
  \end{aligned}
 ```
 

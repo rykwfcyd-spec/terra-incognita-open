@@ -111,8 +111,8 @@ Write $`A`$ for the adjacency matrix of the interior line of $`m`$ positions, wi
 
 ```math
  \begin{split}
- (B_s f)(0,x)&=\sum_p w_p\big[f(p,x,1)+f(p,S_{-k_p}x,m)\big],\\
- (B_r g)(0,x)&=\sum_y \nu(y)\big[g(x,y,1)+g(y,x,m)\big].
+ (B_s f)(0,x)&=\sum_p w_p\big[f(p,x,1)+f(p,S_{-k_p}x,m)\big],
+ \\ (B_r g)(0,x)&=\sum_y \nu(y)\big[g(x,y,1)+g(y,x,m)\big].
  \end{split}
 ```
 
@@ -124,9 +124,9 @@ Let $`N=4096`$, $`b=2^{-30}`$, $`a=bd`$. In coordinates consisting of base, sign
 
 ```math
  K_0=\begin{pmatrix}
- R&-aB_s&aB_r\\
- aC_s&bA_s&0\\
- aC_r&0&bA_r
+ R&-aB_s&aB_r
+ \\ aC_s&bA_s&0
+ \\ aC_r&0&bA_r
  \end{pmatrix}. \qquad\text{(1)}
 ```
 

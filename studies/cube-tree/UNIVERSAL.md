@@ -20,8 +20,8 @@ In fact the second map satisfies both
 
 ```math
  \begin{aligned}
- A_p(s)&\le C(s/N)^{3/2} &&(1\le s\le N),\\
- \Pr(I\ge s)&\ge c\exp[-C(s/N)^{3/2}] &&(N\le s\le c_1 n).
+ A_p(s)&\le C(s/N)^{3/2} &&(1\le s\le N),
+ \\ \Pr(I\ge s)&\ge c\exp[-C(s/N)^{3/2}] &&(N\le s\le c_1 n).
  \end{aligned}                                                    \qquad\text{(1)}
 ```
 
@@ -45,10 +45,10 @@ Here are the needed estimates. Write $`g_j=C\exp(-c2^{3j/2})`$.
 
 ```math
  \begin{aligned}
- \Pr(\text{index }j)&\le g_j,\\
- \Pr(\text{index }j,\ R\le h)&\le g_j(h+1)/\sqrt n
-                                      &&(0\le h\le 10N),\\
- \Pr(\text{index }j,\ R\ge 5 k_j)&\ge c\exp(-C2^{3j/2}).
+ \Pr(\text{index }j)&\le g_j,
+ \\ \Pr(\text{index }j,\ R\le h)&\le g_j(h+1)/\sqrt n
+                                      &&(0\le h\le 10N),
+ \\ \Pr(\text{index }j,\ R\ge 5 k_j)&\ge c\exp(-C2^{3j/2}).
  \end{aligned}                                                     \qquad\text{(2)}
 ```
 

@@ -51,8 +51,8 @@ Use the [polygon](WAIST.md#2-a-binomial-polygon-for-many-colors) on a set of mas
 
 ```math
  \begin{aligned}
- F_n(u)&\ge m\big(2u+c\min(u,1/2-u)\big) &&(0\le u\le1/2),\\
- F_n(u)&\ge m\big(1-C(u-1/2)^2-C/n\big) &&(|u-1/2|\le c_1).
+ F_n(u)&\ge m\big(2u+c\min(u,1/2-u)\big) &&(0\le u\le1/2),
+ \\ F_n(u)&\ge m\big(1-C(u-1/2)^2-C/n\big) &&(|u-1/2|\le c_1).
  \end{aligned}
 ```
 

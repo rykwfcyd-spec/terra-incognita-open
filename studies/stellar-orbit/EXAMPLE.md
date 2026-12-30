@@ -52,8 +52,8 @@ $`a=c z,\ q=s r`$ とし、$`T_j=\mathrm{sinc}(j\alpha)`$、常時可視域で�
 
 ```math
 \begin{aligned}
- A_0&=(1-u)a+u(a^2+q^2/2),\quad A_1=q(1-u+2ua)/2,\quad A_2=uq^2/4,\\
- F_n&=[A_0 T_n+A_1(T_{n-1}+T_{n+1})+A_2(T_{n-2}+T_{n+2})]/\alpha^2.
+ A_0&=(1-u)a+u(a^2+q^2/2),\quad A_1=q(1-u+2ua)/2,\quad A_2=uq^2/4,
+ \\ F_n&=[A_0 T_n+A_1(T_{n-1}+T_{n+1})+A_2(T_{n-2}+T_{n+2})]/\alpha^2.
 \end{aligned}
 ```
 

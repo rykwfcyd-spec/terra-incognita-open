@@ -94,10 +94,10 @@ Take dyadic $`v=1/m,2/m,\ldots,1/2`$. Define
 ```math
  \begin{aligned}
    s_v&=mv,\quad R_v=\min\{s_v,v^{-1/2}\},\quad D_v=vR_v,\quad
-        w_v=\min\{s_v,1/v\},\\
-   K_v&=K_0+40\log w_v,\qquad j_v=\lceil K_v/v\rceil,\qquad
-        \epsilon_v=e^{-K_v/2},\\
-   l_v&=\left\lceil C_* U v^3 R_v^2\right\rceil,\qquad
+        w_v=\min\{s_v,1/v\},
+ \\ K_v&=K_0+40\log w_v,\qquad j_v=\lceil K_v/v\rceil,\qquad
+        \epsilon_v=e^{-K_v/2},
+ \\ l_v&=\left\lceil C_* U v^3 R_v^2\right\rceil,\qquad
    A_v(Y)=1+\frac{\epsilon_v}{j_v}\sum_{j=j_v}^{2j_v-1}Y^j,\qquad
    R_+(Y)=\prod_v A_v(Y)^{l_v}.
  \end{aligned}                                                    \qquad\text{(7)}
@@ -111,8 +111,8 @@ We give the estimates needed for the blocks. Write $`\Delta_v,V_v`$ for **one co
 
 ```math
  \begin{aligned}
- \sum_v l_v j_v^3 e^{-K_v/4}&\le\delta U,\\
- \sum_v l_v j_v^2 e^{-K_v/4}\min(1,j_v^2 y^2)
+ \sum_v l_v j_v^3 e^{-K_v/4}&\le\delta U,
+ \\ \sum_v l_v j_v^2 e^{-K_v/4}\min(1,j_v^2 y^2)
        &\le \delta U(1/m+y^2).                                  \qquad\text{(8)}
  \end{aligned}
 ```
@@ -244,9 +244,9 @@ Then
 ```math
  \begin{aligned}
   V(t)&\asymp U d_t+S(t),&
-  S(t)&\le C U d_t(1+mt)^2 W(t)^2,\\
-  \Delta(t,y)&\ge c V(t)y^2 &&(|y|\le a_t),\\
-  |G'''(t+i y)|&\le C\left(U+\frac{W(t)}{d_t}S(t)\right)
+  S(t)&\le C U d_t(1+mt)^2 W(t)^2,
+ \\ \Delta(t,y)&\ge c V(t)y^2 &&(|y|\le a_t),
+ \\ |G'''(t+i y)|&\le C\left(U+\frac{W(t)}{d_t}S(t)\right)
                                                  &&(|y|\le a_t).       \qquad\text{(18)}
  \end{aligned}
 ```

@@ -29,10 +29,10 @@ $`H(x)=\int_0^\infty r(s)r(s+x)\,ds`$ と置く。$`x>0`$ に対し $`C(x)=r(x)+
 
 ```math
 \begin{aligned}
-F(a,b)={}&r(a)r(T)+H(a)r(T)+r(a)H(T)+C(a)r(b)\\
-&+\int_0^\infty \{ C(s)r(a+s)r(T+s)\\
-&\qquad +r(s)H(a+s)r(T+s)+r(s)r(a+s)H(T+s)\}\,ds\\
-&+\int_0^a C(v)r(a-v)r(T-v)\,dv.                         \qquad\text{(2)}
+F(a,b)={}&r(a)r(T)+H(a)r(T)+r(a)H(T)+C(a)r(b)
+ \\ &+\int_0^\infty \{ C(s)r(a+s)r(T+s)
+ \\ &\qquad +r(s)H(a+s)r(T+s)+r(s)r(a+s)H(T+s)\}\,ds
+ \\ &+\int_0^a C(v)r(a-v)r(T-v)\,dv.                         \qquad\text{(2)}
 \end{aligned}
 ```
 
@@ -49,10 +49,10 @@ J_{ijk}=\frac{Q_{kj}-P_{ij}}{u+v-w}
 
 ```math
 \begin{aligned}
-F_2&=r(a)r(T)+r(a)r(b),\\
-F_3&=H(a)r(T)+r(a)H(T)+H(a)r(b)
-+\sum_{ijk} A_i A_j A_k\left[\frac{P_{ij}}{u+v+w}+J_{ijk}\right],\\
-F_4&=\sum_{ijk} A_i A_j A_k
+F_2&=r(a)r(T)+r(a)r(b),
+ \\ F_3&=H(a)r(T)+r(a)H(T)+H(a)r(b)
++\sum_{ijk} A_i A_j A_k\left[\frac{P_{ij}}{u+v+w}+J_{ijk}\right],
+ \\ F_4&=\sum_{ijk} A_i A_j A_k
 \left[\frac{(h_i+h_j+h_k)P_{ij}}{u+v+w}+h_k J_{ijk}\right].
 \end{aligned}
 ```

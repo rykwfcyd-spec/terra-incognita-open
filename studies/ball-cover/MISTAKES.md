@@ -35,8 +35,8 @@ Use the constants $`\beta,a`$ and functions $`v,\psi`$ in [the scalar inequality
 ```math
  \begin{aligned}
   \sum_{y:\,d_H(y,S)\le r}e^{-s d_H(y,S)}
-      &\le\sum_{j=0}^r e^{-s j}B(R+j+l)\\
-      &\le (1-e^{-s})^{-1} e^{s(R+l)}(1+e^{-s})^n .                  \qquad\text{(3)}
+      &\le\sum_{j=0}^r e^{-s j}B(R+j+l)
+ \\ &\le (1-e^{-s})^{-1} e^{s(R+l)}(1+e^{-s})^n .                  \qquad\text{(3)}
  \end{aligned}
 ```
 

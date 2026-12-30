@@ -29,8 +29,8 @@ $`m`$ を動かし他のパラメータは上記のままとする。無向辺�
 
 ```math
 \begin{aligned}
- C(m)={}&J((a-hm)/2,ds)+J((d-hm)/2,as)+m J(h,1)\\
-        &+J(as-mF/2,ds-mG/2)+m J(F,U)+m J(G,U+b).
+ C(m)={}&J((a-hm)/2,ds)+J((d-hm)/2,as)+m J(h,1)
+ \\ &+J(as-mF/2,ds-mG/2)+m J(F,U)+m J(G,U+b).
 \end{aligned}
 ```
 

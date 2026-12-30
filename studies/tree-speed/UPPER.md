@@ -6,9 +6,9 @@ For an old system $`A`$ of width $`B`$, any finite replacement $`Q`$, $`W>4B`$ a
 
 ```math
  \begin{split}
- v(A)&\le \liminf_n M_R(A,n)+e,\\
- v(A_{Q,W,R})&\le \liminf_n M_R(Q,n)+e,\\
- e&=C_d\left(B^2/W+\sqrt{B/W}+\sqrt{W/R}\right).                   \qquad\text{(1)}
+ v(A)&\le \liminf_n M_R(A,n)+e,
+ \\ v(A_{Q,W,R})&\le \liminf_n M_R(Q,n)+e,
+ \\ e&=C_d\left(B^2/W+\sqrt{B/W}+\sqrt{W/R}\right).                   \qquad\text{(1)}
  \end{split}
 ```
 
