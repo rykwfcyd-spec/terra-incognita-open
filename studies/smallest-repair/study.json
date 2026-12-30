@@ -37,6 +37,6 @@
     "Claude (independent code, narrowing)"
   ],
   "needs": [
-    "Nothing planned"
+    "The same comparison when the cost grows faster than the number of changes."
   ]
 }

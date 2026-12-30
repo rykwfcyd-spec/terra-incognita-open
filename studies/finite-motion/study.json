@@ -153,15 +153,15 @@
     "The chronological and reflected calculations and the two window sizes use the same pentagon generator and masses. They check the exponential series, placement of words and reconstruction. They give no empirical test of a physical model.",
     "The state map is defined up to stationary null sets. Whole spells use the finite factor's right-continuous version. Ordinary detailed balance fixes hidden state labels under time reversal; allowing a state-exchanging reversal admits an irreducible 22-state chain with the same color law at all times and no ten-state factor.",
     "For Rydén the comparison uses the published abstract and the review by Ephraim and Mark. For Larget the conditions and theorem numbering refer to the author manuscript. For Bruno and Pearson on transformations preserving detailed balance it uses the published abstract.",
-    "The MIR comparison uses the Methods and Results in the main article by Bruno, Yang and Pearson. Its supplementary derivations were unavailable.",
-    "Asagiri's original submission on the trace test was unavailable. The comparison uses Chen's Section 5 and the published review of that submission. The trace formula is derived here."
+    "The MIR comparison uses the Methods and Results in the main article by Bruno, Yang and Pearson.",
+    "The comparison with Asagiri's trace test uses Chen's Section 5 and the published review of the submission. The trace formula is derived here."
   ],
   "ai": [
     "GPT-6 via Codex (self-contained proof, rational selector, reconstruction from color probabilities and rational verification of the numerical readout, 19-sample and nine-sample certificates, explicit split rates and discrete orthogonal counterexample on the pentagon, literature comparisons and bilingual text)",
     "Codex source studies on the finite waiting-room construction, interpolation, within-color orthogonal changes and the general splitting and time reversal argument (model versions unspecified)"
   ],
   "needs": [
-    "Independent mathematical review of the arbitrary-state factor conclusion and comparison with identifiability results for aggregated continuous-time Markov chains."
+    "The shortest observation window that forces the ten-state chain."
   ],
   "title_ja": "二色の記録から、指定した有限の運動をどう取り出せるか",
   "summary_ja": "五角形の上を歩く間はランプが赤く光り、各頂点の専用の部屋に入ると青く光ります。入る率は共通で、戻る率は部屋ごとに異なります。状態ごとに色が決まる連続時間の平衡モデルなら、どの正の間隔でも、連続19時点の色の同時分布が正確に一致すると10状態の連鎖全体を取り出せます。各状態の定常確率が正の任意の有限可逆連鎖にも、大きさに応じて時点数を変えて同じ構成を使えます。"

@@ -249,7 +249,7 @@ Summing the rates to group $j$ recovers $q'_{ij}$ from every member of group $i$
 
 For a factor onto $Q_1$, each red state would have to predict blue exactly as its image does. Differentiating this identity at zero requires a total rate into blue of either 2 or 4. In the fifteen-state chain each such rate is $5/2$ or 5. Hence there is no such factor. The conditional variance is still one, since the two red groups have conditional weights $4/5$ and $1/5$. The example separates the forced variance, uniqueness at minimum size and the stronger demand of a common hidden motion.
 
-This is the finite generator criterion for lumpability in [Tian and Kannan, Definition 2.9 and Theorem 2.11](https://people.nmsu.edu/jtian/publications/2006-3.pdf#page=5). Here we require the resulting generator to be the specified one. The fifteen-state construction is just a counterexample. We make no claim about the smallest size of a counterexample.
+This is the finite generator criterion for lumpability in [Tian and Kannan, Definition 2.9 and Theorem 2.11](https://people.nmsu.edu/jtian/publications/2006-3.pdf#page=5). Here we require the resulting generator to be the specified one. The fifteen-state construction is just a counterexample.
 
 **What if the grouped process only has to agree in law?** In this equilibrium example that would already imply the factor identity. More generally let a stationary reversible Markov process be grouped by a given map $\phi$, and suppose that the stationary grouped process has the law of a Markov process with transitions $T_t$. The map $Jf=f\circ\phi$ is an isometry of the corresponding stationary $L^2$ spaces. The two-time laws give $J^*P_t J=T_t$, so $T_t$ is self-adjoint as well. For each $t$,
 

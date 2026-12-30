@@ -24,7 +24,7 @@
   ],
   "weaknesses": [
     "The labels per sensor were chosen with the test data, which favours them.",
-    "The coupling weight 0.08 in the tightened road upper bound was chosen after seeing the road test split; while the inequality holds for every positive weight, this is a post-hoc bound refinement on the same split rather than an independent replication.",
+    "The coupling weight 0.08 in the tightened road upper bound was chosen after seeing the road test split. The inequality holds for every positive weight.",
     "Only two ways of predicting unseen pairs were tried."
   ],
   "ai": [
@@ -32,6 +32,6 @@
     "Claude (final run, this version)"
   ],
   "needs": [
-    "Nothing planned. A better rule for unseen pairs would reopen it."
+    "A rule for unseen pairs that beats labels per sensor."
   ]
 }

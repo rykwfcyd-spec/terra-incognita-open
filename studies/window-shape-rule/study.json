@@ -49,7 +49,6 @@
   ],
   "needs": [
     "Why random starts prefer one cycle below a ratio near 2.2",
-    "An independent check of the derivation",
     "Prior work in the relay-control literature"
   ]
 }

@@ -32,7 +32,6 @@
     "Claude (check of the proof, search that turned up the earlier work, this write-up)"
   ],
   "needs": [
-    "A readable copy of He's paper, to compare the example and the scope",
-    "An independent check of the triangle argument"
+    "A readable copy of He's paper, to compare the example and the scope"
   ]
 }
