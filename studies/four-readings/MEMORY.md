@@ -16,7 +16,7 @@ Write $`I(n)=I(X_0;X_n)`$ in nats, also at $`n=0`$. For a discrete stationary la
 **Theorem.** Every candidate satisfies
 
 ```math
-             I(n)\ \ge\
+             I(n)\ \ge\;
         \left(r\log K-\frac d2\log(1+n)\right)_+-C,
                         \qquad n=0,1,2,\ldots .                   \qquad\text{(1)}
 ```
@@ -24,7 +24,7 @@ Write $`I(n)=I(X_0;X_n)`$ in nats, also at $`n=0`$. For a discrete stationary la
 In particular at least $`cK^r`$ states are necessary. There is **one finite reversible candidate** for each sufficiently small $`\epsilon`$ with at most $`C K^r`$ states, worst-start mixing time at most $`CT`$, and
 
 ```math
-             I(n)\ \le\
+             I(n)\ \le\;
         \left(r\log K-\frac d2\log(1+n)\right)_++C
                        \qquad\text{at all those lags}.             \qquad\text{(2)}
 ```

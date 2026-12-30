@@ -7,7 +7,7 @@
 Let $`X_n=G_1\cdots G_n`$ be a walk with iid increments of finite Shannon entropy on a countable group. Let $`L`$ be a nonnegative integer-valued subadditive length with $`L(1)=0`$. Put $`X_0=1`$. Suppose
 
 ```math
-  \lim_{R\to\infty}\ \sup_i\
+  \lim_{R\to\infty}\ \sup_i\;
      \Pr\left\{\sup_{k>i}
             [L(X_i)+L(X_i^{-1}X_k)-L(X_k)]>R\right\}=0 .        \qquad\text{(1)}
 ```

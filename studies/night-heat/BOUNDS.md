@@ -36,7 +36,7 @@ K_\alpha(h,u,\beta)=4\cos\beta\,(\eta_h\cos(u-\alpha))_+,
 3. $`I=[x_0,x_1]`$ と書き、半球 $`h`$ ごとに平均変数 $`e_h`$ を置く。$`e_D=d,\ e_N=n`$。各半球で
 
 ```math
-2\sum_{C\subset h,I}x_0 y_{CI}\ \le e_h\le\
+2\sum_{C\subset h,I}x_0 y_{CI}\ \le e_h\le\;
 2\sum_{C\subset h,I}x_1 y_{CI}.
 ```
 

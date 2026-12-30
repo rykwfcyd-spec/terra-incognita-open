@@ -67,7 +67,7 @@ where $`\eta`$ is a small positive absolute constant. Write $`t_i=2^i-1`$ for th
 Finally use a score map with $`k_j`$ address bits on the fourth group as in [the rare leaf construction](SCORES.md#2-rare-deep-outputs). Denote its output length by $`V_j`$. Concatenate its output to the label and winners. Return the prefix of length
 
 ```math
- L=\min\left(R,\ j+1+T_j+V_j,\ 
+ L=\min\left(R,\ j+1+T_j+V_j,\;
        \min_{i:\,l_i\le B_j}\{j+1+t_i+\lfloor G_i/2\rfloor\}\right).          \qquad\text{(3)}
 ```
 

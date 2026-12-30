@@ -200,7 +200,7 @@ x(\theta,z)=Q_\theta(g_c(H(z))).
 $`\mathcal R`$ が空でなく $`m_-\le m\le m_+`$ のとき、指定の収支で $`f`$ が一意であるための必要十分条件は
 
 ```math
-\boxed{\quad m=m_-\ \text{または}\ m=m_+\
+\boxed{\quad m=m_-\ \text{または}\ m=m_+\;
 \text{または}\ d_-=d_+\ \text{または}\ n_-=n_+.\quad}          \qquad\text{(8)}
 ```
 

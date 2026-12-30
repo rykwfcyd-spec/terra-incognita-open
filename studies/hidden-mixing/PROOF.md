@@ -142,7 +142,7 @@ For a group of probes with the same $`L`$, fix $`s`$ and average over the $`L`$ 
 ```math
  \Big(\sum_a \bar a\Big) E |g|^2 -
  \sum_a\frac{|E((a-\bar a)g)|^2}{\bar a}
- \ \ge\
+ \ \ge\;
  \left(\sum_a\bar a-\sum_a\frac{\mathrm{Var}(a)}{\bar a}\right)E|g|^2 .
 ```
 

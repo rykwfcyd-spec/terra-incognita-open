@@ -99,7 +99,7 @@ The constant $`c`$ is absolute. Indeed, for any $`m+1`$ consecutive integers the
 
 ```math
  \tfrac12(\Delta_{f^{(0)}}+\Delta_{T_m})
-      \ \le\ \Delta_f\ \le\
+      \ \le\ \Delta_f\ \le\;
                  \tfrac32(\Delta_{f^{(0)}}+\Delta_{T_m}).       \qquad\text{(2)}
 ```
 

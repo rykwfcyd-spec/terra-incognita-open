@@ -44,7 +44,7 @@ If the member at time $`t_0>0`$ is a probability, the Laplace transform bound im
 ```math
           \frac{g'(x)}{g(x)}\ \le\ \frac{h}{\sinh(hx)} ,
  \qquad
-          \frac{g(y)}{g(x)}\ \le\
+          \frac{g(y)}{g(x)}\ \le\;
                    \frac{\tanh(hy/2)}{\tanh(hx/2)}\quad(0<x<y).       \qquad\text{(3)}
 ```
 

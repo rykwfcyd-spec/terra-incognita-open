@@ -38,7 +38,7 @@ At each fixed $`r>r_d`$ one also has $`\sup\ell=v_d`$. Indeed the sphere of radi
 For a fixed $`d`$, even approach to equality requires
 
 ```math
-              r\ \longrightarrow\ \text{the finite set }\ 
+              r\ \longrightarrow\ \text{the finite set }\;
       \mathcal R_d=\left\{\frac{2\sqrt{k(d-k)}}d:1\le k< d/2\right\}
                                      \cup\{1\}.\qquad\text{(2)}
 ```
