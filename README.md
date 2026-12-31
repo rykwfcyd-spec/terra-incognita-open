@@ -19,11 +19,19 @@ Six studies ask what all machines that produce the same probabilities of red and
 
 ## Start with these five
 
-1. [What laws can a deterministic world have?](studies/exact-macro-laws/) A total that obeys an exact law of its own can only end up repeating. It cannot decay or grow.
-2. [Is there a most efficient machine?](studies/hidden-dissipation/) For one record, every finite machine wastes energy, and a larger one can always waste less.
-3. [What did a thermometer leave behind?](studies/hidden-celsius/) Decades of US weather records carry the trace of a hidden Celsius scale.
-4. [When should a guessed pattern be trusted?](studies/extra-terms/) Across number sequences, how many extra terms agree says nothing about which guess will fail.
-5. [What can a rating not see?](studies/order-free-ratings/) If it updates only the two players and ignores the order of games, it cannot see how strong the opponents were.
+1. [Why did July temperatures turn up on New Year’s Eve in Romania?](studies/shifted-table/) Counting blank calendar cells explains how the low for July 31 ended up under December 31.
+2. [Can three colors reveal a need for infinite memory?](studies/four-readings/) For one distribution of four consecutive readings, every equilibrium machine must store a continuous angle.
+3. [Can a star mimic the signal of an orbiting planet?](studies/stellar-orbit/) Dark patches on a rotating star can mimic a circular orbit in both the center of light and radial velocity while the total brightness stays constant.
+4. [Why do Fibonacci numbers appear in dam operations?](studies/forecast-witness/) When releases follow each inflow observation, the worst-case number of forecasts needed to prove that no single policy works for them all follows the Fibonacci sequence.
+5. [Can ratings ignore game order and still reward beating strong opponents?](studies/order-free-ratings/) If each update reads and changes only the two players’ records, order independence prevents the rating from reflecting how opponents performed in other games.
+
+## Browse by interest
+
+- **Clues in weather records** [Celsius hidden in Fahrenheit](studies/hidden-celsius/) · [Cherry blossoms and holidays](studies/sakura-delay/)
+- **Mathematical surprises** [Totals that must repeat](studies/exact-macro-laws/) · [Dissipation with no minimum](studies/hidden-dissipation/)
+- **Space and nature** [Heat that repeatedly reverses direction](studies/thermal-reversals/) · [A river that follows daylight saving time](studies/wash-clock/)
+- **Games and computing** [Rock-paper-scissors among memory lengths](studies/window-memory/) · [When a larger cache misses more often](studies/fifo-markov/)
+- **Testing predictions** [Cosmic rays and earthquakes](studies/cosmic-earthquakes/) · [When a guessed sequence rule fails](studies/extra-terms/)
 
 ## Studies
 
