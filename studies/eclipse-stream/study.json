@@ -1,0 +1,60 @@
+{
+  "title": "A streamflow pattern inside the eclipse path weakens outside it",
+  "summary": "Most gauges inside the path of totality showed a positive flow score at a selected delay. At the same delay outside the path, the fraction was unexceptional among comparison days.",
+  "claim": "The fraction of gauges with a positive score falls from 15 of 16 inside the path to 15 of 25 outside. At least that large an outside fraction occurs on 12 of 54 comparison days.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "computation",
+    "data"
+  ],
+  "refuted_if": "The discharge scores give a different positive count or outside rank, or a shared true flow for the Oregon forecast and zero increment violates the stage limits.",
+  "novelty_label": "unclear",
+  "novelty": "The comparison holds the delay selected inside totality fixed outside it. At two Oregon gauges, the same water levels are consistent with both zero and full predicted increments under the stated error and baseline assumptions.",
+  "closest_prior": [
+    "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2017Aug21Tpath.html",
+    "https://onlinelibrary.wiley.com/doi/abs/10.1002/hyp.13419",
+    "https://andrewsforest.oregonstate.edu/data/datacatalog/HF004"
+  ],
+  "weaknesses": [
+    "The inside timing was selected using event observations. A broad pulse can score poorly. Flow alone cannot separate changes in plant uptake from changes in evaporation."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, calculations and writing)"
+  ],
+  "needs": [
+    "Can measurements of short-term gauge drift rule out either of the compatible stage histories at the Oregon sites?"
+  ],
+  "evidence": {
+    "Result": [
+      "flank-summary.csv",
+      "flank-components.csv",
+      "check.py",
+      "totality-scores.csv",
+      "partial-scores.csv",
+      "gauges.csv",
+      "gauges.npz",
+      "gauges.py",
+      "andrews.py",
+      "GAUGES.md"
+    ],
+    "Method and scope": [
+      "flank-summary.csv",
+      "flank-components.csv",
+      "check.py",
+      "totality-scores.csv",
+      "partial-scores.csv",
+      "gauges.csv",
+      "gauges.npz",
+      "gauges.py",
+      "andrews.py",
+      "GAUGES.md"
+    ],
+    "Which pulses fit the Oregon records?": [
+      "ANDREWS.md",
+      "andrews.py",
+      "andrews.npz",
+      "check.py"
+    ]
+  }
+}

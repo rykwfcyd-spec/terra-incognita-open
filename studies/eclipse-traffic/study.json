@@ -1,0 +1,41 @@
+{
+  "title": "How many vehicles stopped across an event?",
+  "summary": "If moving speeds lie between known limits and each stop spans the event, two counters give a sharp interval of possible stop counts. Even rounded passage times leave no gaps in that interval.",
+  "claim": "Every integer between the shortest-path bounds is feasible. With exact passage times, fixing the count also gives linear programs for the infimum and maximum of total time stopped, including a test for whether the lower endpoint is attained.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "refuted_if": "A feasible pair of time multisets whose stop counts have a gap or violate either sharp endpoint.",
+  "novelty_label": "partly-known",
+  "novelty": "Order the vehicles separately within the stopping and moving groups. The constraints on both groups reduce to differences of cumulative counts. Rounding those counts with a shared offset preserves optimal total delays.",
+  "closest_prior": [
+    "https://doi.org/10.1155/2022/3260945",
+    "https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-486.pdf#page=17",
+    "https://ncatlab.org/nlab/files/Barr-WhitneyExtension.pdf#page=34"
+  ],
+  "weaknesses": [
+    "All vehicles cross the same segment. Overtaking is allowed. Traffic counts along the eclipse route include intervening ramps, and the available shoulder images give no stop durations."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, calculations and writing)"
+  ],
+  "needs": [
+    "Did the fraction of drivers who interrupted a journey jump at the edge of totality? How long did they stay?"
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "SPEEDS.md",
+      "BOUNDARY.md",
+      "check.py"
+    ],
+    "Method and scope": [
+      "PROOF.md",
+      "SPEEDS.md",
+      "BOUNDARY.md",
+      "check.py"
+    ]
+  }
+}

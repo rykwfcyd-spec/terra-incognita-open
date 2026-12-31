@@ -3,7 +3,7 @@
 <!-- summary:start -->
 **In short.** The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.
 
-`self-checked` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
+`self-checked` · `Lean` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
 
 [Hidden mechanisms · Part 2 of 6](../../series/hidden-mechanisms/README.md) · [全6編の案内](../../series/hidden-mechanisms/README.ja.md)
@@ -30,6 +30,8 @@ At spacing one, **9 consecutive readings suffice** if their full joint distribut
 Take any reversible continuous-time chain on $m$ red vertices with positive stationary masses. Keep all its rates. Give each vertex a private blue room, with a common entry rate $d>0$ and pairwise distinct return rates $\lambda_i>0$. At any fixed positive spacing, the joint distribution at $4m-1$ consecutive times forces a minimum of $2m$ states and, under the following assumptions, the motion itself.
 
 The competing process must be stationary, time-homogeneous and Markov on a standard Borel space. Each state determines its color. Its transition semigroup must be strongly continuous and self-adjoint on the space of square-integrable functions under its stationary law. This uses ordinary detailed balance, with no relabeling under time reversal. The state space may be infinite.
+
+The [Lean proof](lean/README.md) starts from the three inner product identities at delays $0,h,2h$. It derives agreement at every delay and, when the map preserves colors and the constant function, equality of all color string probabilities. [Section 2](PROOF.md#2-why-one-spacing-suffices) derives the identities from the observed block.
 
 The hidden states then fall into $2m$ measurable parts. Even given the full present state, probabilities of future parts depend only on the present part and follow our chain. This is a **Markov factor**. A spell is an uninterrupted interval of one color. We use the factor's [right-continuous version](PROOF.md#5-which-motion-occurs-during-red).
 

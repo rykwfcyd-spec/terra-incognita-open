@@ -258,9 +258,9 @@
    "proof"
   ],
   "novelty_label": "partly-known",
-  "summary": "Only two readings of a stationary reversible process are available. The sharp worst-case mean squared error for a lag in a fixed positive interval is asymptotically twice the squared upper endpoint divided by the information budget in nats. A finite uniform chain reaches it. Every optimal sequence must lose information at an asymptotically constant rate.",
-  "claim": "For lags in [a,B] with 0<a<B fixed, K times the equilibrium minimax squared risk tends to 2B^2 both with only K nats of initial mutual information and with at most exp(K) equiprobable states. The normalized information loss of every attaining sequence converges in total variation to the uniform law on [0,B].",
-  "refuted_if": "An asymptotic risk differs from the stated constant, an optimal equilibrium sequence fails the normalized loss constraint, or the graph selection or finite compression fails."
+  "summary": "Only two readings of a stationary reversible process are available. The sharp worst-case mean squared error for a lag in a fixed positive interval is asymptotically twice the squared upper endpoint divided by the information budget in nats. A finite uniform chain reaches it. Every optimal sequence must lose information at an asymptotically constant rate. For walks on finite abelian groups, worst mean squared error times log state count has limit inferior at least 3.1004 when the upper lag is one.",
+  "claim": "For lags in [a,B] with 0<a<B fixed, K times the equilibrium minimax squared risk tends to 2B^2 both with only K nats of initial mutual information and with at most exp(K) equiprobable states. Normalized information loss of every attaining sequence converges in total variation to the uniform law on [0,B]. For stationary finite chains with unrestricted rates of entropy production, M internal states give optimal risk asymptotic to B(B-a)/M. Limiting only the first message to M values allows order 1/M^2. Theorems give the constants for every growth rate of the entropy production budget, including the additive coding and motion costs.",
+  "refuted_if": "An asymptotic risk differs from the claimed equivalent, some optimal equilibrium sequence fails the normalized loss constraint, or a proof step such as simultaneous graph selection, finite compression, path-score subtraction or the restricted flux estimate fails."
  },
  {
   "name": "finite-sampling",
@@ -272,9 +272,9 @@
    "proof"
   ],
   "novelty_label": "partly-known",
-  "summary": "A hidden machine in equilibrium may need infinitely many states to keep running. If finitely many independent predictions describe its record, reading it at any fixed positive interval gives a record a finite equilibrium chain can reproduce exactly. As the interval shrinks, the minimum state count tends to the minimum for continuous time.",
-  "claim": "Every stationary deterministic finite-alphabet record of a strongly continuous self-adjoint Markov semigroup with finite prediction rank has a finite reversible discrete-time realization at each positive spacing. One finite state space works for every gap above a prescribed positive delay. If a bounded-rate equilibrium jump realization exists, one finite self-adjoint matrix exponential can implement all those lags. The minimum grid count converges to the continuous-time minimum in the extended natural numbers.",
-  "refuted_if": "An equilibrium record in the stated finite-rank class needs infinitely many reversible states at some positive grid spacing, the prescribed common-exponential statement fails for a bounded-rate model, the minimum state counts fail to converge along some sequence of spacings tending to zero, or any central proof step fails."
+  "summary": "Fix any positive minimum time between readings. If the record of an equilibrium process has finite prediction rank, one finite matrix exponential reproduces every word probability for all allowed sequences of gaps. The minimum state count at a fixed spacing tends to the continuous-time minimum as the spacing shrinks.",
+  "claim": "Every stationary deterministic finite-alphabet record of a strongly continuous self-adjoint Markov semigroup with finite prediction rank has a finite reversible discrete-time realization at each positive spacing. For any prescribed positive minimum gap one finite self-adjoint matrix exponential gives stochastic matrices for all allowed gaps and preserves every word probability. The minimum grid count converges to the continuous-time minimum in the extended natural numbers.",
+  "refuted_if": "A record under the stated assumptions has no common finite reversible matrix exponential for some positive minimum gap, the minimum grid counts fail to converge along some sequence of spacings tending to zero, or a step in the proof fails."
  },
  {
   "name": "forced-factors",
@@ -294,7 +294,7 @@
  {
   "name": "four-readings",
   "path": "studies/four-readings/",
-  "title": "How much memory can four readings force?",
+  "title": "How much memory can four or five readings force?",
   "field": "laws",
   "status": "self-checked",
   "basis": [
@@ -302,9 +302,9 @@
    "computation"
   ],
   "novelty_label": "partly-known",
-  "summary": "A machine in equilibrium shows one symbol at a time. The probabilities of four readings in a row can force every such machine to store a continuous angle, even with three colors and rational probabilities. Three readings never can. Allowing a small error makes a finite machine possible, and we find how its memory and mixing time must grow.",
-  "claim": "A strictly positive rational distribution of four readings on three colors forces a uniform angle in every stationary reversible explanation. For positive integers r and d there is a fixed strictly positive four-word law for which, at total budget epsilon split between total variation error and one-step reversal relative entropy, minimum state count has order epsilon^(-rd/(2(r+d))), fastest mixing has order epsilon^(-r/(r+d)), and minimum information at lag n is max(0, rd/(2(r+d)) log(1/epsilon) - (d/2) log(1+n)) + O(1). One finite chain reaches all three. Every three-reading equilibrium law on a finite alphabet has a finite equilibrium realization, with bounded or inverse-error mixing.",
-  "refuted_if": "A stationary reversible chain matches one of the four-reading laws without the angle, a chain beats one of the stated orders, or a three-reading equilibrium law has no finite equilibrium realization."
+  "summary": "An equilibrium machine shows one symbol at a time. With two colors, four readings can rule out every finite machine and five can rule out every countable one. Both thresholds are sharp. With three colors, even a positive rational distribution of four readings can force a continuous angle. We bound the error on longer records.",
+  "claim": "For four readings, binary equilibrium laws always have countable realizations and color-symmetric ones have finite realizations. Some positive binary laws force infinitely many states and need order log(1/epsilon) states at positive tolerance. For one explicit binary law every equilibrium realization shares the same infinite factor. Worst-case TV error at all n >= 5 has order min(1,sqrt(n epsilon)+n epsilon^alpha), alpha approximately 0.96510. Three colors suffice to force a continuous rotation factor with rational four-word probabilities. With two colors, five readings are minimal for forcing uncountability. There is a color-symmetric five-bit law arbitrarily close to independence with worst-case TV discrepancy of order min(1,n sqrt(epsilon)) for all n >= 6 and the resource profile below at r=d=1. For positive integers r,d there is a fixed strictly positive four-word law for which, at total budget epsilon split arbitrarily between TV error and one-step reversal relative entropy, minimum state count has order epsilon^(-rd/(2(r+d))), fastest internal mixing has order epsilon^(-r/(r+d)), and minimum information at lag n is max(0,rd/(2(r+d)) log(1/epsilon) - (d/2) log(1+n)) + O(1) uniformly in n. One finite chain reaches all bounds together. At zero budget every realization contains a specified torus factor. For three equilibrium readings only bounded or inverse-error mixing occurs.",
+  "refuted_if": "A competing stationary chain evades the recovered phase, the isolated stationary point survives the imposed moments, the binary certificates, wave construction or detection bounds fail, a competitor evades a uniform lower bound, the finite grids fail to give the stated estimates simultaneously, or the two transformations violate their mixing, error or information inequalities."
  },
  {
   "name": "hidden-mixing",
@@ -414,12 +414,13 @@
   "field": "laws",
   "status": "self-checked",
   "basis": [
-   "proof"
+   "proof",
+   "computation"
   ],
   "novelty_label": "partly-known",
   "summary": "Both sharp entropy bounds for symmetric group walks can be equalities without the conjectured quotient onto a tree. A second equality example retains only square-root order entropy in every bounded-degree tree under Lipschitz observation. Its full entropy requires a growing number of trees.",
-  "claim": "The standard walk on F2 x F2 contradicts the necessity conjectured after Example 2.2 of Gouëzel, Mathéus and Maucourant (2015). For equal-degree tree products, matching one or two late observations by a fixed nonexpanding map is equivalent to refinement of the coordinate weights. Three require a permutation. For the edge-lamp equality walk, a nonexpanding image in k trees of the original degree has maximum entropy of order min(n,k sqrt(n)). Preserving the full leading rate is equivalent to k/sqrt(n) tending to infinity. The two-value Poisson boundary condition also suffices for spectral equality, but approximation in every finite mean power does not.",
-  "refuted_if": "A quotient satisfying the cited condition exists for the eight-generator example, its spectral or entropy calculations fail, a nonrefinement evades the box argument, a strict refinement matches three observations, the fixed address map does not match pairs, or an admissible image beats a stated information bound."
+  "claim": "The standard walk on F2 x F2 contradicts the necessity conjectured after Example 2.2 of Gouëzel, Mathéus and Maucourant (2015). For equal-degree tree products, matching one or two late observations by a fixed nonexpanding map is equivalent to refinement of the coordinate weights. Three require a permutation. For the edge-lamp equality walk, a nonexpanding image in k trees of the original degree has maximum entropy of order min(n,k sqrt(n)). Preserving the full leading rate is equivalent to k/sqrt(n) tending to infinity. The two-value Poisson boundary condition also suffices for spectral equality, but approximation in every finite mean power does not. Under the positive lower bound and word identity in OPPOSITE (1), the first minimum prefix has an exponential tail for stationary ascent and uniformly for descent. The descending tree has finite Shannon entropy.",
+  "refuted_if": "A quotient satisfying the cited condition exists for the eight-generator example, its spectral or entropy calculations fail, a nonrefinement evades the box argument, a strict refinement matches three observations, the fixed address map does not match pairs, an admissible image beats a stated information bound, or under OPPOSITE (1) either stated exponential tail fails or the descending tree has infinite Shannon entropy."
  },
  {
   "name": "tree-speed",
@@ -600,6 +601,7 @@
   "field": "laws",
   "status": "self-checked",
   "basis": [
+   "lean",
    "proof",
    "computation"
   ],
@@ -619,8 +621,8 @@
   ],
   "novelty_label": "partly-known",
   "summary": "A lamp shows only red or blue. For one pattern of probabilities, every machine in equilibrium must have a hidden angle that moves like Brownian motion on a circle during certain stretches of constant color. Outside equilibrium, a machine that only jumps among finitely many states gives exactly the same probabilities at all times.",
-  "claim": "One stationary binary law has reflected rank 46. At any positive spacing, its joint distribution at 91 consecutive times forces Brownian motion on a circle conditional on no color change starting in any of four regions of every stationary continuous-time equilibrium Markov realization with deterministic colors. A finite chain with reciprocal edges and positive finite entropy production realizes the entire law. Every such finite realization of the entire law has at least 56 states and past and future prediction spans each of dimension greater than 46. With one-way edges a finite realization can have future span of dimension 46, at infinite entropy production. If all 14 locations are reported separately, no finite stationary chain reproduces the finer law at all times. With no common bound on size or jump rate, irreducible finite chains with reciprocal edges reproduce the entire law with entropy production rates tending to zero. No such chain attains zero, even for the given block alone. At fixed spacing, any sequence of finite stationary chains with both the 91-time error and the entropy production rate tending to zero requires both the state count and the stationary mean jump rate to diverge.",
-  "refuted_if": "The stated past–future matrix has rank other than 46 at some positive spacing, a matching equilibrium process under Section 1 lacks the stated conditional laws or disagrees between samples, a finite chain with reciprocal edges matching this law at all times has fewer than 56 states or has a one-sided conditional word span of dimension 46, the convex combinations in Appendix C fail to realize the required generator action, the reversible meshes of Section 7 fail the fixed-duration path error bound, a finite stationary chain matches all 14 location reports jointly for every list of times, the finite construction fails feasibility, reciprocity, stationarity after normalization, positive finite entropy production or equality of even one word probability, a sequence of finite chains keeps the number of occupied states or the mean jump rate bounded as the 91-time error and entropy production both vanish at a fixed spacing, or a fixed positive lower bound on the entropy production of all exact finite chains contradicts the sequence of Appendix A."
+  "claim": "One stationary binary law has reflected rank 46. For the circle jumps of Section 7 as the harmonic ratio b increases to 4, both the supremum of single-string probability errors over all finite schedules and the total variation error of the 91 readings at any fixed positive spacing are of order 4−b. At any positive spacing, its joint distribution at 91 consecutive times forces Brownian motion on a circle conditional on no color change starting in any of four regions of every stationary continuous-time equilibrium Markov realization with deterministic colors. A finite chain with reciprocal edges and positive finite entropy production realizes the entire law. Every such finite realization of the entire law has at least 56 states and past and future prediction spans each of dimension greater than 46. With one-way edges a finite realization can have future span of dimension 46, at infinite entropy production. If all 14 locations are reported separately, no finite stationary chain reproduces the finer law at all times. With no common bound on size or jump rate, irreducible finite chains with reciprocal edges reproduce the entire law with entropy production rates tending to zero. No such chain attains zero, even for the given block alone. At fixed spacing, any sequence of finite stationary chains with both the 91-time error and the entropy production rate tending to zero requires both the state count and the stationary mean jump rate to diverge.",
+  "refuted_if": "The stated past–future matrix has rank other than 46 at some positive spacing, a matching equilibrium process under Section 1 lacks the stated conditional laws or disagrees between samples, a finite chain with reciprocal edges matching this law at all times has fewer than 56 states or has a one-sided conditional word span of dimension 46, the convex combinations in Appendix C fail to realize the required generator action, either error for the circle jumps divided by 4−b is unbounded or approaches zero along a sequence tending to 4 at a fixed positive block spacing, the reversible meshes of Section 7 fail the fixed-duration path error bound, a finite stationary chain matches all 14 location reports jointly for every list of times, the finite construction fails feasibility, reciprocity, stationarity after normalization, positive finite entropy production or equality of even one word probability, a sequence of finite chains keeps the number of occupied states or the mean jump rate bounded as the 91-time error and entropy production both vanish at a fixed spacing, or a fixed positive lower bound on the entropy production of all exact finite chains contradicts the sequence of Appendix A."
  },
  {
   "name": "foundations",
@@ -902,13 +904,74 @@
   "field": "data",
   "status": "self-checked",
   "basis": [
+   "proof",
    "computation",
    "data"
   ],
   "novelty_label": "partly-known",
   "summary": "Suppose an observer confirmed that the flowering threshold had not been reached on the preceding working day. Even adverse delays then keep the adjusted trend within the original confidence interval. Missing one more working day removes that guarantee.",
-  "claim": "For 4103 dates at 58 stations from 1953 through 2025, the conditional range of advances is 0.8715 to 1.5101 days per decade.",
-  "refuted_if": "An allowed single-interval adjustment leaves the original interval, either endpoint is unattainable, or the longer delay still guarantees containment."
+  "claim": "For 4103 dates at 58 stations from 1953 through 2025, the conditional range of advances is 0.8715 to 1.5101 days per decade. With balanced flowering weekdays in three calendar periods and delays of at most three days, crossing the original interval takes at least three three-day delays for a faster advance or six for a slower one. Both minima are attained.",
+  "refuted_if": "An allowed single-interval adjustment leaves the original interval, either endpoint is unattainable, or the longer delay still guarantees containment. A shorter balanced schedule crosses the interval, or an assignment or a matching upper bound fails."
+ },
+ {
+  "name": "eclipse-roost",
+  "path": "studies/eclipse-roost/",
+  "title": "A brief radar convergence near a Nashville roost",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "computation",
+   "data"
+  ],
+  "novelty_label": "unclear",
+  "summary": "A radar signal near a site selected from morning movements briefly converged near maximum eclipse. Its peak exceeded the daytime controls and that evening's peak at the same site.",
+  "claim": "In the area-weighted KOHX comparison the event peak exceeds the maximum across 30 ordinary daytime windows and the same evening. It also exceeds the median of 25 evenings. At the Nebraska site KUEX the peak exceeds all 29 available daytime controls but falls below both the same evening and the median of 24 evenings. KUEX-4 is the only selected hit under all assignments of radial range ties with angular choices fixed.",
+  "refuted_if": "Either event fails to exceed its daytime controls, or the comparison with the same evening or the evening median fails to favor the event only at KOHX. A range tie assignment changes the selected hit or its baseline rank at KUEX."
+ },
+ {
+  "name": "eclipse-stream",
+  "path": "studies/eclipse-stream/",
+  "title": "A streamflow pattern inside the eclipse path weakens outside it",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "computation",
+   "data"
+  ],
+  "novelty_label": "unclear",
+  "summary": "Most gauges inside the path of totality showed a positive flow score at a selected delay. At the same delay outside the path, the fraction was unexceptional among comparison days.",
+  "claim": "The fraction of gauges with a positive score falls from 15 of 16 inside the path to 15 of 25 outside. At least that large an outside fraction occurs on 12 of 54 comparison days.",
+  "refuted_if": "The discharge scores give a different positive count or outside rank, or a shared true flow for the Oregon forecast and zero increment violates the stage limits."
+ },
+ {
+  "name": "eclipse-upwind",
+  "path": "studies/eclipse-upwind/",
+  "title": "Can eclipse timing distinguish local cooling from an upwind delay?",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "computation",
+   "data"
+  ],
+  "novelty_label": "unclear",
+  "summary": "A small spatial variation in local delay can reproduce the onset times predicted from upwind shading. Allowing local thresholds to vary also matches both ends of the predicted interval.",
+  "claim": "For 273 selected stations during the April 2024 eclipse, the least spatial Lipschitz bound matching the modeled onset shifts is about 0.678 seconds per kilometer. With one common local threshold and five-minute reports across three eclipses, matching both crossings at all 681 airports requires a delay gradient of about 0.110 seconds per kilometer.",
+  "refuted_if": "The onset times at the selected 2024 stations violate the slope bound or fit a smaller slope beyond rounding. In the repeated-event model a shared threshold permits a gradient below the reported lower bound or the constructed delays fail to match a crossing."
+ },
+ {
+  "name": "michigan-phase",
+  "path": "studies/michigan-phase/",
+  "title": "Lake oscillations fail a direction test after the Tonga eruption",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "computation",
+   "data"
+  ],
+  "novelty_label": "unclear",
+  "summary": "A phase rule calibrated on the northern part of Lake Michigan called the next atmospheric wave from the wrong direction in the south. Both assumed directions fit the recorded levels within the stated background tolerance.",
+  "claim": "The north-anchored raw rule predicts west for the second passage, although pressure stations indicate east. Both directional decompositions reproduce all 192 water levels within the same fitted tolerance.",
+  "refuted_if": "The raw second direction agrees with pressure, or either fitted direction exceeds the background cutoff."
  },
  {
   "name": "period-origin",
@@ -1042,6 +1105,20 @@
   "refuted_if": "Two finite group and subgroup pairs have equal maximum lists and different score frequencies, or equal nonzero lists and different double-coset size multisets."
  },
  {
+  "name": "eclipse-traffic",
+  "path": "studies/eclipse-traffic/",
+  "title": "How many vehicles stopped across an event?",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "If moving speeds lie between known limits and each stop spans the event, two counters give a sharp interval of possible stop counts. Even rounded passage times leave no gaps in that interval.",
+  "claim": "Every integer between the shortest-path bounds is feasible. With exact passage times, fixing the count also gives linear programs for the infimum and maximum of total time stopped, including a test for whether the lower endpoint is attained.",
+  "refuted_if": "A feasible pair of time multisets whose stop counts have a gap or violate either sharp endpoint."
+ },
+ {
   "name": "folded-progressions",
   "path": "studies/folded-progressions/",
   "title": "When two identical halves cost a point",
@@ -1115,6 +1192,20 @@
   "summary": "In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread. This refutes Lemma 2 of Dover (2024), whose threshold is 9. Replacing the threshold by Q^(r-1) repairs both conclusions of Proposition 6. A second result asks when the points of a rank-(n-1) linear set on the projective line over GF(q^n), without their weights, determine the subspace behind it. For q > 2 this holds up to scaling unless the subspace contains a large subspace over an intermediate field, so it always holds when n is prime.",
   "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves both conclusions of Proposition 6 (preservation of the axes and the family of norm surfaces) for all Q > 2 and r >= 3. (2) For q > 2 and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have the same point set L_U = L_V if and only if their determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0. For every q and |L_U| > 1, D_U is reducible iff U contains an (n/d - 1)-dimensional subspace over an intermediate field GF(q^d). For q = 2 and n = 4, 6, complete enumeration shows that a subspace with irreducible D_U is determined by its point set up to scaling.",
   "refuted_if": "T fails to form a regular spread or shares fewer than 10 subspaces with A_I, two distinct regular spreads share more than Q^k + 1 subspaces (k largest proper divisor of r), or two subspaces over GF(q^n) with q > 2 have equal point sets and distinct factors J_U != J_V."
+ },
+ {
+  "name": "transit-gap",
+  "path": "studies/transit-gap/",
+  "title": "A central gap is worst for seeing three transits",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A single interruption in the middle minimizes the chance of detecting three transits. Some periods tie at every placement, and no placement maximizes the chance at all periods.",
+  "claim": "For an observing interval of length two, a gap shorter than one quarter and periods strictly between zero and one, the midpoint is always a minimizer. All placements tie up to period one half and at two thirds.",
+  "refuted_if": "A permitted gap and period where a placement loses more than the midpoint, or a placement optimal for every period."
  },
  {
   "name": "order-free-ratings",

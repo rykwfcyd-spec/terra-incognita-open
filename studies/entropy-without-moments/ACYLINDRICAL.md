@@ -53,4 +53,4 @@ This illustrates why the hypothesis on the walk matters even inside a group admi
 
 ## 5. Relation to boundary identification
 
-[Chawla, Forghani, Frisch and Tiozzo, Theorem 1.2](https://arxiv.org/pdf/2209.02114#page=3) identify the Poisson boundary for a generating finite-entropy law even in the presence of only one WPD element of a nonelementary action. Our two-point argument uses uniform acylindricity to count possible group elements. Its conclusion is an estimate in the regular representation and ensuing rigidity for **other** stationary actions. We do not use a new identification of the Poisson boundary.
+[Chawla, Forghani, Frisch and Tiozzo, Theorem 1.2](https://arxiv.org/pdf/2209.02114#page=3) identify the Poisson boundary for a generating finite-entropy law even in the presence of only one WPD element of a nonelementary action. Our two-point argument uses uniform acylindricity to count possible group elements. Its conclusion is an estimate in the regular representation and ensuing rigidity for **other** stationary actions.

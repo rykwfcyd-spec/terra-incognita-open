@@ -1,14 +1,15 @@
 {
   "title": "How much could inspection delays shift the cherry blossom trend?",
   "summary": "Suppose an observer confirmed that the flowering threshold had not been reached on the preceding working day. Even adverse delays then keep the adjusted trend within the original confidence interval. Missing one more working day removes that guarantee.",
-  "claim": "For 4103 dates at 58 stations from 1953 through 2025, the conditional range of advances is 0.8715 to 1.5101 days per decade.",
+  "claim": "For 4103 dates at 58 stations from 1953 through 2025, the conditional range of advances is 0.8715 to 1.5101 days per decade. With balanced flowering weekdays in three calendar periods and delays of at most three days, crossing the original interval takes at least three three-day delays for a faster advance or six for a slower one. Both minima are attained.",
   "field": "data",
   "status": "self-checked",
   "basis": [
+    "proof",
     "computation",
     "data"
   ],
-  "refuted_if": "An allowed single-interval adjustment leaves the original interval, either endpoint is unattainable, or the longer delay still guarantees containment.",
+  "refuted_if": "An allowed single-interval adjustment leaves the original interval, either endpoint is unattainable, or the longer delay still guarantees containment. A shorter balanced schedule crosses the interval, or an assignment or a matching upper bound fails.",
   "novelty_label": "partly-known",
   "novelty": "Earlier flowering in Japan is well documented. This study computes how far the national trend can move if dates were recorded late because of days without inspection.",
   "closest_prior": [
@@ -18,7 +19,7 @@
     "https://www.data.jma.go.jp/sakura/data/faq.html"
   ],
   "weaknesses": [
-    "These are bounds on the adjusted point estimate. Historical inspection logs are missing, so the actual delay and its trend remain unknown."
+    "The date file omits the last recorded absence. Weekday balance is a model assumption. The target is the adjusted point estimate relative to the original Student interval."
   ],
   "ai": [
     "GPT-6 via Codex (analysis, calculations and writing)",
@@ -37,6 +38,14 @@
       "sakura004.csv",
       "sakura-holidays.csv",
       "check.py"
+    ],
+    "When does weekday balance protect the trend?": [
+      "BALANCE.md",
+      "check:balance",
+      "balance-dates.json",
+      "balance-seasons.json",
+      "sakura004.csv",
+      "sakura-holidays.csv"
     ]
   }
 }

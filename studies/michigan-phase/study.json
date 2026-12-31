@@ -1,0 +1,49 @@
+{
+  "title": "Lake oscillations fail a direction test after the Tonga eruption",
+  "summary": "A phase rule calibrated on the northern part of Lake Michigan called the next atmospheric wave from the wrong direction in the south. Both assumed directions fit the recorded levels within the stated background tolerance.",
+  "claim": "The north-anchored raw rule predicts west for the second passage, although pressure stations indicate east. Both directional decompositions reproduce all 192 water levels within the same fitted tolerance.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "computation",
+    "data"
+  ],
+  "refuted_if": "The raw second direction agrees with pressure, or either fitted direction exceeds the background cutoff.",
+  "novelty_label": "unclear",
+  "novelty": "The two passage directions inferred from pressure provide a reference for testing the phase prediction. Explicit residuals show that opposite directions fit the same measured levels within one background tolerance.",
+  "closest_prior": [
+    "https://api.tidesandcurrents.noaa.gov/api/prod/",
+    "https://onlinelibrary.wiley.com/doi/10.1002/2016JC011979/full"
+  ],
+  "weaknesses": [
+    "Fitted mode, background forecasts, carry, metric and reference residuals are shared inputs. The failed prediction does not exclude small physical oscillations."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, calculations and writing)"
+  ],
+  "needs": [
+    "Which independent observations of background oscillations would distinguish the two directions?"
+  ],
+  "evidence": {
+    "Result": [
+      "scores.csv",
+      "feasibility.csv",
+      "feasibility-witness.csv",
+      "check.py",
+      "observations.csv",
+      "precision.npz",
+      "modes.npz",
+      "pressure-stations.csv"
+    ],
+    "Method and scope": [
+      "scores.csv",
+      "feasibility.csv",
+      "feasibility-witness.csv",
+      "check.py",
+      "observations.csv",
+      "precision.npz",
+      "modes.npz",
+      "pressure-stations.csv"
+    ]
+  }
+}

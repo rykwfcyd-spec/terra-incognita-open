@@ -3,13 +3,14 @@
   "field": "laws",
   "status": "self-checked",
   "basis": [
-    "proof"
+    "proof",
+    "computation"
   ],
   "novelty_label": "partly-known",
   "summary": "Both sharp entropy bounds for symmetric group walks can be equalities without the conjectured quotient onto a tree. A second equality example retains only square-root order entropy in every bounded-degree tree under Lipschitz observation. Its full entropy requires a growing number of trees.",
-  "claim": "The standard walk on F2 x F2 contradicts the necessity conjectured after Example 2.2 of Gouëzel, Mathéus and Maucourant (2015). For equal-degree tree products, matching one or two late observations by a fixed nonexpanding map is equivalent to refinement of the coordinate weights. Three require a permutation. For the edge-lamp equality walk, a nonexpanding image in k trees of the original degree has maximum entropy of order min(n,k sqrt(n)). Preserving the full leading rate is equivalent to k/sqrt(n) tending to infinity. The two-value Poisson boundary condition also suffices for spectral equality, but approximation in every finite mean power does not.",
-  "novelty": "Walk parameters for trees and direct products, entropy tensorization and the elementary box inequality are existing tools. The counterexample to the necessity conjecture, the distributional comparison of products and the information thresholds are derived here.",
-  "refuted_if": "A quotient satisfying the cited condition exists for the eight-generator example, its spectral or entropy calculations fail, a nonrefinement evades the box argument, a strict refinement matches three observations, the fixed address map does not match pairs, or an admissible image beats a stated information bound.",
+  "claim": "The standard walk on F2 x F2 contradicts the necessity conjectured after Example 2.2 of Gouëzel, Mathéus and Maucourant (2015). For equal-degree tree products, matching one or two late observations by a fixed nonexpanding map is equivalent to refinement of the coordinate weights. Three require a permutation. For the edge-lamp equality walk, a nonexpanding image in k trees of the original degree has maximum entropy of order min(n,k sqrt(n)). Preserving the full leading rate is equivalent to k/sqrt(n) tending to infinity. The two-value Poisson boundary condition also suffices for spectral equality, but approximation in every finite mean power does not. Under the positive lower bound and word identity in OPPOSITE (1), the first minimum prefix has an exponential tail for stationary ascent and uniformly for descent. The descending tree has finite Shannon entropy.",
+  "novelty": "Tree and direct-product walk parameters, examples of lattices, entropy tensorization and the elementary box inequality are existing tools. The necessity counterexample, distributional comparison and information thresholds are the conclusions derived here.",
+  "refuted_if": "A quotient satisfying the cited condition exists for the eight-generator example, its spectral or entropy calculations fail, a nonrefinement evades the box argument, a strict refinement matches three observations, the fixed address map does not match pairs, an admissible image beats a stated information bound, or under OPPOSITE (1) either stated exponential tail fails or the descending tree has infinite Shannon entropy.",
   "evidence": {
     "A published conjecture and an eight-move example": [
       "PROOF.md"
@@ -30,12 +31,61 @@
     "Does the two-value boundary condition suffice?": [
       "CONVERSE.md",
       "APPROXIMATION.md"
+    ],
+    "Can the branching ratio be a fraction?": [
+      "ARITHMETIC.md",
+      "RECIPROCITY.md",
+      "HILBERT.md",
+      "WALLS.md",
+      "CHARGES.md",
+      "PATHS.md",
+      "LEVELS.md",
+      "DECAY.md",
+      "SQUARES.md",
+      "RANK.md",
+      "SYNCHRONY.md",
+      "LAW.md",
+      "PROPER.md",
+      "TILTS.md"
+    ],
+    "What the tail of the common law measures": [
+      "TAIL.md",
+      "VISITS.md",
+      "OPPOSITE.md",
+      "COMPATIBLE.md",
+      "HEXAGON.md",
+      "hexagon.py"
+    ],
+    "What breaks on smaller observations?": [
+      "SIX.md",
+      "finite_signs.py",
+      "EXTENSION.md",
+      "TWO-PEAKS.md",
+      "ARCS.md",
+      "DENOMINATOR.md",
+      "EXCHANGES.md",
+      "FIBERS.md"
     ]
   },
   "closest_prior": [
+    "https://doi.org/10.4171/GGD/325",
     "https://arxiv.org/abs/1209.3378",
+    "https://arxiv.org/abs/1501.05082",
+    "https://arxiv.org/abs/0806.3915",
     "https://arxiv.org/abs/1712.01091",
-    "https://arxiv.org/abs/2310.10160"
+    "https://arxiv.org/abs/2310.10160",
+    "https://arxiv.org/abs/0707.1309",
+    "https://arxiv.org/abs/math/0402352",
+    "https://arxiv.org/abs/2504.01283",
+    "https://arxiv.org/abs/math/0403198",
+    "https://arxiv.org/abs/1503.04977",
+    "https://arxiv.org/abs/1405.2942",
+    "https://arxiv.org/abs/2611.41798",
+    "https://arxiv.org/abs/2201.00077",
+    "https://arxiv.org/abs/2007.15369",
+    "https://arxiv.org/abs/1411.7167",
+    "https://arxiv.org/abs/math/0303380",
+    "https://arxiv.org/abs/2307.15827"
   ],
   "weaknesses": [
     "The projection comparison is for fixed common tree degree. The conditional independence in the lamp example uses the edge update rule.",

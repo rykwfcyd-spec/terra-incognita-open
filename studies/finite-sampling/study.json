@@ -6,16 +6,20 @@
     "proof"
   ],
   "novelty_label": "partly-known",
-  "summary": "A hidden machine in equilibrium may need infinitely many states to keep running. If finitely many independent predictions describe its record, reading it at any fixed positive interval gives a record a finite equilibrium chain can reproduce exactly. As the interval shrinks, the minimum state count tends to the minimum for continuous time.",
-  "claim": "Every stationary deterministic finite-alphabet record of a strongly continuous self-adjoint Markov semigroup with finite prediction rank has a finite reversible discrete-time realization at each positive spacing. One finite state space works for every gap above a prescribed positive delay. If a bounded-rate equilibrium jump realization exists, one finite self-adjoint matrix exponential can implement all those lags. The minimum grid count converges to the continuous-time minimum in the extended natural numbers.",
-  "novelty": "The observable-space construction, a finite sampling result for a specific rotation process, finite reductions of finite-valued predictions and eventual positivity in linear systems have precedents. The proof synthesizes the stationary projection inside a fixed-duration word span and creates a positive reserve for exact reversible compression at arbitrarily short prescribed delays. The common-exponential proof for uniformizable processes uses a signed power series with a positive convolution tail.",
-  "refuted_if": "An equilibrium record in the stated finite-rank class needs infinitely many reversible states at some positive grid spacing, the prescribed common-exponential statement fails for a bounded-rate model, the minimum state counts fail to converge along some sequence of spacings tending to zero, or any central proof step fails.",
+  "summary": "Fix any positive minimum time between readings. If the record of an equilibrium process has finite prediction rank, one finite matrix exponential reproduces every word probability for all allowed sequences of gaps. The minimum state count at a fixed spacing tends to the continuous-time minimum as the spacing shrinks.",
+  "claim": "Every stationary deterministic finite-alphabet record of a strongly continuous self-adjoint Markov semigroup with finite prediction rank has a finite reversible discrete-time realization at each positive spacing. For any prescribed positive minimum gap one finite self-adjoint matrix exponential gives stochastic matrices for all allowed gaps and preserves every word probability. The minimum grid count converges to the continuous-time minimum in the extended natural numbers.",
+  "novelty": "Fixed-duration word operators span the full prediction matrix algebra on a simple component. Within each component this permits exact reversible compression at any positive minimum gap. A common exponential follows by prescribing one-letter marginals, delaying a transfer through finite auxiliary states and ruling out a separating functional by two time averages. Eventual positivity of linear systems and finite sampling for specific processes have precedents.",
+  "refuted_if": "A record under the stated assumptions has no common finite reversible matrix exponential for some positive minimum gap, the minimum grid counts fail to converge along some sequence of spacings tending to zero, or a step in the proof fails.",
   "evidence": {
     "The two clocks": [
-      "PROOF.md"
+      "PROOF.md",
+      "EXPONENTIAL.md"
     ],
     "Why the construction works": [
-      "PROOF.md"
+      "PROOF.md",
+      "MARGINALS.md",
+      "DELAY.md",
+      "EXPONENTIAL.md"
     ],
     "As the gap shrinks": [
       "PROOF.md"
@@ -33,21 +37,20 @@
     "https://www.diva-portal.org/smash/get/diva2%3A925899/FULLTEXT02.pdf",
     "https://arxiv.org/abs/1511.05294",
     "https://arxiv.org/abs/1605.03502",
-    "https://arxiv.org/pdf/1707.06849#page=12"
+    "https://arxiv.org/pdf/1707.06849#page=12",
+    "https://arxiv.org/pdf/1808.06717#page=3"
   ],
   "weaknesses": [
-    "Theorem 1 imposes no hidden rate bound, but its variable-gap kernels need only compose on the prediction space.",
-    "Theorem 2 requires one uniformizable realization. Its signed infinitesimal matrix is generally unusable as a jump generator.",
-    "The proofs do not give optimal state counts at intermediate gaps. The finite calculations certify examples."
+    "The finite state space can depend on the prescribed minimum gap. Below that gap the exponential can have negative entries.",
+    "The separation proof leaves the required number of states at intermediate gaps undetermined."
   ],
   "ai": [
     "GPT-6 via Codex (fixed-duration algebra, finite compression, delay-dependent exponential construction, limit proof, source comparisons, exact examples and bilingual exposition)",
     "Claude Opus 5.6 (reading of the proofs, rerun of the scripts, corrections to the text)"
   ],
   "needs": [
-    "Resolve the common-exponential statement for general unbounded generators.",
     "Find effective state bounds in terms of the law and the smallest permitted gap."
   ],
   "title_ja": "正の標本間隔を一つ固定すれば有限の平衡連鎖で足りる",
-  "summary_ja": "平衡装置の内部で無限個の状態が必要でも、予測の次元が有限なら、どの正の間隔で読み取る記録も有限の可逆連鎖で正確に再現できます。間隔をゼロに近づけると、最小状態数は連続時間での最小値に収束します。"
+  "summary_ja": "読み取りの最短間隔を正に決めます。平衡過程の記録の予測次元が有限なら、間隔が毎回変わっても、一つの有限行列の指数関数で全ての記号列の確率を再現できます。等間隔で読むときの最小状態数は、間隔をゼロに近づけると連続時間での最小値に収束します。"
 }

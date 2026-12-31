@@ -146,7 +146,7 @@ $$
 
 follow from the given distribution. The two initial times of the words are separated by $j$ grid steps. The total number of grid times is at most $44+44+j+1$, gaps being marginalized. For $j=0$ the initial time is shared. The same Gram interpretation on the candidate side uses its equilibrium assumption.
 
-Here is exactly what the three sets of probabilities determine. Select 46 words $\mathcal W$ whose $j=0$ matrix is nonsingular, starting with the two single-letter words and completing them to a basis. This can be done by testing Gram determinants of words with at most 44 steps. Write $\Gamma_j$ for the three matrices in (1) on $\mathcal W$. In this basis the inner product has matrix $\Gamma_0$, each color projection keeps exactly the basis words beginning in that color, and $1$ is the sum of the first two vectors. The coordinate matrices of $B$ and $Q$ are
+The [Lean proof of grid recovery](../finite-motion/lean/README.md) applies once (1) extends by bilinearity to the prediction space. Select 46 words $\mathcal W$ whose $j=0$ matrix is nonsingular, starting with the two single-letter words and completing them to a basis. This can be done by testing Gram determinants of words with at most 44 steps. Write $\Gamma_j$ for the three matrices in (1) on $\mathcal W$. In this basis the inner product has matrix $\Gamma_0$, each color projection keeps exactly the basis words beginning in that color, and $1$ is the sum of the first two vectors. The coordinate matrices of $B$ and $Q$ are
 
 $$
          B_{\mathcal W}=\Gamma_0^{-1}\Gamma_1,\qquad
@@ -429,7 +429,58 @@ $$
              = 2(4-b)\sum_{i=0}^3 a_i = \tfrac{508}{3}(4-b)>0 .
 $$
 
-As $b$ tends to 4 the restricted generators nevertheless converge in the fixed space $V$, and so do all fixed finite-time color probabilities by continuity of the matrix exponential. Thus no positive tolerance in those probabilities alone forces diffusion.
+### How close can all individual words be?
+
+Let $p_b(w)$ denote the probability of one specified color string at specified times, with $p_4$ the diffusion law. Write $M_b$ for the supremum of $|p_b(w)-p_4(w)|$ over **all finite strings and all nonnegative gaps**. For $0<b<4$,
+
+$$
+ |p_b(w)-p_4(w)|\le
+ \frac{4-b}{4\sqrt b}\sqrt{\pi(c_0)\pi(c_n)},
+$$
+
+where $\pi(c)$ is the stationary mass of color $c$. For any fixed $h>0$, let $\delta_h(b)$ be the total variation distance between the two laws on the 91 readings at spacing $h$. As $b\uparrow4$,
+
+$$
+                   M_b=\Theta(4-b),\qquad \delta_h(b)=\Theta_h(4-b).
+$$
+
+The first estimate allows the duration and the number of readings to vary together. It controls one string at a time. The second controls all events in a fixed block.
+
+**Upper bound.** Use the energy estimate of [Veselić, equations (3)–(4)](https://arxiv.org/pdf/math/0404120#page=2) on each gap, keeping the energy losses so they can be summed across the color projections. On the common space $V$, let $\Pi_i$ project orthogonally onto the second harmonic at main center $i$ and put $D=\sum_i a_i\Pi_i$. The angular rates give
+
+$$
+       Q_b-Q=(4-b)D,\qquad -Q_b\succeq bD,\qquad -Q\succeq4D .
+$$
+
+Indeed the remaining angular contribution is nonnegative in the negative generator, and the unchanged jumps between locations contribute a sum of squared differences weighted by stationary fluxes.
+
+In the word product of Section 2 replace the gaps from left to right. At gap $j$ of length $s_j$, let $u_j$ be the vector obtained from $1$ by applying the adjoint of the prefix through color $c_{j-1}$, using $Q_b$. Let $v_j$ be the suffix starting at color $c_j$ applied to $1$, using $Q$. The change at this gap is
+
+$$
+ (4-b)\int_0^{s_j}
+ \langle D^{1/2} e^{r Q_b} u_j,D^{1/2} e^{(s_j-r)Q}v_j\rangle_\pi\,dr
+$$
+
+by differentiating the product of the two semigroups. Differentiating the squared norm gives
+
+$$
+ \int_0^{s_j}\|D^{1/2} e^{rQ_b}u_j\|^2\,dr
+ \le \frac{\|u_j\|^2-\|e^{s_jQ_b}u_j\|^2}{2b}.
+$$
+
+The next prefix vector is $E_{c_j}e^{s_jQ_b}u_j$, so the sum of these integrals is at most $\|E_{c_0}1\|^2/(2b)$. Reading the suffixes backwards gives the corresponding bound $\|E_{c_n}1\|^2/8$. Cauchy–Schwarz over the disjoint union of the gap intervals proves the displayed word bound. A single reading has the same law in both models.
+
+**Lower bound.** Keep the basis words chosen at $b=4$ in Section 4. Each entry of either Gram matrix is an event probability in the 91 readings. Both matrices are positive definite at $4$ and remain so nearby by continuity. In particular these words still form a basis for the jump model. The function
+$F(X,Y)=h^{-1}(\log\det Y-\log\det X)$
+is locally Lipschitz there in the maximum entry norm, since its derivative uses only the two inverses and $h$. Applying the trace identity above to each pair gives
+
+$$
+ \tfrac{508}{3}(4-b)
+ =|F(\Gamma_0(b),\Gamma_1(b))-F(\Gamma_0(4),\Gamma_1(4))|
+ \le C_h\delta_h(b).
+$$
+
+Finally $\delta_h(b)\le 2^{90}M_b$ by summing the absolute differences over the binary block and dividing by two. This proves both orders, taking any one fixed spacing for the lower bound on $M_b$.
 
 ### What a finite equilibrium chain can approximate
 

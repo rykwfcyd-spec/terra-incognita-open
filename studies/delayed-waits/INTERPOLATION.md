@@ -107,4 +107,4 @@ It follows by division by $`\theta^2`$ and passage to zero that $`V_f\asymp V_{F
 
 Hence all coefficients are strictly positive for $`x\ge C_*m^3`$, with constants independent of $`h,m`$ once $`mh`$ is small. Take the largest dyadic $`m`$ for which $`C_*m^3\le a/h`$. Then $`mh\to0`$, $`p\asymp h^{1/3}`$, and (1) holds. This completes the proof. $`\square`$
 
-The method uses the ability to discard any *smaller* common holding probability. It gives no assertion for a preassigned larger value of $`p`$ with all its excess already removed. In particular, a lower bound on the **average** holding probability would need a different argument.
+The proof chooses how much common holding probability to remove. It needs a pointwise lower bound and room to choose a smaller value of $`p`$.

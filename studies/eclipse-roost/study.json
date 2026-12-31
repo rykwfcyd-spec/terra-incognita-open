@@ -1,0 +1,46 @@
+{
+  "title": "A brief radar convergence near a Nashville roost",
+  "summary": "A radar signal near a site selected from morning movements briefly converged near maximum eclipse. Its peak exceeded the daytime controls and that evening's peak at the same site.",
+  "claim": "In the area-weighted KOHX comparison the event peak exceeds the maximum across 30 ordinary daytime windows and the same evening. It also exceeds the median of 25 evenings. At the Nebraska site KUEX the peak exceeds all 29 available daytime controls but falls below both the same evening and the median of 24 evenings. KUEX-4 is the only selected hit under all assignments of radial range ties with angular choices fixed.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "computation",
+    "data"
+  ],
+  "refuted_if": "Either event fails to exceed its daytime controls, or the comparison with the same evening or the evening median fails to favor the event only at KOHX. A range tie assignment changes the selected hit or its baseline rank at KUEX.",
+  "novelty_label": "unclear",
+  "novelty": "The regional radar comparison measures changes in airborne activity. Pairing velocities on either side of a morning center tests for directed convergence. The prediction compares named centers with rotated controls, and the area average removes dependence on the range tie convention.",
+  "closest_prior": [
+    "https://registry.opendata.aws/noaa-nexrad/",
+    "https://birdcast.org/eclipse/",
+    "https://pubmed.ncbi.nlm.nih.gov/30429244/"
+  ],
+  "weaknesses": [
+    "Site selection uses morning movements and comparison evenings. The area score was chosen after seeing the grid results. The scan interval limits peak timing. Radial velocity alone leaves wind and self-propulsion confounded."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, calculations and writing)"
+  ],
+  "needs": [
+    "How far can the morning center move before the evening comparison changes sign?"
+  ],
+  "evidence": {
+    "Result": [
+      "area-KOHX-scans.csv",
+      "area-KUEX-scans.csv",
+      "check.py"
+    ],
+    "Which center did the prediction pick?": [
+      "mornings.csv",
+      "centers.csv",
+      "radar-ranges.csv",
+      "check:grid",
+      "METHOD.md"
+    ],
+    "Method and scope": [
+      "METHOD.md",
+      "check.py"
+    ]
+  }
+}

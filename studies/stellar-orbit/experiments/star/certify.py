@@ -129,47 +129,79 @@ def get_file(name):
     return json.loads((HERE/(name+'.json')).read_text(encoding='ascii'))
 
 
-def upper(name, U, M, J):
+def interpolation():
+    """−4 から 5 の十節点での値を [0,1] 上の Bernstein 係数に移す。"""
+    from math import comb
     import numpy as np
+    D = 15240960
+    cols = []
+    for j in range(-4,6):
+        den = 1
+        p = [1]
+        for k in range(-4,6):
+            if j == k:
+                continue
+            den *= j-k
+            # t-k = -k(1-t)+(1-k)t
+            p = [-k*a+(1-k)*b for a,b in zip(p+[0],[0]+p)]
+        col = []
+        for i,x in enumerate(p):
+            v,r = divmod(D*x,den*comb(9,i))
+            assert r == 0
+            col.append(v)
+        cols.append(col)
+    W = np.array(cols,dtype=np.int64)
+    assert 3*np.abs(W).sum(axis=0).max() < 5*D
+    return W,D
+
+
+def upper(name,U):
+    import numpy as np
+    from math import factorial, ceil
+    from fractions import Fraction
+    from numpy.lib.stride_tricks import sliding_window_view
     data = get_file(name)
     N, dual = data['N'], data['coef']
     assert N <= 40 and len(dual) == 3*N
     assert dual[2] == 10**13 and sum(map(abs, dual)) <= 6*10**13
-    assert 0 < U < 10**6 and 16 < M <= 10**5 and 1 <= J <= 10**5
+    assert 0 < U < 10**8
     dual = [ONE*j/10**13 for j in dual]
-    # H(z,l) = F_0 U - Σ d_n V_n F_0 cos(n l) の係数
-    B, A = 10**10, 10**8
+    B, T = 10**12, 10**6
+    M, J = 1536, 1024
+
     def row(j, cap):
         r, z, F = moments(j, M, cap, N)
-        vals = [F[0]*U/10**6]
+        vals = [F[0]*U/10**8]
         for k, vec in enumerate(triplets(r, z, F)):
             vals.append(-sum(a*b for a,b in zip(vec, dual[3*k:3*k+3])))
-        return [x.rounded(B) for x in vals]
-    # np.int64 による内積。絶対値の和を確認してから使う。
-    ct = [trig(k,J)[1].rounded(A) for k in range(J+1)]
-    assert max(map(abs,ct)) <= A
-    cosine = np.array([[ct[J-abs((j*n)%(2*J)-J)] for n in range(N+1)]
-                       for j in range(J+1)], dtype=np.int64)
-    tail = (9*10**5*B*16**6+M**6-1)//M**6
-    for cap in (False, True):
-        rows = np.array([row(j,cap) for j in range(-2,M+3)],dtype=np.int64)
-        assert np.max(np.abs(rows)) <= 2*B
-        assert np.max(np.sum(np.abs(rows),axis=1)) <= 2*B
-        # 中央6点補間で区間の両端を結ぶ直線から離れる分
-        curv = np.sum(np.abs(np.diff(rows,n=2,axis=0)),axis=1)+4*(N+1)
-        loss = (21*curv+39)//40
-        margin = 2*B
-        for j in range(0,M+1,128):
-            R = rows[j+2:min(j+128,M+1)+2]
-            H = np.min(R@cosine.T,axis=1)
-            norms = np.sum(np.abs(R),axis=1)
-            nodes = (H-norms)//A-(N+1)
-            dd = (np.abs(R)+1)@(np.arange(N+1,dtype=np.int64)**2)
-            arc = (5*dd+4*J*J-1)//(4*J*J)
-            for k, v in enumerate(nodes-arc,j):
-                margin = min(margin,int(v)-int(max(loss[max(0,k-1):k+4]))-tail)
-        print('upper', name, U, 'cap' if cap else 'partial',
-              'margin x 10^10', margin, 'tail', tail, flush=True)
+        out = [v.rounded(B) for v in vals]
+        assert sum(map(abs,out))+len(out) < 2*B
+        return out
+
+    ct = [trig(k,J)[1].rounded(B) for k in range(J+1)]
+    assert max(map(abs,ct)) <= B
+    cosine = np.array([[ct[J-abs((j*n)%(2*J)-J)] for j in range(-4,J+5)]
+                       for n in range(N+1)], dtype=np.int64)
+    W,D = interpolation()
+    def convert(a):
+        assert np.max(np.abs(a)) <= 3*10**11
+        return sliding_window_view(a,10,axis=-1)@W//D
+
+    lat = 3600*10**5*Fraction(16,M)**10
+    lon = 2*3600*Fraction(126,J)**10/factorial(10)
+    error = 126+ceil(B*(lat+Fraction(5,3)*lon))
+    for cap in (False,True):
+        R = np.array([row(j,cap) for j in range(-4,M+5)],dtype=np.int64)
+        # 余弦の上下六桁を分け、内積を B で割った床を得る。
+        grid = (R@(cosine//T)+(R@(cosine%T))//T)//T
+        along = convert(grid)
+        margin = B
+        for j in range(0,M,16):
+            # 16 個の緯度区間を覆うのは 25 行。
+            patch = convert(along[j:j+25].transpose(1,2,0))
+            margin = min(margin,int(patch.min())-error)
+        print('upper x 10^8',U,'cap' if cap else 'partial',
+              'margin x 10^12',margin,'error',error,flush=True)
         assert margin > 0
 
 
@@ -219,19 +251,19 @@ def lower(name, L):
             added += 2*max(abs(w.lo),abs(w.hi))
     bound = goal*trig(1,N+2)[1]/(mass+I(added,added))
     print('lower', name, 'extra mass upper x 10^15', -(-added*10**15//S),
-          'lower x 10^9',bound.lo*10**9//S, flush=True)
-    assert goal.lo > 0 and bound.lo*10**6 > L*S
+          'lower x 10^11',bound.lo*10**11//S, flush=True)
+    assert goal.lo > 0 and bound.lo*10**11 > L*S
 
 
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('区間判定には assert が必要です。最適化フラグを外してください。')
     if sys.argv[1:] == ['quick']:
-        lower('primal',73046)
-        upper('dual',73250,4096,3072)
+        lower('primal',7304600000)
+        upper('dual',7325000)
     elif not sys.argv[1:]:
-        lower('primal100',73151)
-        upper('dual40',73198,8192,6144)
+        lower('primal100',7315141884)
+        upper('dual40',7319534)
     else:
         raise SystemExit('python certify.py [quick]')
 

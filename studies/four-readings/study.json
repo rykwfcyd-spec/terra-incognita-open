@@ -1,5 +1,5 @@
 {
-  "title": "How much memory can four readings force?",
+  "title": "How much memory can four or five readings force?",
   "field": "laws",
   "status": "self-checked",
   "basis": [
@@ -7,39 +7,83 @@
     "computation"
   ],
   "novelty_label": "partly-known",
-  "summary": "A machine in equilibrium shows one symbol at a time. The probabilities of four readings in a row can force every such machine to store a continuous angle, even with three colors and rational probabilities. Three readings never can. Allowing a small error makes a finite machine possible, and we find how its memory and mixing time must grow.",
-  "claim": "A strictly positive rational distribution of four readings on three colors forces a uniform angle in every stationary reversible explanation. For positive integers r and d there is a fixed strictly positive four-word law for which, at total budget epsilon split between total variation error and one-step reversal relative entropy, minimum state count has order epsilon^(-rd/(2(r+d))), fastest mixing has order epsilon^(-r/(r+d)), and minimum information at lag n is max(0, rd/(2(r+d)) log(1/epsilon) - (d/2) log(1+n)) + O(1). One finite chain reaches all three. Every three-reading equilibrium law on a finite alphabet has a finite equilibrium realization, with bounded or inverse-error mixing.",
-  "novelty": "Moment reduction, geometric reversiblization, rotations on tori and lattice separation are existing tools. This study shows that four readings can force a continuous factor in every equilibrium explanation while three never can, and finds matching orders for the memory and mixing time needed at a given tolerance.",
-  "refuted_if": "A stationary reversible chain matches one of the four-reading laws without the angle, a chain beats one of the stated orders, or a three-reading equilibrium law has no finite equilibrium realization.",
+  "summary": "An equilibrium machine shows one symbol at a time. With two colors, four readings can rule out every finite machine and five can rule out every countable one. Both thresholds are sharp. With three colors, even a positive rational distribution of four readings can force a continuous angle. We bound the error on longer records.",
+  "claim": "For four readings, binary equilibrium laws always have countable realizations and color-symmetric ones have finite realizations. Some positive binary laws force infinitely many states and need order log(1/epsilon) states at positive tolerance. For one explicit binary law every equilibrium realization shares the same infinite factor. Worst-case TV error at all n >= 5 has order min(1,sqrt(n epsilon)+n epsilon^alpha), alpha approximately 0.96510. Three colors suffice to force a continuous rotation factor with rational four-word probabilities. With two colors, five readings are minimal for forcing uncountability. There is a color-symmetric five-bit law arbitrarily close to independence with worst-case TV discrepancy of order min(1,n sqrt(epsilon)) for all n >= 6 and the resource profile below at r=d=1. For positive integers r,d there is a fixed strictly positive four-word law for which, at total budget epsilon split arbitrarily between TV error and one-step reversal relative entropy, minimum state count has order epsilon^(-rd/(2(r+d))), fastest internal mixing has order epsilon^(-r/(r+d)), and minimum information at lag n is max(0,rd/(2(r+d)) log(1/epsilon) - (d/2) log(1+n)) + O(1) uniformly in n. One finite chain reaches all bounds together. At zero budget every realization contains a specified torus factor. For three equilibrium readings only bounded or inverse-error mixing occurs.",
+  "novelty": "Moment reduction, geometric reversiblization, rotations on tori and lattice separation are prior tools. The additional claims are the exact alphabet and length boundaries for forcing infinite and uncountable state spaces, the stability exponent of an exposed binary law, the simultaneous resource estimates over all hidden explanations, and transformations between record error and time asymmetry preserving those resources.",
+  "refuted_if": "A competing stationary chain evades the recovered phase, the isolated stationary point survives the imposed moments, the binary certificates, wave construction or detection bounds fail, a competitor evades a uniform lower bound, the finite grids fail to give the stated estimates simultaneously, or the two transformations violate their mixing, error or information inequalities.",
   "evidence": {
     "Three colors are enough for a continuous angle": [
       "THREE-COLORS.md",
+      "HALVES.md",
+      "COUNTABLE.md",
       "check:three_colors"
+    ],
+    "Even a binary alphabet can exclude all finite equilibrium models": [
+      "INFINITE.md",
+      "COUNTABLE.md",
+      "RATE.md",
+      "SYMMETRIC.md",
+      "BINARY.md",
+      "EDGE.md"
+    ],
+    "A fifth bit crosses the countable boundary": [
+      "COUNTABLE.md",
+      "FIVE.md",
+      "WAVES.md",
+      "WAVES-NEWTON.md",
+      "SIX.md",
+      "JACOBI.md",
+      "WAVE-CONTROL.md",
+      "WAVE-MEMORY.md",
+      "WAVE-HORIZON.md",
+      "WAVE-TANGENT.md",
+      "WAVE-DETECTION.md"
+    ],
+    "How far do four binary readings extend?": [
+      "FOLD.md",
+      "FOLD-RATE.md",
+      "CERTIFICATE.md",
+      "HORIZON.md",
+      "DETECTION.md",
+      "check:tail",
+      "check:words"
     ],
     "A twelve-symbol example": [
       "PROOF.md"
     ],
     "How much memory does a tolerance buy?": [
       "PROOF.md",
-      "MEMORY.md"
+      "MEMORY.md",
+      "REPAIR.md"
     ],
     "Why the fourth reading matters": [
       "TRIPLES.md"
     ]
   },
   "closest_prior": [
+    "https://web.ma.utexas.edu/mp_arc/c/05/05-310.pdf#page=1",
+    "https://arxiv.org/pdf/1104.5274#page=1",
+    "https://arxiv.org/pdf/2203.14174#page=2",
+    "https://arxiv.org/pdf/1701.04547#page=9",
     "https://www.math.umd.edu/~dolgop/RateOfMixingQPEn.pdf#page=1",
+    "https://arxiv.org/pdf/physics/0007070#page=18",
+    "https://www.mdpi.com/1099-4300/16/3/1396",
     "https://doi.org/10.1214/aoms/1177706199",
     "https://arxiv.org/pdf/1306.4657#page=3",
     "https://arxiv.org/abs/math/0502473",
     "https://arxiv.org/abs/math/0102206",
     "https://arxiv.org/pdf/math/0309011#page=3",
-    "https://arxiv.org/pdf/math/9808057#page=4"
+    "https://arxiv.org/pdf/math/9808057#page=4",
+    "https://arxiv.org/pdf/2106.05669#page=23",
+    "https://arxiv.org/pdf/math/0108081#page=3",
+    "https://arxiv.org/pdf/2105.08681#page=2",
+    "https://arxiv.org/pdf/1512.03232#page=8"
   ],
   "weaknesses": [
     "The upper and lower estimates do not determine optimal constants.",
     "The torus construction uses a growing alphabet as the dimensions increase.",
-    "The data are exact word probabilities or total variation constraints, without sampling guarantees."
+    "The data are exact word probabilities or TV constraints, without statistical sampling guarantees.",
+    "The fixed binary score has an arithmetic certificate. The separate result approaching independent bits uses a qualitative small-parameter range."
   ],
   "ai": [
     "GPT-6 via Codex (proofs, constructions and literature comparison)",
@@ -47,8 +91,8 @@
   ],
   "needs": [
     "Determine the constants in the orders for state count and mixing time.",
-    "Find the smallest alphabet for which four readings exclude every finite equilibrium chain."
+    "Classify the binary four-reading laws that determine every longer word probability."
   ],
-  "title_ja": "四回の読み取りで、装置に必要な記憶をどこまで決められるか",
-  "summary_ja": "平衡にある装置が、記号を一つずつ見せます。続けて四回読む確率だけで、どの平衡装置にも連続な角度の記憶が必要になる例があります。三色で、確率が全て有理数でも起こります。三回の読み取りでは決して起こりません。小さな誤差を許せば有限の装置で足り、そのとき必要な記憶と混合時間の増え方も求めました。"
+  "title_ja": "四回、五回の読み取りで装置に必要な記憶をどこまで決められるか",
+  "summary_ja": "二色を出す平衡装置では、有限個の状態で再現できない分布が初めて現れるのは四回、可算個の状態でも足りない分布が現れるのは五回の観測です。三色なら四回の観測で、全ての確率が正の有理数でも連続な角度の記憶が必要になります。短い記録の誤差が長い記録にどう広がるかも求めました。"
 }

@@ -3,6 +3,7 @@
   "field": "laws",
   "status": "self-checked",
   "basis": [
+    "lean",
     "proof",
     "computation"
   ],
@@ -24,6 +25,7 @@
       "check:signed_step"
     ],
     "What the color law forces": [
+      "lean/GridRecovery.lean",
       "PROOF.md",
       "check:sampled_law",
       "check:selectors"
@@ -157,7 +159,7 @@
     "The comparison with Asagiri's trace test uses Chen's Section 5 and the published review of the submission. The trace formula is derived here."
   ],
   "ai": [
-    "GPT-6 via Codex (self-contained proof, rational selector, reconstruction from color probabilities and rational verification of the numerical readout, 19-sample and nine-sample certificates, explicit split rates and discrete orthogonal counterexample on the pentagon, literature comparisons and bilingual text)",
+    "GPT-6 via Codex (self-contained proof, Lean formalization of recovery from three Gram identities, rational selector, reconstruction from color probabilities and rational verification of the numerical readout, 19-sample and nine-sample certificates, explicit split rates and discrete orthogonal counterexample on the pentagon, literature comparisons and bilingual text)",
     "Codex source studies on the finite waiting-room construction, interpolation, within-color orthogonal changes and the general splitting and time reversal argument (model versions unspecified)"
   ],
   "needs": [

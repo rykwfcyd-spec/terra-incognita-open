@@ -1,7 +1,7 @@
 # Any positive sampling interval permits a finite equilibrium chain
 
 <!-- summary:start -->
-**In short.** A hidden machine in equilibrium may need infinitely many states to keep running. If finitely many independent predictions describe its record, reading it at any fixed positive interval gives a record a finite equilibrium chain can reproduce exactly. As the interval shrinks, the minimum state count tends to the minimum for continuous time.
+**In short.** Fix any positive minimum time between readings. If the record of an equilibrium process has finite prediction rank, one finite matrix exponential reproduces every word probability for all allowed sequences of gaps. The minimum state count at a fixed spacing tends to the continuous-time minimum as the spacing shrinks.
 
 `self-checked` · `proof` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 <!-- summary:end -->
@@ -14,11 +14,13 @@ Suppose a hidden machine in continuous time is in equilibrium. It shows finitely
 
 At a fixed interval the new chain takes one step per reading. It gets every probability right, for strings of every length. A machine required to run in continuous time between readings can still need infinitely many states. The [example with a hidden circle](../hidden-mixing/README.md) has just this property.
 
-More generally, specify a positive minimum gap. The [finite construction](PROOF.md#1-statements) uses a common state set, stationary probabilities and letters for all allowed gaps. The matrices for different gaps agree under composition on the predictions. If there is an equilibrium realization with bounded jump rates, one can even use a single matrix exponential with the composition law on every hidden function.
+Fix the shortest permitted gap, say one second. The gaps can now vary from one reading to the next. [One finite matrix exponential](EXPONENTIAL.md) gives the transition probabilities for every gap of at least one second, even when the original motion includes diffusion. Two seconds followed by three give exactly the same transition as five seconds on every hidden state. The construction works for any positive minimum gap.
 
 ## Why the construction works
 
 Inserting letter conditions at different instants inside a wait gives many ways to split its transition probabilities. A signed sum of these ways acts on all predictions as an independent redraw of the state. Subtract a small amount of that sum and add a true independent redraw. The [resulting kernel](PROOF.md#adding-independent-replacement-at-a-fixed-lag) keeps every prediction and leaves a positive allowance for every transition. Group states with nearly identical predictions and use that allowance to [correct the errors exactly](PROOF.md#3-exact-finite-compression-with-a-small-correction).
+
+For a single exponential we need a positive allowance throughout a time interval. [The proof](EXPONENTIAL.md#2-what-a-separating-functional-would-have-to-satisfy) considers the obstruction that would exist if every attempt failed. [Auxiliary states](DELAY.md) force its distribution at a cut to give little mass to every set of small stationary probability. Averaging two lengths of time then rules out the obstruction.
 
 ## As the gap shrinks
 

@@ -10,11 +10,11 @@ A stationary continuous-time Markov process on a standard Borel probability spac
 
 In fact the same finite state set, masses and letter map can serve all gaps $`t\ge a`$, with a reversible matrix $`K_t`$ for each gap. For any sequence of allowed gaps use these matrices in order. All word probabilities are correct. In this assertion $`K_tK_s`$ and $`K_{s+t}`$ need only agree on predictions. On a single grid use powers of $`K_a`$.
 
-**Theorem 2.** If a realization admits uniformization, the matrices can also satisfy $`K_tK_s=K_{s+t}`$ on **all** hidden functions for $`s,t\ge a`$. More precisely, a single finite real self-adjoint matrix $`H`$ in the stationary inner product gives $`K_t=e^{tH}`$ for every $`t\ge a`$, strictly positive within each component. Uniformization means $`P_t=\exp(t\Lambda(R-I))`$ with $`\Lambda>0`$ and a reversible Markov kernel $`R`$. For example, this covers bounded-rate jumps on an uncountable space.
+**Theorem 2.** The matrices can be chosen to satisfy $`K_tK_s=K_{s+t}`$ on **all** hidden functions for $`s,t\ge a`$. More precisely, a single finite real self-adjoint matrix $`H`$ in the stationary inner product gives $`K_t=e^{tH}`$ for every $`t\ge a`$, strictly positive within each component. The [common exponential proof](EXPONENTIAL.md) applies to every semigroup in Theorem 1, including diffusions.
 
 The matrix $`H`$ may have a negative off-diagonal entry. Its exponential is required to be stochastic only from the prescribed delay onward. If the law has no finite continuous-time equilibrium realization, then **every** such matrix for the law has a negative off-diagonal entry. Otherwise it would give a finite equilibrium chain whose grid law agrees at spacing $`a`$, and the short-window argument in [Section 2 of the factors study](../forced-factors/PROOF.md#a-finite-window) would give agreement at all times. The argument works unchanged with more letters by starting with the number of active letters in place of two.
 
-Theorem 1 follows from a fixed-duration linear span and a finite compression with a correction of the transition probabilities. Theorem 2 uses a different positivity argument. It arranges a uniform lower bound on every allowed transition **before** compressing.
+Theorem 1 follows from a fixed-duration linear span and a finite compression with a correction of the transition probabilities. The proof of Theorem 2 inserts extra states to make the exponential strictly positive on a whole interval before compressing it. Section 4 gives a shorter construction for bounded jump rates.
 
 ## 2. What fits inside one time interval
 
@@ -97,11 +97,11 @@ Use (2) for the kernels (1) at every $`t\ge a/2`$, selecting $`\varepsilon`$ wit
 
 Let $`P_\infty`$ be the spectral projection onto fixed functions of the full semigroup, the strong limit as $`t\to\infty`$ by the spectral theorem. For a bounded fixed function $`g`$, stationarity gives $`\mathbb E|g(X_t)-g(X_0)|^2=0`$ at each $`t`$. Multiplication by $`g`$ therefore commutes with every $`P_t`$ and with $`P_\infty`$. If $`g\in P_\infty V`$, multiplication by $`g`$ sends every word vector to the same product of waits and masks applied to $`g`$ and hence into $`V`$. Thus $`P_\infty V`$ is a finite-dimensional algebra containing $`1`$. Its elements take finitely many values almost surely, by linear dependence of their powers. Interpolation on the joint values of a basis gives the indicators of a finite invariant partition.
 
-On each positive-mass part, $`V`$ restricts exactly to the span of the restricted predictions, since the indicator times $`V`$ lies in $`V`$. Its fixed functions are the constants on that part. Apply the simple case and mix using the part masses. This proves Theorem 1. In the uniformizable case the parts are invariant also under $`R`$ by differentiation. Thus it suffices to prove Theorem 2 in the simple case.
+On each positive-mass part, $`V`$ restricts exactly to the span of the restricted predictions, since the indicator times $`V`$ lies in $`V`$. Its fixed functions are the constants on that part. Apply the simple case and mix using the part masses. This proves Theorem 1. In the bounded-rate construction of Section 4 the parts are invariant also under $`R`$ by differentiation. Thus it suffices to prove Theorem 2 in the simple case.
 
 ## 4. One finite exponential for every allowed gap
 
-The following construction deals with a subtlety. Formula (1) supplies a separate kernel at each lag. Applying it lag by lag gives no composition rule off the prediction space. Here we modify one generator while keeping every predicted exponential exactly.
+The [general proof](EXPONENTIAL.md) uses the invariant partition above, [letter marginals inside a wait](MARGINALS.md) and [a finite delay](DELAY.md). Here is a direct proof when the original semigroup admits uniformization. Specifically, $`P_t=\exp(t\Lambda(R-I))`$ for a reversible Markov kernel $`R`$ and a rate $`\Lambda>0`$. This includes bounded-rate jumps on an uncountable space.
 
 ### A power series with a prescribed delay
 
@@ -161,7 +161,7 @@ The radius of convergence of $`b`$ is two, so $`|H-L_A|_p=O(\varepsilon)`$ and t
  e^{tH}-e^{tL_A}=\int_0^t e^{sH}(H-L_A)e^{(t-s)L_A}\,ds
 ```
 
-the same product inequality gives the desired bound uniformly on $`[a,2a]`$. Take $`\varepsilon`$ small compared with $`1-e^{-a\delta}`$. Then $`e^{tH}`$ is strictly positive there and preserves constants. Every $`t\ge a`$ is a sum of gaps in $`[a,2a]`$ (split into $`\lfloor t/a\rfloor`$ equal pieces). The semigroup identity proves positivity for all allowed $`t`$. Intertwining on $`V`$ gives all word probabilities. This proves Theorem 2. $`\square`$
+the same product inequality gives the desired bound uniformly on $`[a,2a]`$. Take $`\varepsilon`$ small compared with $`1-e^{-a\delta}`$. Then $`e^{tH}`$ is strictly positive there and preserves constants. Every $`t\ge a`$ is a sum of gaps in $`[a,2a]`$ (split into $`\lfloor t/a\rfloor`$ equal pieces). The semigroup identity proves positivity for all allowed $`t`$. Intertwining on $`V`$ gives all word probabilities. This proves Theorem 2 under uniformization. $`\square`$
 
 ## 5. What happens as the clock gets finer
 
@@ -215,7 +215,7 @@ Their minimum entry is the stated bound, and the Bernstein weights form a convex
 
 ## 7. Context and limits
 
-[Van Handel, Lemma 6.4](https://arxiv.org/pdf/0708.3412#page=14) describes the observable space for a finite signal via generators and observation projections. Lemma 1 asks for a span of **operators** at exactly one total duration. The transpose-closed conjugation algebra and the simple zero eigenvalue make it possible to synthesize a reset by a signed sum, with a bound by the original positive wait. The new kernel in (1) can then be compressed. The resulting state count is not asserted minimal.
+[Van Handel, Lemma 6.4](https://arxiv.org/pdf/0708.3412#page=14) describes the observable space for a finite signal via generators and observation projections. Lemma 1 asks for a span of **operators** at exactly one total duration. The transpose-closed conjugation algebra and the simple zero eigenvalue make it possible to synthesize a reset by a signed sum, with a bound by the original positive wait. The new kernel in (1) can then be compressed.
 
 [The rotation study](https://github.com/rykwfcyd-spec/terra-incognita-open/blob/a29d04cfe005baa087645faa6c6bc1917dba3268/studies/rotation-states/proofs/rotation-sampling.md) gives finite reversible sampling for a particular family by correcting the action on angular modes where a positive redraw already supplies room for error. Here the replacement in (1) creates such room even for singular kernels. No lower bound on the hidden transition density or bound on its jump rates enters Theorem 1. [Petkov, Lemma D.2](https://hexagonmath.org/pdf/2611.00658v1#page=18) compresses continuous time when the prediction vectors take only finitely many values. Here there can be a continuum of values before sampling.
 
@@ -223,4 +223,4 @@ Their minimum entry is the stated bound, and the Bernstein weights form a convex
 
 [Markov cubature rules for polynomial processes, Theorem 5.2 and Lemma 5.3](https://arxiv.org/pdf/1707.06849#page=12) give exact preservation of a polynomial test space at sufficiently large time steps under moment and rank hypotheses. Here the test space comes from observations, the prescribed delay can be arbitrarily short, the stationary inner product and the deterministic masks are preserved, and the finite nodes may depend on the delay.
 
-The limit proof uses the equilibrium representation on predictions from [All equilibrium machines](../all-equilibria/PROOF.md#2-proof-of-theorem-1). Finite witnesses for failure of equilibrium through trees are treated in [the equilibrium-test study](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/a29d04cfe005baa087645faa6c6bc1917dba3268/studies/equilibrium-test). No computational stopping bound for testing all spacings follows from Corollary 3.
+The limit proof uses the equilibrium representation on predictions from [All equilibrium machines](../all-equilibria/PROOF.md#2-proof-of-theorem-1). Finite witnesses for failure of equilibrium through trees are treated in [the equilibrium-test study](https://github.com/rykwfcyd-spec/terra-incognita-open/tree/a29d04cfe005baa087645faa6c6bc1917dba3268/studies/equilibrium-test).
