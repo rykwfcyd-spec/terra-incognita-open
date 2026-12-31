@@ -1,0 +1,36 @@
+{
+  "title": "A central gap is worst for seeing three transits",
+  "summary": "A single interruption in the middle minimizes the chance of detecting three transits. Some periods tie at every placement, and no placement maximizes the chance at all periods.",
+  "claim": "For an observing interval of length two, a gap shorter than one quarter and periods strictly between zero and one, the midpoint is always a minimizer. All placements tie up to period one half and at two thirds.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "refuted_if": "A permitted gap and period where a placement loses more than the midpoint, or a placement optimal for every period.",
+  "novelty_label": "partly-known",
+  "novelty": "Only phases with exactly three transits can lose a detection when the period exceeds one half. Folding the interruption onto the phase circle gives every maximizing position by containment of the shorter arc.",
+  "closest_prior": [
+    "https://www.astronomy.ohio-state.edu/gaudi.1/yields.pdf",
+    "https://doi.org/10.3847/1538-3881/ab7448"
+  ],
+  "weaknesses": [
+    "Transits are instantaneous with uniform initial phase and perfect detection outside the gap."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, calculations and writing)"
+  ],
+  "needs": [
+    "Which positions minimize detection when each transit has a positive duration?"
+  ],
+  "evidence": {
+    "Result": [
+      "PROOF.md",
+      "check.py"
+    ],
+    "Method and scope": [
+      "PROOF.md",
+      "check.py"
+    ]
+  }
+}

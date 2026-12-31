@@ -66,8 +66,93 @@ def fit(y):
     return weights, slope, se, se * q, hac * q
 
 
+def balance(records):
+    """曜日の人数制約を満たす割当てと全割当てへの上限を整数で照合する。"""
+    from collections import Counter
+    from fractions import Fraction as F
+    from math import comb, isqrt, lcm
+    import json
+
+    obs = []
+    yearly = []
+    for i, y in enumerate(map(int, YEARS)):
+        anomalies = []
+        for name, (normal, values) in records.items():
+            if values[i]:
+                d = season_date(y, values[i])
+                anomalies.append((d - season_date(y, normal)).days)
+                obs.append((y, name, d))
+        yearly.append(F(sum(anomalies), len(anomalies)))
+    sizes = Counter(y for y, _, _ in obs)
+    ss = sum((y-1989)**2 for y in sizes)
+    den = ss * lcm(*sizes.values())
+    weights = [-10*(y-1989)*(den//(ss*sizes[y])) for y, _, _ in obs]
+    mean = sum(yearly)/73
+    slope = sum(x*z for x,z in zip(range(-36,37), yearly))/ss
+    se2 = 100*sum((z-mean-slope*x)**2 for x,z in zip(range(-36,37), yearly))/(71*ss)
+
+    # t(71) の 97.5 パーセント点を積分の交代級数で挟む。
+    lo, hi = F('1.99394336'), F('1.99394338')
+    def integral(x, last):
+        assert 12*x*x < 1
+        return sum((-1)**j*comb(35+j,j)*x**(2*j+1)/(2*j+1) for j in range(last+1))
+    root = isqrt(71*10**30)
+    def cutoff(pi):
+        return F(19,40)*comb(70,35)*pi/4**35
+    assert integral(lo*10**15/root, 28) < cutoff(F('3.1415926535'))
+    assert integral(hi*10**15/(root+1), 29) > cutoff(F('3.1415926536'))
+    assert F('0.40026744')**2 < se2*lo**2 < se2*hi**2 < F('0.40026746')**2
+    print('student half-width between', 0.40026744, 0.40026746)
+
+    def period(d):
+        return int(d >= date(1989,1,1)) + int(d >= date(1992,5,1))
+    assert all(period(d)==period(d-3*ONE) for _, _, d in obs)
+    for mode, kplus in [('dates', 6), ('seasons', 8)]:
+        era = [period(d) if mode=='dates' else int(y>=1989)+int(y>=1993)
+               for y, _, d in obs]
+        n = Counter(era)
+        def group(i, lag): return 7*era[i]+(obs[i][2].weekday()-lag)%7
+        def match(i):
+            y, name, d = obs[i]
+            return (name, group(i,0), d.month, tuple(closed(d+k*ONE, True) for k in range(-3,2)))
+        tests = set()
+        for cert in json.loads((ROOT / ('balance-'+mode+'.json')).read_text()):
+            s, k, unit = (cert[t] for t in ('direction','k','scale'))
+            prices, penalty = cert['price'], cert['tau']
+            plan = list(map(int, cert['lag']))
+            assert unit>0 and penalty>=0 and len(plan)==len(obs) and plan.count(3)==k
+            assert all(0<=d<=min(3,max_lag(obs[i][2],True,1)) for i,d in enumerate(plan))
+            counts = Counter(group(i,d) for i,d in enumerate(plan))
+            bound = k*penalty
+            for j, price in enumerate(prices):
+                floor, ceil = n[j//7]//7, (n[j//7]+6)//7
+                assert floor<=counts[j]<=ceil
+                bound += max(price*floor, price*ceil)
+            bound += sum(max(s*w*unit*d-prices[group(i,d)]-penalty*(d==3)
+                             for d in range(4)) for i,w in enumerate(weights))
+            z = sum(w*d for w,d in zip(weights,plan))
+            assert bound==s*z*unit
+            tests.add((s,k))
+            cross = 3 if s<0 else kplus
+            print(mode, s, k, 'signed correction', z/den)
+            if k < cross:
+                assert F(z,den)**2 < se2*lo**2
+            else:
+                assert F(z,den)**2 > se2*hi**2
+                dates = ((date(1988,4,12), date(1953,4,7)) if s<0 else
+                         (date(1988,4,20), date(1954,4,7)))
+                station = '福井' if s<0 else '長野'
+                i,j = [obs.index((d.year,station,d)) for d in dates]
+                assert match(i)==match(j) and set((plan[i],plan[j]))=={0,2}
+                val = z-(weights[i]-weights[j])*(plan[i]-plan[j])
+                assert F(val,den)**2 < se2*lo**2
+                print(station, *dates, plan[i], plan[j], 'swapped', val/den)
+        assert tests=={(-1,0),(-1,2),(-1,3),(1,0),(1,kplus-1),(1,kplus)}
+
+
 def main():
     records = data()
+    balance(records)
     dates = [[season_date(y, values[i]) for _, values in records.values() if values[i]]
              for i, y in enumerate(YEARS)]
     anomalies = np.array([np.mean([(season_date(y, values[i]) - season_date(y, normal)).days

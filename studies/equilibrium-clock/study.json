@@ -6,10 +6,10 @@
     "proof"
   ],
   "novelty_label": "partly-known",
-  "summary": "Only two readings of a stationary reversible process are available. The sharp worst-case mean squared error for a lag in a fixed positive interval is asymptotically twice the squared upper endpoint divided by the information budget in nats. A finite uniform chain reaches it. Every optimal sequence must lose information at an asymptotically constant rate.",
-  "claim": "For lags in [a,B] with 0<a<B fixed, K times the equilibrium minimax squared risk tends to 2B^2 both with only K nats of initial mutual information and with at most exp(K) equiprobable states. The normalized information loss of every attaining sequence converges in total variation to the uniform law on [0,B].",
-  "novelty": "The temporal Fisher information bound, independent log-height increments and random triangle gluings have precedents. The argument joins an integrated lower bound to a matching finite construction, which fixes the leading constant and the loss of information in every optimal clock.",
-  "refuted_if": "An asymptotic risk differs from the stated constant, an optimal equilibrium sequence fails the normalized loss constraint, or the graph selection or finite compression fails.",
+  "summary": "Only two readings of a stationary reversible process are available. The sharp worst-case mean squared error for a lag in a fixed positive interval is asymptotically twice the squared upper endpoint divided by the information budget in nats. A finite uniform chain reaches it. Every optimal sequence must lose information at an asymptotically constant rate. For walks on finite abelian groups, worst mean squared error times log state count has limit inferior at least 3.1004 when the upper lag is one.",
+  "claim": "For lags in [a,B] with 0<a<B fixed, K times the equilibrium minimax squared risk tends to 2B^2 both with only K nats of initial mutual information and with at most exp(K) equiprobable states. Normalized information loss of every attaining sequence converges in total variation to the uniform law on [0,B]. For stationary finite chains with unrestricted rates of entropy production, M internal states give optimal risk asymptotic to B(B-a)/M. Limiting only the first message to M values allows order 1/M^2. Theorems give the constants for every growth rate of the entropy production budget, including the additive coding and motion costs.",
+  "novelty": "The temporal Fisher information bound, independent log-height increments and random triangle gluings have precedents. The argument joins a refined lower bound to a matching finite construction with a single set of matchings, uniform error control and an equality constraint on the entire loss measure.",
+  "refuted_if": "An asymptotic risk differs from the claimed equivalent, some optimal equilibrium sequence fails the normalized loss constraint, or a proof step such as simultaneous graph selection, finite compression, path-score subtraction or the restricted flux estimate fails.",
   "evidence": {
     "The best possible error": [
       "PROOF.md"
@@ -20,16 +20,59 @@
     "How to reach the bound": [
       "PROOF.md"
     ],
+    "What changes away from equilibrium": [
+      "STATES.md",
+      "DISSIPATION.md"
+    ],
+    "Limiting the message instead of the whole machine": [
+      "DISSIPATION.md"
+    ],
+    "What if jumps are scarce?": [
+      "ACTIVITY.md",
+      "DISSIPATION.md"
+    ],
+    "Limiting both the state count and the jump rate": [
+      "CAPACITY.md",
+      "JOINT.md",
+      "GAME.md",
+      "ROUTES.md",
+      "RECIPROCITY.md",
+      "NEIGHBORHOODS.md",
+      "CONTINUATION.md"
+    ],
+    "What a single efficient lag implies": [
+      "EXPERIMENT.md"
+    ],
+    "Restrictions along a path": [
+      "INTERACTION.md",
+      "STOPPING.md"
+    ],
+    "Can intermediate tree states change the ratio?": [
+      "TREE-POTENTIAL.md",
+      "TREE-LIMIT.md",
+      "TREE-ENERGY.md"
+    ],
     "Reproduction and scope": [
-      "PROOF.md",
-      "check.py"
+      "PROOF.md"
     ]
   },
   "closest_prior": [
+    "https://www.stat.yale.edu/~arb4/publications_files/fisher%20information%20inequality%20and%20central%20limit%20theorem.pdf#page=2",
     "https://arxiv.org/pdf/2504.04790#page=5",
     "https://arxiv.org/abs/2406.19450",
     "https://arxiv.org/pdf/1712.10149#page=9",
-    "https://arxiv.org/abs/1910.11809"
+    "https://arxiv.org/abs/1910.11809",
+    "https://arxiv.org/abs/2106.11634",
+    "https://arxiv.org/abs/2203.11501",
+    "https://arxiv.org/abs/1209.3378",
+    "https://arxiv.org/abs/1605.07542",
+    "https://arxiv.org/abs/1806.00491",
+    "https://doi.org/10.1080/15326348708807067",
+    "https://arxiv.org/abs/1810.06832",
+    "https://arxiv.org/abs/1605.03499",
+    "https://arxiv.org/abs/1204.4503",
+    "https://arxiv.org/abs/1107.3797",
+    "https://arxiv.org/abs/1407.5131"
   ],
   "weaknesses": [
     "The graph is selected by an existence argument. The decoder may be expensive.",
@@ -42,8 +85,9 @@
   ],
   "needs": [
     "Find an explicit graph and an efficient decoder that reach the constant.",
-    "Determine the next term in the error at a finite budget."
+    "Determine the next term in the error at a finite budget.",
+    "Determine the joint state and rate constant when the associated branching ratio is nonintegral."
   ],
   "title_ja": "平衡にある時計を二度だけ読んで時間を測る限界",
-  "summary_ja": "最初の読み取りが持つ情報量だけを制限した場合と、全内部状態をそのビット数に収める場合で、経過時間を推定する最小の平均二乗誤差が先頭の係数まで一致します。限界に届く全ての時計で、最初の読み取りについて内部に残る情報がほぼ直線的に減ります。"
+  "summary_ja": "最初の読み取りが持つ情報量だけを制限した場合と、全内部状態をそのビット数に収める場合で、経過時間を推定する最小の平均二乗誤差が先頭の係数まで一致します。限界に届く全ての時計で、最初の読み取りについて内部に残る情報がほぼ直線的に減ります。可換群上のランダムウォークでは時間の上限を1とすると、最悪二乗誤差と状態数の自然対数の積の下極限は3.1004以上です。"
 }

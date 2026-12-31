@@ -96,4 +96,4 @@ The lower endpoint is attained by $`C`$ itself and the upper by $`F`$. The free 
 
 ## 6. What the construction controls
 
-All register systems, including the limit just constructed, have the same marking on $`C`$. The large finite group used to read one stage at the next can depend on the law, the target and the entire earlier construction. There is no assertion of a continuously varying marked group, a rate of convergence in the word metric, or a uniform derived length. The proof uses integrability of the spelled length for the recurrent pointer, for finite mean port traversals per return cycle, and for compression of the remote addresses. Finite entropy alone does not supply these estimates.
+All register systems, including the limit just constructed, have the same marking on $`C`$. The large finite group used to read one stage at the next can depend on the law, the target and the entire earlier construction. The proof uses integrability of the spelled length for the recurrent pointer, for finite mean port traversals per return cycle, and for compression of the remote addresses. Finite entropy alone does not supply these estimates.

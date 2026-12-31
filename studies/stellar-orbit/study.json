@@ -14,7 +14,8 @@
   "closest_prior": [
     "https://arxiv.org/abs/0706.1646",
     "https://arxiv.org/abs/2102.00007",
-    "https://arxiv.org/abs/2601.11737"
+    "https://arxiv.org/abs/2601.11737",
+    "https://arxiv.org/abs/2605.18953"
   ],
   "weaknesses": [
     "Velocities are line centroids. The limit concerns vanishing light loss."

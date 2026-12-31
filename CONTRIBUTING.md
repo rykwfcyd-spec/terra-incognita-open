@@ -9,6 +9,8 @@ New studies: open an issue with the question first.
 
 ## Rules for a study
 
+Write the answer and the evidence that decides it. Keep drafting history, review notes, handoffs and stock qualifications about priority or approval out of every published file. Give each assumption or limitation once, where it changes the conclusion. Preserve the distinction between a prediction fixed in advance and a comparison chosen from the data. Keep failed predictions and their measured results. Apply this editorial standard to both languages, including summaries, appendices, captions and code comments.
+
 A study is a folder in `studies/` with at least three required files:
 
 - `study.json`: a `title`, a `summary` for readers outside the field (two to four plain sentences; for a refuted claim, what was found), the exact `claim`, a `field` (`laws`, `networks`, `data`, `algorithms` or `games`), a `status`, a `basis` (any of `lean`, `proof`, `computation`, `data`, in this order: what the main claim rests on; [labels](README.md#labels)), **what would refute it**, closest prior work, a `novelty_label` (`no-match`, `partly-known`, `known`, `unclear` or `not-applicable`), weaknesses, AI systems used, what is needed next, and `evidence`: for each README section that states a result, where it is shown (`check:function`, a file in the study, or `argument` if the section itself proves it)

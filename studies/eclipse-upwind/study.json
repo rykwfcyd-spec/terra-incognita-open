@@ -1,0 +1,47 @@
+{
+  "title": "Can eclipse timing distinguish local cooling from an upwind delay?",
+  "summary": "A small spatial variation in local delay can reproduce the onset times predicted from upwind shading. Allowing local thresholds to vary also matches both ends of the predicted interval.",
+  "claim": "For 273 selected stations during the April 2024 eclipse, the least spatial Lipschitz bound matching the modeled onset shifts is about 0.678 seconds per kilometer. With one common local threshold and five-minute reports across three eclipses, matching both crossings at all 681 airports requires a delay gradient of about 0.110 seconds per kilometer.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "computation",
+    "data"
+  ],
+  "refuted_if": "The onset times at the selected 2024 stations violate the slope bound or fit a smaller slope beyond rounding. In the repeated-event model a shared threshold permits a gradient below the reported lower bound or the constructed delays fail to match a crossing.",
+  "novelty_label": "unclear",
+  "novelty": "The comparison quantifies the minimum spatial variation in local delays needed to mimic transport. It treats the two threshold crossings jointly and separates station-specific thresholds from one threshold across eclipses.",
+  "closest_prior": [
+    "https://mesonet.agron.iastate.edu/request/download.phtml",
+    "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2024Apr08Tbeselm.html",
+    "https://www.nature.com/articles/s43247-024-01213-0",
+    "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2017Aug21Tbeselm.html",
+    "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2023Oct14Abeselm.html"
+  ],
+  "weaknesses": [
+    "Separating the two mechanisms requires independent information about local delays or the paths of the air masses."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, calculations and writing)"
+  ],
+  "needs": [
+    "Can measurements of cloud-layer winds and local response times distinguish transport from cooling at the site?"
+  ],
+  "evidence": {
+    "Result": [
+      "eclipse8.csv",
+      "check.py"
+    ],
+    "Method and scope": [
+      "eclipse8.csv",
+      "check.py"
+    ],
+    "Three eclipses at the same airports": [
+      "REPEATED.md",
+      "repeated.py",
+      "reports.npz",
+      "eclipse8.csv",
+      "check.py"
+    ]
+  }
+}

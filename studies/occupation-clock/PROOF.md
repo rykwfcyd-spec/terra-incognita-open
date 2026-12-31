@@ -170,7 +170,7 @@ One can assign zero on inputs where a limit fails to lie in $`(0,1]`$ or fails t
 
 **Dependence.** For two independent stationary states the ratio is uniform. The complex averages in (5) have squared $`L^2`$ norm $`1/M`$ by orthogonality and thus cannot have a positive limit on a set of positive measure (use Fatou). The stationary pair at any fixed lag is therefore singular relative to independence. Its absolute regularity coefficient is one and its mutual information is infinite.
 
-In fact the maximal covariance of two events is $`1/4`$ as a supremum at every fixed lag. Squaring (3) gives $`D^{2n_j}\to1`$. Use the same semicircle test on $`A^{2n_j}`$ at the two times, with probability $`1/2`$ each by Haar uniformity. Their disagreement probability tends to zero by excluding a small arc about the boundary before taking the limit. These centered indicators also rule out a positive spectral gap. This does not assert the existence of a fixed nonconstant invariant. In fact vanishing energy forces a constant on each layer by the strictly positive nonzero Fourier decay rates, and then one constant by the connected edges.
+In fact the maximal covariance of two events is $`1/4`$ as a supremum at every fixed lag. Squaring (3) gives $`D^{2n_j}\to1`$. Use the same semicircle test on $`A^{2n_j}`$ at the two times, with probability $`1/2`$ each by Haar uniformity. Their disagreement probability tends to zero by excluding a small arc about the boundary before taking the limit. These centered indicators also rule out a positive spectral gap. Vanishing energy forces a constant on each layer by the strictly positive nonzero Fourier decay rates, and then one constant by the connected edges.
 
 ## 5. Two other motions with exactly the same predictions
 

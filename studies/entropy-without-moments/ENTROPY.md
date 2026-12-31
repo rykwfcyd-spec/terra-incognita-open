@@ -80,9 +80,9 @@ On the groups of (3) use the good sets once more. Hence
          h_\mu(X)=h=\lim_n-\frac2n\sum_g p_n(g)\log\Xi(g).
 ```
 
-This does not assert that the unweighted ordinary sum of the coefficients has the same exponent. It is the **averaged logarithm** that occurs here.
+The exponent is that of the **averaged logarithm**.
 
 ## 3. Scope relative to prior work
 
 - [Anderson-Sackaney, de Laat, Samei and Wiersma, Theorems 1.1 and 6.2](https://arxiv.org/pdf/2410.19689#page=3) give the stationary conclusion with a log moment and [convolution equality](https://arxiv.org/pdf/2410.19689#page=26) with a positive power moment under rapid decay. Their [later Theorem 3.11](https://arxiv.org/pdf/2610.12268#page=14) covers locally compact groups including an RD case with a positive power moment and a separate Kunze–Stein case. The interpolation principle and inequality (1) belong to this circle of results. Our input is the finite restriction at almost full mass, for the specified discrete groups.
-- [Golubeva, Pan and Tamuz, p. 5](https://arxiv.org/pdf/2307.15827#page=5) discuss continuity at one on hyperbolic groups. [Yao, Theorem 1.1](https://arxiv.org/pdf/2604.15803#page=2) proves right continuity for pair rapid decay with a moment condition, including the case of the trivial subgroup. Thus the finitely supported group case here already has a prior solution. We remove length conditions on the stated class. We do not settle the general homogeneous-space problem or give a formula for each fixed order from equality of the limits in (3).
+- [Golubeva, Pan and Tamuz, p. 5](https://arxiv.org/pdf/2307.15827#page=5) discuss continuity at one on hyperbolic groups. [Yao, Theorem 1.1](https://arxiv.org/pdf/2604.15803#page=2) proves right continuity for pair rapid decay with a moment condition, including the case of the trivial subgroup. Thus the finitely supported group case here already has a prior solution. We remove length conditions on the stated class. The general homogeneous-space problem remains open. Equation (3) compares the limiting values.

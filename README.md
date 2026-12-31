@@ -28,12 +28,12 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-83 studies: 79 self-checked, 1 known, 3 refuted.
+89 studies: 85 self-checked, 1 known, 3 refuted.
 
 - [Laws, hidden states and energy](#laws-hidden-states-and-energy) (48)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (9)
-- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (9)
-- [Algorithms and computation](#algorithms-and-computation) (11)
+- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (13)
+- [Algorithms and computation](#algorithms-and-computation) (13)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
 ### Laws, hidden states and energy
@@ -107,19 +107,19 @@ On products of hyperbolic groups and for generating walks on acylindrically hype
 `self-checked` · `proof` · `partly known`
 
 **[How well can two equilibrium readings tell time?](studies/equilibrium-clock/)**<br>
-Only two readings of a stationary reversible process are available. The sharp worst-case mean squared error for a lag in a fixed positive interval is asymptotically twice the squared upper endpoint divided by the information budget in nats. A finite uniform chain reaches it. Every optimal sequence must lose information at an asymptotically constant rate.<br>
+Only two readings of a stationary reversible process are available. The sharp worst-case mean squared error for a lag in a fixed positive interval is asymptotically twice the squared upper endpoint divided by the information budget in nats. A finite uniform chain reaches it. Every optimal sequence must lose information at an asymptotically constant rate. For walks on finite abelian groups, worst mean squared error times log state count has limit inferior at least 3.1004 when the upper lag is one.<br>
 `self-checked` · `proof` · `partly known`
 
 **[Any positive sampling interval permits a finite equilibrium chain](studies/finite-sampling/)**<br>
-A hidden machine in equilibrium may need infinitely many states to keep running. If finitely many independent predictions describe its record, reading it at any fixed positive interval gives a record a finite equilibrium chain can reproduce exactly. As the interval shrinks, the minimum state count tends to the minimum for continuous time.<br>
+Fix any positive minimum time between readings. If the record of an equilibrium process has finite prediction rank, one finite matrix exponential reproduces every word probability for all allowed sequences of gaps. The minimum state count at a fixed spacing tends to the continuous-time minimum as the spacing shrinks.<br>
 `self-checked` · `proof` · `partly known`
 
 **[A fixed number of predictions can force an arbitrarily large chain](studies/forced-factors/)**<br>
 A lamp switches between two colors. At any cut in its record, 158 possible hidden causes suffice to explain the link between past and future. Yet every equilibrium machine making the record must contain the same chain of states, and the chain can be as large as desired.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
-**[How much memory can four readings force?](studies/four-readings/)**<br>
-A machine in equilibrium shows one symbol at a time. The probabilities of four readings in a row can force every such machine to store a continuous angle, even with three colors and rational probabilities. Three readings never can. Allowing a small error makes a finite machine possible, and we find how its memory and mixing time must grow.<br>
+**[How much memory can four or five readings force?](studies/four-readings/)**<br>
+An equilibrium machine shows one symbol at a time. With two colors, four readings can rule out every finite machine and five can rule out every countable one. Both thresholds are sharp. With three colors, even a positive rational distribution of four readings can force a continuous angle. We bound the error on longer records.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[A lamp that forgets quickly can require perfect hidden dependence](studies/hidden-mixing/)**<br>
@@ -152,7 +152,7 @@ At any fixed degree at least three, every spectral radius from that of the tree 
 
 **[Sharp entropy without a single tree quotient](studies/tree-quotient/)**<br>
 Both sharp entropy bounds for symmetric group walks can be equalities without the conjectured quotient onto a tree. A second equality example retains only square-root order entropy in every bounded-degree tree under Lipschitz observation. Its full entropy requires a growing number of trees.<br>
-`self-checked` · `proof` · `partly known`
+`self-checked` · `proof` · `computation` · `partly known`
 
 **[Exact escape speeds in every fixed degree](studies/tree-speed/)**<br>
 On infinite Cayley graphs of any fixed degree d at least three, a uniform walk can have every speed from zero to the speed (d−2)/d of the tree. Any finite lower bound on girth can be imposed at the same time.<br>
@@ -204,7 +204,7 @@ When independent two-state individuals have different persistence probabilities 
 
 **[How a two-color record can force a prescribed finite motion](studies/finite-motion/)**<br>
 The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.<br>
-`self-checked` · `proof` · `computation` · `partly known`
+`self-checked` · `Lean` · `proof` · `computation` · `partly known`
 
 **[Can two colors force a hidden Brownian motion?](studies/forced-diffusion/)**<br>
 A lamp shows only red or blue. For one pattern of probabilities, every machine in equilibrium must have a hidden angle that moves like Brownian motion on a circle during certain stretches of constant color. Outside equilibrium, a machine that only jumps among finitely many states gives exactly the same probabilities at all times.<br>
@@ -292,7 +292,23 @@ A winter release upstream may explain most of the nighttime rise in Boulder Cree
 
 **[How much could inspection delays shift the cherry blossom trend?](studies/sakura-delay/)**<br>
 Suppose an observer confirmed that the flowering threshold had not been reached on the preceding working day. Even adverse delays then keep the adjusted trend within the original confidence interval. Missing one more working day removes that guarantee.<br>
-`self-checked` · `computation` · `data` · `partly known`
+`self-checked` · `proof` · `computation` · `data` · `partly known`
+
+**[A brief radar convergence near a Nashville roost](studies/eclipse-roost/)**<br>
+A radar signal near a site selected from morning movements briefly converged near maximum eclipse. Its peak exceeded the daytime controls and that evening's peak at the same site.<br>
+`self-checked` · `computation` · `data` · `prior work unclear`
+
+**[A streamflow pattern inside the eclipse path weakens outside it](studies/eclipse-stream/)**<br>
+Most gauges inside the path of totality showed a positive flow score at a selected delay. At the same delay outside the path, the fraction was unexceptional among comparison days.<br>
+`self-checked` · `computation` · `data` · `prior work unclear`
+
+**[Can eclipse timing distinguish local cooling from an upwind delay?](studies/eclipse-upwind/)**<br>
+A small spatial variation in local delay can reproduce the onset times predicted from upwind shading. Allowing local thresholds to vary also matches both ends of the predicted interval.<br>
+`self-checked` · `computation` · `data` · `prior work unclear`
+
+**[Lake oscillations fail a direction test after the Tonga eruption](studies/michigan-phase/)**<br>
+A phase rule calibrated on the northern part of Lake Michigan called the next atmospheric wave from the wrong direction in the south. Both assumed directions fit the recorded levels within the stated background tolerance.<br>
+`self-checked` · `computation` · `data` · `prior work unclear`
 
 **[Which clock made an observed period?](studies/period-origin/)**<br>
 For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.<br>
@@ -332,6 +348,10 @@ A reservoir operator sees the current inflow before choosing the release. Provin
 For each size of a selection, keep only the best score. In a counting problem on finite groups, these maxima determine how many selections earn every possible score. If any score is positive, they also reveal the sizes of the hidden blocks that produce the scores.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
+**[How many vehicles stopped across an event?](studies/eclipse-traffic/)**<br>
+If moving speeds lie between known limits and each stop spans the event, two counters give a sharp interval of possible stop counts. Even rounded passage times leave no gaps in that interval.<br>
+`self-checked` · `proof` · `partly known`
+
 **[When two identical halves cost a point](studies/folded-progressions/)**<br>
 Choose positions on a circle so that no three distinct points form an arithmetic progression. Folding the circle in half turns the choice into a set of same-half and different-half constraints. Among half-lengths 3 through 32 only three allow a gain over copying, and every winning pattern has a triangle or a wheel of forced choices.<br>
 `self-checked` · `proof` · `computation` · `partly known`
@@ -351,6 +371,10 @@ Two of n people each send a label using only their identity and b independent fa
 **[A counterexample to Dover's Andre-spread threshold and weight-free representation recovery](studies/spread-overlap/)**<br>
 In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread. This refutes Lemma 2 of Dover (2024), whose threshold is 9. Replacing the threshold by Q^(r-1) repairs both conclusions of Proposition 6. A second result asks when the points of a rank-(n-1) linear set on the projective line over GF(q^n), without their weights, determine the subspace behind it. For q > 2 this holds up to scaling unless the subspace contains a large subspace over an intermediate field, so it always holds when n is prime.<br>
 `self-checked` · `proof` · `computation` · `partly known`
+
+**[A central gap is worst for seeing three transits](studies/transit-gap/)**<br>
+A single interruption in the middle minimizes the chance of detecting three transits. Some periods tie at every placement, and no placement maximizes the chance at all periods.<br>
+`self-checked` · `proof` · `partly known`
 
 ### Games, ratings and schedules
 

@@ -29,7 +29,7 @@ The derivation treats time as continuous and shifts as small.
 
 ## Tests
 
-The [predictions](PREDICTIONS.md) were written before the runs. "Kept" means the wave survived shifted sign changes.
+[Predictions 1 to 5](PREDICTIONS.md) preceded the initial trials. The spacing test in predictions 6 and 7 used fresh windows after uneven waves survived the original test. "Kept" means the wave survived shifted sign changes.
 
 | Prediction | Result | |
 |---|---|---|

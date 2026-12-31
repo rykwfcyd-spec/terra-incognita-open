@@ -11,7 +11,9 @@ BACKGROUND = {"Setting", "Question", "Prior work", "Data", "Limits", "Coordinate
 
 # Working history, unsupported remarks and hedges. State the result and its scope, or leave it out.
 BANNED = re.compile(r"""
-    \b(Codex|Gemini|Claude|GPT|AI\ systems?|AI\ family)\b | \baudit | \bfirst\ report\b | \bearlier\ version\b | \brecomputed\b | \brechecked\b
+    \b(?:work\ log|handoff\ notes?|(?:earlier|previous|first)\ draft|after\ (?:the\ )?(?:audit|review)|in\ (?:an\ )?earlier\ versions?|in\ this\ revision|we\ originally\ tried)\b
+    | 作業履歴 | 作業記録 | 引き継ぎ記録 | 申し送り | 作業の経緯 | 前版では | 前稿では | 監査後に | 修正前の稿
+    | \b(Codex|Gemini|Claude|GPT|AI\ systems?|AI\ family)\b | \baudit | \bfirst\ report\b | \bearlier\ version\b | \brecomputed\b | \brechecked\b
     | \bnot\ (included|kept|reproducible|reproduced)\b | \bnever\ tested\b | \bnot\ tested\ here\b | \banother\ seed\b | \bexploratory\b
     | \b(limited|short|our)\ search\b | \b(did\ not|could\ not)\ find\b | \bfound\ no\ (report|statement|earlier)\b | \bas\ far\ as\ we\b
     | \bprobably\b | \bpossible\ explanation\b | \bwe\ (do\ not\ know|overlooked)\b | \bexpert\b | \bwas\ revised\b | \blater\ finding\b
@@ -20,7 +22,11 @@ BANNED = re.compile(r"""
 
 # Stock disclaimers and denials of claims nobody made. Also applied to the front pages by tools/check.py.
 DISCLAIMER = re.compile(r"""
-    \b(no|nobody|not)\b[^.,]{0,40}\b(outside|expert|independent(ly)?|external(ly)?)\b[^.]{0,40}\b(confirmed|checked|verified|reviewed)
+    \b(?:we\ have\ not\ established\ priority|priority[^.\n]{0,72}has\ not\ been\ established|no\ priority\ claim|no\ claim\ (?:of|is\ made)|not\ claimed\ minimal|proof\ of\ priority)\b
+    | 新規性は未確定
+    | \b(?:not\ asserted\ (?:minimal|optimal)|(?:there\ is|gives?)\ no\ assertion|(?:we|this|it|the\ argument)\ (?:do|does)\ not\ assert)\b
+    | 最良という主張 | の主張では(?:ない|ありません) | という主張は含(?:まない|めない) | 最良とは主張 | 主張はし(?:ない|ません) | 優先権を主張
+    | \b(no|nobody|not)\b[^.,]{0,40}\b(outside|expert|independent(ly)?|external(ly)?)\b[^.]{0,40}\b(confirmed|checked|verified|reviewed)
     | \bclaims?\ to\ (test|be\ tested)\b | \ba\ judge?ment,\ not\b | \bnot\ a\ (measurement|proof)\b | \bunrefereed\b | \bpeer[- ]review
     | \b(do|does)\ not\ (claim|prove\ (it|that\ it)\ is\ new)\b | \bproposed\ construction\b | \b(is|are)\ (therefore\ )?not\ new\b
     | \bsays?\ nothing\ about\ whether\b | \bno\ (claim|statement)\ about\b | \bnothing\ here\ shows\b
@@ -52,7 +58,8 @@ def text_problems(folder, meta):
                     out.append(f"'{h}': no function {s[6:]}")
             elif s not in ("check", "argument") and not (folder / s).exists():
                 out.append(f"'{h}': {s} does not exist")
-    files = [folder / "README.md", folder / "study.json", *(folder / "proofs").glob("*.md"), *(folder / "lean").glob("*.md")]
+    prose = {".md", ".svg", ".py", ".lean", ".cpp", ".hpp"}
+    files = [folder / "study.json", *sorted(f for f in folder.rglob("*") if f.suffix.lower() in prose and f.is_file())]
     for f in files:
         text = f.read_text(encoding="utf-8")
         if f.name == "study.json":
@@ -61,8 +68,9 @@ def text_problems(folder, meta):
             text = re.sub(r'"status": "[^"]*"', "", text)
         text = re.sub(r"^`(audited|expert-confirmed)` ·", "", text, flags=re.M)
         text = re.sub(r"\]\([^)]*\)", "]", text)
-        out += [f"{f.name}: remove '{m.group(0)}'" for m in BANNED.finditer(text)]
-        out += [f"{f.name}: remove the disclaimer '{m.group(0)}'" for m in DISCLAIMER.finditer(text)]
+        name = f.relative_to(folder).as_posix()
+        out += [f"{name}: remove '{m.group(0)}'" for m in BANNED.finditer(text)]
+        out += [f"{name}: remove the disclaimer '{m.group(0)}'" for m in DISCLAIMER.finditer(text)]
     return out
 
 

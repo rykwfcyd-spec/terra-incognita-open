@@ -49,7 +49,7 @@ An observer who marks while looking separates all 29 pairs, with the same two va
 
 ## Predictions
 
-The [predictions](PREDICTIONS.md) were written before the calculations. Prediction 1 was **refuted** in its stated generality; its pair-only version holds. Predictions 2 to 4 held in the tested cases. In 5, we expected two values to fail already with up to 7 points; they do not, so that half **failed**, and the other half held. Prediction 6, that looking separates the hidden pairs with 8 points, held.
+[Predictions 1 to 5](PREDICTIONS.md) preceded enumeration. The seven-vertex result and the known eight-vertex examples motivated prediction 6, fixed before the adaptive test. Prediction 1 was **refuted** in its stated generality; its pair-only version holds. Predictions 2 to 4 held in the tested cases. In 5, we expected two values to fail already with up to 7 points; they do not, so that half **failed**, and the other half held. Prediction 6, that looking separates the hidden pairs with 8 points, held.
 
 ## Prior work
 
