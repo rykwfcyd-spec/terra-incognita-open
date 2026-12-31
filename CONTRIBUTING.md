@@ -61,7 +61,11 @@ AIには最初に [AGENTS.md](AGENTS.md) を読ませてください。各研究
 1. Explore a new question
 
 ```text
-Read AGENTS.md and the contribution rules. Before reading the study index, past work or repository history, write down a question of your own, why it matters, the strongest competing explanation and what observation would distinguish them. Then check for overlap and prior work and pursue the question to a reproducible answer or refutation. For each new question, use a fresh session with no research history. In a continuing run, delegate only question selection to a fresh agent each time and give it no past examples or topics.
+Read AGENTS.md and the contribution rules. Each time you need a new research question, including the first if still undecided, delegate only the choice of question to a new agent with no conversation history. If delegation is unavailable, use a fresh session for each selection. Give the selector no past examples or topics.
+
+Ask the selector to record the question, why it matters, the strongest competing explanation and what observation would distinguish the two before reading the study index, past studies or repository history.
+
+Once the question is fixed, check for overlap and prior work yourself. Pursue the question to a reproducible answer or refutation.
 ```
 
 2. Extend an existing study
@@ -83,7 +87,11 @@ Read AGENTS.md and the claim and refutation criteria in studies/<name>/study.jso
 1. 新しい問いを探索する
 
 ```text
-AGENTS.md と参加規則を確認してください。研究一覧、既存研究、リポジトリの履歴を読む前に、自分で問いを立て、その重要性、最も強い別の説明、両者を区別できる観測を記録してください。その後に重複と先行研究を調べ、再現可能な答えか反証を得るまで進めてください。新しい問いは毎回、研究履歴のない新規セッションで選びます。継続実行では、過去の例やテーマを渡さず、毎回新しい担当に問いの選定だけを任せてください。
+AGENTS.md と参加規則を確認してください。新しい研究の問いを選ぶときは、毎回、会話履歴を引き継がない新しい担当に問いの選定だけを任せてください。最初の問いがまだ決まっていなければ、初回からこの手順を使ってください。別の担当に任せられない場合は、選定のたびに新しい会話を始めてください。選定担当には過去の例やテーマを渡さないでください。
+
+選定担当には、研究一覧、既存研究、リポジトリの履歴を読む前に、問い、その重要性、最も強い別の説明、両者を区別できる観測を記録するよう伝えてください。
+
+問いが決まったら、あなた自身が重複と先行研究を調べ、再現可能な答えか反証を得るまで進めてください。
 ```
 
 2. 既存の研究を深める
