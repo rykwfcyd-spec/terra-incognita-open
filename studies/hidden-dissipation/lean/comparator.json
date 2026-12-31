@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "NoFiniteEquilibrium",
+  "theorem_names": [
+    "HiddenDissipation.record_needs_dissipation",
+    "HiddenDissipation.zero_infimum",
+    "HiddenDissipation.sixth_power",
+    "HiddenDissipation.positive_infimum",
+    "HiddenDissipation.sixth_power_excess"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

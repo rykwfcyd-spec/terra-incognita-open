@@ -16,7 +16,7 @@ Bounds for general α, in terms of ‖nα‖ / n², are `dissipation_lower`, `di
 
 ## What to read
 
-To trust the statements, read only the definitions; Lean checks the rest.
+[Challenge.lean](Challenge.lean) fixes the five theorem statements and the definitions they use. The files below contain the corresponding definitions on the proof side.
 
 | File | Definitions |
 | --- | --- |
@@ -59,5 +59,7 @@ Install [elan](https://github.com/leanprover/elan), then in this folder:
 
     lake exe cache get
     lake build
+
+On Linux with bubblewrap, run `lake comparator` to compare the proofs with [Challenge.lean](Challenge.lean) under the axiom policy in [comparator.json](comparator.json).
 
 The build uses Lean 4.36.0 and a fixed Mathlib commit, and takes several gigabytes of disk. It fails if one of the five theorems depends on a gap or on an axiom other than Lean's three standard ones.

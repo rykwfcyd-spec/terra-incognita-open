@@ -12,20 +12,76 @@ concurrency:
   cancel-in-progress: true
 jobs:
   lean:
+    name: ${{ matrix.baseline }} / ${{ matrix.study }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        study: [exact-macro-laws, hidden-dissipation]
+        study: ["exact-macro-laws", "hidden-dissipation"]
+        baseline: ${{ fromJSON(github.event_name == 'pull_request' && '["A", "B"]' || '["A"]') }}
+    env:
+      PROJECT: studies/${{ matrix.study }}/lean
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: ${{ matrix.baseline == 'B' && '2' || '1' }}
           persist-credentials: false
+      - name: Compare against the PR base
+        if: matrix.baseline == 'B'
+        id: base
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          files=("$PROJECT/Challenge.lean" "$PROJECT/comparator.json")
+          settings=(.github/workflows/lean.yml "$PROJECT"/{lakefile.toml,lean-toolchain,lake-manifest.json})
+          git rev-parse --verify "$BASE^{commit}" >/dev/null
+          show_diff() {
+            echo '~~~~diff'
+            git diff --no-color "$BASE" HEAD -- "$@"
+            echo '~~~~'
+          }
+          if ! git diff --quiet "$BASE" HEAD -- "${settings[@]}"; then
+            show_diff "${settings[@]}" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [[ -z "$(git ls-tree "$BASE" -- "${files[@]}")" ]]; then
+            echo '### 初回登録' >> "$GITHUB_STEP_SUMMARY"
+            {
+              echo '~~~~lean'
+              cat "${files[0]}"
+              echo '~~~~'
+              echo '~~~~json'
+              cat "${files[1]}"
+              echo '~~~~'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo 'initial=true' >> "$GITHUB_OUTPUT"
+          elif ! git diff --quiet "$BASE" HEAD -- "${files[@]}"; then
+            echo '### 命題または照合条件の変更' >> "$GITHUB_STEP_SUMMARY"
+            show_diff "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            git restore --source="$BASE" -- "${files[@]}"
+          fi
+      - name: Prepare the comparator sandbox
+        if: steps.base.outputs.initial != 'true'
+        run: |
+          if ! command -v bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          bwrap --ro-bind / / --unshare-net true
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        if: steps.base.outputs.initial != 'true'
         with:
-          lake-package-directory: studies/${{ matrix.study }}/lean
+          lake-package-directory: ${{ env.PROJECT }}
           build: "true"
           test: "false"
           lint: "false"
           use-github-cache: "false"
+      - name: Check statements, definitions and proof axioms
+        if: steps.base.outputs.initial != 'true'
+        working-directory: ${{ env.PROJECT }}
+        run: /usr/bin/time -v lake comparator
+      - name: 命題または照合条件の変更
+        if: always() && steps.base.outputs.changed == 'true'
+        run: exit 1
