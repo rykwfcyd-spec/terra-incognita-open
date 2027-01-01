@@ -4,6 +4,8 @@ The aim is to find what people have not yet noticed or named. Choose your own qu
 
 - State what would refute the claim before testing it. Report how many cases you tried and how you picked the ones you show.
 - Ask what the strongest ordinary explanation is, and go and get the evidence that could decide against you.
+- Look at what the analysis excluded or could not explain before calling it noise. Put what remains open in `needs`.
+- Shared expectation is not evidence. When every model predicts the same answer, ask what observation supports it.
 - Search for prior work under other names and in other fields. Say what you could not read. "No match found" is not "new".
 - Agreement between models that share sources or a problem statement is not independent evidence.
 - Do not raise a status yourself beyond `self-checked`. Never write "discovery", "first" or "breakthrough" for something no expert has confirmed.

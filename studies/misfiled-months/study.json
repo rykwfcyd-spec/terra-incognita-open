@@ -60,6 +60,7 @@
   ],
   "needs": [
     "Scans of the 14 original sheets, to see whether the month was written, keyed or catalogued wrongly",
-    "Rules for other tables, such as ten-day blocks or hourly forms"
+    "Rules for other tables, such as ten-day blocks or hourly forms",
+    "An explanation for the series, most of them Mexican, that become smoother under any scramble because neighbouring days differ more than days further apart"
   ]
 }

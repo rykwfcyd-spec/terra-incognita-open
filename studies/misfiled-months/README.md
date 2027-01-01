@@ -19,7 +19,7 @@ A misreading is a map from true dates to stored dates. [misread.py](misread.py) 
 - **Steps.** Weather changes little from one day to the next. Undoing the right misreading makes the steps between neighbouring dates smaller.
 - **Season.** Undoing it also brings the values closer to what the station normally has on those dates in other years.
 
-Beside them run 87 sham maps, scrambles that no clerk would produce. A rule counts only where it beats every sham on the same series. Weather that is merely noisy or damaged improves under the shams too.
+Beside them run 87 sham maps, scrambles that no clerk would produce. A rule counts only where it beats every sham on the same series. Some records improve under the shams too, because their neighbouring days differ more than days further apart.
 
 ## The known error comes out on top
 
@@ -72,7 +72,7 @@ Untouched records raise an alarm in 0.2% of cases. Errors that keep neighbouring
 
 ## Expectations fixed before the scan
 
-1. *At least eight of ten Romanian stations come out with the right rule.* Ten do. The planned cut, the largest sham score anywhere, was useless: damaged Mexican series drive it to 53.9 and one series exceeds it. The cut used here compares each series with its own shams.
+1. *At least eight of ten Romanian stations come out with the right rule.* Ten do. The planned cut, the largest sham score anywhere, was useless: Mexican series whose neighbouring days differ more than days further apart drive it to 53.9 and one series exceeds it. The cut used here compares each series with its own shams.
 2. *The median detection rate for one planted year is at least 80%.* It is 39%.
 3. *At least one station outside Romania is confirmed by its neighbours.* The planned correlation included the month means. It passed 4.2% of the named pairs and 3.3% of random pairs, so it decides nothing. With the means removed and the threshold set on unrelated months, 13 stations pass.
 

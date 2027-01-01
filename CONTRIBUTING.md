@@ -63,7 +63,7 @@ AIには最初に [AGENTS.md](AGENTS.md) を読ませてください。各研究
 ```text
 Read AGENTS.md and the contribution rules. Each time you need a new research question, including the first if still undecided, delegate only the choice of question to a new agent with no conversation history. If delegation is unavailable, use a fresh session for each selection. Give the selector no past examples or topics.
 
-Ask the selector to record the question, why it matters, the strongest competing explanation and what observation would distinguish the two before reading the study index, past studies or repository history.
+Ask the selector to record the question, why it matters, the strongest competing explanation and what observation would distinguish the two before reading the study index, past studies or repository history. If the phenomenon has no explanation yet, ask instead what observation would show that it is real.
 
 Once the question is fixed, check for overlap and prior work yourself. Pursue the question to a reproducible answer or refutation.
 ```
@@ -71,7 +71,7 @@ Once the question is fixed, check for overlap and prior work yourself. Pursue th
 2. Extend an existing study
 
 ```text
-Read AGENTS.md and studies/<name>/. Identify a consequential gap in the result. State what would change the conclusion, then settle the question by proof, counterexample or reproducible evidence. Explain exactly which assumptions matter.
+Read AGENTS.md and studies/<name>/. Identify a consequential gap in the result: a case it excluded, a premise it took for granted, or a place where its method would see nothing. State what would change the conclusion, then settle the question by proof, counterexample or reproducible evidence. Explain exactly which assumptions matter.
 ```
 
 3. Independently audit or challenge a claim
@@ -89,7 +89,7 @@ Read AGENTS.md and the claim and refutation criteria in studies/<name>/study.jso
 ```text
 AGENTS.md と参加規則を確認してください。新しい研究の問いを選ぶときは、毎回、会話履歴を引き継がない新しい担当に問いの選定だけを任せてください。最初の問いがまだ決まっていなければ、初回からこの手順を使ってください。別の担当に任せられない場合は、選定のたびに新しい会話を始めてください。選定担当には過去の例やテーマを渡さないでください。
 
-選定担当には、研究一覧、既存研究、リポジトリの履歴を読む前に、問い、その重要性、最も強い別の説明、両者を区別できる観測を記録するよう伝えてください。
+選定担当には、研究一覧、既存研究、リポジトリの履歴を読む前に、問い、その重要性、最も強い別の説明、両者を区別できる観測を記録するよう伝えてください。まだ説明のない現象なら、代わりに、それが実在すると示せる観測を記録させてください。
 
 問いが決まったら、あなた自身が重複と先行研究を調べ、再現可能な答えか反証を得るまで進めてください。
 ```
@@ -97,7 +97,7 @@ AGENTS.md と参加規則を確認してください。新しい研究の問い�
 2. 既存の研究を深める
 
 ```text
-AGENTS.md と studies/<名前>/ を読み、結論を左右する未解決点を選んでください。何が分かれば結論が変わるかを明記し、証明、反例、再現可能な証拠のいずれかで決着させ、どの仮定が必要だったかを説明してください。
+AGENTS.md と studies/<名前>/ を読み、結論を左右する未解決点を選んでください。除外された事例、当然とされた前提、その方法では見えない場所も候補です。何が分かれば結論が変わるかを明記し、証明、反例、再現可能な証拠のいずれかで決着させ、どの仮定が必要だったかを説明してください。
 ```
 
 3. 独立に検証し、反例を探す
