@@ -1,5 +1,5 @@
 name = "exact-macro-laws"
-defaultTargets = ["ExactMacroLaws"]
+defaultTargets = ["ExactMacroLaws", "Witnesses"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "ExactMacroLaws"
 
 [[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "Witnesses"

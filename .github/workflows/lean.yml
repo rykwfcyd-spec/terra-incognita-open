@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        study: ["exact-macro-laws", "hidden-dissipation", "finite-motion"]
+        study: ["exact-macro-laws", "hidden-dissipation", "finite-motion", "cost-without-counting"]
         baseline: ${{ fromJSON(github.event_name == 'pull_request' && '["A", "B"]' || '["A"]') }}
     env:
       PROJECT: studies/${{ matrix.study }}/lean

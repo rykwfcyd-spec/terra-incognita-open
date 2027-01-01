@@ -11,6 +11,12 @@ A finite pattern evolves on an integer grid of positive dimension. The same dete
 
 [ExactMacroLaws.lean](ExactMacroLaws.lean) contains the proofs. The [written proofs](../proofs/exact-macro-laws.md) also cover the classification and realization of periods, sofic groups, random updates, transport of fields and approximation errors. These results lie outside the two Lean statements.
 
+## Definition checks
+
+[Witnesses.lean](Witnesses.lean) uses the three residues modulo three as empty, positive and negative. Negation swaps the occupied states at each cell. In `sign_period_two` the signed total changes sign, so it determines the next total and repeats after two steps. A single negative cell changes the total at every step, ruling out period one even after a transient.
+
+In `positive_count_not_closed` the same rule acts on the same states. Counting only positive cells is local and gives zero on the empty configuration. An empty line and a single negative cell both start at zero, then give zero and one. Thus the count fails `Closed`.
+
 ## Running the comparison
 
 With Lean and bubblewrap on Linux, run these commands in this directory.

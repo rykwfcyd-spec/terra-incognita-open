@@ -1,5 +1,5 @@
 name = "hidden-dissipation"
-defaultTargets = ["NoFiniteEquilibrium"]
+defaultTargets = ["NoFiniteEquilibrium", "Witnesses"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "NoFiniteEquilibrium"
 
 [[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "Witnesses"
