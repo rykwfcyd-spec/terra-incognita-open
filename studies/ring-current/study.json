@@ -1,0 +1,53 @@
+{
+  "title": "Reverse current in a driven exclusion ring",
+  "summary": "Particles leave each site at a rate set by a traveling wave. Current runs against the wave at all speeds on rings of three and four sites and, for bounded amplitudes and densities away from zero and one, on all sufficiently large rings.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "With 2 ≤ M < N particles, positive rates and positive wave amplitude, the integrated current is strictly negative for N=3,4 and uniformly in speed on sufficiently large rings with bounded amplitude and density separated from zero and one.",
+  "refuted_if": "An admissible three- or four-site ring with nonnegative current, or a sequence of such currents with N tending to infinity under the stated bounds.",
+  "novelty_label": "partly-known",
+  "novelty": "Marathe, Jain and Dhar study pumps with symmetric departure rates. Chaudhuri analyzes weak driving for model A. The finite certificates keep every configuration and the large-ring argument allows speed and amplitude to vary with ring size.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/0809.2468",
+    "https://arxiv.org/pdf/1506.07855"
+  ],
+  "weaknesses": [
+    "The asymptotic threshold is not explicit and does not cover arbitrary dilute or high-amplitude sequences."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Determine the sign at all remaining finite sizes and parameters."
+  ],
+  "evidence": {
+    "A current over a full cycle": [
+      "PROOF.md",
+      "check.py",
+      "four-cert.md",
+      "sign.md",
+      "maps.md",
+      "large-ring.md",
+      "large-fast.md",
+      "large-slow.md",
+      "large-quadratic.md",
+      "large-profile.md",
+      "triangle.md",
+      "question.md",
+      "identities.md",
+      "four-bounds.md",
+      "four-strong.md",
+      "strong.md",
+      "square.md",
+      "fourtwo.md",
+      "local.md",
+      "corrector.md",
+      "four.py",
+      "sign.py"
+    ]
+  }
+}

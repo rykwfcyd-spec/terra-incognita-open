@@ -668,6 +668,21 @@
   "refuted_if": "A sequence of bounded parameters where the best first-order path error divided by the positive stated scale tends to zero or infinity."
  },
  {
+  "name": "delayed-bits",
+  "path": "studies/delayed-bits/",
+  "title": "Arbitrarily flat Rényi entropy rates on binary trees",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "For any prescribed positive integer m, a symmetric finite walk on a group of exponential growth has Rényi entropy rate bounded by a constant times the m-th power of one minus the order as it approaches one from below. The walk depends on m.",
+  "claim": "For each integer m ≥ 1 a symmetric finitely supported generating walk on an exponentially growing group satisfies hα = O_m((1−α)^m) from below at one.",
+  "refuted_if": "For some m every register length in the construction gives an unbounded ratio to the claimed power."
+ },
+ {
   "name": "delayed-network",
   "path": "studies/delayed-network/",
   "title": "Which source periods fit delayed arrivals?",
@@ -859,6 +874,51 @@
   "summary": "Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.",
   "claim": "After the population limit at each fixed H, the supremum of worst path overlap has order sqrt(log H/log log H)/H². At fixed upper retention the logarithmic deficit has the integral coefficient given below.",
   "refuted_if": "A family attaining the optimal order with maximum mean refresh time little-oh of H² sqrt(log H/log log H)."
+ },
+ {
+  "name": "ring-current",
+  "path": "studies/ring-current/",
+  "title": "Reverse current in a driven exclusion ring",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Particles leave each site at a rate set by a traveling wave. Current runs against the wave at all speeds on rings of three and four sites and, for bounded amplitudes and densities away from zero and one, on all sufficiently large rings.",
+  "claim": "With 2 ≤ M < N particles, positive rates and positive wave amplitude, the integrated current is strictly negative for N=3,4 and uniformly in speed on sufficiently large rings with bounded amplitude and density separated from zero and one.",
+  "refuted_if": "An admissible three- or four-site ring with nonnegative current, or a sequence of such currents with N tending to infinity under the stated bounds."
+ },
+ {
+  "name": "switch-cost",
+  "path": "studies/switch-cost/",
+  "title": "The dissipation cost of matching every switch count",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "One finite jump machine can match the two-color diffusion at every length when only the initial color and counts per bin are recorded. The sharp order of the dissipation budget changes when the bin width crosses the inverse square root of the activity budget.",
+  "claim": "For sufficiently large activity A and small positive width b the dissipation infimum has order min(A^(−9/4), A^(−11/4)/b) uniformly, both for finite machines and on standard Borel spaces.",
+  "refuted_if": "An exact family with little-o dissipation relative to the stated order, or an unbounded ratio of the finite infimum to that order."
+ },
+ {
+  "name": "switch-resolution",
+  "path": "studies/switch-resolution/",
+  "title": "Recovering a path from switch counts",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Even all switch counts in successive bins leave a double logarithm in the worst path error when individual word probabilities have finite precision. Zero and one switch per bin already give the matching upper bound under symmetric flows within each color.",
+  "claim": "For fixed positive bin width and horizon the maximal path distance has order min(1,A/L)/L with L=log(min(m,log(1/ε))) under the stated hypotheses.",
+  "refuted_if": "A uniform smaller order for full count words or a larger error from matching the zero and one words."
  },
  {
   "name": "timing-selection",

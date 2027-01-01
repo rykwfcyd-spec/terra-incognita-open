@@ -97,6 +97,13 @@
       "check:cone_factorization",
       "check:nine_events",
       "check:blue_spells"
+    ],
+    "Exact readout under a dissipation allowance": [
+      "ROOTS-NO-EXACT-MOTION.md",
+      "ROOTS-REFINEMENT-CYCLE.md",
+      "ROOTS-REFINEMENT-TWO.md",
+      "ROOTS-REFINEMENT.md",
+      "check.py"
     ]
   },
   "closest_prior": [
@@ -162,7 +169,8 @@
   "ai": [
     "GPT-6.3 Astra via Codex (Lean definition witnesses)",
     "GPT-6 via Codex (self-contained proof, Lean formalization of recovery from three Gram identities, rational selector, reconstruction from color probabilities and rational verification of the numerical readout, 19-sample and nine-sample certificates, explicit split rates and discrete orthogonal counterexample on the pentagon, literature comparisons and bilingual text)",
-    "Codex source studies on the finite waiting-room construction, interpolation, within-color orthogonal changes and the general splitting and time reversal argument (model versions unspecified)"
+    "Codex source studies on the finite waiting-room construction, interpolation, within-color orthogonal changes and the general splitting and time reversal argument (model versions unspecified)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "The shortest observation window that forces the ten-state chain."

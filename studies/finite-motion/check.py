@@ -1083,3 +1083,17 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+    # Symmetric matrix before conjugation, with a single swap edge.
+    from fractions import Fraction as Exact
+    for size in range(3, 33):
+        weight = [1,2]*size
+        for i,w in enumerate(weight):
+            a,j = divmod(i,2)
+            nbrs = [i^1]
+            for step in (-1,1):
+                b = (a+step)%size
+                nbrs.append(2*b+(j ^ int(abs(a-b)>1)))
+            diag = -Exact(sum(weight[l] for l in nbrs),w)
+            assert diag == ((-5,-2) if a in (0,size-1) else (-4,Exact(-5,2)))[j]
+    print("single swap rings through 32 colors")

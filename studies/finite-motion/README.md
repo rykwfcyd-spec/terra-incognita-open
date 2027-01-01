@@ -4,6 +4,8 @@
 **In short.** The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.
 
 `self-checked` · `Lean` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
 <!-- summary:end -->
 
 [Hidden mechanisms · Part 2 of 6](../../series/hidden-mechanisms/README.md) · [全6編の案内](../../series/hidden-mechanisms/README.ja.md)
@@ -111,3 +113,9 @@ This difference carries information about the vertices. Let $q_k$ be the probabi
 [Chen](https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/df20d0bc5238e96afb2a99517884f1068d9b7dab/PC-90064/proof.md#1-extrapolating-a-short-block) gives the same sample count for extending the grid law among finite equilibrium models of unrestricted size. With rank ten and two colors this is $2(10-2)+3=19$. Given the positive selectors, [Kuang's factorization](https://github.com/fykuang02/PC-90064/blob/e83ee16f0572f6a0c8faa8e602e8c9d3884b89c5/README.md#factorization-and-exact-minimum) also gives the equilibrium minimum in the finite irreducible setting. Its proof supplies the nonnegative embedding there.
 
 The paired links fit [Bruno, Yang and Pearson's canonical form](https://www.pnas.org/doi/10.1073/pnas.0409110102). The selector shares a mechanism with [an earlier waiting-rate construction](https://github.com/rykwfcyd-spec/terra-incognita-open/blob/12a131fc15797eedf7654f283635120f616718d6/studies/hidden-dissipation/proofs/vanishing-dissipation.md#L136-L154). [Petkov](https://hexagonmath.org/pdf/2611.00658v1#page=12) uses interpolation and [reflected inner products](https://hexagonmath.org/pdf/2611.00658v1#page=17) to constrain equilibrium realizations. In the [finite reduction](PROOF.md#a-finite-realization-and-a-partition-with-prescribed-transitions) a partition can give a finite model by averaging transitions. Here the different return rates under one common blue label force the prescribed motion in every matching equilibrium model, including those on infinite spaces. [Section 9](PROOF.md#9-scope-relative-to-earlier-results) compares the results in detail.
+
+## Exact readout under a dissipation allowance
+
+For a finite equilibrium machine with n positive-mass states and c connected components of the same-color graph, any positive dissipation budget admits a [replacement](ROOTS-NO-EXACT-MOTION.md) with at most n+2(n−c) states and exactly the same color path law. No function of the current state on any one-color subset can display a nontrivial stationary Markov motion conditional on remaining there throughout every window with exponential survival.
+
+At equilibrium, with [predictive dimension at most two per color](ROOTS-REFINEMENT-TWO.md), the [cycle criterion](ROOTS-REFINEMENT-CYCLE.md) counts the extra states needed to break a distinction. A ring of m colors can have a unique minimal equilibrium machine of 2m states, retain its distinctions through 3m−1 states and lose them all at 3m. A [bounded-state limit](ROOTS-REFINEMENT.md) explains why approximate path readout can persist when dissipation tends to zero. Compare [Petkov, equilibrium compression theorems](https://hexagonmath.org/pdf/2611.00658v1).

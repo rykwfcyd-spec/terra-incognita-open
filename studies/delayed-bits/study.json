@@ -1,0 +1,36 @@
+{
+  "title": "Arbitrarily flat Rényi entropy rates on binary trees",
+  "summary": "For any prescribed positive integer m, a symmetric finite walk on a group of exponential growth has Rényi entropy rate bounded by a constant times the m-th power of one minus the order as it approaches one from below. The walk depends on m.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For each integer m ≥ 1 a symmetric finitely supported generating walk on an exponentially growing group satisfies hα = O_m((1−α)^m) from below at one.",
+  "refuted_if": "For some m every register length in the construction gives an unbounded ratio to the claimed power.",
+  "novelty_label": "partly-known",
+  "novelty": "Golubeva, Pan and Tamuz ask whether the rate can vanish below one on a group of exponential growth. Their Theorem 2 treats the lamplighter over the integers. Here the base action uses cyclically shifted bits on a rooted tree. The underlying tree action is Šunić’s binary group for the polynomial x^r+1, equation (8) and Definition 3. The weighted estimate concerns the walk with lamps.",
+  "closest_prior": [
+    "https://www.tamuz.caltech.edu/papers/renyi.pdf#page=4",
+    "https://arxiv.org/pdf/math/0210471",
+    "https://arxiv.org/pdf/math/0608488#page=7"
+  ],
+  "weaknesses": [
+    "The register length and the encoding constant depend on the requested exponent."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Decide whether a fixed finite construction can give a zero interval."
+  ],
+  "evidence": {
+    "Charging a reused bit": [
+      "PROOF.md",
+      "check.py",
+      "tree-pulses.md",
+      "tree-pulses-delay.md"
+    ]
+  }
+}
