@@ -82,6 +82,20 @@
       "uniform-exponent.md",
       "orbit-capacity.md",
       "check.py"
+    ],
+    "Extra days and clock tests": [
+      "observations.md",
+      "middle.md",
+      "clock-tests.md",
+      "shared.md",
+      "aggregate.py",
+      "observations.py",
+      "sources.csv",
+      "groups.csv",
+      "clocks.csv",
+      "check.py",
+      "minutes.csv",
+      "ratios.md"
     ]
   }
 }

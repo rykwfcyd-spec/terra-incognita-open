@@ -4,6 +4,8 @@
 **In short.** Three overlapping earthquake lists can fit both a fixed morning decline in detection and one that moves an hour with daylight saving time. Even the true total number of events on each side of the clock change can agree. A sharp bound gives the fraction all three lists must miss for a specified shift.
 
 `self-checked` · `proof` · `computation` · `data` · `partly known` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
 <!-- summary:end -->
 
 ## Same totals, different clocks
@@ -40,3 +42,7 @@ Use 2008–2017 weekdays up to 56 days either side of the March and November cha
 Match [QTM](https://doi.org/10.1126/science.aaw6888) to the [ordinary catalogue](https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/) by event identifier. Link [White et al.](https://doi.org/10.17632/7ywkdx7c62.1) to ordinary events greedily by increasing sum of squared time and horizontal distance differences normalized by two seconds and eight kilometres, requiring both limits. Use the same rule for unlinked White and QTM entries. Keep one origin per event in QTM, White, ordinary priority order. Consequently an ordinary match can fall outside the ordinary-only filter.
 
 Run `python extract.py DIRECTORY` on the [source snapshots](inputs.csv). In [counts.csv](counts.csv) rows advance by bin, then standard to summer, then spring to autumn. Columns are masks one through seven with ordinary, QTM and White worth four, two and one.
+
+## Power with a complete event list
+
+Even revealing every eligible earthquake leaves [limited power to detect a shift in both seasons](oracle.md). In the fixed independent recording experiment, the optimum at five percent size lies between 36.03% and 36.11%.

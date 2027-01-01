@@ -72,3 +72,7 @@ With independent errors on the circle and nonvanishing Fourier coefficients, a [
 For b repetitions and a feasible positive detection floor α, put L=floor((b−1)/2). The [largest ratio](detection-cost.md) of required mass with and without that floor is the smaller of 2 and (L+1)/(1+Lα). The [density constraint](floor-regularity.md) distinguishes an infimum from a feasible endpoint.
 
 For [finite phase cells](phase-cells.md), closed efficiency intervals give [all positive repetition counts or a finite divisor-closed set](finite-periods.md). Open endpoints also permit an infinite set that excludes all multiples of selected integers apart from finitely many exceptions.
+
+## Extra days and clock tests
+
+[Additional HiSPARC observations](observations.md) distinguish fitting each period separately from fitting a common daily record. The fixed station comparison rejects four days and leaves six unresolved. The afternoon test of two shared response distributions misses its rejection threshold.

@@ -4,6 +4,8 @@
 **In short.** A winter release upstream may explain most of the nighttime rise in Boulder Creek. A routing model still attributes about 83% of the contrast to the release after capping predictions and treating missing inputs adversely.
 
 `self-checked` · `computation` · `data` · `partly known` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
 <!-- summary:end -->
 
 ## Result
@@ -21,3 +23,7 @@ The [offline calculation](check.py) refits the model from [hourly inputs](winter
 [Orodell telemetry](https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrytimeserieshour) · [Observation archive](https://waterdata.usgs.gov/monitoring-location/USGS-06730200/) · [Background](https://journals.ametsoc.org/view/journals/hydr/3/5/1525-7541_2002_003_0591_saspid_2_0_co_2.xml)
 
 [Daily precipitation](https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily) and [solar data](https://power.larc.nasa.gov/)
+
+## Partial advances
+
+[Within-hour advances](partial-volume.md) can reverse a majority attribution without crossing an hour boundary. Hourly totals give a sharp minimum under unrestricted pulse shapes. Finer readings can impose an additional transport cost.

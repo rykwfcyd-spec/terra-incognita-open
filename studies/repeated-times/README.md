@@ -48,3 +48,7 @@ python lag_bounds.py ARCHIVE
 python refine.py ARCHIVE 6 7 8 21
 python check.py
 ```
+
+## Coincidence windows
+
+[The phase deficit](widths.md) persisted at both widths in nineteen of twenty-three held-out runs. A wider search trained on the opening second recovered none of the four misses. Selected peaks in one missed run lie on a common time grid.

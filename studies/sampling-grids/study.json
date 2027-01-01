@@ -38,6 +38,11 @@
       "finite-dependence.md",
       "finite-horizon.md",
       "check.py"
+    ],
+    "A tidal alias in Boston": [
+      "boston.md",
+      "check.py",
+      "boston.csv"
     ]
   }
 }

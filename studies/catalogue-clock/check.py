@@ -60,3 +60,6 @@ if __name__=="__main__":
     assert len(rows)==64 and all(len(r)==7 and min(r)>=0 for r in rows)
     check(rows[:32],(9022,54523),[.08812,.09162,.09768,.10594],.13958)
     check(rows[32:],(7602,47075),[.11493,.14252,.15198,.16129],.20504)
+
+import oracle
+oracle.verify()

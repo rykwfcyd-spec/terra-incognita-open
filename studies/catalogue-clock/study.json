@@ -22,7 +22,8 @@
   ],
   "ai": [
     "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
-    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Obtain independent upper bounds on missed events by time of day."
@@ -39,6 +40,12 @@
     "Which events enter?": [
       "argument",
       "check.py"
+    ],
+    "Power with a complete event list": [
+      "oracle.md",
+      "check.py",
+      "oracle.py",
+      "design.csv"
     ]
   }
 }
