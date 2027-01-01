@@ -1,0 +1,58 @@
+{
+  "title": "Recovering shared inputs through random detector rest times",
+  "summary": "Dependent recordings from two detectors identify every shared Poisson rate at finite lags and the recovery laws, even with unbounded rest times. Independent recordings leave the single-detector ambiguity intact.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "Under periodic operation with almost surely finite residual rests and positive finite input means, dependence identifies both detectors’ private rates, the entire finite-band shared array and post-hit rest distributions.",
+  "refuted_if": "Two such systems with identical dependent records and a different shared rate or recovery probability.",
+  "novelty_label": "partly-known",
+  "novelty": "Kiefer et al., Proposition 3.1, supplies a finite word test for weighted automata. Identification with unbounded rest uses arbitrarily long positive-probability record patterns.",
+  "closest_prior": [
+    "https://lmcs.episciences.org/908/pdf#page=5",
+    "https://arxiv.org/pdf/1004.4864"
+  ],
+  "weaknesses": [
+    "Rare conditioning events obstruct direct estimation from a single run under a mean bound alone."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Sharp sample constants for two dependent detectors with long rests."
+  ],
+  "evidence": {
+    "Independent rest after a hit": [
+      "PROOF.md",
+      "check.py",
+      "recovery-complete.md",
+      "recovery-lags.md",
+      "recovery-period.md",
+      "recovery-edges.md",
+      "recovery-order.md",
+      "recovery-start.md",
+      "recovery-width.md",
+      "recovery-finite.md",
+      "recovery-cut.md",
+      "recovery-rectangle.md",
+      "recovery-projection.md",
+      "recovery-candidates.md",
+      "recovery-rational.md",
+      "recovery-words.md",
+      "recovery-length.md",
+      "recovery-samples.md",
+      "recovery-run.md",
+      "recovery-design.md",
+      "recovery-schedule.md",
+      "recovery-cap.md",
+      "recovery-weak.md",
+      "recovery-strength.md",
+      "recovery-cap-lower.md",
+      "recovery-schedule-pair.md",
+      "recovery-schedule-mixed.md"
+    ]
+  }
+}

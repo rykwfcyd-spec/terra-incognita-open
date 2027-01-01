@@ -668,6 +668,36 @@
   "refuted_if": "A sequence of bounded parameters where the best first-order path error divided by the positive stated scale tends to zero or infinity."
  },
  {
+  "name": "delayed-network",
+  "path": "studies/delayed-network/",
+  "title": "Which source periods fit delayed arrivals?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Each event independently reaches each station at most once. With two possible immediate arrivals per event, one fixed law of all station triples admits only finitely many least source periods. Even fixing the record period can leave their size unbounded across laws.",
+  "claim": "For n ≥ 3 and fixed finite delay bound K, a fixed collection of triple input laws has a finite set of least source periods under the stated positivity and independence assumptions. For K ≥ n the record period n alone gives no such bound.",
+  "refuted_if": "One fixed collection of triple laws admits infinitely many distinct least periods under these assumptions."
+ },
+ {
+  "name": "detector-rest",
+  "path": "studies/detector-rest/",
+  "title": "Recovering shared inputs through random detector rest times",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Dependent recordings from two detectors identify every shared Poisson rate at finite lags and the recovery laws, even with unbounded rest times. Independent recordings leave the single-detector ambiguity intact.",
+  "claim": "Under periodic operation with almost surely finite residual rests and positive finite input means, dependence identifies both detectors’ private rates, the entire finite-band shared array and post-hit rest distributions.",
+  "refuted_if": "Two such systems with identical dependent records and a different shared rate or recovery probability."
+ },
+ {
   "name": "finite-motion",
   "path": "studies/finite-motion/",
   "title": "How a two-color record can force a prescribed finite motion",
@@ -727,6 +757,21 @@
   "refuted_if": "An admissible sequence reaching the first-row bound for four steps, or attaining the weak-retention bound for a prime horizon."
  },
  {
+  "name": "hidden-periods",
+  "path": "studies/hidden-periods/",
+  "title": "Which source periods can stationary records hide?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Two stationary detector records with independent false positives can hide exactly the sets of least periods that are countable unions of compact sets and closed under positive integer multiples. The records can even be ergodic.",
+  "claim": "For compatible stationary exact-time records the possible least periods of nonconstant source means form precisely the stated class across record laws. Independent Poisson components govern the ambiguity.",
+  "refuted_if": "A compatible law allowing a least period T but excluding 2T, or a compact downward closed rate region containing zero that cannot occur as an extraction region."
+ },
+ {
   "name": "observation-limits",
   "path": "studies/observation-limits/",
   "title": "How many times must we read a two-color signal?",
@@ -772,6 +817,21 @@
   "refuted_if": "A sequence with fixed p and gap, divergent signal after every allowed deletion and overlap bounded below would refute sufficiency."
  },
  {
+  "name": "pooled-patterns",
+  "path": "studies/pooled-patterns/",
+  "title": "Testing periodic patterns after pooling cycles",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Three detectors that report every event can need more than the cube root of the pool length in independent pools for consistent testing. Both lattice support and variation along real directions enter the general test.",
+  "claim": "For disjoint fixed intensity polytopes on distinct nonzero integer report patterns, consistency as m grows has the stated rational-power boundary. The linked three-detector design has exponents 1/3 and zero.",
+  "refuted_if": "A consistent test with m cubed bounded by a constant times pool length in the linked three-detector example."
+ },
+ {
   "name": "resource-tradeoffs",
   "path": "studies/resource-tradeoffs/",
   "title": "What a stationary record costs to generate",
@@ -799,6 +859,21 @@
   "summary": "Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.",
   "claim": "After the population limit at each fixed H, the supremum of worst path overlap has order sqrt(log H/log log H)/H². At fixed upper retention the logarithmic deficit has the integral coefficient given below.",
   "refuted_if": "A family attaining the optimal order with maximum mean refresh time little-oh of H² sqrt(log H/log log H)."
+ },
+ {
+  "name": "timing-selection",
+  "path": "studies/timing-selection/",
+  "title": "Timing limits and selection of coincident events",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Two clocks can meet every relaxed error limit yet fail at the endpoint under conditional independence. A separate four-time example gives sharp selection probabilities of 7/9 with independent choices and 4/5 with bounded swap ratios.",
+  "claim": "The uniform swap example has no product disintegration at unit error despite a coupling. For two selected out of four and exchange bound two, the stated score tail separates independent odds from unrestricted swap ratios.",
+  "refuted_if": "A product representation at the closed endpoint or an independent odds vector beating 7/9 at ratio two."
  },
  {
   "name": "toeplitz-diffusion-test",

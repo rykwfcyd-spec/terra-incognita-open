@@ -22,3 +22,28 @@ if __name__ == "__main__":
         triple = a*b*signal
         assert triple/(b*signal)==a and triple/(a*signal)==b
         print(a,b,triple)
+
+# Binomial thinning, truncated only after both margins are formed.
+from fractions import Fraction as Exact
+from math import comb as binom
+def capped(n, p, cap):
+    row = [Exact(0)]*(cap+1)
+    for i in range(n+1):
+        row[min(i,cap)] += binom(n,i)*p**i*(1-p)**(n-i)
+    return row
+for cap in range(1,4):
+    rates = (Exact(1,2), Exact(1,3))
+    poly = [-1,1]
+    for root in {1-p for p in rates} | {(1-p)*(1-q) for p in rates for q in rates}:
+        for _ in range(2*cap):
+            poly = [x-root*y for x,y in zip([0]+poly,poly+[0])]
+    assert sum(poly)==0 and sum(i*x for i,x in enumerate(poly))!=0
+    for p in rates:
+        for q in rates:
+            delta = [[0]*(cap+1) for _ in range(cap+1)]
+            for n, coeff in enumerate(poly):
+                for i,x in enumerate(capped(n,p,cap)):
+                    for j,y in enumerate(capped(n,q,cap)):
+                        delta[i][j] += coeff*x*y
+            assert not any(map(any,delta))
+print("saturation levels 1 through 3")

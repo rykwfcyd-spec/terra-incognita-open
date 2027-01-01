@@ -25,7 +25,8 @@
     "6.3 Astra via Codex (identifiability proofs, matching-loss theorem, HiSPARC analysis, and exact rational solver)",
     "Gemini via Antigravity (English packaging and verification)",
     "Claude Opus 5.6 via Claude Code (proof of the matching-loss exponents, the randomized-efficiency argument and corrected references)",
-    "GPT-6 via Codex (independent event regrouping and threshold audit)"
+    "GPT-6 via Codex (independent event regrouping and threshold audit)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Testing whether timing-correlated shower dependencies further separate candidate periods beyond four-station coincidence counts"
@@ -42,6 +43,45 @@
     "Exact rational period thresholds on four-station HiSPARC data": [
       "PROOF.md",
       "check:hisparc_thresholds"
+    ],
+    "Timing errors and detection floors": [
+      "phase-jitter.md",
+      "half-phase.md",
+      "blind-lag.md",
+      "disconnected-errors.md",
+      "detection-cost.md",
+      "detection-frontier.md",
+      "positive-floors.md",
+      "many-floors.md",
+      "floor-reduction.md",
+      "floor-regularity.md",
+      "bounded-detection-cost.md",
+      "symmetric-detection.md",
+      "half-detection.md",
+      "phase-cells.md",
+      "timing-paths.md",
+      "finite-periods.md",
+      "finite-period-examples.md",
+      "folded-origin.md",
+      "group-widths.md",
+      "unequal-timing.md",
+      "two-lags.md",
+      "lag-frequency.md",
+      "periodic-pairs.md",
+      "finite-pair-radius.md",
+      "long-pair-cycles.md",
+      "density-detection.md",
+      "atomless-detection.md",
+      "precise-group.md",
+      "uniform-timing.md",
+      "unmatched-timing.md",
+      "uniform-counts.md",
+      "periodic-transport.md",
+      "uniform-periods.md",
+      "uniform-shorter.md",
+      "uniform-exponent.md",
+      "orbit-capacity.md",
+      "check.py"
     ]
   }
 }

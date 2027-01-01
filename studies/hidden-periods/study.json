@@ -1,0 +1,43 @@
+{
+  "title": "Which source periods can stationary records hide?",
+  "summary": "Two stationary detector records with independent false positives can hide exactly the sets of least periods that are countable unions of compact sets and closed under positive integer multiples. The records can even be ergodic.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For compatible stationary exact-time records the possible least periods of nonconstant source means form precisely the stated class across record laws. Independent Poisson components govern the ambiguity.",
+  "refuted_if": "A compatible law allowing a least period T but excluding 2T, or a compact downward closed rate region containing zero that cannot occur as an extraction region.",
+  "novelty_label": "partly-known",
+  "novelty": "The Mecke identity characterizes Poisson processes. Applying it on a measurable time region localizes which part of the source can move between explanations.",
+  "closest_prior": [
+    "https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf"
+  ],
+  "weaknesses": [
+    "The construction allows temporal dependence within each false-positive process."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Characterize the sets for restricted background renewal laws."
+  ],
+  "evidence": {
+    "Two exact clocks and staggered counts": [
+      "PROOF.md",
+      "check.py",
+      "classification.md",
+      "partial-change.md",
+      "paired-clocks.md",
+      "two-sided-change.md",
+      "from-record.md",
+      "beyond-poisson.md",
+      "background-clocks.md",
+      "poisson-part.md",
+      "poisson-regions.md",
+      "stationary-record.md",
+      "exact-clocks.md"
+    ]
+  }
+}

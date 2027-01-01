@@ -14,3 +14,17 @@ for n in range(10):
         f,g=phases(*t)
         assert [x+sign*y for x,y in zip(f,g)]==[n,0,0,0]
 print('Cosines coincide at both sets of endpoints. Their derivatives integrate equally.')
+
+# A hidden half-interval sign cancels the full perturbation.
+from itertools import product as sign_patterns
+for width in range(2, 10):
+    weights = {}
+    for row in sign_patterns((-1, 1), repeat=width):
+        sign = 1
+        for bit in row:
+            sign *= bit
+        weights[row] = 2 + sign
+    for row, weight in weights.items():
+        for i in range(width):
+            assert weight + weights[row[:i]+(-row[i],)+row[i+1:]] == 4
+print("constant marginals through nine intervals")

@@ -18,7 +18,8 @@
   ],
   "ai": [
     "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
-    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Quantify sampling error when the two products of normalized covariances nearly coincide."
@@ -38,6 +39,25 @@
     ],
     "Where to put one more window": [
       "argument",
+      "check.py"
+    ],
+    "Saturation, dependence and a third clock": [
+      "binary-counts.md",
+      "same-events.md",
+      "empty-windows.md",
+      "dependent-stream.md",
+      "edge-calibration.md",
+      "label-stability.md",
+      "two-edge-signs.md",
+      "edge-chains.md",
+      "edge-periods.md",
+      "edge-calibration-examples.md",
+      "same-hit-labels.md",
+      "label-samples.md",
+      "label-colors.md",
+      "variable-boundary.md",
+      "edge-detection.md",
+      "variable-pair.md",
       "check.py"
     ]
   }

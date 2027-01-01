@@ -18,7 +18,8 @@
   ],
   "ai": [
     "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
-    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Determine stability on restricted classes of waveforms."
@@ -30,6 +31,12 @@
     ],
     "The complete obstruction": [
       "PROOF.md",
+      "check.py"
+    ],
+    "Recovering the joint law": [
+      "cut-families.md",
+      "finite-dependence.md",
+      "finite-horizon.md",
       "check.py"
     ]
   }

@@ -13,3 +13,12 @@ for k in (1,2,3):
 ratio=sum(w)/sum(map(abs,w))
 assert ratio==Q(1,26)
 print(ratio)
+
+# Two atomic mixtures with matching orders 1 through 3.
+from fractions import Fraction as Exact
+from math import comb as choose
+for scale in (5, 7, 11):
+    def moment(side, order):
+        return sum(choose(4,i)*Exact(i,scale)**order for i in range(1,5) if i%2 == side)
+    assert [k for k in range(5) if moment(0,k)!=moment(1,k)] == [0,4]
+print("distinct totals and fourth moments")
