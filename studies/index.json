@@ -623,6 +623,51 @@
   "refuted_if": "A smaller realization of the same word laws, a finite order outside the classification, or a two-person exception with different order."
  },
  {
+  "name": "count-paths",
+  "path": "studies/count-paths/",
+  "title": "How long a count-only transition law stays accurate",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Independent binary individuals retain their states at different rates. At equilibrium the best first-order path error grows as the retention variance times the square root of the observation length until it reaches constant order. A prescribed starting count introduces a separate error.",
+  "claim": "With common interior draw probability, equilibrium start and retention bounded away from one, optimal total variation over H transitions is comparable to min(1,√(H−1)V), with V the population variance of retention. For a uniform allocation at an adversarial count and H at least two add √N V inside the minimum.",
+  "refuted_if": "An admissible sequence with a vanishing or unbounded ratio to the stated scale when V is positive and H at least two."
+ },
+ {
+  "name": "count-precision",
+  "path": "studies/count-precision/",
+  "title": "How many symbols preserve a count forecast?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "At high precision, recording the joint law costs more than recording all future means up to a critical horizon. At the boundary the leading costs agree. A separate long-path comparison quantifies the savings from rereading the past.",
+  "claim": "Under the interval spectrum conditions in the proof and polynomially shrinking error with exponent strictly between one half and one, a unique positive horizon ratio separates a strict quadratic log-cost gap from equality of leading terms. For long paths, the attainable local response volume determines the initial rereading cost.",
+  "refuted_if": "An admissible interval spectrum with a quadratic gap at the threshold, or an achievable archive cost below the local response lower bound by a fixed proportion."
+ },
+ {
+  "name": "count-resolution",
+  "path": "studies/count-resolution/",
+  "title": "Sampling intervals and memory in population counts",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "When people refresh independently, coarse sampling hides variation in their draw probabilities but leaves variation in their clock rates visible. With continuous observation the path bound extends to bounded interactions, even when the full population mixes slowly.",
+  "claim": "At equilibrium with bounded positive refresh rates and interior draw probabilities, optimal count-chain TV over time T at least two is comparable to min(1,√T(G+V/(1+NΔ))) for spacing Δ between zero and one. With bounded positive interacting odds and rates at continuous resolution the signal becomes the sum of the two variances.",
+  "refuted_if": "A sequence of bounded parameters where the best first-order path error divided by the positive stated scale tends to zero or infinity."
+ },
+ {
   "name": "finite-motion",
   "path": "studies/finite-motion/",
   "title": "How a two-color record can force a prescribed finite motion",
@@ -667,6 +712,21 @@
   "refuted_if": "A stationary chain with fewer than three states gives the prescribed law, a stated positive generator fails to reproduce a word probability, a uniform three-state realization escapes the parametrization up to color-preserving permutations, the range of the entropy production formula misses a finite nonnegative value, a finite equilibrium candidate matching the listed pair probabilities and the one triple in Section 6 gives a different color law, the one-red-state comparison disagrees on a pair, a third color law with those complete pair data occurs at three states, a finite equilibrium realization with deterministic colors has a different conditional variance, or a color-preserving Markov factor onto the reference exists in the specified fifteen-state example."
  },
  {
+  "name": "hidden-elapsed",
+  "path": "studies/hidden-elapsed/",
+  "title": "Predicting group counts without the elapsed time",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "The first-step allocation bound is attained only for two and three steps. In a second limit of weak retention, the information bound is attained exactly for composite horizons of at least nine steps.",
+  "claim": "For fixed H ≥ 2 and uniform starts within groups, the optimal worst overlap reaches the first-row bound exactly at H=2,3. Its weak-retention limit reaches H^(−H/2) exactly at composite H ≥ 9.",
+  "refuted_if": "An admissible sequence reaching the first-row bound for four steps, or attaining the weak-retention bound for a prime horizon."
+ },
+ {
   "name": "observation-limits",
   "path": "studies/observation-limits/",
   "title": "How many times must we read a two-color signal?",
@@ -680,6 +740,36 @@
   "summary": "A finite equilibrium machine matches the colors of a diffusing particle at every three times. On one schedule of eleven times, probabilities through order seven and nine eight-time patterns determine the whole sampled law. Nine is the minimum when reversible sampling steps with nonnegative spectrum are allowed.",
   "claim": "For this binary signal a 110-state chain matches every triple and four readings suffice with free timing in equilibrium, while on eleven fixed sites the grid law requires exactly nine eight-site patterns beyond the lower orders against reversible steps with nonnegative spectrum.",
   "refuted_if": "A triple violates the finite construction, a continuous-time equilibrium competitor agrees on all quadruples on some 67-site regular grid but differs at other times, a stationary reversible step of nonnegative spectrum agrees on the specified nine patterns and lower orders but differs elsewhere on the grid, some choice of eight suffices in that class, the 4,102-state sampled construction fails to reproduce a grid word, a constructed counterexample fails its stated size or probability bounds, a continuous-time equilibrium model realizes one of the four specific omission laws on the entire grid, or the claimed uniform prediction orders or the numerical bound at gap 11 fail."
+ },
+ {
+  "name": "one-bit-paths",
+  "path": "studies/one-bit-paths/",
+  "title": "One bit rewritten from a count history",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A recorder may overwrite a bit, update it using its old value, or reread all previous counts. At the critical time scale the three optimal path errors are strictly ordered exactly when positive retention carries some of the limiting variance.",
+  "claim": "For stationary independent fair redraws with retention bounded away from one, vanishing positive retention variance V and V√H tending to a positive finite limit, optimal path TV is strictly smaller for rereading than for a recurrent bit, and smaller for recurrence than for overwriting, iff the limiting variance-weighted first moment is positive. Otherwise the three limits agree.",
+  "refuted_if": "Equality of two limiting errors with a positive variance-weighted first moment, including limits of rules approaching permanent retention or alternation."
+ },
+ {
+  "name": "persistent-minority",
+  "path": "studies/persistent-minority/",
+  "title": "How a nearly frozen minority changes the count path",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "The squared residual correlations summed over the observed lags determine the error of the best first-order count model. A single frozen person can prevent complete separation even when this signal diverges.",
+  "claim": "For independent stationary Bernoulli refresh chains with common interior mean and average retention bounded below one, minimum path TV is comparable to min(1,A) as defined below. For growing populations it tends to one exactly under the deletion criterion.",
+  "refuted_if": "A sequence with fixed p and gap, divergent signal after every allowed deletion and overlap bounded below would refute sufficiency."
  },
  {
   "name": "resource-tradeoffs",
@@ -696,6 +786,21 @@
   "refuted_if": "A gap between any two values in Theorem 3 for a target satisfying (1), or an unattained finite minimum on standard Borel spaces, refutes the activity claim. In particular a sequence with vanishing grid error and dissipation and with limiting activity below one for the rate-one flip would suffice. The interpolation and path statements would fail if a qualifying sequence violated the stated orders in Proposition 1a, (B1), (C1), (K1), (L3) or (M2), or if matching the no-switch probability at one duration failed to give path convergence under Theorem C. In the specified rotation experiment, a smaller stationary tail than (14), errors below order m^(-6) at equilibrium for the specified quadratic irrational, or a different testing order under (22) or (A2) would refute the respective bounds. For the discrete experiments, a violation of Theorem 6 or (F1) at the charged step length, or a failure of sampled cancellation, stochasticity or the cost bounds in Appendices G–J, would contradict those results. A gap in (N1) at any positive exponent, including below one, or failure of the tightness criterion in Theorem R would contradict the jump-count statement. For Theorem S a faster tail in one exact equilibrium jump realization than (O2) or (O3), or a qualifying approximation with bounded moments at the stated critical exponent, would suffice. For the two-budget class, a failure of closure, of (37) or of the limiting risks in (39) would refute the respective statement. A sufficient smaller number of freely spaced times than the one proved minimal under the positivity hypothesis of Theorem P would also refute that comparison. The finite witnesses require the exact word, sign and flow identities or numerical enclosures specified in their proofs."
  },
  {
+  "name": "retention-window",
+  "path": "studies/retention-window/",
+  "title": "Choosing retention rates for long count forecasts",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.",
+  "claim": "After the population limit at each fixed H, the supremum of worst path overlap has order sqrt(log H/log log H)/H². At fixed upper retention the logarithmic deficit has the integral coefficient given below.",
+  "refuted_if": "A family attaining the optimal order with maximum mean refresh time little-oh of H² sqrt(log H/log log H)."
+ },
+ {
   "name": "toeplitz-diffusion-test",
   "path": "studies/toeplitz-diffusion-test/",
   "title": "A Toeplitz matrix test for hidden diffusion and minimum jump rate",
@@ -709,6 +814,21 @@
   "summary": "In a family of two-color equilibrium signals governed by the first m harmonic decay rates of a hidden circle phase, a single m-by-m Toeplitz matrix built from second differences of those rates decides what every equilibrium machine must do. An equilibrium realization exists if and only if the matrix is positive semidefinite. When it is singular, hidden diffusion is forced if and only if the all-ones vector lies in its range, fixing the diffusion coefficient at 1/(e* T^+ e); otherwise pure jumps suffice, and a second Toeplitz matrix gives the exact minimum pure-jump rate.",
   "claim": "For the r = 18m + 10 two-color family parameterized by harmonic decay rates lambda_0 = 0, lambda_1 = 1, lambda_2, ..., lambda_m (m >= 2), let h_j = (lambda_{j+1} - 2 lambda_j + lambda_{|j-1|})/2, T = (h_{|j-k|})_{0 <= j, k < m}, and Lambda = (lambda_{|j-k|})_{0 <= j, k <= m}. Then: (1) an equilibrium realization exists iff T >= 0; (2) when T is singular, the conditional phase law inside every center is uniquely determined in all equilibrium realizations without minimizing cost, and hidden diffusion is forced iff e_m in im(T), with unique diffusion coefficient D = 1/(e_m* T^+ e_m) (whereas singular T with e_m not in im(T), e.g. m = 2, lambda = (0, 1, 0), gives D = 0); (3) when T > 0, both pure-jump (D = 0) and diffusive (D > 0 up to 1/(e_m* T^-1 e_m)) realizations exist, and mixing them breaks phase-only Markovianity; (4) the minimum pure-jump phase rate is c* = min{c : c e_{m+1} e_{m+1}* - Lambda >= 0}, yielding global minimum mean jump rate A* = [6 + (4/5) c*] / Z_0.",
   "refuted_if": "An equilibrium realization violates T >= 0, a singular T with e_m not in im(T) forces positive diffusion, a positive-definite T forbids either pure jumps or non-Markov phase mixtures, or a pure-jump equilibrium realization achieves center phase rate below c*."
+ },
+ {
+  "name": "unknown-count-kernel",
+  "path": "studies/unknown-count-kernel/",
+  "title": "Testing a Markov law from one count trajectory",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "With a fixed positive memory signal, a single count trajectory separates independent heterogeneous individuals from every homogeneous first-order count chain exactly when its length grows faster than the fourth root of the population.",
+  "claim": "For independent stationary binary refresh processes with refresh probabilities and both draw probabilities bounded below and L bounded away from zero, uniform consistency against the composite first-order null is equivalent to H/N^(1/4) tending to infinity.",
+  "refuted_if": "A consistent test on the fourth-root scale or a sequence above it with nonvanishing error for the block test."
  },
  {
   "name": "six-state-equilibrium",
@@ -1373,6 +1493,21 @@
   "summary": "A chain of subfields determines the fewest projective points a subspace can meet. The calculation can require all weights to be divisible by a given integer while ruling out extra scalar symmetries.",
   "claim": "For a spanning rank-N subspace of GF(q^n)^h with n at least two, the lexicographically greatest feasible weight sequence gives the minimum point count. For at least two points, extending any representation to the largest field of linearity preserves its support.",
   "refuted_if": "A feasible sequence with a smaller count, failure of the product construction, or a new point under extension."
+ },
+ {
+  "name": "one-bit-threshold",
+  "path": "studies/one-bit-threshold/",
+  "title": "When a single threshold stops being optimal for one bit",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A recorder sees a Gaussian sum. The decoder also knows one summand. A split at zero uniquely minimizes mean squared error up to correlation one over the square root of two, including equality. Beyond it, reversing a distant tail improves prediction.",
+  "claim": "For independent standard normals X and W, encode X+tW in one bit and estimate X given that bit and W. For 0 ≤ t ≤ 1 the sign uniquely maximizes explained variance up to null sets and label exchange. For t > 1 a two-threshold rule beats all single thresholds.",
+  "refuted_if": "A measurable split matching the sign without agreeing up to exchange for t at most one, or failure of the tail improvement for any fixed t above one."
  },
  {
   "name": "orthogonal-lattice",

@@ -1,0 +1,33 @@
+{
+  "title": "One bit rewritten from a count history",
+  "summary": "A recorder may overwrite a bit, update it using its old value, or reread all previous counts. At the critical time scale the three optimal path errors are strictly ordered exactly when positive retention carries some of the limiting variance.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For stationary independent fair redraws with retention bounded away from one, vanishing positive retention variance V and V√H tending to a positive finite limit, optimal path TV is strictly smaller for rereading than for a recurrent bit, and smaller for recurrence than for overwriting, iff the limiting variance-weighted first moment is positive. Otherwise the three limits agree.",
+  "refuted_if": "Equality of two limiting errors with a positive variance-weighted first moment, including limits of rules approaching permanent retention or alternation.",
+  "novelty_label": "partly-known",
+  "novelty": "Finite-memory source coding studies reconstruction loss. Here a single transition rule generates a count trajectory and the comparison is in total variation.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1606.09135",
+    "https://proceedings.mlr.press/v134/berg21a.html"
+  ],
+  "weaknesses": [
+    "The strict separation uses a uniform bound over four continuous parameters in the Gaussian problem."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Determine the optimal update for a general positive mean retention."
+  ],
+  "evidence": {
+    "What the recorder can read": [
+      "PROOF.md",
+      "check.py"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "How many symbols preserve a count forecast?",
+  "summary": "At high precision, recording the joint law costs more than recording all future means up to a critical horizon. At the boundary the leading costs agree. A separate long-path comparison quantifies the savings from rereading the past.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "Under the interval spectrum conditions in the proof and polynomially shrinking error with exponent strictly between one half and one, a unique positive horizon ratio separates a strict quadratic log-cost gap from equality of leading terms. For long paths, the attainable local response volume determines the initial rereading cost.",
+  "refuted_if": "An admissible interval spectrum with a quadratic gap at the threshold, or an achievable archive cost below the local response lower bound by a fixed proportion.",
+  "novelty_label": "partly-known",
+  "novelty": "Zhang and Kileel, Theorem 2.6, bound covering numbers of regular sets. Here the lower bound must also realize response directions using one admissible count history.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/2311.05116"
+  ],
+  "weaknesses": [
+    "The horizon transition assumes a dense interval of spectral mass. Finite support has a separate dimension count."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Lower order costs exactly at the transition."
+  ],
+  "evidence": {
+    "Two ways to record a forecast": [
+      "PROOF.md",
+      "check.py",
+      "fine-memory.md",
+      "fine-horizon.md",
+      "fine-horizon-tree.md",
+      "fine-horizon-patches.md",
+      "response-determinant.md",
+      "long-register.md",
+      "reading-interval.md"
+    ]
+  }
+}

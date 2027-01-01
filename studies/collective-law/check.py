@@ -195,3 +195,49 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+from math import erf, sqrt
+from statistics import NormalDist
+
+
+def partition_example():
+    steps = 2048
+    dr = .8/steps
+    terms = [(125/(1-r*r)**4,100/(1-r*r)**3)
+             for r in (.1+(i+.5)*dr for i in range(steps))]
+    def densities(c):
+        for a,b in terms:
+            x = (4*a/c)**.2 + (3*b/c)**.25
+            for _ in range(9):
+                x -= (c*x**5-3*b*x-4*a)/(5*c*x**4-3*b)
+            yield x
+    lo,hi = 1,10000
+    for _ in range(46):
+        c = (lo+hi)/2
+        if dr*sum(densities(c)) > 1:
+            lo = c
+        else:
+            hi = c
+    for grid,expected in [(densities(c),.655319),([1.25]*steps,.931603)]:
+        I = dr*sum(a/x**4+b/x**3 for (a,b),x in zip(terms,grid))/144
+        error = erf(sqrt(I/8))
+        print(c,I,error)
+        assert abs(error-expected) < 2e-6
+
+
+def coverage_example():
+    p = 1
+    for expected in (.065095,.074068,.077568):
+        if expected == .077568:
+            p = (sqrt(17745)-105)/32
+        else:
+            p = p/4+11/16-(p/8-1/4)**2/(p/16+11/16)
+        radius = NormalDist().inv_cdf(.975)*sqrt((1-p)/(11+p))
+        d = erf(radius/sqrt(2))/2
+        print(p,d)
+        assert abs(d-expected)<1e-6
+
+
+partition_example()
+coverage_example()

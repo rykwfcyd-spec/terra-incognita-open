@@ -18,7 +18,8 @@
   ],
   "ai": [
     "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
-    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Characterize the additional cases with zero transition probabilities."
@@ -30,6 +31,11 @@
     ],
     "How long a history?": [
       "signed-memory.md",
+      "check.py"
+    ],
+    "The price of one more count": [
+      "alternating.md",
+      "growing-memory.md",
       "check.py"
     ]
   }

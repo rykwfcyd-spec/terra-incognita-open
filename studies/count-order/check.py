@@ -36,3 +36,21 @@ for lag in (1,2):
              for w in product(states,repeat=lag+1))
     print(lag,corr)
     assert corr==[0,Q(1,4)][lag-1]
+
+
+# Four people, fixed intermediate counts. Compare the two endpoints.
+states = list(product((0, 1), repeat=4))
+P = {(x,y):prod(Q(3 if (u==v)==(i<2) else 1,4)
+                for i,(u,v) in enumerate(zip(x,y))) for x,y in product(states,repeat=2)}
+for h in range(2,7):
+    mass = {x:Q(int(sum(x)==0),16) for x in states}
+    total = {x:Q(1,16) for x in states}
+    def step(mu):
+        return {y:sum(w*P[x,y] for x,w in mu.items()) for y in states if sum(y)==2}
+    for j in range(h):
+        total, mass = step(total), step(mass)
+    def end(mu):
+        return sum(w*P[x,(0,0,0,0)] for x,w in mu.items())/sum(mu.values())
+    gap = end(mass)-end(total)
+    print(h,gap)
+    assert gap != 0

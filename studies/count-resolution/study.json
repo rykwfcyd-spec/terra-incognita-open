@@ -1,0 +1,35 @@
+{
+  "title": "Sampling intervals and memory in population counts",
+  "summary": "When people refresh independently, coarse sampling hides variation in their draw probabilities but leaves variation in their clock rates visible. With continuous observation the path bound extends to bounded interactions, even when the full population mixes slowly.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "At equilibrium with bounded positive refresh rates and interior draw probabilities, optimal count-chain TV over time T at least two is comparable to min(1,√T(G+V/(1+NΔ))) for spacing Δ between zero and one. With bounded positive interacting odds and rates at continuous resolution the signal becomes the sum of the two variances.",
+  "refuted_if": "A sequence of bounded parameters where the best first-order path error divided by the positive stated scale tends to zero or infinity.",
+  "novelty_label": "partly-known",
+  "novelty": "Entropic independence controls information under subsampling. The count comparison separates clock variation from composition effects and the interacting proof uses a conditional contraction within each count.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/2106.04105"
+  ],
+  "weaknesses": [
+    "The interaction result uses the full jump record."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Obtain a spacing-dependent bound with interactions."
+  ],
+  "evidence": {
+    "Sampling a stationary population": [
+      "PROOF.md",
+      "check.py",
+      "sampling.md",
+      "erasure.md",
+      "rates-and-resolution.md"
+    ]
+  }
+}

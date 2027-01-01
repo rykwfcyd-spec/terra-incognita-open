@@ -1,0 +1,39 @@
+{
+  "title": "Choosing retention rates for long count forecasts",
+  "summary": "Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "After the population limit at each fixed H, the supremum of worst path overlap has order sqrt(log H/log log H)/H². At fixed upper retention the logarithmic deficit has the integral coefficient given below.",
+  "refuted_if": "A family attaining the optimal order with maximum mean refresh time little-oh of H² sqrt(log H/log log H).",
+  "novelty_label": "partly-known",
+  "novelty": "The Berry–Esseen estimate in Tyurin, Theorem 7, controls tilted sums. The forecast problem additionally constrains all time allocations to share one transition row.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/0912.0726#page=6"
+  ],
+  "weaknesses": [
+    "The sufficient construction fixes a sufficiently small positive lower retention."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Determine the sharp leading constant when the retention interval is optimized."
+  ],
+  "evidence": {
+    "Choosing the interval": [
+      "PROOF.md",
+      "check.py",
+      "optimal-persistence.md",
+      "phase-law.md",
+      "general-endpoint.md",
+      "fixed-lower-end.md",
+      "cap-constant.md",
+      "cap-limit.md",
+      "cap-addition.md"
+    ]
+  }
+}
