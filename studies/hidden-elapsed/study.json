@@ -1,0 +1,40 @@
+{
+  "title": "Predicting group counts without the elapsed time",
+  "summary": "The first-step allocation bound is attained only for two and three steps. In a second limit of weak retention, the information bound is attained exactly for composite horizons of at least nine steps.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For fixed H ≥ 2 and uniform starts within groups, the optimal worst overlap reaches the first-row bound exactly at H=2,3. Its weak-retention limit reaches H^(−H/2) exactly at composite H ≥ 9.",
+  "refuted_if": "An admissible sequence reaching the first-row bound for four steps, or attaining the weak-retention bound for a prime horizon.",
+  "novelty_label": "partly-known",
+  "novelty": "Bian and Abate, Theorems 4 and 5, analyze trace distance via approximate bisimulation. Here one optimizes a single count kernel simultaneously for all starting counts.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/1701.04547"
+  ],
+  "weaknesses": [
+    "For fixed positive retention and H ≥ 4 the bounds leave the optimal overlap undetermined."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Matching upper and lower bounds at fixed positive retention."
+  ],
+  "evidence": {
+    "Two bounds on path overlap": [
+      "PROOF.md",
+      "check.py",
+      "clock-matrix.md",
+      "clock-restart.md",
+      "period-classification.md",
+      "clock-matrices.json",
+      "clock_weights.py",
+      "eight_weights.py",
+      "composite_weights.py",
+      "joint-slope.md"
+    ]
+  }
+}

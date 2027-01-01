@@ -1,0 +1,40 @@
+{
+  "title": "How long a count-only transition law stays accurate",
+  "summary": "Independent binary individuals retain their states at different rates. At equilibrium the best first-order path error grows as the retention variance times the square root of the observation length until it reaches constant order. A prescribed starting count introduces a separate error.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "With common interior draw probability, equilibrium start and retention bounded away from one, optimal total variation over H transitions is comparable to min(1,√(H−1)V), with V the population variance of retention. For a uniform allocation at an adversarial count and H at least two add √N V inside the minimum.",
+  "refuted_if": "An admissible sequence with a vanishing or unbounded ratio to the stated scale when V is positive and H at least two.",
+  "novelty_label": "partly-known",
+  "novelty": "Geiger et al., Lemma 3, equation (22), gives the equilibrium conditional kernel for stationary relative entropy rate. Strong Rayleigh conditioning and stochastic covering give the finite-memory estimate. The path comparison optimizes over all homogeneous first-order count laws.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/0707.2340",
+    "https://arxiv.org/pdf/1108.0687",
+    "https://arxiv.org/pdf/1304.6603"
+  ],
+  "weaknesses": [
+    "The sharp joint limit for a transient start assumes a vanishing fraction of individuals with positive retention."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Determine the corresponding joint limit for a general distribution of retention rates."
+  ],
+  "evidence": {
+    "Three starting conditions": [
+      "PROOF.md",
+      "check.py"
+    ],
+    "At the critical scale": [
+      "critical-profile.md",
+      "transient-profile.md",
+      "joint-profile.md",
+      "check:profile"
+    ]
+  }
+}

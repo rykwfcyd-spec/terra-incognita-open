@@ -4,6 +4,8 @@
 **In short.** When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13, and for general groups the worst-case total variation over every horizon scales as min(1, sqrt(I(k))). Even when two histories match both today's count and tomorrow's conditional mean, a total variation gap of 0.000623124/sqrt(n) remains.
 
 `self-checked` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
 <!-- summary:end -->
 
 ![With today's count fixed at one, changing yesterday's count from zero to two swaps the probabilities of zero and two tomorrow.](figure.svg)
@@ -50,3 +52,19 @@ Passing to the integer lattice normal approximation gives
 where φ(1) = exp(−1/2)/√(2π) ≈ 0.241970724519 is the standard normal density at 1 (`check.py:equal_mean_gap`).
 
 `check.py:finite_n_dp` computes the next-day count distributions at finite n, without the normal approximation, by conditioning on both counts and convolving with the fast Fourier transform. To make the two conditional means equal to rounding error, History B there mixes the two adjacent integer counts of yesterday that bracket zero mean. The product `√n TV(P_A, P_B)` is 0.0018143 at n = 4,096 (L = 16), 0.0012482 at n = 16,384 (L = 32) and 0.0009435 at n = 65,536 (L = 64). Extrapolating the last two values linearly in 1/L gives **0.0006389**; the limit is 0.0006231.
+
+## Choosing whom to count together
+
+Record counts in M fixed groups of N independent people. Each person retains a bit or redraws it independently. Place retention probabilities at quantiles of a positive continuous density on a compact interval in [0,1). Let M grow with M/N tending to zero. A single time-homogeneous kernel can couple the group counts.
+
+At [product equilibrium](group-counts.md) with a common interior draw probability, split the axis into equal integrals of $(1-r^2)^{-3/4}$. This minimizes limiting path TV at the H/M³ boundary for H steps. For [two random traits](two-traits.md), both persistence and redraw bias vary, and the cost depends on group size.
+
+With fair draws, [arbitrary starting configurations](group-starts.md) add a scale N/M². If only [the past counts](history-partition.md) can be specified, the scale is N/M⁴. The latter proof gives the combined optimum for arbitrary histories and a [numerical example](check.py).
+
+## Selecting past histories
+
+Fix the current count k in one group of n stationary independent fair refresh chains with retention bounded away from one. Compare future count laws over all past count events of conditional probability at least exp(−b), for b ≥ log 2. A single forecast distribution must cover them all. For any positive past and future lengths, the [minimum worst TV](rare-histories.md) has order
+
+    min(1, k(n−k)/n² × Var(r) × √min(n,b)).
+
+The [critical limit](rare-limit.md) distinguishes retention distributions with the same variance. [Fixed coverage](fixed-coverage.md) separates selecting events from discarding a fraction of individual histories. The [calculation](check.py) evaluates the latter one-step guarantee with one, two and infinitely many past observations.

@@ -36,12 +36,12 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-107 studies: 103 self-checked, 1 known, 3 refuted.
+116 studies: 112 self-checked, 1 known, 3 refuted.
 
-- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (50)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (58)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (12)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (19)
-- [Algorithms and computation](#algorithms-and-computation) (20)
+- [Algorithms and computation](#algorithms-and-computation) (21)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
 ### Laws, hidden states and energy
@@ -218,6 +218,18 @@ When independent two-state individuals have different persistence probabilities 
 Independent binary chains can produce counts of order zero, one, two or infinity. Order two requires exactly two people with reciprocal transition odds ratios. Group sizes give the minimum hidden state count.<br>
 `self-checked` · `proof` · `partly known`
 
+**[How long a count-only transition law stays accurate](studies/count-paths/)**<br>
+Independent binary individuals retain their states at different rates. At equilibrium the best first-order path error grows as the retention variance times the square root of the observation length until it reaches constant order. A prescribed starting count introduces a separate error.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[How many symbols preserve a count forecast?](studies/count-precision/)**<br>
+At high precision, recording the joint law costs more than recording all future means up to a critical horizon. At the boundary the leading costs agree. A separate long-path comparison quantifies the savings from rereading the past.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Sampling intervals and memory in population counts](studies/count-resolution/)**<br>
+When people refresh independently, coarse sampling hides variation in their draw probabilities but leaves variation in their clock rates visible. With continuous observation the path bound extends to bounded interactions, even when the full population mixes slowly.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[How a two-color record can force a prescribed finite motion](studies/finite-motion/)**<br>
 The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.<br>
 `self-checked` · `Lean` · `proof` · `computation` · `partly known`
@@ -230,16 +242,36 @@ A lamp shows only red or blue. For one pattern of probabilities, every machine i
 A lamp can give precisely the same color probabilities whether or not a current circulates inside the box. Even the smallest machines that produce the signal can have any finite nonnegative entropy production rate. Knowing independently that the machine is in equilibrium fixes the variance of a hidden rate.<br>
 `self-checked` · `proof` · `partly known`
 
+**[Predicting group counts without the elapsed time](studies/hidden-elapsed/)**<br>
+The first-step allocation bound is attained only for two and three steps. In a second limit of weak retention, the information bound is attained exactly for composite horizons of at least nine steps.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[How many times must we read a two-color signal?](studies/observation-limits/)**<br>
 A finite equilibrium machine matches the colors of a diffusing particle at every three times. On one schedule of eleven times, probabilities through order seven and nine eight-time patterns determine the whole sampled law. Nine is the minimum when reversible sampling steps with nonnegative spectrum are allowed.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[One bit rewritten from a count history](studies/one-bit-paths/)**<br>
+A recorder may overwrite a bit, update it using its old value, or reread all previous counts. At the critical time scale the three optimal path errors are strictly ordered exactly when positive retention carries some of the limiting variance.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[How a nearly frozen minority changes the count path](studies/persistent-minority/)**<br>
+The squared residual correlations summed over the observed lags determine the error of the best first-order count model. A single frozen person can prevent complete separation even when this signal diverges.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[What a stationary record costs to generate](studies/resource-tradeoffs/)**<br>
 How often must a hidden machine jump to reproduce a color signal? For a class of signals, the lowest possible mean jump rate at equilibrium equals the best limiting rate of finite machines that match a fixed set of readings ever more closely as their dissipation vanishes. A brief flash between readings explains why fitting the samples alone gives no such guarantee for a particular machine.<br>
 `self-checked` · `proof` · `partly known`
 
+**[Choosing retention rates for long count forecasts](studies/retention-window/)**<br>
+Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[A Toeplitz matrix test for hidden diffusion and minimum jump rate](studies/toeplitz-diffusion-test/)**<br>
 In a family of two-color equilibrium signals governed by the first m harmonic decay rates of a hidden circle phase, a single m-by-m Toeplitz matrix built from second differences of those rates decides what every equilibrium machine must do. An equilibrium realization exists if and only if the matrix is positive semidefinite. When it is singular, hidden diffusion is forced if and only if the all-ones vector lies in its range, fixing the diffusion coefficient at 1/(e* T^+ e); otherwise pure jumps suffice, and a second Toeplitz matrix gives the exact minimum pure-jump rate.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Testing a Markov law from one count trajectory](studies/unknown-count-kernel/)**<br>
+With a fixed positive memory signal, a single count trajectory separates independent heterogeneous individuals from every homogeneous first-order count chain exactly when its length grows faster than the fourth root of the population.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[Known: five statistical dimensions, but six hidden states](studies/six-state-equilibrium/)**<br>
@@ -426,6 +458,10 @@ A list of directions determines whether a subspace realizes it. The recognition 
 
 **[How small can a spanning linear set be?](studies/linear-set-size/)**<br>
 A chain of subfields determines the fewest projective points a subspace can meet. The calculation can require all weights to be divisible by a given integer while ruling out extra scalar symmetries.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[When a single threshold stops being optimal for one bit](studies/one-bit-threshold/)**<br>
+A recorder sees a Gaussian sum. The decoder also knows one summand. A split at zero uniquely minimizes mean squared error up to correlation one over the square root of two, including equality. Beyond it, reversing a distant tail improves prediction.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[How many mixed-level orthogonal array types exist?](studies/orthogonal-lattice/)**<br>

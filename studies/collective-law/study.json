@@ -24,7 +24,8 @@
     "6.3 Astra via Codex (minimax scaling proof, exchange-semigroup Hellinger bound, and equal-mean construction)",
     "Gemini via Antigravity (English packaging and exact finite-n DP/FFT verification)",
     "Claude Opus 5.6 via Claude Code (proof of the swap lemma and corrections to the history setting)",
-    "GPT-6 via Codex (conditional moments and history correction)"
+    "GPT-6 via Codex (conditional moments and history correction)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Extending the minimax TV scaling to unequal redraw probabilities or interacting populations"
@@ -38,6 +39,19 @@
       "PROOF.md",
       "check:equal_mean_gap",
       "check:finite_n_dp"
+    ],
+    "Choosing whom to count together": [
+      "group-counts.md",
+      "two-traits.md",
+      "group-starts.md",
+      "history-partition.md",
+      "check.py"
+    ],
+    "Selecting past histories": [
+      "rare-histories.md",
+      "rare-limit.md",
+      "fixed-coverage.md",
+      "check.py"
     ]
   }
 }

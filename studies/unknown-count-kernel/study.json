@@ -1,0 +1,33 @@
+{
+  "title": "Testing a Markov law from one count trajectory",
+  "summary": "With a fixed positive memory signal, a single count trajectory separates independent heterogeneous individuals from every homogeneous first-order count chain exactly when its length grows faster than the fourth root of the population.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For independent stationary binary refresh processes with refresh probabilities and both draw probabilities bounded below and L bounded away from zero, uniform consistency against the composite first-order null is equivalent to H/N^(1/4) tending to infinity.",
+  "refuted_if": "A consistent test on the fourth-root scale or a sequence above it with nonvanishing error for the block test.",
+  "novelty_label": "partly-known",
+  "novelty": "Diaconis and Freedman exchange two blocks on page 125, before Proposition 27. Besag and Mondal condition on sufficient statistics. Moving the marks with the blocks and summing over all markings produces a centered test statistic.",
+  "closest_prior": [
+    "https://pubmed.ncbi.nlm.nih.gov/23432148/",
+    "https://projecteuclid.org/journals/annals-of-probability/volume-8/issue-1/De-Finettis-Theorem-for-Markov-Chains/10.1214/aop/1176994828.pdf#page=11"
+  ],
+  "weaknesses": [
+    "The signal lower bound is fixed as both sample sizes grow."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Find the detection threshold for a vanishing signal."
+  ],
+  "evidence": {
+    "Exchanging two marked paths": [
+      "PROOF.md",
+      "check.py"
+    ]
+  }
+}

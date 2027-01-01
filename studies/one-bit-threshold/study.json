@@ -1,0 +1,32 @@
+{
+  "title": "When a single threshold stops being optimal for one bit",
+  "summary": "A recorder sees a Gaussian sum. The decoder also knows one summand. A split at zero uniquely minimizes mean squared error up to correlation one over the square root of two, including equality. Beyond it, reversing a distant tail improves prediction.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For independent standard normals X and W, encode X+tW in one bit and estimate X given that bit and W. For 0 ≤ t ≤ 1 the sign uniquely maximizes explained variance up to null sets and label exchange. For t > 1 a two-threshold rule beats all single thresholds.",
+  "refuted_if": "A measurable split matching the sign without agreeing up to exchange for t at most one, or failure of the tail improvement for any fixed t above one.",
+  "novelty_label": "partly-known",
+  "novelty": "Proposition III.1 of the Gaussian side-information transmission study gives a necessary condition with a noisy channel and a power constraint. Here the bit is noiseless and the comparison ranges over all measurable partitions.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/1703.01092#page=6"
+  ],
+  "weaknesses": [
+    "The exclusion of extra switches depends on directed rounding throughout the interval calculation."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Characterize the optimal partitions far above the transition."
+  ],
+  "evidence": {
+    "A global comparison": [
+      "PROOF.md",
+      "check.py"
+    ]
+  }
+}

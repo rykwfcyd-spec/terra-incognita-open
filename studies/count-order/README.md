@@ -27,3 +27,11 @@ $$
 Every other case requires arbitrarily long histories. This classifies [higher-order lumpability](https://arxiv.org/abs/1212.4375) at stationarity for this count observation. The proof tests all two-symbol blocks. A block of rank greater than one retains that rank on arbitrarily long alternating repetitions.
 
 For example, let both people have stationary probability one half, with $r_1=1/2$ and $r_2=-1/2$. The count has zero correlation at lag one and correlation $1/4$ at lag two. Reading only every other count makes the process first order. The joint matrix of adjacent counts has rank two because counts zero and two give identical next-count laws and count one gives a different law. Using two counts on each side of the cut raises the rank to four. [An exact calculation](check.py) checks the block ranks and the rank of the joint distribution of two consecutive pairs of counts.
+
+## The price of one more count
+
+Take independent fair stationary bits with half retaining correlation r and half −r, for fixed 0 < r < 1. For even N sufficiently large, a fixed memory of h ≥ 2 counts gives minimum path TV of order min(1, √(H−h) / N^(h−1)) over H > h steps, sharing the true initial h counts. Thus the transition scale is N^(2h−2). The [fixed-memory proof](alternating.md) separates the balanced population from the exact two-person exception.
+
+If the positive fraction q approaches one half, put D = |2q−1| + 1/N. When log H / log(1/D) diverges, the least memory for error at most one quarter is asymptotic to log H / (2 log(1/D)). The [uniform bounds](growing-memory.md) allow exponential factors in h. An [endpoint calculation](check.py) compares histories with identical intermediate counts.
+
+[Definition 7 and Proposition 6](https://arxiv.org/pdf/1212.4375) describe the stationary order criterion. [Equations (6) and (7)](https://arxiv.org/pdf/1608.04637) give the conditional kernel and relative entropy rate used for comparison with the finite path bounds.
