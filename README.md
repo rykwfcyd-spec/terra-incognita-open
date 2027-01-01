@@ -36,11 +36,11 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-89 studies: 85 self-checked, 1 known, 3 refuted.
+100 studies: 96 self-checked, 1 known, 3 refuted.
 
-- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (48)
-- [Networks and what observers can see](#networks-and-what-observers-can-see) (9)
-- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (13)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (50)
+- [Networks and what observers can see](#networks-and-what-observers-can-see) (12)
+- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (19)
 - [Algorithms and computation](#algorithms-and-computation) (13)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
@@ -206,9 +206,17 @@ One of two sites is more favorable and may switch independently each generation.
 Two hidden machines can make exactly the same predictions, with the same frequencies, yet jump at different rates. We characterize the possible prediction distributions for a given record in equilibrium. When the record fixes a distribution on finitely many points, the directions of motion between those points decide whether every machine must contain the same chain.<br>
 `self-checked` · `proof` · `partly known`
 
+**[Population memory invisible to every product at distinct times](studies/cancelled-memory/)**<br>
+Two kinds of individuals can cancel every product of centered counts taken at distinct times. Squared counts still reveal memory. With dependence first appearing at three times, cancellation raises the observation scale from the population size to its fourth power.<br>
+`self-checked` · `proof` · `partly known`
+
 **[Predicting future population counts when individual identities are hidden](studies/collective-law/)**<br>
 When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13, and for general groups the worst-case total variation over every horizon scales as min(1, sqrt(I(k))). Even when two histories match both today's count and tomorrow's conditional mean, a total variation gap of 0.000623124/sqrt(n) remains.<br>
 `self-checked` · `proof` · `computation` · `partly known`
+
+**[When do the last two population counts suffice?](studies/count-order/)**<br>
+Independent binary chains can produce counts of order zero, one, two or infinity. Order two requires exactly two people with reciprocal transition odds ratios. Group sizes give the minimum hidden state count.<br>
+`self-checked` · `proof` · `partly known`
 
 **[How a two-color record can force a prescribed finite motion](studies/finite-motion/)**<br>
 The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.<br>
@@ -276,6 +284,18 @@ Even all third moments at all lags can agree for a circulating chain and an inde
 Every pair of instruments can agree with an equilibrium model even when all three together cannot. Positive real cross spectra at every frequency do not prevent this contradiction.<br>
 `self-checked` · `proof` · `partly known`
 
+**[When do sampling grids determine an unknown periodic waveform?](studies/sampling-grids/)**<br>
+Three suitably spaced sampling runs determine both shape and period. A lattice criterion describes every ambiguity for point samples and interval averages.<br>
+`self-checked` · `proof` · `partly known`
+
+**[Two offset counters leave at most two possible periods](studies/staggered-counts/)**<br>
+Two counters record the same events in overlapping time windows. Even with unknown detection probabilities, the joint counts determine the total event rate over a cycle and leave at most two possible periods for the sequence of overlap counts. One well-placed extra window resolves the ambiguity.<br>
+`self-checked` · `proof` · `partly known`
+
+**[How much can all triples of detectors miss?](studies/triple-detection/)**<br>
+With at most J event types and at least 2J−1 stations, two types attain the largest possible relative difference in total rates hidden from every triple of stations.<br>
+`self-checked` · `proof` · `partly known`
+
 ### Weather, earthquakes and other data
 
 **[A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records](studies/hidden-celsius/)**<br>
@@ -302,6 +322,10 @@ A winter release upstream may explain most of the nighttime rise in Boulder Cree
 Suppose an observer confirmed that the flowering threshold had not been reached on the preceding working day. Even adverse delays then keep the adjusted trend within the original confidence interval. Missing one more working day removes that guarantee.<br>
 `self-checked` · `proof` · `computation` · `data` · `partly known`
 
+**[Can three earthquake catalogues locate a shift in detection time?](studies/catalogue-clock/)**<br>
+Three overlapping earthquake lists can fit both a fixed morning decline in detection and one that moves an hour with daylight saving time. Even the true total number of events on each side of the clock change can agree. A sharp bound gives the fraction all three lists must miss for a specified shift.<br>
+`self-checked` · `proof` · `computation` · `data` · `partly known`
+
 **[A brief radar convergence near a Nashville roost](studies/eclipse-roost/)**<br>
 A radar signal near a site selected from morning movements briefly converged near maximum eclipse. Its peak exceeded the daytime controls and that evening's peak at the same site.<br>
 `self-checked` · `computation` · `data` · `prior work unclear`
@@ -314,12 +338,32 @@ Most gauges inside the path of totality showed a positive flow score at a select
 A small spatial variation in local delay can reproduce the onset times predicted from upwind shading. Allowing local thresholds to vary also matches both ends of the predicted interval.<br>
 `self-checked` · `computation` · `data` · `prior work unclear`
 
+**[Could Lake Erie gauges resolve the Tonga pressure wave?](studies/erie-resolution/)**<br>
+A pressure wave crossed Lake Erie in opposite directions on successive days. The first water-level changes did not reverse at both ports. Adding the predicted signal, reversing it or leaving it out can give exactly the same rounded readings at both ports.<br>
+`self-checked` · `proof` · `computation` · `data` · `partly known`
+
+**[Recovering lag covariances from Haar contrasts](studies/haar-delays/)**<br>
+A linear number of block contrasts attains the optimal error order for any offset budget. Changing one width reduces endpoint variance when measurements share a record.<br>
+`self-checked` · `proof` · `computation` · `data` · `partly known`
+
 **[Lake oscillations fail a direction test after the Tonga eruption](studies/michigan-phase/)**<br>
 A phase rule calibrated on the northern part of Lake Michigan called the next atmospheric wave from the wrong direction in the south. Both assumed directions fit the recorded levels within the stated background tolerance.<br>
 `self-checked` · `computation` · `data` · `prior work unclear`
 
 **[Which clock made an observed period?](studies/period-origin/)**<br>
 For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.<br>
+`self-checked` · `proof` · `computation` · `data` · `partly known`
+
+**[Predicting phase at one station from counts at the other](studies/phase-blocks/)**<br>
+Keep only phase counts in short blocks at two photon detectors. A prediction using the other station’s phase and a rotation fitted on earlier counts beat three alternatives on later data. Both stations met the error target in 22 of 24 recordings.<br>
+`self-checked` · `proof` · `computation` · `data` · `partly known`
+
+**[When does yesterday’s rain make today count as wet?](studies/rain-remainder/)**<br>
+A partly filled bucket can tip in a shower too small to fill it. On later UK records a model carrying water forward predicted wet days better than resetting the bucket, but allowing for showers missed by the comparison gauge reversed the ranking. Two nearby gauges give bounds on how much water had to be there already.<br>
+`self-checked` · `proof` · `computation` · `data` · `partly known`
+
+**[Long stretches of arrival times recur at a fixed offset](studies/repeated-times/)**<br>
+Five photon timing streams contain thousands of consecutive timestamps repeated with a common shift. For each of the four affected runs, no single delay lets even one in two hundred events in both copies on one side find a partner at the other station.<br>
 `self-checked` · `proof` · `computation` · `data` · `partly known`
 
 **[Refuted: cosmic rays announce earthquakes two weeks ahead](studies/cosmic-earthquakes/)**<br>

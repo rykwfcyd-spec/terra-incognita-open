@@ -1,0 +1,38 @@
+{
+  "title": "Population memory invisible to every product at distinct times",
+  "summary": "Two kinds of individuals can cancel every product of centered counts taken at distinct times. Squared counts still reveal memory. With dependence first appearing at three times, cancellation raises the observation scale from the population size to its fourth power.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For the one-dependent hidden sign model with fixed first order k at least three, uniform kernel bound below one and mean squared kth moment bounded away from zero, the minimum path TV to time-dependent first-order chains has order min(1,s sqrt(T)) for T at least 2k, with Gaussian boundary profile given below. Balanced signed cycles have zero multilinear moments but s of order N^(1-k).",
+  "refuted_if": "A distinct-time product with nonzero expectation for the balanced construction, a competing first-order chain improving the asymptotic profile, or a family satisfying the uniform hypotheses with a different scale.",
+  "novelty_label": "partly-known",
+  "novelty": "Run moments for one-dependent processes and orthogonal polynomials for multinomial counts are established. Here overlapping runs give the leading signal after cancellation and its distance to arbitrary first-order count laws.",
+  "closest_prior": [
+    "https://arxiv.org/abs/0904.3740",
+    "https://arxiv.org/abs/1802.07122"
+  ],
+  "weaknesses": [
+    "The observation length for distinguishing laws assumes a specified alternative. The constants require a uniform lower bound on the mean square signal."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+  ],
+  "needs": [
+    "Determine the cost of a single test against an unknown transition rule."
+  ],
+  "evidence": {
+    "A population that hides every multilinear signal": [
+      "argument",
+      "check.py"
+    ],
+    "How long must the record be?": [
+      "PROOF.md"
+    ],
+    "Proof": [
+      "PROOF.md"
+    ]
+  }
+}

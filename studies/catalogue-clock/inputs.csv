@@ -1,0 +1,14 @@
+file,url,bytes,sha256
+2008.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2008.catalog,1153579,252665a2dd75c50a7619d163043518b53a80c01f21c659ccd8c3a58e5f449626
+2009.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2009.catalog,1372765,5fdf2f1971060f3582b2636069bf8a3833b59b021a2ecb60dffd5408708669b7
+2010.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2010.catalog,3441461,dca7369f16ed3763ae1eb0c6f430963c5d2c820e4e44813193e0d4dc0d6f9603
+2011.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2011.catalog,1277153,e42ae7df64c3aad68ae1850d63210e021110c2fc1f248d1ec58686891907cb35
+2012.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2012.catalog,1408107,189018e8f874b1a515cccfd37f4c36d35d47ea79dffb9c8e833afa6218e08485
+2013.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2013.catalog,1521431,d7f75d1a83f0c6ae8bee42f22514e515769d20ad8e8ebd1e1408a1ee5918dcd3
+2014.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2014.catalog,1184001,d706bc1fc1368914b3401d1723aaf26c6d5d4443b109bded4dfded795642e96e
+2015.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2015.catalog,1278957,93b2d811143ca75c87a1e96b6aaf778cfde50248edb9b957c2cdd4d2b8589288
+2016.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2016.catalog,1315204,cbd6fbbec5265d3885c010110bdf76e54118d9f599e34801df7c64c6e63c3d4b
+2017.catalog,https://service.scedc.caltech.edu/ftp/catalogs/SCEC_DC/2017.catalog,1341031,912c84f31fd062450fc5269293b751edbfbeded15419dcfa5e0359808dfe000d
+qtm_final_9.5dev.hypo,https://service.scedc.caltech.edu/ftp/QTMcatalog/qtm_final_9.5dev.hypo,201061306,0cd2010281a3b7c2c6c7162931d267cf65063ae29da61b606fa39f14d7539e31
+white-2021.csv,https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/95f5cf2d-4c52-4660-b31f-f957ae29d093,27183636,d0de93a8b8f9f25d23eae0bd5cea67cf08450325c7406734fe0e289c7e90dc60
+states.zip,https://www2.census.gov/geo/tiger/GENZ2015/kml/cb_2015_us_state_500k.zip,2576040,b5fd98357aefc59b545bcf78c0975d2b8e7226cd01d10b362dc9086d2f6e5be4

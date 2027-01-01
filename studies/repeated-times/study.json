@@ -1,0 +1,49 @@
+{
+  "title": "Long stretches of arrival times recur at a fixed offset",
+  "summary": "Five photon timing streams contain thousands of consecutive timestamps repeated with a common shift. For each of the four affected runs, no single delay lets even one in two hundred events in both copies on one side find a partner at the other station.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation",
+    "data"
+  ],
+  "claim": "At tolerance 1e-13 seconds the 50 sorted streams yield sixteen offsets with a translated run of length at least 1000. For the longest Bob repeats a shared lag and three-nanosecond window give exact maximin partner counts 20, 10, 18 and 19, with or without one-to-one pairing.",
+  "refuted_if": "An extra qualifying offset, a failed exact translation, a higher simultaneous count anywhere on the real line, or failure to attain a claimed maximum with distinct partners.",
+  "novelty_label": "partly-known",
+  "novelty": "Interstation correlation estimates clock offsets. These tests search translations within one stream and bound the coverage of both copies at the other station.",
+  "closest_prior": [
+    "https://doi.org/10.5281/zenodo.7185335",
+    "https://arxiv.org/abs/2309.11117",
+    "https://arxiv.org/abs/0901.3203"
+  ],
+  "weaknesses": [
+    "The file values cannot locate the stage at which a repeated sequence arose. The matching bound assumes one fixed lag."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+  ],
+  "needs": [
+    "Compare pre-conversion clock records against the released streams."
+  ],
+  "evidence": {
+    "What repeats?": [
+      "check.py",
+      "streams.csv"
+    ],
+    "Searching every translation": [
+      "argument",
+      "extract.py",
+      "check.py"
+    ],
+    "Can both copies match the other station?": [
+      "argument",
+      "lag_bounds.py",
+      "refine.py",
+      "check.py"
+    ],
+    "Reproduction": [
+      "streams.csv"
+    ]
+  }
+}

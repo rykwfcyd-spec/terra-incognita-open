@@ -1,0 +1,46 @@
+{
+  "title": "Recovering lag covariances from Haar contrasts",
+  "summary": "A linear number of block contrasts attains the optimal error order for any offset budget. Changing one width reduces endpoint variance when measurements share a record.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation",
+    "data"
+  ],
+  "claim": "For a finite lag range the placement bound is sharp up to constants. Adjacent widths give uniformly bounded variance times record length under the specified Poisson model.",
+  "refuted_if": "A design beating the lower bound in order, a failure of the reconstruction identity, or unbounded scaled variance at bounded intensities for the adjacent design.",
+  "novelty_label": "partly-known",
+  "novelty": "Haar cross-covariance is established. The inverse problem here budgets the number of distinct offsets and total measurements separately.",
+  "closest_prior": [
+    "https://doi.org/10.1029/2000JD900110",
+    "https://doi.org/10.5281/zenodo.7185335"
+  ],
+  "weaknesses": [
+    "The cyclic model avoids edge effects. Observed dispersion alone cannot establish accuracy."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+  ],
+  "needs": [
+    "Quantify the effect of noncyclic record boundaries."
+  ],
+  "evidence": {
+    "Where to start the second record": [
+      "argument",
+      "width-inversion.md",
+      "width-finite.md",
+      "width-placement.md",
+      "width-budget.md"
+    ],
+    "Which widths share the data?": [
+      "width-noise.md",
+      "width-photons.md",
+      "check.py"
+    ],
+    "Reproduction": [
+      "extract.py",
+      "check.py"
+    ]
+  }
+}

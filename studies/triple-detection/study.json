@@ -1,0 +1,36 @@
+{
+  "title": "How much can all triples of detectors miss?",
+  "summary": "With at most J event types and at least 2J−1 stations, two types attain the largest possible relative difference in total rates hidden from every triple of stations.",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "Under common calibration [l,u] the sharp difference divided by the sum is 1/(4c³−3c), c=(u+l)/(u−l), for J at least two and at least 2J−1 stations.",
+  "refuted_if": "Two models satisfying the hypotheses with identical triple laws and larger relative difference, or a failure of the alternating four-node construction.",
+  "novelty_label": "partly-known",
+  "novelty": "Full joint patterns give a known identification threshold. The sharp calibrated bound here uses only laws on triples sharing one common model.",
+  "closest_prior": [
+    "https://arxiv.org/abs/2008.09865"
+  ],
+  "weaknesses": [
+    "Different calibration intervals across stations can change the extremum."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+  ],
+  "needs": [
+    "Determine the sharp bound for heterogeneous calibration intervals with triple observations."
+  ],
+  "evidence": {
+    "The largest hidden difference": [
+      "argument",
+      "PROOF.md"
+    ],
+    "Why two types attain the bound": [
+      "argument",
+      "check.py",
+      "PROOF.md"
+    ]
+  }
+}

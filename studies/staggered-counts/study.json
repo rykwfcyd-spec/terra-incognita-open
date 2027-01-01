@@ -1,0 +1,43 @@
+{
+  "title": "Two offset counters leave at most two possible periods",
+  "summary": "Two counters record the same events in overlapping time windows. Even with unknown detection probabilities, the joint counts determine the total event rate over a cycle and leave at most two possible periods for the sequence of overlap counts. One well-placed extra window resolves the ambiguity.",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For independent Poisson counts on successive overlaps of offset unit windows and independent positive detection constant within each window, with common known repeat length 2n, the minimal overlap-mean period is d or lcm(d,4) where d is the period of normalized adjacent covariance. Total intensity is unique. Each free detector parameter is fixed by a third count exactly when its capture fractions differ across the two parts of some opposite window.",
+  "refuted_if": "Equal count laws with different cycle totals, a third possible minimal period, or a free parameter surviving unequal capture fractions in an opposite window.",
+  "novelty_label": "partly-known",
+  "novelty": "Paired inspection estimates rates from counts without matching events. Offset windows couple successive estimates and permit a precise classification of the remaining ambiguity.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1707.00114"
+  ],
+  "weaknesses": [
+    "Shared missed events, random common intensities or within-window changes of the original efficiencies can break the equations."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+  ],
+  "needs": [
+    "Quantify sampling error when the two products of normalized covariances nearly coincide."
+  ],
+  "evidence": {
+    "Can a steady source mimic a periodic one?": [
+      "argument",
+      "check.py"
+    ],
+    "All compatible sources": [
+      "argument",
+      "check.py"
+    ],
+    "Which periods remain?": [
+      "argument",
+      "check.py"
+    ],
+    "Where to put one more window": [
+      "argument",
+      "check.py"
+    ]
+  }
+}
