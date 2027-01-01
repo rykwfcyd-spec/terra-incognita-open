@@ -36,9 +36,9 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-116 studies: 112 self-checked, 1 known, 3 refuted.
+121 studies: 117 self-checked, 1 known, 3 refuted.
 
-- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (58)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (63)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (12)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (19)
 - [Algorithms and computation](#algorithms-and-computation) (21)
@@ -230,6 +230,14 @@ At high precision, recording the joint law costs more than recording all future 
 When people refresh independently, coarse sampling hides variation in their draw probabilities but leaves variation in their clock rates visible. With continuous observation the path bound extends to bounded interactions, even when the full population mixes slowly.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
+**[Which source periods fit delayed arrivals?](studies/delayed-network/)**<br>
+Each event independently reaches each station at most once. With two possible immediate arrivals per event, one fixed law of all station triples admits only finitely many least source periods. Even fixing the record period can leave their size unbounded across laws.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Recovering shared inputs through random detector rest times](studies/detector-rest/)**<br>
+Dependent recordings from two detectors identify every shared Poisson rate at finite lags and the recovery laws, even with unbounded rest times. Independent recordings leave the single-detector ambiguity intact.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[How a two-color record can force a prescribed finite motion](studies/finite-motion/)**<br>
 The lamp is red during a walk on a pentagon and blue in each vertex’s private room. Entry rates are equal and return rates differ. For continuous-time equilibrium models with one color per state, the exact probabilities of all strings of nineteen readings at any fixed positive spacing force the entire ten-state chain. The construction extends to any finite reversible chain with positive stationary masses, with the reading count set by its size.<br>
 `self-checked` · `Lean` · `proof` · `computation` · `partly known`
@@ -246,6 +254,10 @@ A lamp can give precisely the same color probabilities whether or not a current 
 The first-step allocation bound is attained only for two and three steps. In a second limit of weak retention, the information bound is attained exactly for composite horizons of at least nine steps.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
+**[Which source periods can stationary records hide?](studies/hidden-periods/)**<br>
+Two stationary detector records with independent false positives can hide exactly the sets of least periods that are countable unions of compact sets and closed under positive integer multiples. The records can even be ergodic.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[How many times must we read a two-color signal?](studies/observation-limits/)**<br>
 A finite equilibrium machine matches the colors of a diffusing particle at every three times. On one schedule of eleven times, probabilities through order seven and nine eight-time patterns determine the whole sampled law. Nine is the minimum when reversible sampling steps with nonnegative spectrum are allowed.<br>
 `self-checked` · `proof` · `computation` · `partly known`
@@ -258,12 +270,20 @@ A recorder may overwrite a bit, update it using its old value, or reread all pre
 The squared residual correlations summed over the observed lags determine the error of the best first-order count model. A single frozen person can prevent complete separation even when this signal diverges.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
+**[Testing periodic patterns after pooling cycles](studies/pooled-patterns/)**<br>
+Three detectors that report every event can need more than the cube root of the pool length in independent pools for consistent testing. Both lattice support and variation along real directions enter the general test.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[What a stationary record costs to generate](studies/resource-tradeoffs/)**<br>
 How often must a hidden machine jump to reproduce a color signal? For a class of signals, the lowest possible mean jump rate at equilibrium equals the best limiting rate of finite machines that match a fixed set of readings ever more closely as their dissipation vanishes. A brief flash between readings explains why fitting the samples alone gives no such guarantee for a particular machine.<br>
 `self-checked` · `proof` · `partly known`
 
 **[Choosing retention rates for long count forecasts](studies/retention-window/)**<br>
 Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Timing limits and selection of coincident events](studies/timing-selection/)**<br>
+Two clocks can meet every relaxed error limit yet fail at the endpoint under conditional independence. A separate four-time example gives sharp selection probabilities of 7/9 with independent choices and 4/5 with bounded swap ratios.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[A Toeplitz matrix test for hidden diffusion and minimum jump rate](studies/toeplitz-diffusion-test/)**<br>

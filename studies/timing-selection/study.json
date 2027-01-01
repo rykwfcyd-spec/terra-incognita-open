@@ -1,0 +1,41 @@
+{
+  "title": "Timing limits and selection of coincident events",
+  "summary": "Two clocks can meet every relaxed error limit yet fail at the endpoint under conditional independence. A separate four-time example gives sharp selection probabilities of 7/9 with independent choices and 4/5 with bounded swap ratios.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "The uniform swap example has no product disintegration at unit error despite a coupling. For two selected out of four and exchange bound two, the stated score tail separates independent odds from unrestricted swap ratios.",
+  "refuted_if": "A product representation at the closed endpoint or an independent odds vector beating 7/9 at ratio two.",
+  "novelty_label": "partly-known",
+  "novelty": "Random-set selection gives the ordinary coupling test. Long, page 9, analyzes odds sensitivity for binary overlap. Conditional product laws and multilevel scores impose different restrictions.",
+  "closest_prior": [
+    "https://hexagonmath.org/pdf/2612.00346v1#page=9",
+    "https://weizmann.elsevierpure.com/en/publications/distributions-of-random-sets-and-random-selections/"
+  ],
+  "weaknesses": [
+    "The sharp error allowance for the sector test counts changes without constraining individual travel distances."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "A sharp score test with prescribed travel distances for each event."
+  ],
+  "evidence": {
+    "Two constraints on a coincidence record": [
+      "PROOF.md",
+      "check.py",
+      "absolute-pair.md",
+      "absolute-atoms.md",
+      "absolute-circle.md",
+      "sector-test.md",
+      "phase-scores.md",
+      "isolated-phase.md",
+      "selection-odds.md",
+      "outside-window.md"
+    ]
+  }
+}

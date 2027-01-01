@@ -4,7 +4,7 @@
 
 Let k detectors independently detect each Poisson event at time t with unknown efficiencies p_i(t) ∈ [a_i, b_i] ⊂ (0, 1]. Set m_i = (a_i + b_i)/2, δ_i = (b_i − a_i)/2, r_i = δ_i/m_i = (b_i − a_i)/(b_i + a_i), r = prod_{i=1}^k r_i, and R = (1 + r)/(1 − r).
 
-**Impossibility when L ≤ R² l a.e.** Let H = P/b (integer b ≥ 2), L(t) = max_{0 ≤ j < b} λ(t + jH), and l(t) = min_{0 ≤ j < b} λ(t + jH). Set g(t) = L(t)/R, extended H-periodically. Then L(t)/R ≤ g(t) ≤ R l(t), so λ(t)/g(t) ∈ [1/R, R] almost everywhere.
+**Impossibility when L ≤ R² l a.e.** Let H = P/b (integer b ≥ 2), L(t) = max_{0 ≤ j < b} λ(t + jH), and l(t) = min_{0 ≤ j < b} λ(t + jH). Set g(t) = L(t)/R, extended H-periodically. Then L(t)/R ≤ g(t) ≤ R l(t), so λ(t)/g(t) ∈ [1/R, R] wherever g is positive. Where g vanishes both intensities are zero. If any efficiency interval collapses, R=1 and g=λ almost everywhere, so the same parameters suffice. For the inverse below assume every interval has positive length.
 
 For any fixed t, let V = ⊗_{i=1}^k [[1 − a_i, 1 − b_i], [a_i, b_i]] map nonnegative vertex-efficiency weights x ∈ R^{2^k}_≥0 (at corners {a_i, b_i}^k) to observed subset intensities (including ∅). Since V is invertible and only ∅ is unobserved, two vertex-weight vectors produce identical non-empty subset intensities iff their difference is a multiple of
 

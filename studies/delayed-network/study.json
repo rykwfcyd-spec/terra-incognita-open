@@ -1,0 +1,64 @@
+{
+  "title": "Which source periods fit delayed arrivals?",
+  "summary": "Each event independently reaches each station at most once. With two possible immediate arrivals per event, one fixed law of all station triples admits only finitely many least source periods. Even fixing the record period can leave their size unbounded across laws.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For n ≥ 3 and fixed finite delay bound K, a fixed collection of triple input laws has a finite set of least source periods under the stated positivity and independence assumptions. For K ≥ n the record period n alone gives no such bound.",
+  "refuted_if": "One fixed collection of triple laws admits infinitely many distinct least periods under these assumptions.",
+  "novelty_label": "partly-known",
+  "novelty": "Lovitz and Petrov give a splitting criterion for product tensors in Theorem 4. The finite list argument here uses a common cut for each finite family of explanations and a bound on the dimension of polynomial evaluations.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/2103.15633#page=5"
+  ],
+  "weaknesses": [
+    "The enumeration procedure for a given full law uses more stations than the finiteness theorem requires."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Determine which finite sets can occur for a fixed triple law at every delay bound."
+  ],
+  "evidence": {
+    "Fixing a law and fixing a period": [
+      "PROOF.md",
+      "check.py",
+      "source-network.md",
+      "source-blind.md",
+      "recovery-many.md",
+      "source-network-examples.md",
+      "source-turns.md",
+      "source-order.md",
+      "source-factors.md",
+      "source-fixed-law.md",
+      "source-triples-general.md",
+      "source-hidden-periods.md",
+      "source-triples-terms.md",
+      "source-fixed-instant.md",
+      "source-order-edge.md",
+      "source-period-unbounded.md",
+      "source-triples-any.md",
+      "source-pair-periods.md",
+      "source-pair-walks.md",
+      "source-triples-lift.md",
+      "source-triples-list.md",
+      "source-period-list.md",
+      "source-clock-period.md",
+      "source-many-periods.md",
+      "source-same-record.md",
+      "source-same-small.md",
+      "source-triples-clock.md",
+      "source-triples-cut.md",
+      "source-period-sharp.md",
+      "period_pair.py",
+      "period_list.py",
+      "period_triples.py",
+      "source-three.md",
+      "source-gain.md"
+    ]
+  }
+}

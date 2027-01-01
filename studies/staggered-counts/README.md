@@ -4,6 +4,8 @@
 **In short.** Two counters record the same events in overlapping time windows. Even with unknown detection probabilities, the joint counts determine the total event rate over a cycle and leave at most two possible periods for the sequence of overlap counts. One well-placed extra window resolves the ambiguity.
 
 `self-checked` · `proof` · `partly known` · [Networks and what observers can see](../../README.md#networks-and-what-observers-can-see) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
 <!-- summary:end -->
 
 ## Can a steady source mimic a periodic one?
@@ -58,3 +60,9 @@ $$
 Without the third count the first equation uses $C_e$ instead of $T_e$ and the mean of $B_j$ on the right. A nonzero free change of $u$ has two nonzero cancelling contributions in each such sum. They still cancel exactly when the two fractions agree. Hence one unequal pair inside a B window fixes all A efficiencies, and conversely with A and B exchanged.
 
 There is no extra constraint from the signal mean $\sum_e T_e u_i w_j$. Change one vector at a time and the opposite equations keep this sum constant. All mixed coefficients are now accounted for, and the same background can be added. A window confined to one overlap with positive signal fixes both vectors. The example shows why one additional count per repeat can be necessary.
+
+## Saturation, dependence and a third clock
+
+At every finite saturation level a finite menu of thinning probabilities can [hide a periodic change of mean](binary-counts.md). With independent retention, settings varying separately over open intervals recover finite count generating functions from joint empty probabilities. Compare [repeated views of one sample](same-events.md), [empty windows](empty-windows.md) and [dependent streams](dependent-stream.md).
+
+For two extreme timing offsets the [calibration test](edge-calibration.md) checks which ambiguities survive a finite list of weighted totals. A [label attached to the same event](same-hit-labels.md) supplies different information. Under the density and efficiency bounds, a sinusoidal label with a required nonzero shift gives a [square-root modulus](label-stability.md) in total variation. [Finite samples](label-samples.md) require a separate separation condition.

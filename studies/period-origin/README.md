@@ -4,6 +4,8 @@
 **In short.** For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.
 
 `self-checked` · `proof` · `computation` · `data` · `partly known` · [Weather, earthquakes and other data](../../README.md#weather-earthquakes-and-other-data) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
 <!-- summary:end -->
 
 ![Sine waves at the threshold amplitude for one to four detectors whose efficiency is only known to lie between one half and one. The threshold falls from 60% to about 2.5%.](figure.svg)
@@ -62,3 +64,11 @@ Because two observed days share a residue modulo d only when d divides one of th
 | d = 9, 23 (all other d) | 0.000822 | 0.000894 |
 
 At γ = 0.00419, three-station marginals admit period d = 3 (0.0041868) while rejecting d = 4 (0.0041999). Adding the fourth station rejects both at 0.00419 and reverses their order: d = 4 becomes feasible at 0.0043123 before d = 3 at 0.0043236.
+
+## Timing errors and detection floors
+
+With independent errors on the circle and nonvanishing Fourier coefficients, a [shared rate of half the experimental period](half-phase.md) gives a finite list of least source periods, with no uniform bound on its size. Retaining [unfolded lags](two-lags.md) recovers the shared period when neither error characteristic function vanishes on an open interval. Compare [Kotlarski, Lemma 1](https://msp.org/pjm/1967/20-1/pjm-v20-n1-p08-s.pdf) on recovering independent summands. Under absolute error bounds, [finite reports](finite-pair-radius.md) give a cycle test whose [shortest obstruction](long-pair-cycles.md) can have any odd length above one.
+
+For b repetitions and a feasible positive detection floor α, put L=floor((b−1)/2). The [largest ratio](detection-cost.md) of required mass with and without that floor is the smaller of 2 and (L+1)/(1+Lα). The [density constraint](floor-regularity.md) distinguishes an infimum from a feasible endpoint.
+
+For [finite phase cells](phase-cells.md), closed efficiency intervals give [all positive repetition counts or a finite divisor-closed set](finite-periods.md). Open endpoints also permit an infinite set that excludes all multiples of selected integers apart from finitely many exceptions.

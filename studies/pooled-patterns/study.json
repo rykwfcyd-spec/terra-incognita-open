@@ -1,0 +1,46 @@
+{
+  "title": "Testing periodic patterns after pooling cycles",
+  "summary": "Three detectors that report every event can need more than the cube root of the pool length in independent pools for consistent testing. Both lattice support and variation along real directions enter the general test.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For disjoint fixed intensity polytopes on distinct nonzero integer report patterns, consistency as m grows has the stated rational-power boundary. The linked three-detector design has exponents 1/3 and zero.",
+  "refuted_if": "A consistent test with m cubed bounded by a constant times pool length in the linked three-detector example.",
+  "novelty_label": "partly-known",
+  "novelty": "Real closed field quantifier elimination gives a decision method for polynomial inequalities. The testing argument must first reduce Poisson overlap to a finite set of constraints.",
+  "closest_prior": [
+    "https://www.math.purdue.edu/~sbasu/raag_survey2011_final-sep4-2014.pdf#page=5"
+  ],
+  "weaknesses": [
+    "The fractional exponent example links intensities in two time bands through one nuisance parameter."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Sharp limiting risk at the fractional boundary."
+  ],
+  "evidence": {
+    "Totals without cycle labels": [
+      "PROOF.md",
+      "check.py",
+      "pooled-general.md",
+      "pooled-counts.md",
+      "pooled-overlap.md",
+      "pooled-lattice.md",
+      "pooled-blocks.md",
+      "pooled-orders.md",
+      "pooled-information.md",
+      "pooled-decide.md",
+      "pooled-mixed.md",
+      "pooled-parity.md",
+      "pooled-extension.md",
+      "pooled-fourier.md",
+      "pooled-scales.md",
+      "pooled-fraction.md"
+    ]
+  }
+}

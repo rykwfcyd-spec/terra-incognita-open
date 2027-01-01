@@ -38,3 +38,11 @@ $$
 These are interpolation weights for evaluation at zero. The positive weights and the absolute values of negative weights define two models of two types each. Their total difference is one, and their first three moments agree. Applying interpolation to $4x^3-3x$ with $x=(u+l-2v)/(u-l)$ gives $\sum |w_j|=4c^3-3c$ because the polynomial alternates in sign at the nodes.
 
 [The upper bound](PROOF.md) starts with signed orthogonality. Either one station reproduces the first three moment equalities, or the equalities extend to products of every order on distinct stations. [Exact arithmetic](check.py) gives the two models at the stated calibration.
+
+## Latent types and sparse four-station observations
+
+[Aleshin-Guendel, Theorem 2](https://arxiv.org/pdf/2008.09865#page=4) gives the 2J threshold for full capture patterns in a J-class model. The [moment test](source-many-types.md) treats coincident probabilities at individual stations. For two types and at least four stations, [triple laws](source-two-types.md) leave an open interval of possible totals exactly when the two detection vectors are proportional and distinct.
+
+With rests, even the four-station distribution at every single time can fail. In the two-type model [pairs of all-hit bits](source-two-types-sparse.md) at preselected times suffice alongside the triple laws. The number of extra readings may grow arbitrarily slowly under the [single-run assumptions](source-two-types-sample.md).
+
+For independent repetitions without rests, the [sharp rate](source-type-rate.md) for uniform period recovery is divergence of N ε² d², where ε separates nonperiods. With efficiencies between δ and U and the stated fixed bounds, d is δ for one type and δ^(2J−2)/U^(J−2) otherwise.

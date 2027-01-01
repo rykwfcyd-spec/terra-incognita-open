@@ -183,3 +183,14 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Tight half-turn cycles: all n arcs violate capacity, any n-1 fit.
+from fractions import Fraction as Exact
+for length in range(3, 52, 2):
+    centers = [(j + (j % 2)*length) % (2*length) for j in range(length)]
+    assert len({x % length for x in centers}) == length
+    steps = [(x+1-centers[(j+1)%length])//length for j,x in enumerate(centers)]
+    assert sum(steps) == 1
+    mass = Exact(1, 2*(length-1))
+    assert 2*(length-1)*mass == 1 < 2*length*mass
+print("odd cycles through 51")

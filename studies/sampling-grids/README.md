@@ -24,3 +24,9 @@ For any nonempty family of runs, even an infinite family, uniqueness fails exact
 Every obstruction admits positive waveforms with different least periods and identical records. Only the first obstruction allows a constant to mimic a varying signal. An example separating the observation modes uses spacing 1 with starts dense in the unit interval. Point values determine the waveform, while integrals lose every zero-mean component of period 1.
 
 [The proof](PROOF.md) reduces two incommensurate periods to a rotation or reflection of the circle. [Hall, Reimann and Rice](https://live-statistics.pantheon.berkeley.edu/tech-reports/562) study estimation with noisy irregular observations. Here each run supplies an infinite sequence of exact measurements.
+
+## Recovering the joint law
+
+For locally finite records with no fixed atoms, each stationary or periodic in law, the [criterion](cut-families.md) is exact. For every length D and mesh tolerance ε, some single run must contain a stretch of length D in which every open interval of length ε contains a cut. The counts between cuts must have a known joint law in that run.
+
+The [uniqueness of a point process from joint counts](https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf) applies once the cuts can approximate every distinguishing collection of intervals. Compact recurrence aligns two possibly incommensurable periods. If the condition fails, a perturbation of relative positions cancels on integrating just one unresolved point. Even with constant mean, every prescribed positive least distribution period can then mimic stationary Poisson counts.
