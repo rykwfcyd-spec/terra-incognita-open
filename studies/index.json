@@ -1179,6 +1179,21 @@
   "refuted_if": "In the affected years, the same source has a measured value on a date that the rule leaves empty, or the shifted lows fit the highs of the month in the file better than those of the month named by the rule."
  },
  {
+  "name": "misfiled-months",
+  "path": "studies/misfiled-months/",
+  "title": "Detectors built from a list of possible mistakes find weather sheets filed under the wrong month",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "computation",
+   "data"
+  ],
+  "novelty_label": "no-match",
+  "summary": "Instead of waiting for a strange value, list the ways a calendar table can be misread and turn each one into a detector. A scan of 38,192 weather stations puts the known Romanian error on top in all ten series and uncovers 14 monthly sheets stored under another month. In Nevada, January 1942 holds July. Existing quality checks flagged 22% of the misplaced temperatures.",
+  "claim": "Detectors derived mechanically from 88 rules for misreading a calendar table rank the correct rule first in all ten independent Romanian series of ../shifted-table, and in GHCN-Daily they lead to 14 monthly sheets at 13 stations whose daily highs and lows follow the neighbouring stations of another month of the same year, the month named by the detector.",
+  "refuted_if": "The original sheet of one of the 14 months carries the month under which GHCN-Daily stores it, or sheets compared with unrelated months pass the same threshold as often as the candidates do."
+ },
+ {
   "name": "month-first",
   "path": "studies/month-first/",
   "title": "On the first of the month, weather records repeat the day before",

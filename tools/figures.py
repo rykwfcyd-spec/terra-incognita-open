@@ -473,6 +473,30 @@ def shifted_table():
     return f
 
 
+def misfiled_months():
+    c = module("misfiled-months")
+    i = c.D["f_station"].tolist().index("USC00260046")
+    own, near, mean = (c.D[k][2 * i] for k in ("f_own", "f_near", "f_mean"))
+    f = Figure(390, "January 1942 at Adaven, Nevada, is July",
+               "Daily highs stored under January lie near 32 °C. The neighbouring stations average about 5 °C in January and 33 °C in July, and the stored values follow their July pattern day by day.")
+    f.text(24, 56, "Daily high, °C, by day of the month", 13, SOFT)
+    x, y = lambda d: 60 + 17 * d, lambda v: 340 - 6.2 * (v + 5)
+    for v in range(0, 41, 10):
+        f.line([(x(0), y(v)), (x(30), y(v))])
+        f.text(50, y(v) + 4, str(v), 12, SOFT, "end")
+    for d in (0, 9, 19, 30):
+        f.text(x(d), 362, str(d + 1), 12, SOFT, "middle")
+    for m, name, color in ((0, "neighbours, January", SOFT), (6, "neighbours, July", BLUE)):
+        v = (near[m] + mean[m]) / 10
+        f.line([(x(d), y(v[d])) for d in range(31) if np.isfinite(v[d])], color, 2.5)
+        f.text(x(30) + 10, y(v[30]) + (4 if m == 0 else -6), name, 13, color)
+    for d in range(31):
+        if np.isfinite(own[0, d]):
+            f.dot(x(d), y(own[0, d] / 10), ORANGE)
+    f.text(x(30) + 10, y(own[0, 30] / 10) + 16, "stored as January", 13, ORANGE)
+    return f
+
+
 def cosmic_earthquakes():
     c = module("cosmic-earthquakes")
     f = Figure(340, "The link vanishes outside the years in which it was found",
@@ -897,7 +921,7 @@ FIGURES = {n: globals()[n.replace("-", "_")] for n in (
     "record-temptation", "timetable-outage", "window-shape-rule",
     "folded-progressions", "two-labels", "dwell-variance", "when-finite-is-enough",
     "rotation-states", "loop-twist", "foundations", "finite-motion", "resource-tradeoffs",
-    "nearly-balanced-links", "period-origin",
+    "nearly-balanced-links", "period-origin", "misfiled-months",
 )}
 
 if __name__ == "__main__":

@@ -36,11 +36,11 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-125 studies: 121 self-checked, 1 known, 3 refuted.
+126 studies: 122 self-checked, 1 known, 3 refuted.
 
 - [Laws, hidden states and energy](#laws-hidden-states-and-energy) (67)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (12)
-- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (19)
+- [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (20)
 - [Algorithms and computation](#algorithms-and-computation) (21)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
@@ -373,6 +373,10 @@ US weather observers recorded temperatures in whole degrees Fahrenheit. While th
 **[For decades, New Year's Eve in Romania carried July temperatures](studies/shifted-table/)**<br>
 In eleven Romanian series of daily lows, the value filed under 31 December fits 31 July. Reading empty calendar cells against a list of valid dates explains the month-end shifts. The rule maps 11,444 values to new dates. The repair program records both sources when they conflict.<br>
 `self-checked` · `data` · `no match found`
+
+**[Detectors built from a list of possible mistakes find weather sheets filed under the wrong month](studies/misfiled-months/)**<br>
+Instead of waiting for a strange value, list the ways a calendar table can be misread and turn each one into a detector. A scan of 38,192 weather stations puts the known Romanian error on top in all ten series and uncovers 14 monthly sheets stored under another month. In Nevada, January 1942 holds July. Existing quality checks flagged 22% of the misplaced temperatures.<br>
+`self-checked` · `computation` · `data` · `no match found`
 
 **[On the first of the month, weather records repeat the day before](studies/month-first/)**<br>
 In the daily records of US volunteer weather stations, the first of the month repeats both of the previous day's temperatures 28% more often than usual. After a wet day, both temperatures and the rainfall repeat 4.4 times as often. Airport records show a much smaller excess. The contrast is consistent with rows copied or shifted by a day at the turn of the month.<br>

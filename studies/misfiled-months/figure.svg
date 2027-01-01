@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>January 1942 at Adaven, Nevada, is July</title>
+<desc>Daily highs stored under January lie near 32 °C. The neighbouring stations average about 5 °C in January and 33 °C in July, and the stored values follow their July pattern day by day.</desc>
+<rect width="720" height="390" fill="#fff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">January 1942 at Adaven, Nevada, is July</text>
+<text x="24.0" y="56.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Daily high, °C, by day of the month</text>
+<polyline points="60.0,309.0 570.0,309.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="50.0" y="313.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<polyline points="60.0,247.0 570.0,247.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="50.0" y="251.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<polyline points="60.0,185.0 570.0,185.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="50.0" y="189.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">20</text>
+<polyline points="60.0,123.0 570.0,123.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="50.0" y="127.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">30</text>
+<polyline points="60.0,61.0 570.0,61.0" fill="none" stroke="#e4e4e4" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="50.0" y="65.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">40</text>
+<text x="60.0" y="362.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<text x="213.0" y="362.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<text x="383.0" y="362.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="570.0" y="362.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">31</text>
+<polyline points="60.0,343.6 77.0,341.8 94.0,311.9 111.0,325.4 128.0,323.0 145.0,287.3 162.0,284.4 179.0,270.2 196.0,275.4 213.0,271.2 230.0,257.2 247.0,257.0 264.0,268.1 281.0,270.2 298.0,266.3 315.0,271.5 332.0,280.8 349.0,278.1 366.0,284.6 383.0,279.6 400.0,267.0 417.0,263.0 434.0,278.7 451.0,262.6 468.0,255.0 485.0,234.8 502.0,242.2 519.0,274.0 536.0,294.0 553.0,293.9 570.0,272.2" fill="none" stroke="#666666" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="580.0" y="276.2" font-size="13" fill="#666666" text-anchor="start" font-weight="400">neighbours, January</text>
+<polyline points="60.0,105.7 77.0,101.1 94.0,100.7 111.0,97.5 128.0,94.0 145.0,91.2 162.0,94.7 179.0,94.4 196.0,97.6 213.0,107.3 230.0,104.2 247.0,103.0 264.0,98.0 281.0,103.4 298.0,117.1 315.0,120.3 332.0,122.8 349.0,116.4 366.0,113.4 383.0,98.5 400.0,87.2 417.0,82.7 434.0,80.1 451.0,83.0 468.0,86.9 485.0,99.2 502.0,104.5 519.0,110.0 536.0,107.3 553.0,108.8 570.0,113.2" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="580.0" y="107.2" font-size="13" fill="#257de0" text-anchor="start" font-weight="400">neighbours, July</text>
+<circle cx="60.0" cy="109.4" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="77.0" cy="109.4" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="94.0" cy="112.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="111.0" cy="109.4" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="128.0" cy="105.6" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="145.0" cy="102.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="162.0" cy="109.4" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="179.0" cy="102.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="196.0" cy="102.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="213.0" cy="102.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="230.0" cy="112.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="247.0" cy="112.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="264.0" cy="116.2" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="281.0" cy="116.2" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="298.0" cy="123.0" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="315.0" cy="129.8" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="332.0" cy="126.7" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="349.0" cy="126.7" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="366.0" cy="119.3" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="383.0" cy="109.4" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="400.0" cy="102.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="417.0" cy="85.2" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="434.0" cy="88.3" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="451.0" cy="88.3" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="468.0" cy="98.8" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="485.0" cy="102.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="502.0" cy="112.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="519.0" cy="112.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="536.0" cy="119.3" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="553.0" cy="119.3" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="570.0" cy="123.0" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<text x="580.0" y="139.0" font-size="13" fill="#f47230" text-anchor="start" font-weight="400">stored as January</text>
+</svg>

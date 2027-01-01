@@ -1,0 +1,65 @@
+{
+  "title": "Detectors built from a list of possible mistakes find weather sheets filed under the wrong month",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "computation",
+    "data"
+  ],
+  "novelty_label": "no-match",
+  "summary": "Instead of waiting for a strange value, list the ways a calendar table can be misread and turn each one into a detector. A scan of 38,192 weather stations puts the known Romanian error on top in all ten series and uncovers 14 monthly sheets stored under another month. In Nevada, January 1942 holds July. Existing quality checks flagged 22% of the misplaced temperatures.",
+  "claim": "Detectors derived mechanically from 88 rules for misreading a calendar table rank the correct rule first in all ten independent Romanian series of ../shifted-table, and in GHCN-Daily they lead to 14 monthly sheets at 13 stations whose daily highs and lows follow the neighbouring stations of another month of the same year, the month named by the detector.",
+  "refuted_if": "The original sheet of one of the 14 months carries the month under which GHCN-Daily stores it, or sheets compared with unrelated months pass the same threshold as often as the candidates do.",
+  "evidence": {
+    "From a mistake to a detector": [
+      "misread.py",
+      "check:made_up"
+    ],
+    "The known error comes out on top": [
+      "check:scan"
+    ],
+    "Fourteen sheets under the wrong month": [
+      "check:matches",
+      "check:both_temperatures",
+      "misfiled.csv"
+    ],
+    "Rain names the same month": [
+      "check:rainfall"
+    ],
+    "What the detectors cannot see": [
+      "check:sensitivity"
+    ],
+    "Expectations fixed before the scan": [
+      "check:scan",
+      "check:sensitivity",
+      "check:matches",
+      "argument"
+    ],
+    "Adding a detector": [
+      "misread.py"
+    ]
+  },
+  "given": {
+    "3.3%": "27 of 823 randomly chosen pairs of months passed the correlation test fixed before the scan",
+    "4.2%": "17 of 408 named pairs passed the same test"
+  },
+  "novelty": "no match found for these 14 months or for detectors generated from a list of calendar misreadings; duplicate checks for months and comparisons with neighbours are established",
+  "closest_prior": [
+    "Durre et al. (2010), Comprehensive automated quality assurance of daily surface observations, J. Appl. Meteorol. Climatol. 49, 1615",
+    "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-monthly",
+    "../shifted-table/"
+  ],
+  "weaknesses": [
+    "The row-by-row rule was put on the list with the Romanian error already known, so that test measures finding the stations, not guessing the rule.",
+    "The comparison with neighbours was redesigned after the one fixed beforehand failed to separate named months from random ones.",
+    "The threshold lets 0.84 series pass by chance on average, so the sheets without rain data rest on the two temperatures alone.",
+    "Two exchanged months are found in 39% of planted cases, so 14 is a lower count for the archive."
+  ],
+  "ai": [
+    "Claude (question, detectors, analysis, text and scripts)"
+  ],
+  "needs": [
+    "Scans of the 14 original sheets, to see whether the month was written, keyed or catalogued wrongly",
+    "Rules for other tables, such as ten-day blocks or hourly forms"
+  ]
+}
