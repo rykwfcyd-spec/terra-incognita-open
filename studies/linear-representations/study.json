@@ -1,0 +1,50 @@
+{
+  "title": "Recovering finite linear sets from their points",
+  "summary": "A list of directions determines whether a subspace realizes it. The recognition algorithm runs in polynomial time in the explicit list length and the field and dimension parameters. Over the largest admissible base field, one basis of directions works for every representation.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For at least two directions over a finite extension, recognition and enumeration up to scaling over the maximum field take deterministic polynomial time in list size, dimension, extension degree and log base size. Over the original field the algorithm gives counts and a family description.",
+  "refuted_if": "A valid list lost by the factor reconstruction, a false list accepted after verification or a list with no common basis avoiding one specified point.",
+  "novelty_label": "partly-known",
+  "novelty": "Li describes dimensions of joint projection images in Theorem 1.1. The recognition problem starts with finite directions and no generating space.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/1310.8453#page=2",
+    "https://arxiv.org/pdf/2403.01551v2#page=15"
+  ],
+  "weaknesses": [
+    "The input lists every point. The number of individual spaces over a smaller field may exceed polynomial size."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Determine the cost for succinctly described point sets."
+  ],
+  "evidence": {
+    "Reconstruction and counting": [
+      "PROOF.md",
+      "POINTS.md",
+      "ALL-SUPPORT-MAX.md",
+      "ALL-WEIGHTS.md",
+      "check.py"
+    ],
+    "Common bases": [
+      "COMMON-BASIS.md",
+      "PROJECTION.md",
+      "basis_check.py"
+    ],
+    "Additive spaces and inversion": [
+      "CLUB.md",
+      "TWO-HEAVY.md",
+      "UNWEIGHTED-INVERSION.md",
+      "all_inversion_check.py"
+    ]
+  },
+  "given": {
+    "1.1": "Li, Theorem 1.1, page 2"
+  }
+}

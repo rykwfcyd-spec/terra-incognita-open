@@ -22,7 +22,8 @@
   ],
   "ai": [
     "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
-    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Determine the full-rank classification without an extra lower bound on the number of heavy points."
@@ -38,6 +39,28 @@
     ],
     "Five examples": [
       "check.py"
+    ],
+    "Can one section lower all weights by one?": [
+      "SECTIONS.md",
+      "radical_check.py"
+    ],
+    "Five alternating forms in binary degree seventeen": [
+      "RATIO-VECTOR.md",
+      "MIXED-BORDERS.md",
+      "MIXED-INTERSECTION.md",
+      "check:ratio_bound"
+    ],
+    "Removing the weight-r point count for base size at least three": [
+      "PAIRING.md",
+      "PAIRING-RANK.md",
+      "HANKEL.md",
+      "CORANK.md",
+      "PARITY.md",
+      "HYPERPLANE-GAP.md",
+      "KERNEL-CURVE.md"
     ]
+  },
+  "given": {
+    "3.12": "Napolitano et al., Theorem 3.12"
   }
 }

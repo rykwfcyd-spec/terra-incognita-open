@@ -1,0 +1,37 @@
+{
+  "title": "How small can a spanning linear set be?",
+  "summary": "A chain of subfields determines the fewest projective points a subspace can meet. The calculation can require all weights to be divisible by a given integer while ruling out extra scalar symmetries.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For a spanning rank-N subspace of GF(q^n)^h with n at least two, the lexicographically greatest feasible weight sequence gives the minimum point count. For at least two points, extending any representation to the largest field of linearity preserves its support.",
+  "refuted_if": "A feasible sequence with a smaller count, failure of the product construction, or a new point under extension.",
+  "novelty_label": "partly-known",
+  "novelty": "Csajbók, Marino and Pepe, Theorem 2, and De Beule et al., Theorem 3.7, treat extension for q ≥ n and N ≤ (h−1)n. A shortest interval of conjugate rows removes these restrictions. Adriaensen and Santonastaso, Theorem 6, give the prime-degree minimum.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/2306.07488#page=3",
+    "https://arxiv.org/pdf/2611.08044#page=9",
+    "https://cris.vub.be/ws/portalfiles/portal/121079339/2024e_Adriaensen_Santonastaso_On_the_Minimum_Size_of_Linear_Sets.pdf#page=4"
+  ],
+  "weaknesses": [
+    "The stabilizer constraint concerns the given space. Other representations may admit more scalars."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Classify the spaces attaining the minimum."
+  ],
+  "evidence": {
+    "Successive projections": [
+      "PROOF.md",
+      "check.py"
+    ]
+  },
+  "given": {
+    "3.7": "De Beule et al. Theorem 3.7"
+  }
+}

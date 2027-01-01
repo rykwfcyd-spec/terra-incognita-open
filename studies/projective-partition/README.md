@@ -4,6 +4,8 @@
 **In short.** Suen conjectured that the projective line over GF(s^n) can always be partitioned into s^2 - s scattered linear sets of rank n - 1 and one subline. Explicit partitions work for ternary extensions of degree 4 (82 points) and 5 (244 points). At ternary degree 6 (730 points), a complete search over 16,956 orbit representatives finds no three pairwise disjoint blocks where six are needed, so the conjecture is false. The partition of degree 5 also gives orthogonal arrays with 59,049 rows, and slicing Andre spreads one degree higher gives arrays with the same parameters. Together they include at least 5,594,259 non-isomorphic arrays.
 
 `self-checked` · `proof` · `computation` · `no match found` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
 <!-- summary:end -->
 
 [Full proof](PROOF.md) · [Verification script](check.py) · [16,956-orbit census table](counts.csv.xz) · [C++ search sources](cpp/neighbours.cpp)
@@ -57,3 +59,9 @@ Isomorphism here means any permutation of rows, of columns, and of the levels in
 | With types A and B | at least **5,594,259** |
 
 A sliced array has at most 12 automorphisms that fix one row and preserve each large column, while A and B have at least 242, so no sliced array is isomorphic to A or B. `check.py:slice_geometry` builds slices for both norms and checks the column sizes and the partition of all 59,048 nonzero vectors.
+
+## Recovering multiplication from the array
+
+For the scalar-invariant partitions in the [proof](AUT.md), an array isomorphism in extension degree at least four determines the simultaneous multiplication group on row differences. The large columns force a common additive map. [Gill’s Theorem 6](https://arxiv.org/pdf/1502.03341v2#page=4) restricts the linear groups containing the simultaneous scalar multiplications, and unique coverage rules out additional field actions. Degree three admits the exceptional family in Section 4.
+
+The [two stabilizers](check.py) give full automorphism groups of orders 1714782960 and 285797160 for arrays A and B respectively.

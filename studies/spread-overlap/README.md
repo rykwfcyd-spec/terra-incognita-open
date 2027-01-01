@@ -4,6 +4,8 @@
 **In short.** In PG(7, 3), a regular spread outside the defining family shares 10 subspaces with an Andre spread. This refutes Lemma 2 of Dover (2024), whose threshold is 9. Replacing the threshold by Q^(r-1) repairs both conclusions of Proposition 6. A second result asks when the points of a rank-(n-1) linear set on the projective line over GF(q^n), without their weights, determine the subspace behind it. For q > 2 this holds up to scaling unless the subspace contains a large subspace over an intermediate field, so it always holds when n is prime.
 
 `self-checked` · `proof` · `computation` · `partly known` · [Algorithms and computation](../../README.md#algorithms-and-computation) · [what the labels mean](../../README.md#labels)
+
+The full proofs are written in Japanese.
 <!-- summary:end -->
 
 [Full proof](PROOF.md) · [Verification script](check.py)
@@ -42,3 +44,15 @@ and let J_U be its irreducible factor containing Y_0, with leading coefficient 1
 - **Consequence for q > 2:** if U contains no such subspace, the point set alone determines U up to simultaneous scaling. This covers every U when n is prime.
 
 For q = 2 the argument for the first statement does not apply. `check.py:even_support` lists all normalized subspaces for n = 4 and n = 6. The 17 subspaces over GF(16) have 17 different point sets, and the 266,305 subspaces over GF(64) have 266,215. Every coincidence involves only subspaces with reducible D_U, so in these two degrees an irreducible D_U is again enough to recover U.
+
+## How many members can an unselected spread share?
+
+Maximize over nonconstant norm assignments and regular spreads outside the selected family. For [even degree](SHARP.md) the maximum is twice the square root of the extension field size in odd characteristic, and that square root plus three in even characteristic.
+
+For [odd degree](LIMIT.md) the smallest prime divisor governs the answer. In the prime-degree case one may have to test a pair of polynomials for irreducibility. The [small-intersection bound](PAIRS.md) and the [subline calculation](ODD.md) cover the two regimes. The prediction of no extra member with just one axis present fails over the field of twenty-seven elements.
+
+## Recovery from the point list in arbitrary rank
+
+With minimum positive weight one in each representation and at least two points, equality of point sets is equivalent to equality of the normalized irreducible factor containing the initial variable, using a common formal projection. The [coefficient argument](SUPPORT.md) works for base fields larger than two. [Binary interpolation](INTRINSIC-THEOREM.md) handles carries. The [closure of the joint projection image](IMAGE.md) is intrinsic as well, by the [consecutive-coordinate argument](RATIO-WINDOW.md).
+
+The [degree-eight example](check.py) shows why cubic sums alone do not recover the points. The two finite slope sets differ at 122 positions, yet summing any binary coordinate polynomial of degree at most three gives the same parity.

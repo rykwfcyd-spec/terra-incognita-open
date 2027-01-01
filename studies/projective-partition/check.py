@@ -165,6 +165,9 @@ def two_packings_243():
         assert all({mul(z, mul(z, z)) for z in blk} in cfg for blk in cfg)
     s1, s2 = stab_order(first), stab_order(second)
     assert (s1, s2) == (24, 4)
+    orders = [3**10 * (3**5 - 1) * 5 * s for s in (s1, s2)]
+    assert orders == [1714782960, 285797160]
+    print("array automorphisms", orders)
     print(f"PG(1,243) six-block packings A and B: stabilizers=({s1}, {s2})")
 
 

@@ -1,0 +1,32 @@
+{
+  "title": "Two graphs outside a five-case classification",
+  "summary": "Two graphs over a degree-six field extension meet every line in the same number of vectors. Taking the adjoint on just one level of a field tower gives a pair outside the five alternatives in a classification of such graphs.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For every prime power q the two rank-six graphs in the proof have identical point weights but satisfy none of the five alternatives of Theorem 1 for r=2 in arXiv:2403.01551v2.",
+  "refuted_if": "One unequal point weight or one applicable alternative for any q.",
+  "novelty_label": "partly-known",
+  "novelty": "Pepe, Theorem 1 in version two, gives the five alternatives. The obstruction concerns the list for the projective line. The weight equality holds.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/2403.01551v2#page=3"
+  ],
+  "weaknesses": [
+    "The two graphs are semilinearly equivalent by conjugation."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Classify the compositions of partial adjoints needed for longer towers."
+  ],
+  "evidence": {
+    "Which part of the graph can change?": [
+      "PROOF.md",
+      "check.py"
+    ]
+  }
+}

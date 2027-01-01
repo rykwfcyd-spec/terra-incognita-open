@@ -24,7 +24,8 @@
   "ai": [
     "6.3 Astra via Codex (theorems, C++ exhaustive searches, Burnside counts, and verification scripts)",
     "Gemini via Antigravity (English packaging and verification)",
-    "Claude Opus 5.6 via Claude Code (isomorphism theorem for sliced arrays written out in full, slice checks and corrections to scope)"
+    "Claude Opus 5.6 via Claude Code (isomorphism theorem for sliced arrays written out in full, slice checks and corrections to scope)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Determining which prime powers q >= 5 and which degrees admit Suen partitions",
@@ -51,6 +52,10 @@
       "check:two_packings_243",
       "check:slice_geometry",
       "check:cross_counts"
+    ],
+    "Recovering multiplication from the array": [
+      "AUT.md",
+      "check:two_packings_243"
     ]
   }
 }

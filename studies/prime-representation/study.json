@@ -1,0 +1,35 @@
+{
+  "title": "A point set fixes its representation below prime degree",
+  "summary": "Take the lines met by a vector space over a smaller field. If the extension degree is prime and exceeds the rank, the entire point set of size at least two determines that space up to one common scalar. At full rank this fails for prime degrees at least three.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "In GF(q^n)^2 with prime n, a linear point set with at least two points represented at rank k below n has only one scalar class of representations over GF(q).",
+  "refuted_if": "Two such subspaces with equal projective images and no common scalar carrying one to the other.",
+  "novelty_label": "partly-known",
+  "novelty": "The product bound of Hou, Leung and Xiang (Corollary 2.5) controls the dimension lost under multiplication. The additional step recovers weights from the unweighted set.",
+  "closest_prior": [
+    "https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/a/6387/files/2017/08/Kneser-167tfeu.pdf#page=5"
+  ],
+  "weaknesses": [
+    "The rank bound excludes the two full-rank Frobenius graphs in the proof."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Determine the possible weight permutations in composite degree."
+  ],
+  "evidence": {
+    "From missing indices to point weights": [
+      "PROOF.md",
+      "check.py"
+    ]
+  },
+  "given": {
+    "2.5": "Hou, Leung and Xiang, Corollary 2.5"
+  }
+}

@@ -36,12 +36,12 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-101 studies: 97 self-checked, 1 known, 3 refuted.
+107 studies: 103 self-checked, 1 known, 3 refuted.
 
 - [Laws, hidden states and energy](#laws-hidden-states-and-energy) (50)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (12)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (19)
-- [Algorithms and computation](#algorithms-and-computation) (14)
+- [Algorithms and computation](#algorithms-and-computation) (20)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
 ### Laws, hidden states and energy
@@ -396,6 +396,10 @@ A larger cache can miss more often, an effect known since 1969 as Belady's anoma
 A reservoir operator sees the current inflow before choosing the release. Proving that no policy handles every forecast can require a Fibonacci number of forecasts, even with fixed equipment.<br>
 `self-checked` · `proof` · `partly known`
 
+**[A quadratic derivation forces a connected hyperplane](studies/connected-hyperplane/)**<br>
+A connected family of linear forms can fall apart every time its rank drops by one. A quadratic derivation with distinct cofactors prevents this if every hyperplane leaves at least three forms outside it.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[The largest gaps determine how often every gap occurs](studies/coset-profile/)**<br>
 For each size of a selection, keep only the best score. In a counting problem on finite groups, these maxima determine how many selections earn every possible score. If any score is positive, they also reveal the sizes of the hidden blocks that produce the scores.<br>
 `self-checked` · `proof` · `computation` · `partly known`
@@ -412,8 +416,28 @@ If moving speeds lie between known limits and each stop spans the event, two cou
 Choose positions on a circle so that no three distinct points form an arithmetic progression. Folding the circle in half turns the choice into a set of same-half and different-half constraints. Among half-lengths 3 through 32 only three allow a gain over copying, and every winning pattern has a triangle or a wheel of forced choices.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
+**[Counting full-rank representations of a linear set](studies/full-rank-classes/)**<br>
+Different subspaces can meet exactly the same lines. At full rank a trace decomposition separates independent choices. In degree 30 the largest count is 16 both up to scaling and up to semilinear maps.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Recovering finite linear sets from their points](studies/linear-representations/)**<br>
+A list of directions determines whether a subspace realizes it. The recognition algorithm runs in polynomial time in the explicit list length and the field and dimension parameters. Over the largest admissible base field, one basis of directions works for every representation.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[How small can a spanning linear set be?](studies/linear-set-size/)**<br>
+A chain of subfields determines the fewest projective points a subspace can meet. The calculation can require all weights to be divisible by a given integer while ruling out extra scalar symmetries.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[How many mixed-level orthogonal array types exist?](studies/orthogonal-lattice/)**<br>
 For strength-two mixed-level orthogonal arrays on 2^n runs, the binary logarithm of the number of realizable column-level types grows as (3/8)n^2, and the count of dual atoms grows faster than any polynomial. Across all run counts N, the doubly logarithmic growth rate has exact upper limit (ln 2)/2, exceeding the constant 1/(2e) in an earlier proof sketch. For 2^n runs, the fraction of degrees of freedom below which every divisible type exists lies between 2/3 and sqrt(2) - 1/2.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Two graphs outside a five-case classification](studies/partial-adjoint/)**<br>
+Two graphs over a degree-six field extension meet every line in the same number of vectors. Taking the adjoint on just one level of a field tower gives a pair outside the five alternatives in a classification of such graphs.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[A point set fixes its representation below prime degree](studies/prime-representation/)**<br>
+Take the lines met by a vector space over a smaller field. If the extension degree is prime and exceeds the rank, the entire point set of size at least two determines that space up to one common scalar. At full rank this fails for prime degrees at least three.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[Disproving Suen's projective-line partition conjecture and counting sliced orthogonal arrays](studies/projective-partition/)**<br>

@@ -155,3 +155,53 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+if __name__ == '__main__':
+    import runpy
+    from pathlib import Path
+    for script in ('sharp_check.py', 'odd_check.py'):
+        runpy.run_path(str(Path(__file__).with_name(script)), run_name='__main__')
+
+def cubic_sums():
+    from itertools import combinations
+    def mul(x, y):
+        z = 0
+        while y:
+            if y & 1:
+                z ^= x
+            x <<= 1
+            if x >= 256:
+                x ^= 285
+            y >>= 1
+        return z
+
+    def trace(x,j):
+        s = 0
+        for i in range(8):
+            if i % j == 0:
+                s ^= x
+            x = mul(x,x)
+        return s
+
+    def slopes(subspace, values, shifts):
+        image = {0: 0}
+        for x in subspace:
+            if x not in image:
+                y = (values >> (8*(len(image).bit_length()-1))) & 255
+                image.update({u^x: v^y for u,v in image.items()})
+        assert sorted(image) == subspace
+        return {z for z in range(256) if any(mul(z,x)^y in shifts for x,y in image.items() if x)}
+
+    a = slopes([x for x in range(256) if not trace(x,2)],98191990444,{0,1})
+    b = slopes([x for x in range(256) if not any(trace(mul(x,d),1) for d in (1,6,34))],
+               566969936558,{0,28,77,28^77})
+    assert len(a^b) == 122
+    for k in range(4):
+        for indices in combinations(range(8),k):
+            mask = sum(1<<i for i in indices)
+            assert sum(z & mask == mask for z in a^b) % 2 == 0
+    print('binary degree eight: symmetric difference',len(a^b))
+
+
+if __name__ == '__main__':
+    cubic_sums()

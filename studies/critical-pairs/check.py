@@ -46,3 +46,23 @@ if __name__ == "__main__":
     census(2,[1,0,0,0,0,1,1])
     census(2,[1,1,0,0,0,0,0,1])
     census(3,[2,0,0,0,0,1,1])
+
+
+if __name__ == "__main__":
+    import runpy
+    from pathlib import Path
+    runpy.run_path(str(Path(__file__).with_name("radical_check.py")), run_name="__main__")
+
+
+def ratio_bound():
+    s1, s2, s3 = 3804, 2027, 130
+    h = 127 * 126 // 6 - s2 - 3 * s3
+    assert h == 250 and s1 > 2667 and s2 > 1 + 7 * s3
+    assert min(s2 + s3, s1 - 2*h) * 6 > 8191
+    bound = (2**14 - 3 - 3*(3*63 + 32) - 2**10) // 6
+    assert bound == 2449 < s2 + 4*s3 == 2547
+    print(bound, s2 + 4*s3)
+
+
+if __name__ == "__main__":
+    ratio_bound()
