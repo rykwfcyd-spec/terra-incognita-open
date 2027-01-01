@@ -1,0 +1,48 @@
+{
+  "title": "When does yesterday’s rain make today count as wet?",
+  "summary": "A partly filled bucket can tip in a shower too small to fill it. On later UK records a model carrying water forward predicted wet days better than resetting the bucket, but allowing for showers missed by the comparison gauge reversed the ranking. Two nearby gauges give bounds on how much water had to be there already.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation",
+    "data"
+  ],
+  "claim": "On the specified later UK and Austrian records the fitted loss model beats resetting on absolute aggregate errors for weak events and wet days. UK dry-day imputation reverses the day ranking. Among minimum-exception UK paths with a 0.05 mm plus ten percent allowance, the sharp short-minus-long carry detection contrast ranges from 2/120 to 47/120.",
+  "refuted_if": "Either held-out error fails to improve, imputation preserves the UK ranking, or a feasible path with minimum exceptions escapes the bounds or an endpoint cannot be reached.",
+  "novelty_label": "partly-known",
+  "novelty": "Residual water and evaporation are known gauge effects. Simultaneous water balances bound the number of detections requiring carry under specified disagreement between inlets.",
+  "closest_prior": [
+    "https://www.metsoc.jp/tenki/pdf/1974/1974_01_0013.pdf",
+    "https://www.cambridge.org/core/books/abs/weather-observers-handbook/measuring-precipitation/0E20765B624354C5D2B1B012C549E3CA",
+    "https://doi.org/10.5285/dde10e2b-ee1a-4b2b-a247-176db2f7bb31"
+  ],
+  "weaknesses": [
+    "The inlet limits are sensitivity assumptions. Wind, unmeasured rain and losses upstream of the bucket can change them."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
+  ],
+  "needs": [
+    "Measure inflow at the bucket mouth during weak showers."
+  ],
+  "evidence": {
+    "Two ways to predict a wet day": [
+      "argument",
+      "check.py"
+    ],
+    "What the model carries forward": [
+      "argument",
+      "check.py"
+    ],
+    "How much carry is unavoidable?": [
+      "argument",
+      "check.py"
+    ],
+    "Records": [
+      "argument",
+      "check.py"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "When do sampling grids determine an unknown periodic waveform?",
+  "summary": "Three suitably spaced sampling runs determine both shape and period. A lattice criterion describes every ambiguity for point samples and interval averages.",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "All ambiguities arise from a missing arc for point samples, a common step for integrals, or a partition into two translated lattices of irrational step ratio.",
+  "refuted_if": "Two distinct continuous periodic functions agreeing on a design outside these obstructions, or corresponding locally integrable functions with identical interval integrals.",
+  "novelty_label": "partly-known",
+  "novelty": "The criterion concerns universal uniqueness on deterministic grids with unknown periods. Statistical period estimation also studies irregular observations.",
+  "closest_prior": [
+    "https://live-statistics.pantheon.berkeley.edu/tech-reports/562"
+  ],
+  "weaknesses": [
+    "Infinite noiseless runs are assumed."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
+  ],
+  "needs": [
+    "Determine stability on restricted classes of waveforms."
+  ],
+  "evidence": {
+    "A third sampling run can remove an alias": [
+      "argument",
+      "PROOF.md"
+    ],
+    "The complete obstruction": [
+      "PROOF.md",
+      "check.py"
+    ]
+  }
+}

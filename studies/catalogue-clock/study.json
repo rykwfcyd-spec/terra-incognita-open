@@ -1,0 +1,44 @@
+{
+  "title": "Can three earthquake catalogues locate a shift in detection time?",
+  "summary": "Three overlapping earthquake lists can fit both a fixed morning decline in detection and one that moves an hour with daylight saving time. Even the true total number of events on each side of the clock change can agree. A sharp bound gives the fraction all three lists must miss for a specified shift.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation",
+    "data"
+  ],
+  "claim": "For the specified seven-pattern means, unrestricted common omissions permit equal-total morning detection curves with shifts zero and one hour. For a common translated monotone profile with a relative decline of at least one fifth, prefix minima with an endpoint cap give the sharp minimum common omission fraction.",
+  "refuted_if": "A negative hidden cell, different visible laws or total means in the paired constructions, a different area shift, or an admissible translated curve requiring fewer omissions.",
+  "novelty_label": "partly-known",
+  "novelty": "Heterogeneity makes population size nonidentifiable in capture-recapture models. These constructions preserve totals and all visible pattern means while changing timing.",
+  "closest_prior": [
+    "https://pubs.usgs.gov/publication/5224356",
+    "https://doi.org/10.1126/science.aaw6888",
+    "https://doi.org/10.17632/7ywkdx7c62.1"
+  ],
+  "weaknesses": [
+    "The matched union is conditional on catalogue definitions and matching. Waveform information is absent."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
+  ],
+  "needs": [
+    "Obtain independent upper bounds on missed events by time of day."
+  ],
+  "evidence": {
+    "Same totals, different clocks": [
+      "argument",
+      "check.py"
+    ],
+    "A sharp omission budget": [
+      "argument",
+      "check.py"
+    ],
+    "Which events enter?": [
+      "argument",
+      "check.py"
+    ]
+  }
+}

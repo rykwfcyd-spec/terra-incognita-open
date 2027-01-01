@@ -1,0 +1,36 @@
+{
+  "title": "When do the last two population counts suffice?",
+  "summary": "Independent binary chains can produce counts of order zero, one, two or infinity. Order two requires exactly two people with reciprocal transition odds ratios. Group sizes give the minimum hidden state count.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof"
+  ],
+  "claim": "For independent stationary positive binary chains the least state-emitting HMM size equals the product of one plus each non-independent group size. Finite order never exceeds two.",
+  "refuted_if": "A smaller realization of the same word laws, a finite order outside the classification, or a two-person exception with different order.",
+  "novelty_label": "partly-known",
+  "novelty": "Higher-order lumpability and word matrix rank are established tools. The group separation argument handles equal absolute eigenvalues with opposite signs.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1212.4375"
+  ],
+  "weaknesses": [
+    "Strict positivity excludes deterministic flips and absorbing states."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
+  ],
+  "needs": [
+    "Characterize the additional cases with zero transition probabilities."
+  ],
+  "evidence": {
+    "How many hidden states?": [
+      "exact-memory.md",
+      "signed-memory.md"
+    ],
+    "How long a history?": [
+      "signed-memory.md",
+      "check.py"
+    ]
+  }
+}

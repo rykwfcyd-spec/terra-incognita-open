@@ -1,0 +1,45 @@
+{
+  "title": "Predicting phase at one station from counts at the other",
+  "summary": "Keep only phase counts in short blocks at two photon detectors. A prediction using the other station’s phase and a rotation fitted on earlier counts beat three alternatives on later data. Both stations met the error target in 22 of 24 recordings.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation",
+    "data"
+  ],
+  "claim": "The cross-station predictor passes all three specified aggregate criteria on scanblue and scanred 110 through 121. For iid slots the fourth cumulant cancels from the width difference.",
+  "refuted_if": "Fewer than 19 passing runs, a failed error or width threshold, or a nonzero fourth cumulant contribution under the alignment hypotheses.",
+  "novelty_label": "partly-known",
+  "novelty": "Haar covariance products are established. The held-out prediction combines phase at the opposite station with a complex rotation estimated without individual event matches.",
+  "closest_prior": [
+    "https://doi.org/10.1029/2000JD900110",
+    "https://doi.org/10.5281/zenodo.7185335"
+  ],
+  "weaknesses": [
+    "The runs share apparatus and the count approximation need not describe the underlying arrivals."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
+  ],
+  "needs": [
+    "Compare with phase bins formed using a separate timing reference."
+  ],
+  "evidence": {
+    "A prediction without matching photons": [
+      "extract.py",
+      "check.py"
+    ],
+    "Predictors and failures": [
+      "check.py"
+    ],
+    "What changes with block width?": [
+      "argument",
+      "check.py"
+    ],
+    "Reproduction": [
+      "extract.py"
+    ]
+  }
+}

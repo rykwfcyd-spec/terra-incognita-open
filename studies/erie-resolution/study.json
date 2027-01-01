@@ -1,0 +1,47 @@
+{
+  "title": "Could Lake Erie gauges resolve the Tonga pressure wave?",
+  "summary": "A pressure wave crossed Lake Erie in opposite directions on successive days. The first water-level changes did not reverse at both ports. Adding the predicted signal, reversing it or leaving it out can give exactly the same rounded readings at both ports.",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation",
+    "data"
+  ],
+  "claim": "For the linear pressure response at Toledo and Buffalo, the 104 readings admit a common background for gains minus one, zero and one under nearest-millimetre rounding. All 305 available coastal readings admit zero and one. The paired comparison includes both gains.",
+  "refuted_if": "An empty intersection of rounding intervals for a stated set of gains, or exclusion of zero or unit gain by the paired comparison.",
+  "novelty_label": "partly-known",
+  "novelty": "Earlier work separates wind and pressure in Lake Erie. This comparison intersects the rounding intervals for two opposed passages at the reporting times.",
+  "closest_prior": [
+    "https://doi.org/10.1002/2015JC010883",
+    "https://doi.org/10.7289/V5KS6PHK"
+  ],
+  "weaknesses": [
+    "The background may vary freely in time. The plane-wave calculation uses a closed basin without ice drag."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
+  ],
+  "needs": [
+    "Use an independently calibrated background and unrounded levels."
+  ],
+  "evidence": {
+    "Did the first changes reverse?": [
+      "check.py",
+      "response.csv"
+    ],
+    "A common background": [
+      "argument",
+      "check.py"
+    ],
+    "Sensitivity on earlier days": [
+      "contrast.py",
+      "controls.py"
+    ],
+    "Reconstructing the response": [
+      "extract.py",
+      "inputs.csv"
+    ]
+  }
+}

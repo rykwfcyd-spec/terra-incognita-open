@@ -580,6 +580,20 @@
   "refuted_if": "A prescribed law meeting Theorem 1 has no equilibrium realization, a realization violates its conditions, an admissible finite support satisfying (20) fails to give the stated factor, a dependent row in (20) permits no non-Markov refinement, or a rate law violates either direction of (16) or (21) under the stated assumptions. A switch with endpoint rate product different from s squared in an equilibrium machine for the sensor with m < s would refute Section 7.3. A finite discrete-time realization of the specified triple below (24), a finite continuous-time chain violating the uniform gap (25), or coverage below the stated level under independent stationary starts would also refute the results."
  },
  {
+  "name": "cancelled-memory",
+  "path": "studies/cancelled-memory/",
+  "title": "Population memory invisible to every product at distinct times",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Two kinds of individuals can cancel every product of centered counts taken at distinct times. Squared counts still reveal memory. With dependence first appearing at three times, cancellation raises the observation scale from the population size to its fourth power.",
+  "claim": "For the one-dependent hidden sign model with fixed first order k at least three, uniform kernel bound below one and mean squared kth moment bounded away from zero, the minimum path TV to time-dependent first-order chains has order min(1,s sqrt(T)) for T at least 2k, with Gaussian boundary profile given below. Balanced signed cycles have zero multilinear moments but s of order N^(1-k).",
+  "refuted_if": "A distinct-time product with nonzero expectation for the balanced construction, a competing first-order chain improving the asymptotic profile, or a family satisfying the uniform hypotheses with a different scale."
+ },
+ {
   "name": "collective-law",
   "path": "studies/collective-law/",
   "title": "Predicting future population counts when individual identities are hidden",
@@ -593,6 +607,20 @@
   "summary": "When independent two-state individuals have different persistence probabilities and only the aggregate count is observed, the current count does not determine the future law. Even with two individuals and identical current count, two past counts force a minimax total variation error of 1/13, and for general groups the worst-case total variation over every horizon scales as min(1, sqrt(I(k))). Even when two histories match both today's count and tomorrow's conditional mean, a total variation gap of 0.000623124/sqrt(n) remains.",
   "claim": "For independent heterogeneous two-state individuals with retention probabilities r_i in [0, 1 - delta] and fair redraws under aggregate-count observations: (1) two individuals with retention rates 3/4 and 1/4 at current count 1 yield next-step means 15/13 and 11/13 after previous counts 2 and 0, forcing minimax total variation error 1/13; (2) for count histories that start from a uniform allocation, and general groups g of size n_g, current count k_g, weight w_g = k_g(n_g - k_g)/n_g^2, and retention variance V_g, with I(k) = sum_g n_g w_g^2 V_g^2, every horizon h >= 1 satisfies c min(1, sqrt(I(k))) <= TV(P_+^1, P_-^1) <= sup_{a,b at k} TV(P_a^h, P_b^h) <= C min(1, sqrt(I(k))); (3) for n = 16 L^2 individuals, two histories matching today's count n/2 and tomorrow's conditional normalized mean to O(1/n) retain lim_{n->inf} sqrt(n) TV(P_A, P_B) = phi(1) D = 0.000623124195.",
   "refuted_if": "A count-only predictor achieves error below 1/13 in the two-person example, the worst-case TV across histories violates the sqrt(I(k)) scaling in either direction, or exact finite-n distributions in the equal-mean two-history family fail to approach 0.000623124195/sqrt(n)."
+ },
+ {
+  "name": "count-order",
+  "path": "studies/count-order/",
+  "title": "When do the last two population counts suffice?",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Independent binary chains can produce counts of order zero, one, two or infinity. Order two requires exactly two people with reciprocal transition odds ratios. Group sizes give the minimum hidden state count.",
+  "claim": "For independent stationary positive binary chains the least state-emitting HMM size equals the product of one plus each non-independent group size. Finite order never exceeds two.",
+  "refuted_if": "A smaller realization of the same word laws, a finite order outside the classification, or a two-person exception with different order."
  },
  {
   "name": "finite-motion",
@@ -826,6 +854,48 @@
   "refuted_if": "A joint equilibrium factorization of the displayed spectrum, or a pair that lacks one."
  },
  {
+  "name": "sampling-grids",
+  "path": "studies/sampling-grids/",
+  "title": "When do sampling grids determine an unknown periodic waveform?",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Three suitably spaced sampling runs determine both shape and period. A lattice criterion describes every ambiguity for point samples and interval averages.",
+  "claim": "All ambiguities arise from a missing arc for point samples, a common step for integrals, or a partition into two translated lattices of irrational step ratio.",
+  "refuted_if": "Two distinct continuous periodic functions agreeing on a design outside these obstructions, or corresponding locally integrable functions with identical interval integrals."
+ },
+ {
+  "name": "staggered-counts",
+  "path": "studies/staggered-counts/",
+  "title": "Two offset counters leave at most two possible periods",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Two counters record the same events in overlapping time windows. Even with unknown detection probabilities, the joint counts determine the total event rate over a cycle and leave at most two possible periods for the sequence of overlap counts. One well-placed extra window resolves the ambiguity.",
+  "claim": "For independent Poisson counts on successive overlaps of offset unit windows and independent positive detection constant within each window, with common known repeat length 2n, the minimal overlap-mean period is d or lcm(d,4) where d is the period of normalized adjacent covariance. Total intensity is unique. Each free detector parameter is fixed by a third count exactly when its capture fractions differ across the two parts of some opposite window.",
+  "refuted_if": "Equal count laws with different cycle totals, a third possible minimal period, or a free parameter surviving unequal capture fractions in an opposite window."
+ },
+ {
+  "name": "triple-detection",
+  "path": "studies/triple-detection/",
+  "title": "How much can all triples of detectors miss?",
+  "field": "networks",
+  "status": "self-checked",
+  "basis": [
+   "proof"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "With at most J event types and at least 2J−1 stations, two types attain the largest possible relative difference in total rates hidden from every triple of stations.",
+  "claim": "Under common calibration [l,u] the sharp difference divided by the sum is 1/(4c³−3c), c=(u+l)/(u−l), for J at least two and at least 2J−1 stations.",
+  "refuted_if": "Two models satisfying the hypotheses with identical triple laws and larger relative difference, or a failure of the alternating four-node construction."
+ },
+ {
   "name": "hidden-celsius",
   "path": "studies/hidden-celsius/",
   "title": "A tenth-of-a-degree Celsius scale hidden in Fahrenheit weather records",
@@ -914,6 +984,22 @@
   "refuted_if": "An allowed single-interval adjustment leaves the original interval, either endpoint is unattainable, or the longer delay still guarantees containment. A shorter balanced schedule crosses the interval, or an assignment or a matching upper bound fails."
  },
  {
+  "name": "catalogue-clock",
+  "path": "studies/catalogue-clock/",
+  "title": "Can three earthquake catalogues locate a shift in detection time?",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Three overlapping earthquake lists can fit both a fixed morning decline in detection and one that moves an hour with daylight saving time. Even the true total number of events on each side of the clock change can agree. A sharp bound gives the fraction all three lists must miss for a specified shift.",
+  "claim": "For the specified seven-pattern means, unrestricted common omissions permit equal-total morning detection curves with shifts zero and one hour. For a common translated monotone profile with a relative decline of at least one fifth, prefix minima with an endpoint cap give the sharp minimum common omission fraction.",
+  "refuted_if": "A negative hidden cell, different visible laws or total means in the paired constructions, a different area shift, or an admissible translated curve requiring fewer omissions."
+ },
+ {
   "name": "eclipse-roost",
   "path": "studies/eclipse-roost/",
   "title": "A brief radar convergence near a Nashville roost",
@@ -959,6 +1045,38 @@
   "refuted_if": "The onset times at the selected 2024 stations violate the slope bound or fit a smaller slope beyond rounding. In the repeated-event model a shared threshold permits a gradient below the reported lower bound or the constructed delays fail to match a crossing."
  },
  {
+  "name": "erie-resolution",
+  "path": "studies/erie-resolution/",
+  "title": "Could Lake Erie gauges resolve the Tonga pressure wave?",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A pressure wave crossed Lake Erie in opposite directions on successive days. The first water-level changes did not reverse at both ports. Adding the predicted signal, reversing it or leaving it out can give exactly the same rounded readings at both ports.",
+  "claim": "For the linear pressure response at Toledo and Buffalo, the 104 readings admit a common background for gains minus one, zero and one under nearest-millimetre rounding. All 305 available coastal readings admit zero and one. The paired comparison includes both gains.",
+  "refuted_if": "An empty intersection of rounding intervals for a stated set of gains, or exclusion of zero or unit gain by the paired comparison."
+ },
+ {
+  "name": "haar-delays",
+  "path": "studies/haar-delays/",
+  "title": "Recovering lag covariances from Haar contrasts",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A linear number of block contrasts attains the optimal error order for any offset budget. Changing one width reduces endpoint variance when measurements share a record.",
+  "claim": "For a finite lag range the placement bound is sharp up to constants. Adjacent widths give uniformly bounded variance times record length under the specified Poisson model.",
+  "refuted_if": "A design beating the lower bound in order, a failure of the reconstruction identity, or unbounded scaled variance at bounded intensities for the adjacent design."
+ },
+ {
   "name": "michigan-phase",
   "path": "studies/michigan-phase/",
   "title": "Lake oscillations fail a direction test after the Tonga eruption",
@@ -988,6 +1106,54 @@
   "summary": "For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.",
   "claim": "(1) With k matched Poisson detectors of unknown time-varying efficiencies in [a_i, b_i], uniform separation of a periodic rate lambda from all H-periodic alternatives holds iff ess sup_j lambda(t+jH) > R^2 ess inf_j lambda(t+jH) on a set of positive measure, where r = prod (b_i-a_i)/(b_i+a_i) and R = (1+r)/(1-r); for two detectors in [1/2, 1], R = 5/4 and the sharp sinusoidal amplitude threshold is 9/41. (2) For the specified two-interval source with 0 < a < c < 1 and timing errors up to 1/32 cycle, without cross-detector event matching, the error exponent for rejecting all short periods decays as L^(2-d) when R_d^2 < M/N <= R_(d-1)^2 (e.g. L^(-1) for k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1), whereas matched detection grows as L. (3) On four days (days 0, 7, 16, 22) of four-station HiSPARC counts (707,706 non-empty detections), exact rational dual-simplex separation determines the minimum composition total-variation threshold for every positive integer period d, showing that at gamma = 0.00419 three-station marginals allow d = 3 (0.004187) and reject d = 4 (0.004200), whereas joint four-station counts reject both and allow d = 4 (0.004312) before d = 3 (0.004324).",
   "refuted_if": "A uniform test separates a sinusoidal wave of amplitude <= 9/41 from constant rate under two [1/2, 1] detectors, an unmatched test attains positive error exponent growing with L in the decaying regime of (2), or any exact rational simplex threshold for the HiSPARC four-day table admits a smaller feasible composition shift."
+ },
+ {
+  "name": "phase-blocks",
+  "path": "studies/phase-blocks/",
+  "title": "Predicting phase at one station from counts at the other",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Keep only phase counts in short blocks at two photon detectors. A prediction using the other station’s phase and a rotation fitted on earlier counts beat three alternatives on later data. Both stations met the error target in 22 of 24 recordings.",
+  "claim": "The cross-station predictor passes all three specified aggregate criteria on scanblue and scanred 110 through 121. For iid slots the fourth cumulant cancels from the width difference.",
+  "refuted_if": "Fewer than 19 passing runs, a failed error or width threshold, or a nonzero fourth cumulant contribution under the alignment hypotheses."
+ },
+ {
+  "name": "rain-remainder",
+  "path": "studies/rain-remainder/",
+  "title": "When does yesterday’s rain make today count as wet?",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A partly filled bucket can tip in a shower too small to fill it. On later UK records a model carrying water forward predicted wet days better than resetting the bucket, but allowing for showers missed by the comparison gauge reversed the ranking. Two nearby gauges give bounds on how much water had to be there already.",
+  "claim": "On the specified later UK and Austrian records the fitted loss model beats resetting on absolute aggregate errors for weak events and wet days. UK dry-day imputation reverses the day ranking. Among minimum-exception UK paths with a 0.05 mm plus ten percent allowance, the sharp short-minus-long carry detection contrast ranges from 2/120 to 47/120.",
+  "refuted_if": "Either held-out error fails to improve, imputation preserves the UK ranking, or a feasible path with minimum exceptions escapes the bounds or an endpoint cannot be reached."
+ },
+ {
+  "name": "repeated-times",
+  "path": "studies/repeated-times/",
+  "title": "Long stretches of arrival times recur at a fixed offset",
+  "field": "data",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation",
+   "data"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "Five photon timing streams contain thousands of consecutive timestamps repeated with a common shift. For each of the four affected runs, no single delay lets even one in two hundred events in both copies on one side find a partner at the other station.",
+  "claim": "At tolerance 1e-13 seconds the 50 sorted streams yield sixteen offsets with a translated run of length at least 1000. For the longest Bob repeats a shared lag and three-nanosecond window give exact maximin partner counts 20, 10, 18 and 19, with or without one-to-one pairing.",
+  "refuted_if": "An extra qualifying offset, a failed exact translation, a higher simultaneous count anywhere on the real line, or failure to attain a claimed maximum with distinct partners."
  },
  {
   "name": "cosmic-earthquakes",
@@ -1103,6 +1269,21 @@
   "summary": "For each size of a selection, keep only the best score. In a counting problem on finite groups, these maxima determine how many selections earn every possible score. If any score is positive, they also reveal the sizes of the hidden blocks that produce the scores.",
   "claim": "For every finite group and subgroup, the maxima of |HB| − |HB⁻¹| at each size of B determine the full conditional histograms and, in the nonzero case, the subgroup order and all double-coset sizes.",
   "refuted_if": "Two finite group and subgroup pairs have equal maximum lists and different score frequencies, or equal nonzero lists and different double-coset size multisets."
+ },
+ {
+  "name": "critical-pairs",
+  "path": "studies/critical-pairs/",
+  "title": "Critical pairs need not give linear sets of minimum size",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A family of counterexamples separates critical products from minimum point counts. Below prime extension degree, a determinant identity classifies minimum sets with complementary weights.",
+  "claim": "Critical pairs can exceed minimum size for equal and unequal weights. Minimum size with a weight-one point forces determinant span of dimension k−1, giving the common power basis classification for complementary weights of at least two at rank below prime degree.",
+  "refuted_if": "Failure of criticality or excess in the construction, a minimum set with weight one and larger determinant span, or a product contradicting the classification under its hypotheses."
  },
  {
   "name": "eclipse-traffic",
