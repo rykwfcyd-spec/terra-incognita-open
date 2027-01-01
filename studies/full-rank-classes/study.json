@@ -1,0 +1,37 @@
+{
+  "title": "Counting full-rank representations of a linear set",
+  "summary": "Different subspaces can meet exactly the same lines. At full rank a trace decomposition separates independent choices. In degree 30 the largest count is 16 both up to scaling and up to semilinear maps.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For rank n over GF(q) on the line over GF(q^n) with maximum field GF(q), the maximum scalar count C(n) is Euler’s totient for odd n and powers of two and twice that otherwise. For n at least five the maximum semilinear count is the largest applicable term among φ(n)/2, C(n/2) and 2C(n/3).",
+  "refuted_if": "A missed representation in the recursive construction or a semilinear identification between distinct representatives in the extremal family.",
+  "novelty_label": "partly-known",
+  "novelty": "Csajbók, Marino and Polverino define the classes. Pepe relates point sets to principal minors in Theorem 8. Chatterjee et al. characterize equality of principal minors in Theorem 1.1. The trace decomposition turns that equivalence into a count.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/1607.06962#page=6",
+    "https://arxiv.org/pdf/2403.01551v2#page=15",
+    "https://www.cse.iitb.ac.in/~rgurjar/papers/PMESTOC25.pdf#page=2"
+  ],
+  "weaknesses": [
+    "The semilinear maximum uses a cubic extension construction with distinct stabilizers."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Determine all intermediate semilinear counts."
+  ],
+  "evidence": {
+    "Separating the two counts": [
+      "PROOF.md",
+      "check.py"
+    ]
+  },
+  "given": {
+    "1.1": "Chatterjee et al., Theorem 1.1, page 2"
+  }
+}

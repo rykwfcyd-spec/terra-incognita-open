@@ -8,7 +8,7 @@
     "computation"
   ],
   "novelty_label": "partly-known",
-  "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves both conclusions of Proposition 6 (preservation of the axes and the family of norm surfaces) for all Q > 2 and r >= 3. (2) For q > 2 and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have the same point set L_U = L_V if and only if their determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0. For every q and |L_U| > 1, D_U is reducible iff U contains an (n/d - 1)-dimensional subspace over an intermediate field GF(q^d). For q = 2 and n = 4, 6, complete enumeration shows that a subspace with irreducible D_U is determined by its point set up to scaling.",
+  "claim": "(1) In PG(7, 3), the regular spread T = {(g, g)U : U in D_0} with g(x) = x + t x^9 over GF(3)[t]/(t^4+t+2) shares 10 subspaces with the Andre spread A_I (I(1)=0, I(2)=1), refuting Lemma 2 of Dover (2024) (threshold Q^2 = 9); raising the threshold to Q^(r-1) proves both conclusions of Proposition 6 (preservation of the axes and the family of norm surfaces) for all Q > 2 and r >= 3. (2) For q > 2 and n >= 2, two (n-1)-dimensional GF(q)-subspaces U, V of GF(q^n)^2 have the same point set L_U = L_V if and only if their determinants D_U, D_V share the same normalized irreducible factor J_U containing Y_0. For every q and |L_U| > 1, D_U is reducible iff U contains an (n/d - 1)-dimensional subspace over an intermediate field GF(q^d). For q = 2 and n = 4, 6, complete enumeration shows that a subspace with irreducible D_U is determined by its point set up to scaling. In arbitrary rank with at least two points and both minimum weights one, the common-projection factor criterion holds for every q.",
   "refuted_if": "T fails to form a regular spread or shares fewer than 10 subspaces with A_I, two distinct regular spreads share more than Q^k + 1 subspaces (k largest proper divisor of r), or two subspaces over GF(q^n) with q > 2 have equal point sets and distinct factors J_U != J_V.",
   "novelty": "Alderson and Mellinger (2008) gave the subfield restriction on the overlap of two regular spreads. New here are an explicit PG(7, 3) counterexample to Dover (2024) Lemma 2, a repaired proof of both conclusions of Proposition 6 with threshold Q^(r-1), and the determinant-factor criterion for equality of point sets when q > 2. Reading reducibility from strong components and equivalence of linear sets from Dickson matrices are known methods.",
   "closest_prior": [
@@ -17,17 +17,18 @@
   ],
   "weaknesses": [
     "Only Lemma 2 and Proposition 6 of Dover (2024) are examined here; the numerical plane counts tabulated in that paper are outside this check.",
-    "For q = 2 the recovery statement covers only n = 4 and n = 6, by enumeration."
+    "The binary interpolation argument requires minimum positive weight one in each representation."
   ],
   "ai": [
     "6.3 Astra via Codex (counterexample, repaired proof, determinant factor theorem, and verification scripts)",
     "Gemini via Antigravity (English packaging and verification)",
     "Claude Opus 5.6 via Claude Code (reducibility criterion written out in full and restriction of the factor theorem to q > 2)",
-    "GPT-6 via Codex (axis and normalization corrections)"
+    "GPT-6 via Codex (axis and normalization corrections)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Checking whether any tabulated plane counts in Dover (2024) relied on the original threshold at composite degrees",
-    "Deciding whether the determinant-factor criterion holds for q = 2 in every degree"
+    "Compare the binary factors directly for unequal minimum weights."
   ],
   "given": {
     "4.1": "Lemma 4.1 in Dover (arXiv:2105.07439)",
@@ -41,6 +42,21 @@
     "Weight-free projective representation uniqueness": [
       "PROOF.md",
       "check:even_support"
+    ],
+    "How many members can an unselected spread share?": [
+      "SHARP.md",
+      "ODD.md",
+      "PAIRS.md",
+      "LIMIT.md",
+      "sharp_check.py",
+      "odd_check.py"
+    ],
+    "Recovery from the point list in arbitrary rank": [
+      "INTRINSIC-THEOREM.md",
+      "SUPPORT.md",
+      "IMAGE.md",
+      "RATIO-WINDOW.md",
+      "check:cubic_sums"
     ]
   }
 }

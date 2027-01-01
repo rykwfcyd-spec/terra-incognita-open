@@ -1,0 +1,40 @@
+{
+  "title": "A quadratic derivation forces a connected hyperplane",
+  "summary": "A connected family of linear forms can fall apart every time its rank drops by one. A quadratic derivation with distinct cofactors prevents this if every hyperplane leaves at least three forms outside it.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "Over any field, a finite connected spanning family of nonzero forms of rank at least two with every cocircuit of size at least three and a quadratic logarithmic derivation with pairwise distinct linear cofactors has a connected hyperplane.",
+  "refuted_if": "A family meeting all the hypotheses in which every rank-one drop to a flat disconnects the restriction.",
+  "novelty_label": "partly-known",
+  "novelty": "Oxley and Singh, Theorem 3.5, give a stronger binary result. Their Corollary 3.8 for ternary matroids requires cocircuits of size at least four. Distinct cofactors allow size three across characteristics.",
+  "closest_prior": [
+    "https://arxiv.org/abs/1405.2122",
+    "https://arxiv.org/abs/2005.14367",
+    "https://www.math.lsu.edu/~oxley/main_10.pdf#page=10"
+  ],
+  "weaknesses": [
+    "A nontrivial derivation with repeated cofactors can fail the conclusion."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Characterize the possible coincidences of cofactors when there is no connected hyperplane."
+  ],
+  "evidence": {
+    "Why the cofactors matter": [
+      "PROOF.md",
+      "check.py"
+    ]
+  },
+  "given": {
+    "2.4": "Tohăneanu Theorem 2.4",
+    "2.5": "Burity and Tohăneanu Theorem 2.5",
+    "3.5": "Oxley and Singh Theorem 3.5",
+    "3.8": "Oxley and Singh Corollary 3.8"
+  }
+}
