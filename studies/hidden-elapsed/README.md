@@ -10,7 +10,7 @@ The full proofs are written in Japanese.
 
 ## Two bounds on path overlap
 
-Divide N people into at most M groups. Each keeps a bit with probability r or redraws a fair bit. Retentions are quantiles of a positive continuous density on [a,b] inside (0,1). Specify the initial counts and draw configurations uniformly within each group. Maximize the worst overlap (one minus total variation) with the joint count path over H steps, choosing the groups and one homogeneous Markov kernel on counts.
+Divide N people into at most M groups. Each keeps a bit with probability r or redraws a fair bit. Retentions are quantiles of a positive continuous density on [a,b] inside (0,1). Specify the initial counts and draw configurations uniformly within each group. Maximize the worst overlap (one minus total variation) with the joint count path over H ≥ 2 steps, choosing the groups and one homogeneous Markov kernel on counts.
 
 First let M and N/M⁴ tend to infinity at fixed H and fixed density. The [first-step bound](clock-matrix.md) is (1−1/H)^(H−1)/H. A second [information bound](clock-information.md) tends to H^(−H/2) as b decreases to zero. The [classification](period-classification.md) compares the population limits with this second bound. Setting all retentions to zero before taking the population limit gives exact prediction.
 

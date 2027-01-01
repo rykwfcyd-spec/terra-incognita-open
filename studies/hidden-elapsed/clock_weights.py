@@ -56,10 +56,12 @@ def normval(P,q):
   return k
  return Rational(v(a)-v(b),P.degree())
 
-for n in (3,4,5):
+for n,limit in ((3,2),(4,0),(5,8)):
  polys=set(f for _,f in product_polys(n))
  def score(f):
   if n==3:return normval(f,2)
   if n==4:return normval(f,5)
   return normval(f,2)+2*normval(f,3)
- print(n,len(list(antichains(n))),len(polys),max(map(score,polys)))
+ top=max(map(score,polys))
+ assert top==limit,(n,top)
+ print(n,len(list(antichains(n))),len(polys),top)

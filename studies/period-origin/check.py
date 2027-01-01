@@ -165,7 +165,7 @@ def hisparc_thresholds():
         g3 = solve(d, True)
         res[(d, 3)] = g3
         res[(d, 4)] = g4
-        print(f"d={d:2d}: 3-station={float(g3):.7f} ({float(g3):.6f}), 4-station={float(g4):.7f} ({float(g4):.6f})")
+        print(f"d={d:2d}: 3-station={float(g3):.8f} ({float(g3):.6f}), 4-station={float(g4):.8f} ({float(g4):.6f})")
 
     # Verify threshold-order reversal at gamma = 0.00419.
     gamma_mid = F(419, 100000)

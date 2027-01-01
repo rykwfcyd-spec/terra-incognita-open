@@ -14,7 +14,7 @@ For a uniform time u on the unit interval, report either (u+1,u) or (u,u+1) with
 
 For selection, score four reference times 3, 2, 1, 0. Condition on exactly two matches. Bound the probability ratio for any one swap by two. The largest probability of scoring at least three is 4/5. With independent detections before conditioning it is 7/9. For a binary score the [sector test](sector-test.md) instead has the same sharp bound at fixed total matches, and for arbitrary mixtures of these conditional laws, including the specified allowance for missed pairs.
 
-The [check](check.py) enumerates all endpoint odds and integer heights, and verifies the swap obstruction on equal-mass grids.
+The [check](check.py) enumerates all endpoint odds and integer heights, and, on three equal-mass grids, verifies which reports the unit error allows and the error of the relaxed construction. The obstruction at the endpoint follows from the argument above.
 
 ## Prior work
 

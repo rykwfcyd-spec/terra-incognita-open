@@ -26,7 +26,7 @@ Consider k matched detectors recording a P-periodic Poisson source of rate λ(t)
 
 To test λ against all H-periodic alternatives (H = P/b, integer b ≥ 2) uniformly over all allowed efficiency functions p_i(t), let L(t) = max_j λ(t + jH) and l(t) = min_j λ(t + jH).
 
-**Theorem.** Uniform separation with both worst-case errors tending to zero holds if and only if L(t) > R² l(t) on a set of positive measure. Whenever L(t) ≤ R² l(t) almost everywhere, the sum of worst-case type-I and type-II errors is at least 1 for every finite number of cycles (achieved by the H-periodic rate g = L/R). On the positive side, scoring each observed detection subset S by w(S) = 1 − prod_{i ∈ S}(1 − 2/(a_i + b_i)) separates λ uniformly without knowing λ's waveform or total intensity.
+**Theorem.** Uniform separation with both worst-case errors tending to zero holds if and only if L(t) > R² l(t) on a set of positive measure. Whenever L(t) ≤ R² l(t) almost everywhere, the sum of worst-case type-I and type-II errors is at least 1 for every finite number of cycles (use the H-periodic rate g = L/R with random efficiency profiles on ever finer intervals). On the positive side, scoring each observed detection subset S by w(S) = 1 − prod_{i ∈ S}(1 − 2/(a_i + b_i)) separates λ uniformly without knowing λ's waveform or total intensity.
 
 For two detectors with efficiencies in [1/2, 1], r = 1/9, R = 5/4, and R² = 25/16. Testing a sine wave λ(t) = C(1 + δ cos(2πt/P)) against all constant or half-period rates requires (1 + δ)/(1 − δ) > 25/16, giving the sharp threshold
 
@@ -38,20 +38,20 @@ At δ ≤ 9/41, no finite number of cycles can uniformly rule out a constant sou
 
 Suppose each detector outputs its own list of detection times per cycle (with timing error up to 1/32 of a cycle), and we compare keeping event-level correspondence across detectors against discarding which detections came from the same event. For k detectors with common efficiency range [a, c] with 0 < a < c < 1, let R_j be the sharp ratio for matching all j-way coincidence rates simultaneously.
 
-Consider a source concentrated on two short intervals I₁, I₂ (width 1/32, half a cycle apart) with intensities L M and L N satisfying R_d² < M/N ≤ R_(d−1)² for some 2 ≤ d ≤ k, tested against all shorter-period alternatives (including constant rate).
+Consider a source concentrated on two short intervals I₁, I₂ (width 1/32, half a cycle apart) with total source masses L M and L N satisfying R_d² < M/N ≤ R_(d−1)² for some 2 ≤ d ≤ k, tested against all shorter-period alternatives (including constant rate).
 
 - **With matching:** the error exponent per cycle grows linearly as Θ(L), so even a single cycle (n = 1) suffices as L → ∞.
-- **Without matching:** the error exponent **decays** as Θ(L^(2−d)), and uniform separation over n cycles holds if and only if n L^(2−d) → ∞.
+- **Without matching:** the error exponent is Θ(L^(2−d)), constant for d = 2 and **decaying** for d ≥ 3, and uniform separation over n cycles holds if and only if n L^(2−d) → ∞.
 
-For k = d = 3, a = 1/3, c = 2/3, M = 5/4, and N = 1, we have R₂ = 7/6 and R₃ = 14/13, so R₃² = 196/169 ≈ 1.159763 < 1.25 < 49/36 ≈ 1.361111 = R₂². A half-period alternative with equal intensity 9L/8 on both intervals matches the total rate and all pairwise coincidences, forcing the unmatched error exponent to shrink as 1/L (`check.py:matching_loss_witness`).
+For k = d = 3, a = 1/3, c = 2/3, M = 5/4, and N = 1, we have R₂ = 7/6 and R₃ = 14/13, so R₃² = 196/169 ≈ 1.159763 < 1.25 < 49/36 ≈ 1.361111 = R₂². A half-period alternative with equal mass 9L/8 on both intervals matches the total rate and all pairwise coincidences, forcing the unmatched error exponent to shrink as 1/L (`check.py:matching_loss_witness`).
 
 ## Exact rational period thresholds on four-station HiSPARC data
 
-The [HiSPARC public database](https://docs.hisparc.nl/publicdb/data_access.html) gives event times of cosmic-ray stations under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We use stations 501, 510, 512 and 513 on 14, 21 and 30 May and 5 June 2019 (days 0, 7, 16 and 22, full days in GPS time). Events of different stations at most 2 μs apart are chained into one group. To rebuild the counts, combine seconds and nanoseconds into integer times for each day. Form connected components including singletons and count each by the union of its station bits in the listed order, least significant bit first. The table in `check.py` lists, for each day, the number of groups for each non-empty set of stations.
+The [HiSPARC public database](https://docs.hisparc.nl/publicdb/data_access.html) gives event times of cosmic-ray stations under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We use stations 501, 510, 512 and 513 on 14, 21 and 30 May and 5 June 2019 (days 0, 7, 16 and 22, full days in GPS time). Events of different stations at most 2 μs apart are chained into one group. To rebuild the counts, combine seconds and nanoseconds into integer times for each day. Form connected components including singletons and count each by the union of its station bits in the listed order, least significant bit first. The table in `check.py` lists, for each day, the number of groups for each non-empty set of stations. These counts are derived from HiSPARC and carry its CC BY-SA 4.0 licence.
 
 Over the four days the stations recorded 707,706 groups across the 15 non-empty station subsets (163,253, 176,903, 176,611 and 190,939 per day). Under independent station detection efficiencies in [1/100, 9/10] per shower type, we ask for the smallest total-variation shift γ in shower-type composition across days that allows a candidate minimal period d ≥ 1 to reproduce the observed counts.
 
-Because two observed days share a residue modulo d only when d divides one of the pairwise gaps {6, 7, 9, 15, 16, 22}, solving the exact rational dual simplex over every divisor of these gaps plus the collision-free representative d = 23 determines the sharp threshold γ(d) for **every positive integer period d** (`check.py:hisparc_thresholds`). Comparing full four-station counts against all three-station marginals reveals a threshold-order reversal:
+Because two observed days share a residue modulo d only when d divides one of the pairwise gaps {6, 7, 9, 15, 16, 22}, solving the exact rational dual simplex over every divisor of these gaps plus the collision-free representative d = 23 determines the sharp threshold γ(d) for **every positive integer period d** (`check.py:hisparc_thresholds`). Comparing full four-station counts against all three-station marginals reveals a threshold-order reversal (values rounded to six decimals):
 
 | Candidate period d | 3-station marginals γ | 4-station joint γ |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Because two observed days share a residue modulo d only when d divides one of th
 | d = 7 | 0.004272 | 0.004382 |
 | d = 9, 23 (all other d) | 0.000822 | 0.000894 |
 
-At γ = 0.00419, three-station marginals admit period d = 3 (0.0041868) while rejecting d = 4 (0.0041999). Adding the fourth station rejects both at 0.00419 and reverses their order: d = 4 becomes feasible at 0.0043123 before d = 3 at 0.0043236.
+At γ = 0.00419, three-station marginals admit period d = 3 (threshold about 0.00418681) while rejecting d = 4 (about 0.00419992). Adding the fourth station rejects both at 0.00419 and reverses their order: the threshold for d = 4, about 0.00431234, is below that for d = 3, about 0.00432357.
 
 ## Timing errors and detection floors
 

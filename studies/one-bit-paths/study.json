@@ -7,7 +7,7 @@
     "proof",
     "computation"
   ],
-  "claim": "For stationary independent fair redraws with retention bounded away from one, vanishing positive retention variance V and V√H tending to a positive finite limit, optimal path TV is strictly smaller for rereading than for a recurrent bit, and smaller for recurrence than for overwriting, iff the limiting variance-weighted first moment is positive. Otherwise the three limits agree.",
+  "claim": "For stationary independent fair redraws with retention bounded away from one, vanishing positive retention variance V, V√H tending to a positive finite limit, and convergent mean retention and variance-weighted retention distribution, optimal path TV is strictly smaller for rereading than for a recurrent bit, and smaller for recurrence than for overwriting, iff the limiting variance-weighted first moment is positive. Otherwise the three limits agree.",
   "refuted_if": "Equality of two limiting errors with a positive variance-weighted first moment, including limits of rules approaching permanent retention or alternation.",
   "novelty_label": "partly-known",
   "novelty": "Finite-memory source coding studies reconstruction loss. Here a single transition rule generates a count trajectory and the comparison is in total variation.",

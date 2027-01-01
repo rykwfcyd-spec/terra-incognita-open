@@ -10,7 +10,7 @@ The full proofs are written in Japanese.
 
 ## Two exact clocks and staggered counts
 
-Use simple events on the whole line with locally finite diffuse mean positive on every open interval. Detect each event independently across events and devices with positive time-dependent probabilities. Each background process has diffuse locally finite mean and is independent of the source, detections and other backgrounds. Compare full joint record laws with known physical time.
+Use simple events on the whole line with locally finite diffuse mean positive on every open interval. Detect each event independently across events and devices with positive time-dependent probabilities. Each background process is simple, has diffuse locally finite mean and is independent of the source, detections and other backgrounds. Compare full joint record laws with known physical time.
 
 With three detectors the ratio of triple to pair coincidence measures recovers each detection probability. With two, [the ambiguity](poisson-part.md) is confined to a region of independent Poisson input. The possible independent Poisson summands in d count coordinates form [an arbitrary nonempty compact downward closed set](poisson-regions.md). Even the midpoint of two admissible rates can fail, as the [coefficient check](check.py) illustrates.
 

@@ -10,7 +10,7 @@ The full proofs are written in Japanese.
 
 ## Fixing a law and fixing a period
 
-Independent Poisson counts have positive means at integer times. For each event the n stations independently receive at most one arrival each, with a delay from zero through K. Each station has a positive chance of both detection and omission, and each arrival mean is positive. At least two stations can receive the event immediately. Their identities may change over time.
+Independent Poisson counts have positive means at integer times. For each event the n ≥ 3 stations independently receive at most one arrival each, with a delay from zero through K. Each station has a positive chance of both detection and omission, and each arrival mean is positive. At least two stations can receive the event immediately. Their identities may change over time.
 
 The [full law](source-network.md) determines all parameters for every such system exactly when n exceeds both K+1 and 2K−2. With K positive even all [pair laws](source-order.md) can hide any period. The [triple argument](source-fixed-law.md) bounds the length of a sequence in which each new period fails to divide the previous least common multiple. Its bound does not bound the periods themselves. The [construction](source-period-unbounded.md) changes the law as the target period grows.
 

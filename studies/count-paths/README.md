@@ -20,7 +20,7 @@ The [path bounds](PROOF.md) use [fixed-horizon comparisons](collective-law.md). 
 
 The [equilibrium limit](critical-profile.md) depends on the whole distribution of rates weighted by contributions to V. It uses [memory truncation](memory-length.md). Two populations with the same mean and variance give different limits in the [calculation](check.py).
 
-With a small persistent minority, the same count can demand different transitions at the start and one step later. The [initial conflict](transient-profile.md) and [joint limit](joint-profile.md) give the minimax compromise. For positive limiting equilibrium signal C, the equal mixture increases path error when the exposure parameter D lies at or below the crossover defined in the joint limit.
+Now let draws be fair and a vanishing fraction f of people share a retention r that tends to zero, with everyone else redrawing each time. Keep √N f r² and √H V convergent to positive limits and r√(2 log H) convergent, possibly to infinity. The same count can demand different transitions at the start and one step later. The [initial conflict](transient-profile.md) and [joint limit](joint-profile.md) give the minimax compromise. The equal mixture increases path error when the exposure parameter D lies at or below the crossover defined in the joint limit.
 
 ## Prior work
 

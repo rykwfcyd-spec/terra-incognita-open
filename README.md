@@ -283,7 +283,7 @@ How often must a hidden machine jump to reproduce a color signal? For a class of
 `self-checked` · `proof` · `partly known`
 
 **[Choosing retention rates for long count forecasts](studies/retention-window/)**<br>
-Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.<br>
+Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. Reaching this order requires the slowest refresh time to grow at least as fast as H squared times that same factor.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[Reverse current in a driven exclusion ring](studies/ring-current/)**<br>

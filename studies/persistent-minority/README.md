@@ -10,7 +10,7 @@ The full proofs are written in Japanese.
 
 ## Residual correlations and deletion
 
-Person i keeps the last bit with probability $r_i$ in [0,1] and otherwise draws a Bernoulli bit of parameter p. All choices are independent and the initial law is product equilibrium. Assume $a=\sum_i r_i/N\le 1-\delta$ for fixed positive δ. Compare counts at times 0 through H with homogeneous Markov counts sharing the initial distribution.
+Person i keeps the last bit with probability $r_i$ in [0,1] and otherwise draws a Bernoulli bit of parameter p, fixed strictly between zero and one. All choices are independent and the initial law is product equilibrium. Assume $a=\sum_i r_i/N\le 1-\delta$ for fixed positive δ. Compare counts at times 0 through H with homogeneous Markov counts sharing the initial distribution. Constants below depend only on p and δ.
 
 For $n=H-1\ge1$, put $b_j=\sum_i(r_i-a)^2r_i^j/N$ and $A^2=n\sum_{j=0}^{n-1}b_j^2$. With 1 ≤ m ≤ N/2 slow people refreshing at rate s at most one half and the remaining majority redrawing every time, A has order $(m/N)\sqrt{n\min(n,1/s)}$, including s zero by continuity.
 

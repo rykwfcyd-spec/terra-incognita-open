@@ -1,7 +1,7 @@
 # Choosing retention rates for long count forecasts
 
 <!-- summary:start -->
-**In short.** Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.
+**In short.** Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. Reaching this order requires the slowest refresh time to grow at least as fast as H squared times that same factor.
 
 `self-checked` · `proof` · `computation` · `partly known` · [Laws, hidden states and energy](../../README.md#laws-hidden-states-and-energy) · [what the labels mean](../../README.md#labels)
 

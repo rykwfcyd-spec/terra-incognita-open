@@ -47,7 +47,7 @@ For q = 2 the argument for the first statement does not apply. `check.py:even_su
 
 ## How many members can an unselected spread share?
 
-Maximize over nonconstant norm assignments and regular spreads outside the selected family. For [even degree](SHARP.md) the maximum is twice the square root of the extension field size in odd characteristic, and that square root plus three in even characteristic.
+Let the base field have more than two elements and the extension degree be at least three. Maximize over nonconstant norm assignments and regular spreads outside the selected family. For [even degree](SHARP.md) the maximum is twice the square root of the extension field size in odd characteristic, and that square root plus three in even characteristic.
 
 For [odd degree](LIMIT.md) the smallest prime divisor governs the answer. In the prime-degree case one may have to test a pair of polynomials for irreducibility. The [small-intersection bound](PAIRS.md) and the [subline calculation](ODD.md) cover the two regimes. The prediction of no extra member with just one axis present fails over the field of twenty-seven elements.
 

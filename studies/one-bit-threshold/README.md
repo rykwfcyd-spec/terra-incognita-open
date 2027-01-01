@@ -10,7 +10,7 @@ The full proofs are written in Japanese.
 
 ## A global comparison
 
-Let X and W be independent standard normals. A recorder sees Y = X + tW for t ≥ 0. It writes a bit before the decoder sees W. The decoder uses the conditional mean of X. The correlation between Y and W is r = t/√(1+t²).
+Let X and W be independent standard normals. A recorder sees Y = X + tW for t ≥ 0. It writes a bit before the decoder sees W. Optimal splits are counted up to exchanging the two symbols and changes on null sets. The decoder uses the conditional mean of X. The correlation between Y and W is r = t/√(1+t²).
 
 The [existence and switching argument](earlier-bit.md) reduces any optimal record to a locally finite set of switches. The [turning-point bounds](bit-turn.md) constrain every competing measurable partition. The [interval proof](PROOF.md) forces exactly one central switch and rules out any later one, including at equality. Its integer bounds are implemented in [two](threshold_bounds.py) [stages](threshold_switch.py).
 

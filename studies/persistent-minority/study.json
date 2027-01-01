@@ -7,7 +7,7 @@
     "proof",
     "computation"
   ],
-  "claim": "For independent stationary Bernoulli refresh chains with common interior mean and average retention bounded below one, minimum path TV is comparable to min(1,A) as defined below. For growing populations it tends to one exactly under the deletion criterion.",
+  "claim": "For independent stationary Bernoulli refresh chains with a common fixed mean strictly between zero and one and average retention bounded below one, minimum path TV is comparable to min(1,A) as defined below. For growing populations it tends to one exactly under the deletion criterion.",
   "refuted_if": "A sequence with fixed p and gap, divergent signal after every allowed deletion and overlap bounded below would refute sufficiency.",
   "novelty_label": "partly-known",
   "novelty": "Pemantle and Peres, Proposition 2.2, supply a coupling for conditional sampling used in the background estimate. The criterion here concerns path distance after aggregating chains with no individual mixing bound.",

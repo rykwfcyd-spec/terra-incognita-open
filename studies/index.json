@@ -813,7 +813,7 @@
   ],
   "novelty_label": "partly-known",
   "summary": "A recorder may overwrite a bit, update it using its old value, or reread all previous counts. At the critical time scale the three optimal path errors are strictly ordered exactly when positive retention carries some of the limiting variance.",
-  "claim": "For stationary independent fair redraws with retention bounded away from one, vanishing positive retention variance V and V√H tending to a positive finite limit, optimal path TV is strictly smaller for rereading than for a recurrent bit, and smaller for recurrence than for overwriting, iff the limiting variance-weighted first moment is positive. Otherwise the three limits agree.",
+  "claim": "For stationary independent fair redraws with retention bounded away from one, vanishing positive retention variance V, V√H tending to a positive finite limit, and convergent mean retention and variance-weighted retention distribution, optimal path TV is strictly smaller for rereading than for a recurrent bit, and smaller for recurrence than for overwriting, iff the limiting variance-weighted first moment is positive. Otherwise the three limits agree.",
   "refuted_if": "Equality of two limiting errors with a positive variance-weighted first moment, including limits of rules approaching permanent retention or alternation."
  },
  {
@@ -828,7 +828,7 @@
   ],
   "novelty_label": "partly-known",
   "summary": "The squared residual correlations summed over the observed lags determine the error of the best first-order count model. A single frozen person can prevent complete separation even when this signal diverges.",
-  "claim": "For independent stationary Bernoulli refresh chains with common interior mean and average retention bounded below one, minimum path TV is comparable to min(1,A) as defined below. For growing populations it tends to one exactly under the deletion criterion.",
+  "claim": "For independent stationary Bernoulli refresh chains with a common fixed mean strictly between zero and one and average retention bounded below one, minimum path TV is comparable to min(1,A) as defined below. For growing populations it tends to one exactly under the deletion criterion.",
   "refuted_if": "A sequence with fixed p and gap, divergent signal after every allowed deletion and overlap bounded below would refute sufficiency."
  },
  {
@@ -871,8 +871,8 @@
    "computation"
   ],
   "novelty_label": "partly-known",
-  "summary": "Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.",
-  "claim": "After the population limit at each fixed H, the supremum of worst path overlap has order sqrt(log H/log log H)/H². At fixed upper retention the logarithmic deficit has the integral coefficient given below.",
+  "summary": "Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. Reaching this order requires the slowest refresh time to grow at least as fast as H squared times that same factor.",
+  "claim": "After the population limit at each fixed H, the supremum of worst path overlap has order sqrt(log H/log log H)/H². At fixed upper retention the logarithmic deficit has the integral coefficient in cap-constant.md.",
   "refuted_if": "A family attaining the optimal order with maximum mean refresh time little-oh of H² sqrt(log H/log log H)."
  },
  {
@@ -1359,7 +1359,7 @@
   ],
   "novelty_label": "partly-known",
   "summary": "For a fixed candidate period H, uniform separation with matched detectors requires and suffices that the intensity ratio across times at the same phase modulo H exceed R² on a set of positive measure. Without matching, the first order d at which the models disagree controls the error exponent in the bounded timing-error model. In four days of HiSPARC data, adding a fourth station reverses the threshold ordering for periods of three and four days.",
-  "claim": "(1) With k matched Poisson detectors of unknown time-varying efficiencies in [a_i, b_i], uniform separation of a periodic rate lambda from all H-periodic alternatives holds iff ess sup_j lambda(t+jH) > R^2 ess inf_j lambda(t+jH) on a set of positive measure, where r = prod (b_i-a_i)/(b_i+a_i) and R = (1+r)/(1-r); for two detectors in [1/2, 1], R = 5/4 and the sharp sinusoidal amplitude threshold is 9/41. (2) For the specified two-interval source with 0 < a < c < 1 and timing errors up to 1/32 cycle, without cross-detector event matching, the error exponent for rejecting all short periods decays as L^(2-d) when R_d^2 < M/N <= R_(d-1)^2 (e.g. L^(-1) for k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1), whereas matched detection grows as L. (3) On four days (days 0, 7, 16, 22) of four-station HiSPARC counts (707,706 non-empty detections), exact rational dual-simplex separation determines the minimum composition total-variation threshold for every positive integer period d, showing that at gamma = 0.00419 three-station marginals allow d = 3 (0.004187) and reject d = 4 (0.004200), whereas joint four-station counts reject both and allow d = 4 (0.004312) before d = 3 (0.004324).",
+  "claim": "(1) With k matched Poisson detectors of unknown time-varying efficiencies in [a_i, b_i], uniform separation of a periodic rate lambda from all H-periodic alternatives holds iff ess sup_j lambda(t+jH) > R^2 ess inf_j lambda(t+jH) on a set of positive measure, where r = prod (b_i-a_i)/(b_i+a_i) and R = (1+r)/(1-r); for two detectors in [1/2, 1], R = 5/4 and the sharp sinusoidal amplitude threshold is 9/41. (2) For the specified two-interval source of masses LM and LN with 0 < a < c < 1 and timing errors up to 1/32 cycle, without cross-detector event matching, the error exponent for rejecting all short periods has order L^(2-d), constant at d = 2 and decaying for d >= 3, when R_d^2 < M/N <= R_(d-1)^2 (e.g. L^(-1) for k = d = 3, a = 1/3, c = 2/3, M = 5/4, N = 1), whereas matched detection grows as L. (3) On four days (days 0, 7, 16, 22) of four-station HiSPARC counts (707,706 non-empty detections), exact rational dual-simplex separation determines the minimum composition total-variation threshold for every positive integer period d, showing that at gamma = 0.00419 three-station marginals allow d = 3 (0.004187) and reject d = 4 (0.004200), whereas joint four-station counts reject both and allow d = 4 (0.004312) before d = 3 (0.004324).",
   "refuted_if": "A uniform test separates a sinusoidal wave of amplitude <= 9/41 from constant rate under two [1/2, 1] detectors, an unmatched test attains positive error exponent growing with L in the decaying regime of (2), or any exact rational simplex threshold for the HiSPARC four-day table admits a smaller feasible composition shift."
  },
  {
