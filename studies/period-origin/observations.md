@@ -1,0 +1,10 @@
+# What extra days distinguish
+
+[HiSPARC Event Summary Data](https://docs.hisparc.nl/publicdb/data_access.html) for stations 501, 510, 512 and 513, give four comparisons. Group masks use that bit order from the low end. Minute masks instead use 501, 512 and the station in the site column, in consecutive blocks of 720 minutes per morning and station. The files [minutes.csv](minutes.csv), [groups.csv](groups.csv), [clocks.csv](clocks.csv) and [sources.csv](sources.csv) are derived from HiSPARC and distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as specified in the source headers. They contain counts and extrema, and a manifest of input hashes. Use the event endpoint at `https://data.hisparc.nl/data/STATION/events` with start and end as GPS calendar datetimes from each filename, and download=False. Run `python aggregate.py DIRECTORY` here on the files named in the manifest. [The check](observations.py) uses the saved aggregates.
+
+For the daily comparisons, split 2019 dates at noon GPS, use half-open intervals, join consecutive tags at most 2 μs apart and discard a component if its span exceeds 2 μs or a station repeats. Require all its tags in the half-day trimmed by 2.002 ms at both ends. The extra component filter drops one all-station group spanning 2017 ns on June 5 compared with the full-day table in the main article. For three stations on May 30 remove station 501 before grouping.
+
+* [Minute comparisons](ratios.md) on May 12, May 19 and June 3 in order. Both adjusted sensitivity tests fail.
+* [Two common response distributions](middle.md). Directions chosen on the mornings recur in the afternoons, but the specified test fails.
+* [Clock tests](clock-tests.md). The anchor comparison uses individual tags and separate dates. A residue test concerns displayed time. A second test allows bounded timing errors and limits odds changes at close phases.
+* [Shared records and the extra day](shared.md). Two periods can fit the same three days separately and fail to fit a common extension. The additional observation need not support either period.

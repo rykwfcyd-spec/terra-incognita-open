@@ -20,7 +20,8 @@
   ],
   "ai": [
     "GPT-6 via Codex (analysis, calculations and writing)",
-    "Claude Opus 5.6 (rerun of the calculation, literature check, corrections to the text)"
+    "Claude Opus 5.6 (rerun of the calculation, literature check, corrections to the text)",
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
   ],
   "needs": [
     "Compare with dated release schedules from the power plant."
@@ -41,6 +42,10 @@
       "boulder-jackknife.csv",
       "check.py",
       "winters.npz"
+    ],
+    "Partial advances": [
+      "partial-volume.md",
+      "check.py"
     ]
   }
 }

@@ -194,3 +194,6 @@ for length in range(3, 52, 2):
     mass = Exact(1, 2*(length-1))
     assert 2*(length-1)*mass == 1 < 2*length*mass
 print("odd cycles through 51")
+
+import observations
+observations.verify()

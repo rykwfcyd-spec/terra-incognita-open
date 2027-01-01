@@ -62,3 +62,18 @@ for site in ("06730200","06727500"):
         assert (round(A,2),round(H,2),round(100*H/A),round(gain))==(18.93,15.76,83,41)
     else:
         assert gain<0
+
+# Hourly contrast and the half-hour obstruction in partial-volume.md
+def partial_volume():
+    from fractions import Fraction
+    ell = [Fraction(-1 if 6 <= i < 18 else 1, 12) for i in range(24)]
+    q = [-sum(ell[:i])-ell[i]/2 for i in range(24)]
+    assert all(q[i-1]-q[i] == (ell[i-1]+ell[i])/2 for i in range(24))
+    sources = {19, 32}
+    targets = {18, 31}
+    assert {i-1 for i in sources} == targets
+    assert not ({i-s for i in sources for s in (0, 2)} & targets)
+    assert sorted(i%2 for i in sources) == sorted(i%2 for i in targets)
+    print("partial volume: equal position totals, all water advances half an hour")
+
+partial_volume()

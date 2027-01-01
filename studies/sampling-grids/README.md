@@ -30,3 +30,7 @@ Every obstruction admits positive waveforms with different least periods and ide
 For locally finite records with no fixed atoms, each stationary or periodic in law, the [criterion](cut-families.md) is exact. For every length D and mesh tolerance ε, some single run must contain a stretch of length D in which every open interval of length ε contains a cut. The counts between cuts must have a known joint law in that run.
 
 The [uniqueness of a point process from joint counts](https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf) applies once the cuts can approximate every distinguishing collection of intervals. Compact recurrence aligns two possibly incommensurable periods. If the condition fails, a perturbation of relative positions cancels on integrating just one unresolved point. Even with constant mean, every prescribed positive least distribution period can then mimic stationary Poisson counts.
+
+## A tidal alias in Boston
+
+[Two predictions for Boston](boston.md) pass on separate starting phases of the same tide record. The errors measure distances between fitted wave coefficients.

@@ -184,11 +184,21 @@ take=~np.isin(w['event'],q['event'])
 take[w['event']<0]=j<0
 extra=~np.isin(s['id'],np.r_[q['event'],w['event']])
 cells=np.zeros((2,2,16,7),int)
+design=np.zeros((2,8,2,16,2),int)
 flags_q=np.where(q['event']>=0,6,2)
 flags_q[np.isin(q['event'],w['event'][w['event']>=0])]+=1
 flags_q[np.flatnonzero(q['event']<0)[j[j>=0]]]+=1
 for d,flags in [(q,flags_q),(restrict(w,take),np.where(w['event'][take]>=0,5,1)),
                 (restrict(s,extra),np.full(extra.sum(),4))]:
+    key=(d['edge']%2,(4*d['m']).astype(int),d['dst'].astype(int),((d['hour']-2)*2).astype(int))
+    np.add.at(design[...,0],key,1)
+    np.add.at(design[...,1],key,flags>=4)
     np.add.at(cells,(d['edge']%2,d['dst'].astype(int),((d['hour']-2)*2).astype(int),flags-1),1)
 np.savetxt('counts.csv',cells.reshape(-1,7),fmt='%d',delimiter=',')
 print(cells.sum((1,2,3)),cells[:,:,:,3:].sum((1,2,3)))
+
+with open('design.csv','w',newline='') as f:
+    writer=csv.writer(f,lineterminator='\n')
+    writer.writerow('season bin summer halfhour n listed'.split())
+    for s,j,d,i in np.ndindex(2,8,2,16):
+        writer.writerow([('spring','fall')[s],j,d,i,*design[s,j,d,i]])
