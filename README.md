@@ -36,9 +36,9 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-121 studies: 117 self-checked, 1 known, 3 refuted.
+125 studies: 121 self-checked, 1 known, 3 refuted.
 
-- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (63)
+- [Laws, hidden states and energy](#laws-hidden-states-and-energy) (67)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (12)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (19)
 - [Algorithms and computation](#algorithms-and-computation) (21)
@@ -230,6 +230,10 @@ At high precision, recording the joint law costs more than recording all future 
 When people refresh independently, coarse sampling hides variation in their draw probabilities but leaves variation in their clock rates visible. With continuous observation the path bound extends to bounded interactions, even when the full population mixes slowly.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
+**[Arbitrarily flat Rényi entropy rates on binary trees](studies/delayed-bits/)**<br>
+For any prescribed positive integer m, a symmetric finite walk on a group of exponential growth has Rényi entropy rate bounded by a constant times the m-th power of one minus the order as it approaches one from below. The walk depends on m.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
 **[Which source periods fit delayed arrivals?](studies/delayed-network/)**<br>
 Each event independently reaches each station at most once. With two possible immediate arrivals per event, one fixed law of all station triples admits only finitely many least source periods. Even fixing the record period can leave their size unbounded across laws.<br>
 `self-checked` · `proof` · `computation` · `partly known`
@@ -280,6 +284,18 @@ How often must a hidden machine jump to reproduce a color signal? For a class of
 
 **[Choosing retention rates for long count forecasts](studies/retention-window/)**<br>
 Optimizing the interval of retention rates improves inverse-square path overlap by the square root of log H divided by log log H. The slowest refresh time must grow at least as fast as H squared times that same factor.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Reverse current in a driven exclusion ring](studies/ring-current/)**<br>
+Particles leave each site at a rate set by a traveling wave. Current runs against the wave at all speeds on rings of three and four sites and, for bounded amplitudes and densities away from zero and one, on all sufficiently large rings.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[The dissipation cost of matching every switch count](studies/switch-cost/)**<br>
+One finite jump machine can match the two-color diffusion at every length when only the initial color and counts per bin are recorded. The sharp order of the dissipation budget changes when the bin width crosses the inverse square root of the activity budget.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Recovering a path from switch counts](studies/switch-resolution/)**<br>
+Even all switch counts in successive bins leave a double logarithm in the worst path error when individual word probabilities have finite precision. Zero and one switch per bin already give the matching upper bound under symmetric flows within each color.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[Timing limits and selection of coincident events](studies/timing-selection/)**<br>

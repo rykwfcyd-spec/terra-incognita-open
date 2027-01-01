@@ -1,0 +1,47 @@
+{
+  "title": "Recovering a path from switch counts",
+  "summary": "Even all switch counts in successive bins leave a double logarithm in the worst path error when individual word probabilities have finite precision. Zero and one switch per bin already give the matching upper bound under symmetric flows within each color.",
+  "field": "laws",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "For fixed positive bin width and horizon the maximal path distance has order min(1,A/L)/L with L=log(min(m,log(1/ε))) under the stated hypotheses.",
+  "refuted_if": "A uniform smaller order for full count words or a larger error from matching the zero and one words.",
+  "novelty_label": "partly-known",
+  "novelty": "Gerth and coauthors analyze conditional stability for Hausdorff moments. Borwein and Erdélyi use Blaschke’s theorem for zeros of a moment transform. Here a finite product prescribes the zeros and nonnegative jump rates realize the cancellation.",
+  "closest_prior": [
+    "https://arxiv.org/pdf/2104.06029",
+    "https://people.tamu.edu/~terdelyi/papers-online/Fullmuntz.pdf#page=8"
+  ],
+  "weaknesses": [
+    "The error tolerance is per word. Summing over every count word is a different observation constraint."
+  ],
+  "ai": [
+    "gpt-6.3-astra via Codex (mathematical analysis, exposition and checks)"
+  ],
+  "needs": [
+    "Determine the leading constants in the two regimes."
+  ],
+  "evidence": {
+    "Two limits on resolution": [
+      "PROOF.md",
+      "check.py",
+      "BIN-ROOTS-CUT.md",
+      "BIN-ROOTS-PRECISION.md",
+      "BIN-FULL-PULSE.md",
+      "BIN-FULL-MACHINE.md",
+      "BIN-ROOTS-EXAMPLE.md",
+      "BIN-RECOVERY.md",
+      "BIN-FULL-SHARP.md",
+      "BIN-ROOTS-SHARP.md",
+      "PATH-PARTITIONS.md",
+      "DIFFUSION.md",
+      "BIN-INTERNAL.md",
+      "PHASE-PRECISION.md",
+      "ROOTS-DIFFUSION-SHORT.md",
+      "ROOTS-DIFFUSION-ARCS.md"
+    ]
+  }
+}
