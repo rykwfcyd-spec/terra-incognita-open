@@ -21,7 +21,8 @@
     "The file values cannot locate the stage at which a repeated sequence arose. The matching bound assumes one fixed lag."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
   ],
   "needs": [
     "Compare pre-conversion clock records against the released streams."

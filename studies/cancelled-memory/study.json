@@ -18,7 +18,8 @@
     "The observation length for distinguishing laws assumes a specified alternative. The constants require a uniform lower bound on the mean square signal."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
   ],
   "needs": [
     "Determine the cost of a single test against an unknown transition rule."

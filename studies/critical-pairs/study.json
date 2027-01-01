@@ -21,7 +21,8 @@
     "The determinant bound alone does not classify all products of full rank."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
   ],
   "needs": [
     "Determine the full-rank classification without an extra lower bound on the number of heavy points."

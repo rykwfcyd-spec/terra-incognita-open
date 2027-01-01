@@ -21,7 +21,8 @@
     "The inlet limits are sensitivity assumptions. Wind, unmeasured rain and losses upstream of the bucket can change them."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
   ],
   "needs": [
     "Measure inflow at the bucket mouth during weak showers."

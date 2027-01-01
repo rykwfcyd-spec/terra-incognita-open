@@ -21,7 +21,8 @@
     "The matched union is conditional on catalogue definitions and matching. Waveform information is absent."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
   ],
   "needs": [
     "Obtain independent upper bounds on missed events by time of day."

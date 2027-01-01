@@ -20,7 +20,8 @@
     "The cyclic model avoids edge effects. Observed dispersion alone cannot establish accuracy."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
   ],
   "needs": [
     "Quantify the effect of noncyclic record boundaries."

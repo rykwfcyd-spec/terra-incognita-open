@@ -17,7 +17,8 @@
     "Different calibration intervals across stations can change the extremum."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
   ],
   "needs": [
     "Determine the sharp bound for heterogeneous calibration intervals with triple observations."

@@ -20,7 +20,8 @@
     "The runs share apparatus and the count approximation need not describe the underlying arrivals."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
   ],
   "needs": [
     "Compare with phase bins formed using a separate timing reference."

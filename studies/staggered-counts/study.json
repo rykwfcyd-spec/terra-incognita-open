@@ -17,7 +17,8 @@
     "Shared missed events, random common intensities or within-window changes of the original efficiencies can break the equations."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the proofs, rerun of the script, prior work)"
   ],
   "needs": [
     "Quantify sampling error when the two products of normalized covariances nearly coincide."

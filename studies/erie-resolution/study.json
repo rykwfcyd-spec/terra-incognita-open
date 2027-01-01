@@ -20,7 +20,8 @@
     "The background may vary freely in time. The plane-wave calculation uses a closed basin without ice drag."
   ],
   "ai": [
-    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)",
+    "Claude Opus 5.6 (reading of the argument, rerun of the script, source and licence checks)"
   ],
   "needs": [
     "Use an independently calibrated background and unrounded levels."
