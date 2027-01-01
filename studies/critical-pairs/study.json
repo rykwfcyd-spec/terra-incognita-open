@@ -1,0 +1,42 @@
+{
+  "title": "Critical pairs need not give linear sets of minimum size",
+  "summary": "A family of counterexamples separates critical products from minimum point counts. Below prime extension degree, a determinant identity classifies minimum sets with complementary weights.",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+    "proof",
+    "computation"
+  ],
+  "claim": "Critical pairs can exceed minimum size for equal and unequal weights. Minimum size with a weight-one point forces determinant span of dimension k−1, giving the common power basis classification for complementary weights of at least two at rank below prime degree.",
+  "refuted_if": "Failure of criticality or excess in the construction, a minimum set with weight one and larger determinant span, or a product contradicting the classification under its hypotheses.",
+  "novelty_label": "partly-known",
+  "novelty": "The construction answers the question after Proposition 6.5 and tests the equal-weight boundary of Theorem 3.12 in arXiv:2201.02003v1. The classification uses the linear Vosper theorem.",
+  "closest_prior": [
+    "https://arxiv.org/abs/2201.02003v1",
+    "https://arxiv.org/abs/1501.00602",
+    "https://arxiv.org/abs/2005.10931",
+    "https://arxiv.org/abs/1804.07388"
+  ],
+  "weaknesses": [
+    "The determinant bound alone does not classify all products of full rank."
+  ],
+  "ai": [
+    "GPT-6 via Codex (analysis, derivations, calculations and exposition)"
+  ],
+  "needs": [
+    "Determine the full-rank classification without an extra lower bound on the number of heavy points."
+  ],
+  "evidence": {
+    "A critical pair with too many points": [
+      "argument",
+      "PROOF.md"
+    ],
+    "What changes at equal weights?": [
+      "PROOF.md",
+      "MINIMAL-DETERMINANT.md"
+    ],
+    "Five examples": [
+      "check.py"
+    ]
+  }
+}

@@ -1271,6 +1271,21 @@
   "refuted_if": "Two finite group and subgroup pairs have equal maximum lists and different score frequencies, or equal nonzero lists and different double-coset size multisets."
  },
  {
+  "name": "critical-pairs",
+  "path": "studies/critical-pairs/",
+  "title": "Critical pairs need not give linear sets of minimum size",
+  "field": "algorithms",
+  "status": "self-checked",
+  "basis": [
+   "proof",
+   "computation"
+  ],
+  "novelty_label": "partly-known",
+  "summary": "A family of counterexamples separates critical products from minimum point counts. Below prime extension degree, a determinant identity classifies minimum sets with complementary weights.",
+  "claim": "Critical pairs can exceed minimum size for equal and unequal weights. Minimum size with a weight-one point forces determinant span of dimension k−1, giving the common power basis classification for complementary weights of at least two at rank below prime degree.",
+  "refuted_if": "Failure of criticality or excess in the construction, a minimum set with weight one and larger determinant span, or a product contradicting the classification under its hypotheses."
+ },
+ {
   "name": "eclipse-traffic",
   "path": "studies/eclipse-traffic/",
   "title": "How many vehicles stopped across an event?",

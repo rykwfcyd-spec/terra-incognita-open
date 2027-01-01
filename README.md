@@ -36,12 +36,12 @@ Six studies ask what all machines that produce the same probabilities of red and
 ## Studies
 
 <!-- studies:start -->
-100 studies: 96 self-checked, 1 known, 3 refuted.
+101 studies: 97 self-checked, 1 known, 3 refuted.
 
 - [Laws, hidden states and energy](#laws-hidden-states-and-energy) (50)
 - [Networks and what observers can see](#networks-and-what-observers-can-see) (12)
 - [Weather, earthquakes and other data](#weather-earthquakes-and-other-data) (19)
-- [Algorithms and computation](#algorithms-and-computation) (13)
+- [Algorithms and computation](#algorithms-and-computation) (14)
 - [Games, ratings and schedules](#games-ratings-and-schedules) (6)
 
 ### Laws, hidden states and energy
@@ -398,6 +398,10 @@ A reservoir operator sees the current inflow before choosing the release. Provin
 
 **[The largest gaps determine how often every gap occurs](studies/coset-profile/)**<br>
 For each size of a selection, keep only the best score. In a counting problem on finite groups, these maxima determine how many selections earn every possible score. If any score is positive, they also reveal the sizes of the hidden blocks that produce the scores.<br>
+`self-checked` · `proof` · `computation` · `partly known`
+
+**[Critical pairs need not give linear sets of minimum size](studies/critical-pairs/)**<br>
+A family of counterexamples separates critical products from minimum point counts. Below prime extension degree, a determinant identity classifies minimum sets with complementary weights.<br>
 `self-checked` · `proof` · `computation` · `partly known`
 
 **[How many vehicles stopped across an event?](studies/eclipse-traffic/)**<br>
