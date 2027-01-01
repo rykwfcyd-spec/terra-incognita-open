@@ -23,3 +23,9 @@ Each study constructs $J$ by matching prediction vectors for a spanning list of 
 - [Toeplitz criterion](../../toeplitz-diffusion-test/PROOF.md) uses the word span $U$, which can have dimension below the ambient bound.
 
 The spanning arguments, the construction of $J$ and the identification of the hidden motion are in the written proofs. Run `lake build` in this directory to check the two theorems and their axiom lists. The independent statements in `Challenge.lean` have proof holes for `lake comparator`.
+
+## Definition checks
+
+[Witnesses.lean](Witnesses.lean) embeds the line along the unit vector (3/5, 4/5). In `proper_embedding` both flows multiply by exp(t). The embedding misses (0, 1), yet all three Gram identities hold at spacing one.
+
+For the two negative examples the plane scales its coordinates by 1 and exp(t). The compressed multiplier is (9 + 16 exp(t))/25. A scalar exponential fitted at time one passes g0 and g1 but fails g2 (`missing_double`). Fitting at time two passes g0 and g2 but fails g1 (`missing_single`). In both cases the plane sends the embedded unit input off the line at time one.

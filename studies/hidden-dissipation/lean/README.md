@@ -53,6 +53,10 @@ The machines for the upper bound follow the second note and have the same number
 - The m^(−3) family of the first note.
 - For the three-letter record, symmetry in time is checked as a property of its generator (`gen3_reversible`), not as a statement about reversed readings.
 
+## Definition checks
+
+For every rational q, [`rational_equilibrium`](Witnesses.lean) gives a machine with 8(21d + 16) states, where d is the positive denominator of q. Taking n = 21d makes nq an integer, so the rotation error in `dissipation_upper` vanishes. The bound on each pair's squared difference of square-root flows then forces detailed balance. The machine produces the same record specified by `Produces` at q. This reverses the nonexistence conclusion of `record_needs_dissipation` when the angle parameter is rational.
+
 ## Run it
 
 Install [elan](https://github.com/leanprover/elan), then in this folder:
